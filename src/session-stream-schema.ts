@@ -351,6 +351,12 @@ export interface components {
        * @enum {string}
        */
       kind: "client_tool";
+      /**
+       * Mode
+       * @default blocking
+       * @constant
+       */
+      mode?: "blocking";
       /** Name */
       name: string;
       /** Resources */
@@ -380,6 +386,12 @@ export interface components {
       metadata?: {
         [key: string]: components["schemas"]["JsonValue"];
       };
+      /**
+       * Mode
+       * @default blocking
+       * @enum {string}
+       */
+      mode?: "blocking" | "async";
       /** Name */
       name: string;
       /** Parameters Json Schema */
@@ -2138,6 +2150,7 @@ export interface components {
       schema: {
         [key: string]: components["schemas"]["JsonValue"];
       };
+      mode?: never;
     };
     /** SubagentSelection */
     SubagentSelection: {

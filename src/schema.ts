@@ -4816,6 +4816,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/threads/{thread_id}/tool-executions/{execution_id}/respond": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Respond To Tool Execution
+     * @description Settle an external tool execution and queue its result for the conversation.
+     */
+    post: operations["respond_to_tool_execution"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/threads/{thread_id}/tool-executions/{execution_id}/result": {
     parameters: {
       query?: never;
@@ -5817,6 +5837,11 @@ export interface components {
     };
     /** AgentConfig */
     "AgentConfig-Input": {
+      /**
+       * Async User Questions
+       * @default false
+       */
+      async_user_questions?: boolean;
       background_compaction?: components["schemas"]["BackgroundCompactionPolicy"];
       /**
        * Builtin Skills
@@ -5909,6 +5934,11 @@ export interface components {
     };
     /** AgentConfig */
     "AgentConfig-Output": {
+      /**
+       * Async User Questions
+       * @default false
+       */
+      async_user_questions?: boolean;
       background_compaction?: components["schemas"]["BackgroundCompactionPolicy"];
       /**
        * Builtin Skills
@@ -7371,6 +7401,12 @@ export interface components {
        * @enum {string}
        */
       kind: "client_tool";
+      /**
+       * Mode
+       * @default blocking
+       * @constant
+       */
+      mode?: "blocking";
       /** Name */
       name: string;
       /** Resources */
@@ -7397,6 +7433,12 @@ export interface components {
       metadata?: {
         [key: string]: components["schemas"]["JsonValue"];
       };
+      /**
+       * Mode
+       * @default blocking
+       * @enum {string}
+       */
+      mode?: "blocking" | "async";
       /** Name */
       name: string;
       /** Parameters Json Schema */
@@ -7483,6 +7525,7 @@ export interface components {
       | "builtin_skills"
       | "client_tools"
       | "user_questions"
+      | "async_user_questions"
       | "subagents"
       | "reviewer"
       | "media_understanding"
@@ -9427,6 +9470,8 @@ export interface components {
       /** Trace Id */
       trace_id: string;
     };
+    /** @enum {string} */
+    ExecutionKind: "shell" | "mcp_task" | "external";
     /** ExecutionObservation */
     ExecutionObservation: {
       execution: components["schemas"]["ExecutionView"];
@@ -9455,7 +9500,7 @@ export interface components {
     };
     /**
      * ExecutionView
-     * @description Run identity is the Service Run; attempt and worker identify the retained owner.
+     * @description Attempt identifies the origin. Worker identifies the owner of a worker-backed execution.
      */
     ExecutionView: {
       /** Attempt Id */
@@ -9485,6 +9530,8 @@ export interface components {
       execution_id: string;
       /** Expires At */
       expires_at: string | null;
+      external?: components["schemas"]["ExternalExecutionView"] | null;
+      external_kind?: components["schemas"]["ExternalExecutionKind"] | null;
       /** First Delivered At */
       first_delivered_at: string | null;
       /**
@@ -9513,7 +9560,7 @@ export interface components {
       /** Tool Name */
       tool_name: string;
       /** Worker Id */
-      worker_id: string;
+      worker_id?: string | null;
     };
     /**
      * ExistingRunEnvironment
@@ -9700,6 +9747,18 @@ export interface components {
        */
       queued?: number;
     };
+    /** @enum {string} */
+    ExternalExecutionKind: "ask_user_question" | "client_tool";
+    /** ExternalExecutionView */
+    ExternalExecutionView: {
+      /** Arguments */
+      arguments: {
+        [key: string]: components["schemas"]["JsonValue"];
+      };
+      /** Awaiting Response */
+      awaiting_response: boolean;
+      kind: components["schemas"]["ExternalExecutionKind"];
+    };
     /**
      * ExternalTargetCreate
      * @description An envd daemon someone runs, registered by its endpoint and the token it accepts.
@@ -9734,6 +9793,16 @@ export interface components {
        */
       status: "failed";
       value?: never;
+    };
+    /** FailedResponse */
+    FailedResponse: {
+      /** Error */
+      error: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      status: "failed";
     };
     /** Failure */
     Failure: {
@@ -15509,6 +15578,7 @@ export interface components {
       schema: {
         [key: string]: components["schemas"]["JsonValue"];
       };
+      mode?: never;
     };
     /** SubagentSelection */
     "SubagentSelection-Input": {
@@ -15660,6 +15730,15 @@ export interface components {
       signing_secret?: string | null;
       /** Url */
       url?: string | null;
+    };
+    /** SuccessfulResponse */
+    SuccessfulResponse: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      status: "succeeded";
+      value: components["schemas"]["JsonValue"];
     };
     /** SystemInfo */
     SystemInfo: {
@@ -17475,6 +17554,7 @@ export interface operations {
           | "builtin_skills"
           | "client_tools"
           | "user_questions"
+          | "async_user_questions"
           | "subagents"
           | "reviewer"
           | "media_understanding"
@@ -25000,6 +25080,7 @@ export interface operations {
           | "builtin_skills"
           | "client_tools"
           | "user_questions"
+          | "async_user_questions"
           | "subagents"
           | "reviewer"
           | "media_understanding"
@@ -27671,6 +27752,7 @@ export interface operations {
         active?: boolean | null;
         limit?: number;
         cursor?: string | null;
+        kind?: components["schemas"]["ExecutionKind"] | null;
       };
       header?: {
         /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
@@ -27774,6 +27856,40 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["ExecutionObservation"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  respond_to_tool_execution: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        thread_id: string;
+        execution_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json":
+          | components["schemas"]["SuccessfulResponse"]
+          | components["schemas"]["FailedResponse"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ExecutionView"];
         };
       };
       400: components["responses"]["Error"];

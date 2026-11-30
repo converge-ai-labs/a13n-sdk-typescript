@@ -351,6 +351,7 @@ const routes: ReadonlyArray<readonly [string, RegExp]> = [
     "GET",
     new RegExp("^/api/v1/threads/[^/]+/tool-executions/[^/]+/observation$"),
   ],
+  ["POST", new RegExp("^/api/v1/threads/[^/]+/tool-executions/[^/]+/respond$")],
   ["GET", new RegExp("^/api/v1/threads/[^/]+/tool-executions/[^/]+/result$")],
   ["GET", new RegExp("^/api/v1/toolsets$")],
   ["GET", new RegExp("^/api/v1/toolsets/definitions$")],

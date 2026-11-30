@@ -2813,6 +2813,13 @@ type Operation357Options = {
     Operation357["parameters"]["header"]
   >["X-Workspace-ID"];
 };
+type Operation359 = operations["respond_to_tool_execution"];
+type Operation359Options = {
+  signal?: AbortSignal;
+  xWorkspaceId?: NonNullable<
+    Operation359["parameters"]["header"]
+  >["X-Workspace-ID"];
+};
 type Operation358 = operations["observe_tool_execution"];
 type Operation358Options = {
   signal?: AbortSignal;
@@ -2820,15 +2827,7 @@ type Operation358Options = {
     Operation358["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation359 = operations["get_tool_execution_result"];
-type Operation359Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation359["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation359["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation360 = operations["list_toolsets"];
+type Operation360 = operations["get_tool_execution_result"];
 type Operation360Options = {
   signal?: AbortSignal;
   query?: NonNullable<Operation360["parameters"]["query"]>;
@@ -2836,66 +2835,60 @@ type Operation360Options = {
     Operation360["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation361 = operations["define_toolsets"];
+type Operation361 = operations["list_toolsets"];
 type Operation361Options = {
   signal?: AbortSignal;
-  query: NonNullable<Operation361["parameters"]["query"]>;
+  query?: NonNullable<Operation361["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation361["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation362 = operations["index_toolsets"];
+type Operation362 = operations["define_toolsets"];
 type Operation362Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation362["parameters"]["query"]>;
+  query: NonNullable<Operation362["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation362["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation363 = operations["get_trace_backend"];
+type Operation363 = operations["index_toolsets"];
 type Operation363Options = {
   signal?: AbortSignal;
+  query?: NonNullable<Operation363["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation363["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation364 = operations["list_traces"];
+type Operation364 = operations["get_trace_backend"];
 type Operation364Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation364["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation364["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation364DetailedOptions = Omit<Operation364Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation364["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed" };
-};
-type Operation365 = operations["search_traces"];
+type Operation365 = operations["list_traces"];
 type Operation365Options = {
   signal?: AbortSignal;
-  query: NonNullable<Operation365["parameters"]["query"]>;
+  query?: NonNullable<Operation365["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation365["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation366 = operations["get_trace"];
+type Operation365DetailedOptions = Omit<Operation365Options, "query"> & {
+  query?: Omit<
+    NonNullable<Operation365["parameters"]["query"]>,
+    "view" | "section"
+  > & { view?: "detailed" };
+};
+type Operation366 = operations["search_traces"];
 type Operation366Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation366["parameters"]["query"]>;
+  query: NonNullable<Operation366["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation366["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation366DetailedOptions = Omit<Operation366Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation366["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed"; section?: null };
-};
-type Operation367 = operations["list_trace_spans"];
+type Operation367 = operations["get_trace"];
 type Operation367Options = {
   signal?: AbortSignal;
   query?: NonNullable<Operation367["parameters"]["query"]>;
@@ -2907,66 +2900,72 @@ type Operation367DetailedOptions = Omit<Operation367Options, "query"> & {
   query?: Omit<
     NonNullable<Operation367["parameters"]["query"]>,
     "view" | "section"
-  > & { view?: "detailed" };
+  > & { view?: "detailed"; section?: null };
 };
-type Operation368 = operations["get_trace_span"];
+type Operation368 = operations["list_trace_spans"];
 type Operation368Options = {
   signal?: AbortSignal;
+  query?: NonNullable<Operation368["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation368["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation369 = operations["read_span_content"];
+type Operation368DetailedOptions = Omit<Operation368Options, "query"> & {
+  query?: Omit<
+    NonNullable<Operation368["parameters"]["query"]>,
+    "view" | "section"
+  > & { view?: "detailed" };
+};
+type Operation369 = operations["get_trace_span"];
 type Operation369Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation369["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation369["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation370 = operations["create_upload"];
+type Operation370 = operations["read_span_content"];
 type Operation370Options = {
   signal?: AbortSignal;
-  idempotencyKey: NonNullable<
-    NonNullable<Operation370["parameters"]["header"]>["Idempotency-Key"]
-  >;
+  query?: NonNullable<Operation370["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation370["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation371 = operations["summarize_usage"];
+type Operation371 = operations["create_upload"];
 type Operation371Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation371["parameters"]["query"]>;
+  idempotencyKey: NonNullable<
+    NonNullable<Operation371["parameters"]["header"]>["Idempotency-Key"]
+  >;
   xWorkspaceId?: NonNullable<
     Operation371["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation372 = operations["usage_agents"];
+type Operation372 = operations["summarize_usage"];
 type Operation372Options = {
   signal?: AbortSignal;
-  query: NonNullable<Operation372["parameters"]["query"]>;
+  query?: NonNullable<Operation372["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation372["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation373 = operations["context_usage"];
+type Operation373 = operations["usage_agents"];
 type Operation373Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation373["parameters"]["query"]>;
+  query: NonNullable<Operation373["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation373["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation374 = operations["list_usage_members"];
+type Operation374 = operations["context_usage"];
 type Operation374Options = {
   signal?: AbortSignal;
-  query: NonNullable<Operation374["parameters"]["query"]>;
+  query?: NonNullable<Operation374["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation374["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation375 = operations["usage_models"];
+type Operation375 = operations["list_usage_members"];
 type Operation375Options = {
   signal?: AbortSignal;
   query: NonNullable<Operation375["parameters"]["query"]>;
@@ -2974,7 +2973,7 @@ type Operation375Options = {
     Operation375["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation376 = operations["usage_overview"];
+type Operation376 = operations["usage_models"];
 type Operation376Options = {
   signal?: AbortSignal;
   query: NonNullable<Operation376["parameters"]["query"]>;
@@ -2982,251 +2981,259 @@ type Operation376Options = {
     Operation376["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation377 = operations["model_request_metrics"];
+type Operation377 = operations["usage_overview"];
 type Operation377Options = {
   signal?: AbortSignal;
+  query: NonNullable<Operation377["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation377["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation378 = operations["list_run_usage"];
+type Operation378 = operations["model_request_metrics"];
 type Operation378Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation378["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation378["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation379 = operations["list_session_usage"];
+type Operation379 = operations["list_run_usage"];
 type Operation379Options = {
   signal?: AbortSignal;
-  query: NonNullable<Operation379["parameters"]["query"]>;
+  query?: NonNullable<Operation379["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation379["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation380 = operations["get_profile"];
-type Operation380Options = { signal?: AbortSignal };
-type Operation381 = operations["update_profile"];
-type Operation381Options = {
+type Operation380 = operations["list_session_usage"];
+type Operation380Options = {
   signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation381["parameters"]["header"]>["If-Match"]
-  >;
+  query: NonNullable<Operation380["parameters"]["query"]>;
+  xWorkspaceId?: NonNullable<
+    Operation380["parameters"]["header"]
+  >["X-Workspace-ID"];
 };
-type Operation385 = operations["disable_account"];
-type Operation385Options = { signal?: AbortSignal };
-type Operation391 = operations["change_password"];
-type Operation391Options = { signal?: AbortSignal };
-type Operation382 = operations["list_account_audit_events"];
+type Operation381 = operations["get_profile"];
+type Operation381Options = { signal?: AbortSignal };
+type Operation382 = operations["update_profile"];
 type Operation382Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation382["parameters"]["query"]>;
-};
-type Operation383 = operations["delete_user_avatar"];
-type Operation383Options = {
-  signal?: AbortSignal;
   ifMatch: NonNullable<
-    NonNullable<Operation383["parameters"]["header"]>["If-Match"]
+    NonNullable<Operation382["parameters"]["header"]>["If-Match"]
   >;
 };
-type Operation384 = operations["put_user_avatar"];
+type Operation386 = operations["disable_account"];
+type Operation386Options = { signal?: AbortSignal };
+type Operation392 = operations["change_password"];
+type Operation392Options = { signal?: AbortSignal };
+type Operation383 = operations["list_account_audit_events"];
+type Operation383Options = {
+  signal?: AbortSignal;
+  query?: NonNullable<Operation383["parameters"]["query"]>;
+};
+type Operation384 = operations["delete_user_avatar"];
 type Operation384Options = {
   signal?: AbortSignal;
   ifMatch: NonNullable<
     NonNullable<Operation384["parameters"]["header"]>["If-Match"]
   >;
-  contentType: "image/jpeg" | "image/png" | "image/webp";
 };
-type Operation386 = operations["list_user_keys"];
-type Operation386Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation386["parameters"]["query"]>;
-};
-type Operation387 = operations["create_user_key"];
-type Operation387Options = { signal?: AbortSignal };
-type Operation388 = operations["revoke_user_key"];
-type Operation388Options = {
+type Operation385 = operations["put_user_avatar"];
+type Operation385Options = {
   signal?: AbortSignal;
   ifMatch: NonNullable<
-    NonNullable<Operation388["parameters"]["header"]>["If-Match"]
+    NonNullable<Operation385["parameters"]["header"]>["If-Match"]
   >;
+  contentType: "image/jpeg" | "image/png" | "image/webp";
 };
-type Operation389 = operations["list_login_sessions"];
+type Operation387 = operations["list_user_keys"];
+type Operation387Options = {
+  signal?: AbortSignal;
+  query?: NonNullable<Operation387["parameters"]["query"]>;
+};
+type Operation388 = operations["create_user_key"];
+type Operation388Options = { signal?: AbortSignal };
+type Operation389 = operations["revoke_user_key"];
 type Operation389Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation389["parameters"]["query"]>;
+  ifMatch: NonNullable<
+    NonNullable<Operation389["parameters"]["header"]>["If-Match"]
+  >;
 };
-type Operation390Options = { signal?: AbortSignal };
-type Operation392Options = { signal?: AbortSignal };
-type Operation393 = operations["list_web_providers"];
-type Operation393Options = {
+type Operation390 = operations["list_login_sessions"];
+type Operation390Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation393["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation393["parameters"]["header"]
-  >["X-Workspace-ID"];
+  query?: NonNullable<Operation390["parameters"]["query"]>;
 };
-type Operation394 = operations["create_web_provider"];
+type Operation391Options = { signal?: AbortSignal };
+type Operation393Options = { signal?: AbortSignal };
+type Operation394 = operations["list_web_providers"];
 type Operation394Options = {
   signal?: AbortSignal;
+  query?: NonNullable<Operation394["parameters"]["query"]>;
   xWorkspaceId?: NonNullable<
     Operation394["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation395 = operations["delete_web_provider"];
+type Operation395 = operations["create_web_provider"];
 type Operation395Options = {
   signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation395["parameters"]["header"]>["If-Match"]
-  >;
   xWorkspaceId?: NonNullable<
     Operation395["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation396 = operations["get_web_provider"];
+type Operation396 = operations["delete_web_provider"];
 type Operation396Options = {
   signal?: AbortSignal;
+  ifMatch: NonNullable<
+    NonNullable<Operation396["parameters"]["header"]>["If-Match"]
+  >;
   xWorkspaceId?: NonNullable<
     Operation396["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation397 = operations["update_web_provider"];
+type Operation397 = operations["get_web_provider"];
 type Operation397Options = {
   signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation397["parameters"]["header"]>["If-Match"]
-  >;
   xWorkspaceId?: NonNullable<
     Operation397["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation398 = operations["test_web_provider"];
+type Operation398 = operations["update_web_provider"];
 type Operation398Options = {
   signal?: AbortSignal;
+  ifMatch: NonNullable<
+    NonNullable<Operation398["parameters"]["header"]>["If-Match"]
+  >;
   xWorkspaceId?: NonNullable<
     Operation398["parameters"]["header"]
   >["X-Workspace-ID"];
 };
-type Operation399 = operations["list_workspaces"];
+type Operation399 = operations["test_web_provider"];
 type Operation399Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation399["parameters"]["query"]>;
+  xWorkspaceId?: NonNullable<
+    Operation399["parameters"]["header"]
+  >["X-Workspace-ID"];
 };
-type Operation400 = operations["get_workspace"];
-type Operation400Options = { signal?: AbortSignal };
-type Operation401 = operations["update_workspace"];
-type Operation401Options = {
+type Operation400 = operations["list_workspaces"];
+type Operation400Options = {
   signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation401["parameters"]["header"]>["If-Match"]
-  >;
+  query?: NonNullable<Operation400["parameters"]["query"]>;
 };
-type Operation402 = operations["archive_workspace"];
+type Operation401 = operations["get_workspace"];
+type Operation401Options = { signal?: AbortSignal };
+type Operation402 = operations["update_workspace"];
 type Operation402Options = {
   signal?: AbortSignal;
   ifMatch: NonNullable<
     NonNullable<Operation402["parameters"]["header"]>["If-Match"]
   >;
 };
-type Operation403 = operations["list_workspace_audit_events"];
+type Operation403 = operations["archive_workspace"];
 type Operation403Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation403["parameters"]["query"]>;
+  ifMatch: NonNullable<
+    NonNullable<Operation403["parameters"]["header"]>["If-Match"]
+  >;
 };
-type Operation404 = operations["list_workspace_grants"];
+type Operation404 = operations["list_workspace_audit_events"];
 type Operation404Options = {
   signal?: AbortSignal;
   query?: NonNullable<Operation404["parameters"]["query"]>;
 };
-type Operation405 = operations["create_workspace_grant"];
-type Operation405Options = { signal?: AbortSignal };
+type Operation405 = operations["list_workspace_grants"];
+type Operation405Options = {
+  signal?: AbortSignal;
+  query?: NonNullable<Operation405["parameters"]["query"]>;
+};
+type Operation406 = operations["create_workspace_grant"];
 type Operation406Options = { signal?: AbortSignal };
-type Operation407 = operations["change_workspace_grant"];
 type Operation407Options = { signal?: AbortSignal };
-type Operation408 = operations["delete_workspace_icon"];
-type Operation408Options = {
+type Operation408 = operations["change_workspace_grant"];
+type Operation408Options = { signal?: AbortSignal };
+type Operation409 = operations["delete_workspace_icon"];
+type Operation409Options = {
   signal?: AbortSignal;
   ifMatch: NonNullable<
-    NonNullable<Operation408["parameters"]["header"]>["If-Match"]
+    NonNullable<Operation409["parameters"]["header"]>["If-Match"]
   >;
 };
-type Operation409Options = { signal?: AbortSignal };
-type Operation410 = operations["put_workspace_icon"];
-type Operation410Options = {
+type Operation410Options = { signal?: AbortSignal };
+type Operation411 = operations["put_workspace_icon"];
+type Operation411Options = {
   signal?: AbortSignal;
   ifMatch: NonNullable<
-    NonNullable<Operation410["parameters"]["header"]>["If-Match"]
+    NonNullable<Operation411["parameters"]["header"]>["If-Match"]
   >;
   contentType: "image/jpeg" | "image/png" | "image/webp";
 };
-type Operation411 = operations["list_workspace_invitations"];
-type Operation411Options = {
+type Operation412 = operations["list_workspace_invitations"];
+type Operation412Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation411["parameters"]["query"]>;
+  query?: NonNullable<Operation412["parameters"]["query"]>;
 };
-type Operation412 = operations["create_workspace_invitation"];
-type Operation412Options = { signal?: AbortSignal };
-type Operation413 = operations["resend_workspace_invitation"];
-type Operation413Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation413["parameters"]["header"]>["If-Match"]
-  >;
-};
-type Operation414 = operations["revoke_workspace_invitation"];
+type Operation413 = operations["create_workspace_invitation"];
+type Operation413Options = { signal?: AbortSignal };
+type Operation414 = operations["resend_workspace_invitation"];
 type Operation414Options = {
   signal?: AbortSignal;
   ifMatch: NonNullable<
     NonNullable<Operation414["parameters"]["header"]>["If-Match"]
   >;
 };
-type Operation415 = operations["list_workspace_keys"];
+type Operation415 = operations["revoke_workspace_invitation"];
 type Operation415Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation415["parameters"]["query"]>;
+  ifMatch: NonNullable<
+    NonNullable<Operation415["parameters"]["header"]>["If-Match"]
+  >;
 };
-type Operation416 = operations["revoke_workspace_key"];
+type Operation416 = operations["list_workspace_keys"];
 type Operation416Options = {
   signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation416["parameters"]["header"]>["If-Match"]
-  >;
+  query?: NonNullable<Operation416["parameters"]["query"]>;
 };
-type Operation417 = operations["list_service_accounts"];
+type Operation417 = operations["revoke_workspace_key"];
 type Operation417Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation417["parameters"]["query"]>;
-};
-type Operation418 = operations["create_service_account"];
-type Operation418Options = { signal?: AbortSignal };
-type Operation419 = operations["delete_service_account"];
-type Operation419Options = {
-  signal?: AbortSignal;
   ifMatch: NonNullable<
-    NonNullable<Operation419["parameters"]["header"]>["If-Match"]
+    NonNullable<Operation417["parameters"]["header"]>["If-Match"]
   >;
 };
-type Operation420 = operations["get_service_account"];
-type Operation420Options = { signal?: AbortSignal };
-type Operation421 = operations["update_service_account"];
-type Operation421Options = {
+type Operation418 = operations["list_service_accounts"];
+type Operation418Options = {
+  signal?: AbortSignal;
+  query?: NonNullable<Operation418["parameters"]["query"]>;
+};
+type Operation419 = operations["create_service_account"];
+type Operation419Options = { signal?: AbortSignal };
+type Operation420 = operations["delete_service_account"];
+type Operation420Options = {
   signal?: AbortSignal;
   ifMatch: NonNullable<
-    NonNullable<Operation421["parameters"]["header"]>["If-Match"]
+    NonNullable<Operation420["parameters"]["header"]>["If-Match"]
   >;
 };
-type Operation422 = operations["list_service_account_keys"];
+type Operation421 = operations["get_service_account"];
+type Operation421Options = { signal?: AbortSignal };
+type Operation422 = operations["update_service_account"];
 type Operation422Options = {
   signal?: AbortSignal;
-  query?: NonNullable<Operation422["parameters"]["query"]>;
+  ifMatch: NonNullable<
+    NonNullable<Operation422["parameters"]["header"]>["If-Match"]
+  >;
 };
-type Operation423 = operations["create_service_account_key"];
-type Operation423Options = { signal?: AbortSignal };
-type Operation424 = operations["health"];
+type Operation423 = operations["list_service_account_keys"];
+type Operation423Options = {
+  signal?: AbortSignal;
+  query?: NonNullable<Operation423["parameters"]["query"]>;
+};
+type Operation424 = operations["create_service_account_key"];
 type Operation424Options = { signal?: AbortSignal };
-type Operation425 = operations["ready"];
+type Operation425 = operations["health"];
 type Operation425Options = { signal?: AbortSignal };
+type Operation426 = operations["ready"];
+type Operation426Options = { signal?: AbortSignal };
 export class ServiceResources {
   constructor(private readonly transport: Transport) {}
   /** POST /api/v1/agent-composer. Preserves response metadata; mutations are not replayed. */
@@ -14571,6 +14578,30 @@ export class ThreadsThreadIdToolExecutionsExecutionIdResource {
       this.path + "/observation",
     );
   }
+  /** POST /api/v1/threads/{thread_id}/tool-executions/{execution_id}/respond. Preserves response metadata; mutations are not replayed. */
+  respond(
+    body: NonNullable<
+      Operation359["requestBody"]
+    >["content"]["application/json"],
+    options: Operation359Options = {},
+  ): Promise<
+    ResourceResult<
+      Operation359["responses"][200]["content"]["application/json"]
+    >
+  > {
+    return jsonRequest(
+      this.transport,
+      "POST",
+      this.path + "/respond",
+      body,
+      Object.fromEntries(
+        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
+          .filter(([, value]) => value !== undefined && value !== null)
+          .map(([key, value]) => [key, String(value)]),
+      ),
+      { signal: options.signal },
+    );
+  }
   get result(): ThreadsThreadIdToolExecutionsExecutionIdResultResource {
     return new ThreadsThreadIdToolExecutionsExecutionIdResultResource(
       this.transport,
@@ -14614,10 +14645,10 @@ export class ThreadsThreadIdToolExecutionsExecutionIdResultResource {
   ) {}
   /** GET /api/v1/threads/{thread_id}/tool-executions/{execution_id}/result. Preserves response metadata; mutations are not replayed. */
   get(
-    options: Operation359Options = {},
+    options: Operation360Options = {},
   ): Promise<
     ResourceResult<
-      Operation359["responses"][200]["content"]["application/json"]
+      Operation360["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -14642,10 +14673,10 @@ export class ToolsetsResource {
   ) {}
   /** GET /api/v1/toolsets. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation360Options = {},
+    options: Operation361Options = {},
   ): Promise<
     ResourceResult<
-      Operation360["responses"][200]["content"]["application/json"]
+      Operation361["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -14679,10 +14710,10 @@ export class ToolsetsDefinitionsResource {
   ) {}
   /** GET /api/v1/toolsets/definitions. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation361Options,
+    options: Operation362Options,
   ): Promise<
     ResourceResult<
-      Operation361["responses"][200]["content"]["application/json"]
+      Operation362["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -14707,10 +14738,10 @@ export class ToolsetsIndexResource {
   ) {}
   /** GET /api/v1/toolsets/index. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation362Options = {},
+    options: Operation363Options = {},
   ): Promise<
     ResourceResult<
-      Operation362["responses"][200]["content"]["application/json"]
+      Operation363["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -14726,21 +14757,21 @@ export class ToolsetsIndexResource {
       { signal: options.signal, query: options.query },
     );
   }
-  pages(options: Operation362Options = {}) {
+  pages(options: Operation363Options = {}) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
-      Operation362["responses"][200]["content"]["application/json"],
-      Operation362["responses"][200]["content"]["application/json"]["items"][number]
+      Operation363["responses"][200]["content"]["application/json"],
+      Operation363["responses"][200]["content"]["application/json"]["items"][number]
     >(
       query.cursor,
       (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
       (value) => value,
     );
   }
-  items(options: Operation362Options = {}) {
+  items(options: Operation363Options = {}) {
     return flattenPages<
-      Operation362["responses"][200]["content"]["application/json"],
-      Operation362["responses"][200]["content"]["application/json"]["items"][number]
+      Operation363["responses"][200]["content"]["application/json"],
+      Operation363["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
 }
@@ -14752,10 +14783,10 @@ export class TraceBackendResource {
   ) {}
   /** GET /api/v1/trace-backend. Preserves response metadata; mutations are not replayed. */
   get(
-    options: Operation363Options = {},
+    options: Operation364Options = {},
   ): Promise<
     ResourceResult<
-      Operation363["responses"][200]["content"]["application/json"]
+      Operation364["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -14780,20 +14811,20 @@ export class TracesResource {
   ) {}
   /** GET /api/v1/traces. Preserves response metadata; mutations are not replayed. */
   list(
-    options?: Operation364DetailedOptions,
+    options?: Operation365DetailedOptions,
   ): Promise<ResourceResult<components["schemas"]["SpanPage"]>>;
   list(
-    options: Operation364Options,
+    options: Operation365Options,
   ): Promise<
     ResourceResult<
-      Operation364["responses"][200]["content"]["application/json"]
+      Operation365["responses"][200]["content"]["application/json"]
     >
   >;
   list(
-    options: Operation364Options = {},
+    options: Operation365Options = {},
   ): Promise<
     ResourceResult<
-      Operation364["responses"][200]["content"]["application/json"]
+      Operation365["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -14809,21 +14840,21 @@ export class TracesResource {
       { signal: options.signal, query: options.query },
     );
   }
-  pages(options: Operation364Options = {}) {
+  pages(options: Operation365Options = {}) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
-      Operation364["responses"][200]["content"]["application/json"],
-      Operation364["responses"][200]["content"]["application/json"]["items"][number]
+      Operation365["responses"][200]["content"]["application/json"],
+      Operation365["responses"][200]["content"]["application/json"]["items"][number]
     >(
       query.cursor,
       (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
       (value) => value,
     );
   }
-  items(options: Operation364Options = {}) {
+  items(options: Operation365Options = {}) {
     return flattenPages<
-      Operation364["responses"][200]["content"]["application/json"],
-      Operation364["responses"][200]["content"]["application/json"]["items"][number]
+      Operation365["responses"][200]["content"]["application/json"],
+      Operation365["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
   get search(): TracesSearchResource {
@@ -14846,10 +14877,10 @@ export class TracesSearchResource {
   ) {}
   /** GET /api/v1/traces/search. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation365Options,
+    options: Operation366Options,
   ): Promise<
     ResourceResult<
-      Operation365["responses"][200]["content"]["application/json"]
+      Operation366["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -14865,21 +14896,21 @@ export class TracesSearchResource {
       { signal: options.signal, query: options.query },
     );
   }
-  pages(options: Operation365Options) {
+  pages(options: Operation366Options) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
-      Operation365["responses"][200]["content"]["application/json"],
-      Operation365["responses"][200]["content"]["application/json"]["items"][number]
+      Operation366["responses"][200]["content"]["application/json"],
+      Operation366["responses"][200]["content"]["application/json"]["items"][number]
     >(
       query.cursor,
       (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
       (value) => value,
     );
   }
-  items(options: Operation365Options) {
+  items(options: Operation366Options) {
     return flattenPages<
-      Operation365["responses"][200]["content"]["application/json"],
-      Operation365["responses"][200]["content"]["application/json"]["items"][number]
+      Operation366["responses"][200]["content"]["application/json"],
+      Operation366["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
 }
@@ -14891,20 +14922,20 @@ export class TracesTraceIdResource {
   ) {}
   /** GET /api/v1/traces/{trace_id}. Preserves response metadata; mutations are not replayed. */
   get(
-    options?: Operation366DetailedOptions,
+    options?: Operation367DetailedOptions,
   ): Promise<ResourceResult<components["schemas"]["Span"]>>;
   get(
-    options: Operation366Options,
+    options: Operation367Options,
   ): Promise<
     ResourceResult<
-      Operation366["responses"][200]["content"]["application/json"]
+      Operation367["responses"][200]["content"]["application/json"]
     >
   >;
   get(
-    options: Operation366Options = {},
+    options: Operation367Options = {},
   ): Promise<
     ResourceResult<
-      Operation366["responses"][200]["content"]["application/json"]
+      Operation367["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -14932,20 +14963,20 @@ export class TracesTraceIdSpansResource {
   ) {}
   /** GET /api/v1/traces/{trace_id}/spans. Preserves response metadata; mutations are not replayed. */
   list(
-    options?: Operation367DetailedOptions,
+    options?: Operation368DetailedOptions,
   ): Promise<ResourceResult<components["schemas"]["SpanPage"]>>;
   list(
-    options: Operation367Options,
+    options: Operation368Options,
   ): Promise<
     ResourceResult<
-      Operation367["responses"][200]["content"]["application/json"]
+      Operation368["responses"][200]["content"]["application/json"]
     >
   >;
   list(
-    options: Operation367Options = {},
+    options: Operation368Options = {},
   ): Promise<
     ResourceResult<
-      Operation367["responses"][200]["content"]["application/json"]
+      Operation368["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -14961,21 +14992,21 @@ export class TracesTraceIdSpansResource {
       { signal: options.signal, query: options.query },
     );
   }
-  pages(options: Operation367Options = {}) {
+  pages(options: Operation368Options = {}) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
-      Operation367["responses"][200]["content"]["application/json"],
-      Operation367["responses"][200]["content"]["application/json"]["items"][number]
+      Operation368["responses"][200]["content"]["application/json"],
+      Operation368["responses"][200]["content"]["application/json"]["items"][number]
     >(
       query.cursor,
       (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
       (value) => value,
     );
   }
-  items(options: Operation367Options = {}) {
+  items(options: Operation368Options = {}) {
     return flattenPages<
-      Operation367["responses"][200]["content"]["application/json"],
-      Operation367["responses"][200]["content"]["application/json"]["items"][number]
+      Operation368["responses"][200]["content"]["application/json"],
+      Operation368["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
   ref(
@@ -14995,10 +15026,10 @@ export class TracesTraceIdSpansSpanIdResource {
   ) {}
   /** GET /api/v1/traces/{trace_id}/spans/{span_id}. Preserves response metadata; mutations are not replayed. */
   get(
-    options: Operation368Options = {},
+    options: Operation369Options = {},
   ): Promise<
     ResourceResult<
-      Operation368["responses"][200]["content"]["application/json"]
+      Operation369["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -15029,10 +15060,10 @@ export class TracesTraceIdSpansSpanIdContentResource {
   ) {}
   /** GET /api/v1/traces/{trace_id}/spans/{span_id}/content. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation369Options = {},
+    options: Operation370Options = {},
   ): Promise<
     ResourceResult<
-      Operation369["responses"][200]["content"]["application/json"]
+      Operation370["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -15058,12 +15089,12 @@ export class UploadsResource {
   /** POST /api/v1/uploads. Preserves response metadata; mutations are not replayed. */
   create(
     body: NonNullable<
-      Operation370["requestBody"]
+      Operation371["requestBody"]
     >["content"]["multipart/form-data"],
-    options: Operation370Options,
+    options: Operation371Options,
   ): Promise<
     ResourceResult<
-      Operation370["responses"][200]["content"]["application/json"]
+      Operation371["responses"][200]["content"]["application/json"]
     >
   > {
     return uploadRequest(
@@ -15092,10 +15123,10 @@ export class UsageResource {
   ) {}
   /** GET /api/v1/usage. Preserves response metadata; mutations are not replayed. */
   get(
-    options: Operation371Options = {},
+    options: Operation372Options = {},
   ): Promise<
     ResourceResult<
-      Operation371["responses"][200]["content"]["application/json"]
+      Operation372["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -15144,10 +15175,10 @@ export class UsageAgentsResource {
   ) {}
   /** GET /api/v1/usage/agents. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation372Options,
+    options: Operation373Options,
   ): Promise<
     ResourceResult<
-      Operation372["responses"][200]["content"]["application/json"]
+      Operation373["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -15163,21 +15194,21 @@ export class UsageAgentsResource {
       { signal: options.signal, query: options.query },
     );
   }
-  pages(options: Operation372Options) {
+  pages(options: Operation373Options) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
-      Operation372["responses"][200]["content"]["application/json"],
-      Operation372["responses"][200]["content"]["application/json"]["items"][number]
+      Operation373["responses"][200]["content"]["application/json"],
+      Operation373["responses"][200]["content"]["application/json"]["items"][number]
     >(
       query.cursor,
       (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
       (value) => value,
     );
   }
-  items(options: Operation372Options) {
+  items(options: Operation373Options) {
     return flattenPages<
-      Operation372["responses"][200]["content"]["application/json"],
-      Operation372["responses"][200]["content"]["application/json"]["items"][number]
+      Operation373["responses"][200]["content"]["application/json"],
+      Operation373["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
 }
@@ -15189,10 +15220,10 @@ export class UsageContextResource {
   ) {}
   /** GET /api/v1/usage/context. Preserves response metadata; mutations are not replayed. */
   get(
-    options: Operation373Options = {},
+    options: Operation374Options = {},
   ): Promise<
     ResourceResult<
-      Operation373["responses"][200]["content"]["application/json"]
+      Operation374["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -15216,51 +15247,6 @@ export class UsageMembersResource {
     private readonly path: string,
   ) {}
   /** GET /api/v1/usage/members. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation374Options,
-  ): Promise<
-    ResourceResult<
-      Operation374["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation374Options) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation374["responses"][200]["content"]["application/json"],
-      Operation374["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation374Options) {
-    return flattenPages<
-      Operation374["responses"][200]["content"]["application/json"],
-      Operation374["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class UsageModelsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/usage/models. Preserves response metadata; mutations are not replayed. */
   list(
     options: Operation375Options,
   ): Promise<
@@ -15300,6 +15286,51 @@ export class UsageModelsResource {
   }
 }
 
+export class UsageModelsResource {
+  constructor(
+    private readonly transport: Transport,
+    private readonly path: string,
+  ) {}
+  /** GET /api/v1/usage/models. Preserves response metadata; mutations are not replayed. */
+  list(
+    options: Operation376Options,
+  ): Promise<
+    ResourceResult<
+      Operation376["responses"][200]["content"]["application/json"]
+    >
+  > {
+    return jsonRequest(
+      this.transport,
+      "GET",
+      this.path,
+      undefined,
+      Object.fromEntries(
+        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
+          .filter(([, value]) => value !== undefined && value !== null)
+          .map(([key, value]) => [key, String(value)]),
+      ),
+      { signal: options.signal, query: options.query },
+    );
+  }
+  pages(options: Operation376Options) {
+    const query = snapshot(options.query ?? {});
+    return new PageIterator<
+      Operation376["responses"][200]["content"]["application/json"],
+      Operation376["responses"][200]["content"]["application/json"]["items"][number]
+    >(
+      query.cursor,
+      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
+      (value) => value,
+    );
+  }
+  items(options: Operation376Options) {
+    return flattenPages<
+      Operation376["responses"][200]["content"]["application/json"],
+      Operation376["responses"][200]["content"]["application/json"]["items"][number]
+    >(this.pages(options), (value) => value);
+  }
+}
+
 export class UsageOverviewResource {
   constructor(
     private readonly transport: Transport,
@@ -15307,10 +15338,10 @@ export class UsageOverviewResource {
   ) {}
   /** GET /api/v1/usage/overview. Preserves response metadata; mutations are not replayed. */
   get(
-    options: Operation376Options,
+    options: Operation377Options,
   ): Promise<
     ResourceResult<
-      Operation376["responses"][200]["content"]["application/json"]
+      Operation377["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -15363,10 +15394,10 @@ export class UsageRecordsRecordIdMetricsResource {
   ) {}
   /** GET /api/v1/usage/records/{record_id}/metrics. Preserves response metadata; mutations are not replayed. */
   get(
-    options: Operation377Options = {},
+    options: Operation378Options = {},
   ): Promise<
     ResourceResult<
-      Operation377["responses"][200]["content"]["application/json"]
+      Operation378["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -15391,52 +15422,7 @@ export class UsageRunsResource {
   ) {}
   /** GET /api/v1/usage/runs. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation378Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation378["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation378Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation378["responses"][200]["content"]["application/json"],
-      Operation378["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation378Options = {}) {
-    return flattenPages<
-      Operation378["responses"][200]["content"]["application/json"],
-      Operation378["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class UsageSessionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/usage/sessions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation379Options,
+    options: Operation379Options = {},
   ): Promise<
     ResourceResult<
       Operation379["responses"][200]["content"]["application/json"]
@@ -15455,7 +15441,7 @@ export class UsageSessionsResource {
       { signal: options.signal, query: options.query },
     );
   }
-  pages(options: Operation379Options) {
+  pages(options: Operation379Options = {}) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
       Operation379["responses"][200]["content"]["application/json"],
@@ -15466,10 +15452,55 @@ export class UsageSessionsResource {
       (value) => value,
     );
   }
-  items(options: Operation379Options) {
+  items(options: Operation379Options = {}) {
     return flattenPages<
       Operation379["responses"][200]["content"]["application/json"],
       Operation379["responses"][200]["content"]["application/json"]["items"][number]
+    >(this.pages(options), (value) => value);
+  }
+}
+
+export class UsageSessionsResource {
+  constructor(
+    private readonly transport: Transport,
+    private readonly path: string,
+  ) {}
+  /** GET /api/v1/usage/sessions. Preserves response metadata; mutations are not replayed. */
+  list(
+    options: Operation380Options,
+  ): Promise<
+    ResourceResult<
+      Operation380["responses"][200]["content"]["application/json"]
+    >
+  > {
+    return jsonRequest(
+      this.transport,
+      "GET",
+      this.path,
+      undefined,
+      Object.fromEntries(
+        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
+          .filter(([, value]) => value !== undefined && value !== null)
+          .map(([key, value]) => [key, String(value)]),
+      ),
+      { signal: options.signal, query: options.query },
+    );
+  }
+  pages(options: Operation380Options) {
+    const query = snapshot(options.query ?? {});
+    return new PageIterator<
+      Operation380["responses"][200]["content"]["application/json"],
+      Operation380["responses"][200]["content"]["application/json"]["items"][number]
+    >(
+      query.cursor,
+      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
+      (value) => value,
+    );
+  }
+  items(options: Operation380Options) {
+    return flattenPages<
+      Operation380["responses"][200]["content"]["application/json"],
+      Operation380["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
 }
@@ -15499,10 +15530,10 @@ export class UsersMeResource {
   ) {}
   /** GET /api/v1/users/me. Preserves response metadata; mutations are not replayed. */
   get(
-    options: Operation380Options = {},
+    options: Operation381Options = {},
   ): Promise<
     ResourceResult<
-      Operation380["responses"][200]["content"]["application/json"]
+      Operation381["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
@@ -15512,12 +15543,12 @@ export class UsersMeResource {
   /** PATCH /api/v1/users/me. Preserves response metadata; mutations are not replayed. */
   update(
     body: NonNullable<
-      Operation381["requestBody"]
+      Operation382["requestBody"]
     >["content"]["application/json"],
-    options: Operation381Options,
+    options: Operation382Options,
   ): Promise<
     ResourceResult<
-      Operation381["responses"][200]["content"]["application/json"]
+      Operation382["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -15545,9 +15576,9 @@ export class UsersMeResource {
   /** POST /api/v1/users/me/disable. Preserves response metadata; mutations are not replayed. */
   disable(
     body: NonNullable<
-      Operation385["requestBody"]
+      Operation386["requestBody"]
     >["content"]["application/json"],
-    options: Operation385Options = {},
+    options: Operation386Options = {},
   ): Promise<ResourceResult<undefined>> {
     return jsonRequest(
       this.transport,
@@ -15570,9 +15601,9 @@ export class UsersMeResource {
   /** POST /api/v1/users/me/password. Preserves response metadata; mutations are not replayed. */
   password(
     body: NonNullable<
-      Operation391["requestBody"]
+      Operation392["requestBody"]
     >["content"]["application/json"],
-    options: Operation391Options = {},
+    options: Operation392Options = {},
   ): Promise<ResourceResult<undefined>> {
     return jsonRequest(
       this.transport,
@@ -15592,10 +15623,10 @@ export class UsersMeAuditEventsResource {
   ) {}
   /** GET /api/v1/users/me/audit-events. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation382Options = {},
+    options: Operation383Options = {},
   ): Promise<
     ResourceResult<
-      Operation382["responses"][200]["content"]["application/json"]
+      Operation383["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
@@ -15603,21 +15634,21 @@ export class UsersMeAuditEventsResource {
       query: options.query,
     });
   }
-  pages(options: Operation382Options = {}) {
+  pages(options: Operation383Options = {}) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
-      Operation382["responses"][200]["content"]["application/json"],
-      Operation382["responses"][200]["content"]["application/json"]["items"][number]
+      Operation383["responses"][200]["content"]["application/json"],
+      Operation383["responses"][200]["content"]["application/json"]["items"][number]
     >(
       query.cursor,
       (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
       (value) => value,
     );
   }
-  items(options: Operation382Options = {}) {
+  items(options: Operation383Options = {}) {
     return flattenPages<
-      Operation382["responses"][200]["content"]["application/json"],
-      Operation382["responses"][200]["content"]["application/json"]["items"][number]
+      Operation383["responses"][200]["content"]["application/json"],
+      Operation383["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
 }
@@ -15629,10 +15660,10 @@ export class UsersMeAvatarResource {
   ) {}
   /** DELETE /api/v1/users/me/avatar. Preserves response metadata; mutations are not replayed. */
   delete(
-    options: Operation383Options,
+    options: Operation384Options,
   ): Promise<
     ResourceResult<
-      Operation383["responses"][200]["content"]["application/json"]
+      Operation384["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -15651,10 +15682,10 @@ export class UsersMeAvatarResource {
   /** PUT /api/v1/users/me/avatar. Preserves response metadata; mutations are not replayed. */
   replace(
     body: Binary,
-    options: Operation384Options,
+    options: Operation385Options,
   ): Promise<
     ResourceResult<
-      Operation384["responses"][200]["content"]["application/json"]
+      Operation385["responses"][200]["content"]["application/json"]
     >
   > {
     return uploadRequest(
@@ -15680,10 +15711,10 @@ export class UsersMeKeysResource {
   ) {}
   /** GET /api/v1/users/me/keys. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation386Options = {},
+    options: Operation387Options = {},
   ): Promise<
     ResourceResult<
-      Operation386["responses"][200]["content"]["application/json"]
+      Operation387["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
@@ -15691,32 +15722,32 @@ export class UsersMeKeysResource {
       query: options.query,
     });
   }
-  pages(options: Operation386Options = {}) {
+  pages(options: Operation387Options = {}) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
-      Operation386["responses"][200]["content"]["application/json"],
-      Operation386["responses"][200]["content"]["application/json"]["items"][number]
+      Operation387["responses"][200]["content"]["application/json"],
+      Operation387["responses"][200]["content"]["application/json"]["items"][number]
     >(
       query.cursor,
       (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
       (value) => value,
     );
   }
-  items(options: Operation386Options = {}) {
+  items(options: Operation387Options = {}) {
     return flattenPages<
-      Operation386["responses"][200]["content"]["application/json"],
-      Operation386["responses"][200]["content"]["application/json"]["items"][number]
+      Operation387["responses"][200]["content"]["application/json"],
+      Operation387["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
   /** POST /api/v1/users/me/keys. Preserves response metadata; mutations are not replayed. */
   create(
     body: NonNullable<
-      Operation387["requestBody"]
+      Operation388["requestBody"]
     >["content"]["application/json"],
-    options: Operation387Options = {},
+    options: Operation388Options = {},
   ): Promise<
     ResourceResult<
-      Operation387["responses"][201]["content"]["application/json"]
+      Operation388["responses"][201]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "POST", this.path, body, undefined, {
@@ -15740,10 +15771,10 @@ export class UsersMeKeysKeyIdResource {
   ) {}
   /** DELETE /api/v1/users/me/keys/{key_id}. Preserves response metadata; mutations are not replayed. */
   delete(
-    options: Operation388Options,
+    options: Operation389Options,
   ): Promise<
     ResourceResult<
-      Operation388["responses"][200]["content"]["application/json"]
+      Operation389["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -15768,10 +15799,10 @@ export class UsersMeLoginSessionsResource {
   ) {}
   /** GET /api/v1/users/me/login-sessions. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation389Options = {},
+    options: Operation390Options = {},
   ): Promise<
     ResourceResult<
-      Operation389["responses"][200]["content"]["application/json"]
+      Operation390["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
@@ -15779,21 +15810,21 @@ export class UsersMeLoginSessionsResource {
       query: options.query,
     });
   }
-  pages(options: Operation389Options = {}) {
+  pages(options: Operation390Options = {}) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
-      Operation389["responses"][200]["content"]["application/json"],
-      Operation389["responses"][200]["content"]["application/json"]["items"][number]
+      Operation390["responses"][200]["content"]["application/json"],
+      Operation390["responses"][200]["content"]["application/json"]["items"][number]
     >(
       query.cursor,
       (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
       (value) => value,
     );
   }
-  items(options: Operation389Options = {}) {
+  items(options: Operation390Options = {}) {
     return flattenPages<
-      Operation389["responses"][200]["content"]["application/json"],
-      Operation389["responses"][200]["content"]["application/json"]["items"][number]
+      Operation390["responses"][200]["content"]["application/json"],
+      Operation390["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
   ref(
@@ -15813,7 +15844,7 @@ export class UsersMeLoginSessionsSessionIdResource {
   ) {}
   /** DELETE /api/v1/users/me/login-sessions/{session_id}. Preserves response metadata; mutations are not replayed. */
   delete(
-    options: Operation390Options = {},
+    options: Operation391Options = {},
   ): Promise<ResourceResult<undefined>> {
     return jsonRequest(
       this.transport,
@@ -15842,7 +15873,7 @@ export class UsersUserIdAvatarResource {
     private readonly path: string,
   ) {}
   /** GET /api/v1/users/{user_id}/avatar. Caller owns and closes the unbuffered body. */
-  get(options: Operation392Options = {}): Promise<BinaryResult> {
+  get(options: Operation393Options = {}): Promise<BinaryResult> {
     return binaryRequest(this.transport, this.path, {
       ...{ signal: options.signal },
       headers: undefined,
@@ -15858,10 +15889,10 @@ export class WebProvidersResource {
   ) {}
   /** GET /api/v1/web-providers. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation393Options = {},
+    options: Operation394Options = {},
   ): Promise<
     ResourceResult<
-      Operation393["responses"][200]["content"]["application/json"]
+      Operation394["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -15877,32 +15908,32 @@ export class WebProvidersResource {
       { signal: options.signal, query: options.query },
     );
   }
-  pages(options: Operation393Options = {}) {
+  pages(options: Operation394Options = {}) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
-      Operation393["responses"][200]["content"]["application/json"],
-      Operation393["responses"][200]["content"]["application/json"]["items"][number]
+      Operation394["responses"][200]["content"]["application/json"],
+      Operation394["responses"][200]["content"]["application/json"]["items"][number]
     >(
       query.cursor,
       (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
       (value) => value,
     );
   }
-  items(options: Operation393Options = {}) {
+  items(options: Operation394Options = {}) {
     return flattenPages<
-      Operation393["responses"][200]["content"]["application/json"],
-      Operation393["responses"][200]["content"]["application/json"]["items"][number]
+      Operation394["responses"][200]["content"]["application/json"],
+      Operation394["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
   /** POST /api/v1/web-providers. Preserves response metadata; mutations are not replayed. */
   create(
     body: NonNullable<
-      Operation394["requestBody"]
+      Operation395["requestBody"]
     >["content"]["application/json"],
-    options: Operation394Options = {},
+    options: Operation395Options = {},
   ): Promise<
     ResourceResult<
-      Operation394["responses"][201]["content"]["application/json"]
+      Operation395["responses"][201]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -15934,7 +15965,7 @@ export class WebProvidersProviderIdResource {
     private readonly path: string,
   ) {}
   /** DELETE /api/v1/web-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation395Options): Promise<ResourceResult<undefined>> {
+  delete(options: Operation396Options): Promise<ResourceResult<undefined>> {
     return jsonRequest(
       this.transport,
       "DELETE",
@@ -15953,10 +15984,10 @@ export class WebProvidersProviderIdResource {
   }
   /** GET /api/v1/web-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
   get(
-    options: Operation396Options = {},
+    options: Operation397Options = {},
   ): Promise<
     ResourceResult<
-      Operation396["responses"][200]["content"]["application/json"]
+      Operation397["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -15975,12 +16006,12 @@ export class WebProvidersProviderIdResource {
   /** PATCH /api/v1/web-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
   update(
     body: NonNullable<
-      Operation397["requestBody"]
+      Operation398["requestBody"]
     >["content"]["application/json"],
-    options: Operation397Options,
+    options: Operation398Options,
   ): Promise<
     ResourceResult<
-      Operation397["responses"][200]["content"]["application/json"]
+      Operation398["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -16001,10 +16032,10 @@ export class WebProvidersProviderIdResource {
   }
   /** POST /api/v1/web-providers/{provider_id}/test. Preserves response metadata; mutations are not replayed. */
   test(
-    options: Operation398Options = {},
+    options: Operation399Options = {},
   ): Promise<
     ResourceResult<
-      Operation398["responses"][200]["content"]["application/json"]
+      Operation399["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -16029,10 +16060,10 @@ export class WorkspacesResource {
   ) {}
   /** GET /api/v1/workspaces. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation399Options = {},
+    options: Operation400Options = {},
   ): Promise<
     ResourceResult<
-      Operation399["responses"][200]["content"]["application/json"]
+      Operation400["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
@@ -16040,21 +16071,21 @@ export class WorkspacesResource {
       query: options.query,
     });
   }
-  pages(options: Operation399Options = {}) {
+  pages(options: Operation400Options = {}) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
-      Operation399["responses"][200]["content"]["application/json"],
-      Operation399["responses"][200]["content"]["application/json"]["items"][number]
+      Operation400["responses"][200]["content"]["application/json"],
+      Operation400["responses"][200]["content"]["application/json"]["items"][number]
     >(
       query.cursor,
       (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
       (value) => value,
     );
   }
-  items(options: Operation399Options = {}) {
+  items(options: Operation400Options = {}) {
     return flattenPages<
-      Operation399["responses"][200]["content"]["application/json"],
-      Operation399["responses"][200]["content"]["application/json"]["items"][number]
+      Operation400["responses"][200]["content"]["application/json"],
+      Operation400["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
   ref(
@@ -16074,10 +16105,10 @@ export class WorkspacesWorkspaceIdResource {
   ) {}
   /** GET /api/v1/workspaces/{workspace_id}. Preserves response metadata; mutations are not replayed. */
   get(
-    options: Operation400Options = {},
+    options: Operation401Options = {},
   ): Promise<
     ResourceResult<
-      Operation400["responses"][200]["content"]["application/json"]
+      Operation401["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
@@ -16087,12 +16118,12 @@ export class WorkspacesWorkspaceIdResource {
   /** PATCH /api/v1/workspaces/{workspace_id}. Preserves response metadata; mutations are not replayed. */
   update(
     body: NonNullable<
-      Operation401["requestBody"]
+      Operation402["requestBody"]
     >["content"]["application/json"],
-    options: Operation401Options,
+    options: Operation402Options,
   ): Promise<
     ResourceResult<
-      Operation401["responses"][200]["content"]["application/json"]
+      Operation402["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -16110,10 +16141,10 @@ export class WorkspacesWorkspaceIdResource {
   }
   /** POST /api/v1/workspaces/{workspace_id}/archive. Preserves response metadata; mutations are not replayed. */
   archive(
-    options: Operation402Options,
+    options: Operation403Options,
   ): Promise<
     ResourceResult<
-      Operation402["responses"][200]["content"]["application/json"]
+      Operation403["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -16174,43 +16205,6 @@ export class WorkspacesWorkspaceIdAuditEventsResource {
   ) {}
   /** GET /api/v1/workspaces/{workspace_id}/audit-events. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation403Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation403["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation403Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation403["responses"][200]["content"]["application/json"],
-      Operation403["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation403Options = {}) {
-    return flattenPages<
-      Operation403["responses"][200]["content"]["application/json"],
-      Operation403["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class WorkspacesWorkspaceIdGrantsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/workspaces/{workspace_id}/grants. Preserves response metadata; mutations are not replayed. */
-  list(
     options: Operation404Options = {},
   ): Promise<
     ResourceResult<
@@ -16239,15 +16233,52 @@ export class WorkspacesWorkspaceIdGrantsResource {
       Operation404["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
-  /** POST /api/v1/workspaces/{workspace_id}/grants. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation405["requestBody"]
-    >["content"]["application/json"],
+}
+
+export class WorkspacesWorkspaceIdGrantsResource {
+  constructor(
+    private readonly transport: Transport,
+    private readonly path: string,
+  ) {}
+  /** GET /api/v1/workspaces/{workspace_id}/grants. Preserves response metadata; mutations are not replayed. */
+  list(
     options: Operation405Options = {},
   ): Promise<
     ResourceResult<
-      Operation405["responses"][201]["content"]["application/json"]
+      Operation405["responses"][200]["content"]["application/json"]
+    >
+  > {
+    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
+      signal: options.signal,
+      query: options.query,
+    });
+  }
+  pages(options: Operation405Options = {}) {
+    const query = snapshot(options.query ?? {});
+    return new PageIterator<
+      Operation405["responses"][200]["content"]["application/json"],
+      Operation405["responses"][200]["content"]["application/json"]["items"][number]
+    >(
+      query.cursor,
+      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
+      (value) => value,
+    );
+  }
+  items(options: Operation405Options = {}) {
+    return flattenPages<
+      Operation405["responses"][200]["content"]["application/json"],
+      Operation405["responses"][200]["content"]["application/json"]["items"][number]
+    >(this.pages(options), (value) => value);
+  }
+  /** POST /api/v1/workspaces/{workspace_id}/grants. Preserves response metadata; mutations are not replayed. */
+  create(
+    body: NonNullable<
+      Operation406["requestBody"]
+    >["content"]["application/json"],
+    options: Operation406Options = {},
+  ): Promise<
+    ResourceResult<
+      Operation406["responses"][201]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "POST", this.path, body, undefined, {
@@ -16271,7 +16302,7 @@ export class WorkspacesWorkspaceIdGrantsGrantIdResource {
   ) {}
   /** DELETE /api/v1/workspaces/{workspace_id}/grants/{grant_id}. Preserves response metadata; mutations are not replayed. */
   delete(
-    options: Operation406Options = {},
+    options: Operation407Options = {},
   ): Promise<ResourceResult<undefined>> {
     return jsonRequest(
       this.transport,
@@ -16285,12 +16316,12 @@ export class WorkspacesWorkspaceIdGrantsGrantIdResource {
   /** PATCH /api/v1/workspaces/{workspace_id}/grants/{grant_id}. Preserves response metadata; mutations are not replayed. */
   update(
     body: NonNullable<
-      Operation407["requestBody"]
+      Operation408["requestBody"]
     >["content"]["application/json"],
-    options: Operation407Options = {},
+    options: Operation408Options = {},
   ): Promise<
     ResourceResult<
-      Operation407["responses"][200]["content"]["application/json"]
+      Operation408["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "PATCH", this.path, body, undefined, {
@@ -16306,10 +16337,10 @@ export class WorkspacesWorkspaceIdIconResource {
   ) {}
   /** DELETE /api/v1/workspaces/{workspace_id}/icon. Preserves response metadata; mutations are not replayed. */
   delete(
-    options: Operation408Options,
+    options: Operation409Options,
   ): Promise<
     ResourceResult<
-      Operation408["responses"][200]["content"]["application/json"]
+      Operation409["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -16326,7 +16357,7 @@ export class WorkspacesWorkspaceIdIconResource {
     );
   }
   /** GET /api/v1/workspaces/{workspace_id}/icon. Caller owns and closes the unbuffered body. */
-  get(options: Operation409Options = {}): Promise<BinaryResult> {
+  get(options: Operation410Options = {}): Promise<BinaryResult> {
     return binaryRequest(this.transport, this.path, {
       ...{ signal: options.signal },
       headers: undefined,
@@ -16336,10 +16367,10 @@ export class WorkspacesWorkspaceIdIconResource {
   /** PUT /api/v1/workspaces/{workspace_id}/icon. Preserves response metadata; mutations are not replayed. */
   replace(
     body: Binary,
-    options: Operation410Options,
+    options: Operation411Options,
   ): Promise<
     ResourceResult<
-      Operation410["responses"][200]["content"]["application/json"]
+      Operation411["responses"][200]["content"]["application/json"]
     >
   > {
     return uploadRequest(
@@ -16365,10 +16396,10 @@ export class WorkspacesWorkspaceIdInvitationsResource {
   ) {}
   /** GET /api/v1/workspaces/{workspace_id}/invitations. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation411Options = {},
+    options: Operation412Options = {},
   ): Promise<
     ResourceResult<
-      Operation411["responses"][200]["content"]["application/json"]
+      Operation412["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
@@ -16376,32 +16407,32 @@ export class WorkspacesWorkspaceIdInvitationsResource {
       query: options.query,
     });
   }
-  pages(options: Operation411Options = {}) {
+  pages(options: Operation412Options = {}) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
-      Operation411["responses"][200]["content"]["application/json"],
-      Operation411["responses"][200]["content"]["application/json"]["items"][number]
+      Operation412["responses"][200]["content"]["application/json"],
+      Operation412["responses"][200]["content"]["application/json"]["items"][number]
     >(
       query.cursor,
       (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
       (value) => value,
     );
   }
-  items(options: Operation411Options = {}) {
+  items(options: Operation412Options = {}) {
     return flattenPages<
-      Operation411["responses"][200]["content"]["application/json"],
-      Operation411["responses"][200]["content"]["application/json"]["items"][number]
+      Operation412["responses"][200]["content"]["application/json"],
+      Operation412["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
   /** POST /api/v1/workspaces/{workspace_id}/invitations. Preserves response metadata; mutations are not replayed. */
   create(
     body: NonNullable<
-      Operation412["requestBody"]
+      Operation413["requestBody"]
     >["content"]["application/json"],
-    options: Operation412Options = {},
+    options: Operation413Options = {},
   ): Promise<
     ResourceResult<
-      Operation412["responses"][201]["content"]["application/json"]
+      Operation413["responses"][201]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "POST", this.path, body, undefined, {
@@ -16425,10 +16456,10 @@ export class WorkspacesWorkspaceIdInvitationsInvitationIdResource {
   ) {}
   /** POST /api/v1/workspaces/{workspace_id}/invitations/{invitation_id}/resend. Preserves response metadata; mutations are not replayed. */
   resend(
-    options: Operation413Options,
+    options: Operation414Options,
   ): Promise<
     ResourceResult<
-      Operation413["responses"][200]["content"]["application/json"]
+      Operation414["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -16446,10 +16477,10 @@ export class WorkspacesWorkspaceIdInvitationsInvitationIdResource {
   }
   /** POST /api/v1/workspaces/{workspace_id}/invitations/{invitation_id}/revoke. Preserves response metadata; mutations are not replayed. */
   revoke(
-    options: Operation414Options,
+    options: Operation415Options,
   ): Promise<
     ResourceResult<
-      Operation414["responses"][200]["content"]["application/json"]
+      Operation415["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -16474,10 +16505,10 @@ export class WorkspacesWorkspaceIdKeysResource {
   ) {}
   /** GET /api/v1/workspaces/{workspace_id}/keys. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation415Options = {},
+    options: Operation416Options = {},
   ): Promise<
     ResourceResult<
-      Operation415["responses"][200]["content"]["application/json"]
+      Operation416["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
@@ -16485,21 +16516,21 @@ export class WorkspacesWorkspaceIdKeysResource {
       query: options.query,
     });
   }
-  pages(options: Operation415Options = {}) {
+  pages(options: Operation416Options = {}) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
-      Operation415["responses"][200]["content"]["application/json"],
-      Operation415["responses"][200]["content"]["application/json"]["items"][number]
+      Operation416["responses"][200]["content"]["application/json"],
+      Operation416["responses"][200]["content"]["application/json"]["items"][number]
     >(
       query.cursor,
       (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
       (value) => value,
     );
   }
-  items(options: Operation415Options = {}) {
+  items(options: Operation416Options = {}) {
     return flattenPages<
-      Operation415["responses"][200]["content"]["application/json"],
-      Operation415["responses"][200]["content"]["application/json"]["items"][number]
+      Operation416["responses"][200]["content"]["application/json"],
+      Operation416["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
   ref(
@@ -16519,10 +16550,10 @@ export class WorkspacesWorkspaceIdKeysKeyIdResource {
   ) {}
   /** DELETE /api/v1/workspaces/{workspace_id}/keys/{key_id}. Preserves response metadata; mutations are not replayed. */
   delete(
-    options: Operation416Options,
+    options: Operation417Options,
   ): Promise<
     ResourceResult<
-      Operation416["responses"][200]["content"]["application/json"]
+      Operation417["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -16547,10 +16578,10 @@ export class WorkspacesWorkspaceIdServiceAccountsResource {
   ) {}
   /** GET /api/v1/workspaces/{workspace_id}/service-accounts. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation417Options = {},
+    options: Operation418Options = {},
   ): Promise<
     ResourceResult<
-      Operation417["responses"][200]["content"]["application/json"]
+      Operation418["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
@@ -16558,32 +16589,32 @@ export class WorkspacesWorkspaceIdServiceAccountsResource {
       query: options.query,
     });
   }
-  pages(options: Operation417Options = {}) {
+  pages(options: Operation418Options = {}) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
-      Operation417["responses"][200]["content"]["application/json"],
-      Operation417["responses"][200]["content"]["application/json"]["items"][number]
+      Operation418["responses"][200]["content"]["application/json"],
+      Operation418["responses"][200]["content"]["application/json"]["items"][number]
     >(
       query.cursor,
       (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
       (value) => value,
     );
   }
-  items(options: Operation417Options = {}) {
+  items(options: Operation418Options = {}) {
     return flattenPages<
-      Operation417["responses"][200]["content"]["application/json"],
-      Operation417["responses"][200]["content"]["application/json"]["items"][number]
+      Operation418["responses"][200]["content"]["application/json"],
+      Operation418["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
   /** POST /api/v1/workspaces/{workspace_id}/service-accounts. Preserves response metadata; mutations are not replayed. */
   create(
     body: NonNullable<
-      Operation418["requestBody"]
+      Operation419["requestBody"]
     >["content"]["application/json"],
-    options: Operation418Options = {},
+    options: Operation419Options = {},
   ): Promise<
     ResourceResult<
-      Operation418["responses"][201]["content"]["application/json"]
+      Operation419["responses"][201]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "POST", this.path, body, undefined, {
@@ -16607,10 +16638,10 @@ export class WorkspacesWorkspaceIdServiceAccountsAccountIdResource {
   ) {}
   /** DELETE /api/v1/workspaces/{workspace_id}/service-accounts/{account_id}. Preserves response metadata; mutations are not replayed. */
   delete(
-    options: Operation419Options,
+    options: Operation420Options,
   ): Promise<
     ResourceResult<
-      Operation419["responses"][200]["content"]["application/json"]
+      Operation420["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -16628,10 +16659,10 @@ export class WorkspacesWorkspaceIdServiceAccountsAccountIdResource {
   }
   /** GET /api/v1/workspaces/{workspace_id}/service-accounts/{account_id}. Preserves response metadata; mutations are not replayed. */
   get(
-    options: Operation420Options = {},
+    options: Operation421Options = {},
   ): Promise<
     ResourceResult<
-      Operation420["responses"][200]["content"]["application/json"]
+      Operation421["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
@@ -16641,12 +16672,12 @@ export class WorkspacesWorkspaceIdServiceAccountsAccountIdResource {
   /** PATCH /api/v1/workspaces/{workspace_id}/service-accounts/{account_id}. Preserves response metadata; mutations are not replayed. */
   update(
     body: NonNullable<
-      Operation421["requestBody"]
+      Operation422["requestBody"]
     >["content"]["application/json"],
-    options: Operation421Options,
+    options: Operation422Options,
   ): Promise<
     ResourceResult<
-      Operation421["responses"][200]["content"]["application/json"]
+      Operation422["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(
@@ -16677,10 +16708,10 @@ export class WorkspacesWorkspaceIdServiceAccountsAccountIdKeysResource {
   ) {}
   /** GET /api/v1/workspaces/{workspace_id}/service-accounts/{account_id}/keys. Preserves response metadata; mutations are not replayed. */
   list(
-    options: Operation422Options = {},
+    options: Operation423Options = {},
   ): Promise<
     ResourceResult<
-      Operation422["responses"][200]["content"]["application/json"]
+      Operation423["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
@@ -16688,32 +16719,32 @@ export class WorkspacesWorkspaceIdServiceAccountsAccountIdKeysResource {
       query: options.query,
     });
   }
-  pages(options: Operation422Options = {}) {
+  pages(options: Operation423Options = {}) {
     const query = snapshot(options.query ?? {});
     return new PageIterator<
-      Operation422["responses"][200]["content"]["application/json"],
-      Operation422["responses"][200]["content"]["application/json"]["items"][number]
+      Operation423["responses"][200]["content"]["application/json"],
+      Operation423["responses"][200]["content"]["application/json"]["items"][number]
     >(
       query.cursor,
       (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
       (value) => value,
     );
   }
-  items(options: Operation422Options = {}) {
+  items(options: Operation423Options = {}) {
     return flattenPages<
-      Operation422["responses"][200]["content"]["application/json"],
-      Operation422["responses"][200]["content"]["application/json"]["items"][number]
+      Operation423["responses"][200]["content"]["application/json"],
+      Operation423["responses"][200]["content"]["application/json"]["items"][number]
     >(this.pages(options), (value) => value);
   }
   /** POST /api/v1/workspaces/{workspace_id}/service-accounts/{account_id}/keys. Preserves response metadata; mutations are not replayed. */
   create(
     body: NonNullable<
-      Operation423["requestBody"]
+      Operation424["requestBody"]
     >["content"]["application/json"],
-    options: Operation423Options = {},
+    options: Operation424Options = {},
   ): Promise<
     ResourceResult<
-      Operation423["responses"][201]["content"]["application/json"]
+      Operation424["responses"][201]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "POST", this.path, body, undefined, {
@@ -16729,10 +16760,10 @@ export class HealthzResource {
   ) {}
   /** GET /healthz. Preserves response metadata; mutations are not replayed. */
   get(
-    options: Operation424Options = {},
+    options: Operation425Options = {},
   ): Promise<
     ResourceResult<
-      Operation424["responses"][200]["content"]["application/json"]
+      Operation425["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
@@ -16748,10 +16779,10 @@ export class ReadyzResource {
   ) {}
   /** GET /readyz. Preserves response metadata; mutations are not replayed. */
   get(
-    options: Operation425Options = {},
+    options: Operation426Options = {},
   ): Promise<
     ResourceResult<
-      Operation425["responses"][200]["content"]["application/json"]
+      Operation426["responses"][200]["content"]["application/json"]
     >
   > {
     return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
