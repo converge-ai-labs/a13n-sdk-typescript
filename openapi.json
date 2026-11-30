@@ -5718,7 +5718,7 @@
             "type": "string"
           },
           "target": {
-            "$ref": "#/components/schemas/Target"
+            "$ref": "#/components/schemas/SavedTarget"
           },
           "updated_at": {
             "format": "date-time",
@@ -9544,9 +9544,15 @@
             "minLength": 1,
             "title": "Principal Id",
             "type": "string"
+          },
+          "session_id": {
+            "maxLength": 72,
+            "minLength": 1,
+            "title": "Session Id",
+            "type": "string"
           }
         },
-        "required": ["principal_id", "agent_id"],
+        "required": ["principal_id", "agent_id", "session_id"],
         "title": "EventThreadTarget",
         "type": "object"
       },
@@ -10070,6 +10076,58 @@
         },
         "required": ["mode", "environment_id"],
         "title": "ExistingRunEnvironment",
+        "type": "object"
+      },
+      "ExistingThreadTarget": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_id": {
+            "maxLength": 72,
+            "minLength": 1,
+            "title": "Agent Id",
+            "type": "string"
+          },
+          "agent_revision_id": {
+            "anyOf": [
+              {
+                "maxLength": 72,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Revision Id"
+          },
+          "instruction": {
+            "default": "Process the following connector event.",
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Instruction",
+            "type": "string"
+          },
+          "mode": {
+            "const": "thread",
+            "default": "thread",
+            "title": "Mode",
+            "type": "string"
+          },
+          "principal_id": {
+            "maxLength": 72,
+            "minLength": 1,
+            "title": "Principal Id",
+            "type": "string"
+          },
+          "thread_id": {
+            "maxLength": 72,
+            "minLength": 1,
+            "title": "Thread Id",
+            "type": "string"
+          }
+        },
+        "required": ["principal_id", "agent_id", "thread_id"],
+        "title": "ExistingThreadTarget",
         "type": "object"
       },
       "Export": {
@@ -22677,6 +22735,87 @@
           }
         ]
       },
+      "SavedNewThreadTarget": {
+        "additionalProperties": false,
+        "description": "Old saved targets without a Session retain their original delivery behavior.",
+        "properties": {
+          "agent_id": {
+            "maxLength": 72,
+            "minLength": 1,
+            "title": "Agent Id",
+            "type": "string"
+          },
+          "agent_revision_id": {
+            "anyOf": [
+              {
+                "maxLength": 72,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Revision Id"
+          },
+          "instruction": {
+            "default": "Process the following connector event.",
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Instruction",
+            "type": "string"
+          },
+          "mode": {
+            "const": "new_thread",
+            "default": "new_thread",
+            "title": "Mode",
+            "type": "string"
+          },
+          "principal_id": {
+            "maxLength": 72,
+            "minLength": 1,
+            "title": "Principal Id",
+            "type": "string"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "maxLength": 72,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          }
+        },
+        "required": ["principal_id", "agent_id"],
+        "title": "SavedNewThreadTarget",
+        "type": "object"
+      },
+      "SavedTarget": {
+        "discriminator": {
+          "mapping": {
+            "new_thread": "#/components/schemas/SavedNewThreadTarget",
+            "store_only": "#/components/schemas/StoreOnly",
+            "thread": "#/components/schemas/ExistingThreadTarget"
+          },
+          "propertyName": "mode"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/StoreOnly"
+          },
+          {
+            "$ref": "#/components/schemas/SavedNewThreadTarget"
+          },
+          {
+            "$ref": "#/components/schemas/ExistingThreadTarget"
+          }
+        ]
+      },
       "Schedule": {
         "additionalProperties": false,
         "properties": {
@@ -26837,7 +26976,8 @@
         "discriminator": {
           "mapping": {
             "new_thread": "#/components/schemas/EventThreadTarget",
-            "store_only": "#/components/schemas/StoreOnly"
+            "store_only": "#/components/schemas/StoreOnly",
+            "thread": "#/components/schemas/ExistingThreadTarget"
           },
           "propertyName": "mode"
         },
@@ -26847,6 +26987,9 @@
           },
           {
             "$ref": "#/components/schemas/EventThreadTarget"
+          },
+          {
+            "$ref": "#/components/schemas/ExistingThreadTarget"
           }
         ]
       },

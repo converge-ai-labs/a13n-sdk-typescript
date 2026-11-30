@@ -7876,7 +7876,7 @@ export interface components {
        * @enum {string}
        */
       state: "enabled" | "paused" | "retired";
-      target: components["schemas"]["Target"];
+      target: components["schemas"]["SavedTarget"];
       /**
        * Updated At
        * Format: date-time
@@ -9373,6 +9373,9 @@ export interface components {
       mode: "new_thread";
       /** Principal Id */
       principal_id: string;
+      /** Session Id */
+      session_id: string;
+      thread_id?: never;
     };
     /** EventType */
     EventType: {
@@ -9633,6 +9636,28 @@ export interface components {
       /** Working Directory */
       working_directory?: string | null;
       template_id?: never;
+    };
+    /** ExistingThreadTarget */
+    ExistingThreadTarget: {
+      /** Agent Id */
+      agent_id: string;
+      /** Agent Revision Id */
+      agent_revision_id?: string | null;
+      /**
+       * Instruction
+       * @default Process the following connector event.
+       */
+      instruction?: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "thread";
+      /** Principal Id */
+      principal_id: string;
+      /** Thread Id */
+      thread_id: string;
+      session_id?: never;
     };
     /** Export */
     Export: {
@@ -14270,6 +14295,35 @@ export interface components {
     SandboxPolicy:
       | components["schemas"]["DisabledSandbox"]
       | components["schemas"]["RestrictedSandbox"];
+    /**
+     * SavedNewThreadTarget
+     * @description Old saved targets without a Session retain their original delivery behavior.
+     */
+    SavedNewThreadTarget: {
+      /** Agent Id */
+      agent_id: string;
+      /** Agent Revision Id */
+      agent_revision_id?: string | null;
+      /**
+       * Instruction
+       * @default Process the following connector event.
+       */
+      instruction?: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "new_thread";
+      /** Principal Id */
+      principal_id: string;
+      /** Session Id */
+      session_id?: string | null;
+      thread_id?: never;
+    };
+    SavedTarget:
+      | components["schemas"]["StoreOnly"]
+      | components["schemas"]["SavedNewThreadTarget"]
+      | components["schemas"]["ExistingThreadTarget"];
     /** Schedule */
     Schedule: {
       /** App Id */
@@ -15428,6 +15482,8 @@ export interface components {
       agent_revision_id?: never;
       instruction?: never;
       principal_id?: never;
+      session_id?: never;
+      thread_id?: never;
     };
     /** StructuredOutputAlternative */
     StructuredOutputAlternative: {
@@ -15651,7 +15707,8 @@ export interface components {
     SystemPreset: "general" | "journal";
     Target:
       | components["schemas"]["StoreOnly"]
-      | components["schemas"]["EventThreadTarget"];
+      | components["schemas"]["EventThreadTarget"]
+      | components["schemas"]["ExistingThreadTarget"];
     /** Template */
     Template: {
       config: components["schemas"]["TemplateConfig"];
