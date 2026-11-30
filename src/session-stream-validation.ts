@@ -28056,6 +28056,7 @@ var schema142 = {
     "environments",
     "providers",
     "execution",
+    "execution_control",
     "schedules",
     "usage",
     "subscriptions",
@@ -28103,6 +28104,7 @@ function validate318(
     data === "environments" ||
     data === "providers" ||
     data === "execution" ||
+    data === "execution_control" ||
     data === "schedules" ||
     data === "usage" ||
     data === "subscriptions" ||

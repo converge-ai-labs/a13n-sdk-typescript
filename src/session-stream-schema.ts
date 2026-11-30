@@ -1681,6 +1681,7 @@ export interface components {
       | "environments"
       | "providers"
       | "execution"
+      | "execution_control"
       | "schedules"
       | "usage"
       | "subscriptions"
