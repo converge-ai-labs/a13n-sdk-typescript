@@ -61,6 +61,8 @@ export type {
   SessionStreamEvent,
   SessionStreamOptions,
 } from "./streams/session-stream.js";
+export { applyItemPatch } from "./streams/item-patch.js";
+export type { DisplayItem, ItemPatch } from "./streams/item-patch.js";
 export type { SessionStreamSchemas } from "./session-stream-schema.js";
 export type {
   RealtimeConnectOptions,

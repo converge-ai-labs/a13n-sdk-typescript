@@ -1,8 +1,10 @@
 import {
   Client,
   approve,
+  applyItemPatch,
   returned,
   type Agent,
+  type DisplayItem,
   type Asset,
   type Model,
   type PagePromise,
@@ -63,7 +65,7 @@ export async function contract(
   await client
     .threads(entry.threadId)
     .inbox(entry.id)
-    .result({ signal: AbortSignal.timeout(1000) });
+    .wait({ signal: AbortSignal.timeout(1000) });
   const raw = await client.withRawResponse.runs(run.id).get();
   const requestId: string | null = raw.requestId;
   const rawStream = await client.withRawResponse.sessions("s").stream();
@@ -71,13 +73,26 @@ export async function contract(
   const chat = client.agents(agent.id).chat({ thread: run.thread_id });
   const stream = chat.stream("continue");
   for await (const chunk of stream.textStream) chunk.toUpperCase();
+  const display = new Map<string, DisplayItem>();
+  for (const item of window.items) {
+    if ("content" in item) display.set(item.id, item);
+  }
   const session = client.sessions("s").stream({ reconnect: true });
   for await (const frame of session) {
     const typed: SessionStreamEvent = frame;
-    if (typed.type === "delta" && isTextCitationsEvent(typed.data.event))
-      typed.data.event.value.event.citations.at(0);
+    if (typed.type === "delta") {
+      const changed: DisplayItem[] = applyItemPatch(display, typed.data.item);
+      for (const item of changed) display.set(item.id, item);
+      if (isTextCitationsEvent(typed.data.event))
+        typed.data.event.value.event.citations.at(0);
+    }
     break;
   }
+  await client.runs(run.id).cancel();
+  await client.environments("env").start({ ifMatch: tag });
+  await client.providers
+    .cloudflareDeployments("deployment")
+    .cancelUpgrade({ ifMatch: tag });
   const execution = client.threads("t").toolExecutions("e");
   await execution.succeed({ yes: true });
   await execution.fail("no");

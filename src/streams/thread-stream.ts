@@ -1,5 +1,5 @@
 import { isA13nError, isRecord, UnexpectedResponseError } from "../errors.js";
-import type { SessionStreamSchemas } from "../session-stream-schema.js";
+import { isItemPatch, type ItemPatch } from "./item-patch.js";
 import { delay } from "../transport.js";
 import type { BinaryBody } from "../resources/base.js";
 import { decodeSse, TruncatedStreamError, type SseFrame } from "./sse.js";
@@ -12,17 +12,6 @@ export interface ThreadStreamOptions {
   run?: string;
   position?: string;
 }
-export interface ItemRef {
-  id: string;
-  kind: "text_message" | "reasoning_message" | "tool_call" | "observation";
-  state: "in_progress" | "completed" | "interrupted" | "failed";
-  ordinal?: number | null;
-  response_group?: string | null;
-  failure?: Record<string, unknown> | null;
-  citations?: SessionStreamSchemas["Citation"][] | null;
-  /** Provisional automatic delivery evidence; committed Items retain the authoritative list. */
-  memory_sources?: SessionStreamSchemas["MemorySource"][] | null;
-}
 export type ThreadStreamFrame =
   | {
       type: "delta";
@@ -31,7 +20,7 @@ export type ThreadStreamFrame =
         attempt: number;
         sequence: number;
         event: Record<string, unknown>;
-        item: ItemRef | null;
+        item: ItemPatch | null;
       };
     }
   | {
@@ -53,13 +42,6 @@ export type ThreadEvent =
 
 const cursorPattern = /^\d{1,20}-\d{1,20}$/;
 const positionPattern = /^(0|[1-9]\d{0,19})-(0|[1-9]\d{0,19})$/;
-const kinds = new Set([
-  "text_message",
-  "reasoning_message",
-  "tool_call",
-  "observation",
-]);
-const states = new Set(["in_progress", "completed", "interrupted", "failed"]);
 function natural(value: unknown): value is number {
   return Number.isSafeInteger(value) && (value as number) >= 0;
 }
@@ -87,16 +69,7 @@ function parseFrame(frame: SseFrame): ThreadEvent {
       throw new UnexpectedResponseError("Invalid Thread output frame.");
     if (frame.event === "delta") {
       const item = value.item;
-      if (
-        !isRecord(value.event) ||
-        !(
-          item === null ||
-          (isRecord(item) &&
-            typeof item.id === "string" &&
-            kinds.has(item.kind as string) &&
-            states.has(item.state as string))
-        )
-      )
+      if (!isRecord(value.event) || (item !== null && !isItemPatch(item)))
         throw new UnexpectedResponseError("Invalid Thread delta.");
     }
     return {

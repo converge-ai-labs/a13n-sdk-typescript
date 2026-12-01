@@ -237,7 +237,7 @@ test("generated raw SSE forwards paired coverage and optional hint without SDK p
   }
 });
 
-test("delta requires nullable item and preserves native item metadata with unknown child events", async () => {
+test("delta requires nullable item and preserves backend ItemPatch with unknown child events", async () => {
   const event = {
     type: "CUSTOM",
     name: "app.example/unknown",
@@ -248,22 +248,42 @@ test("delta requires nullable item and preserves native item metadata with unkno
   const cases = [
     null,
     {
-      id: "shared",
-      kind: "observation",
-      state: "failed",
-      ordinal: 12,
-      response_group: "response_child",
-      failure: { code: "custom", nested: [null, false, { value: 0 }] },
+      changes: [
+        {
+          op: "create",
+          item: {
+            id: "shared",
+            kind: "tool_call",
+            state: "in_progress",
+            ordinal: 12,
+            first_stream_id: "1-1",
+            last_stream_id: "1-1",
+            started_at: "2026-01-01T00:00:00Z",
+            content: { tool_name: "local_review" },
+          },
+        },
+      ],
     },
     {
-      id: "shared",
-      kind: "text_message",
-      state: "in_progress",
-      ordinal: null,
-      response_group: null,
-      failure: null,
+      changes: [
+        {
+          op: "update",
+          id: "shared",
+          fields: { state: "waiting" },
+          set: { arguments: "{}" },
+        },
+      ],
     },
-    { id: "shared", kind: "text_message", state: "completed" },
+    {
+      changes: [
+        {
+          op: "update",
+          id: "shared",
+          append: [{ path: ["arguments"], text: "x" }],
+          unset: ["tool_name"],
+        },
+      ],
+    },
   ];
   const { client, open } = fixture(async () =>
     response(
@@ -308,6 +328,36 @@ test("delta requires nullable item and preserves native item metadata with unkno
     );
   } finally {
     missing.client.close();
+  }
+});
+
+test("malformed ItemPatch changes cannot yield a replay cursor", async () => {
+  for (const changes of [
+    [],
+    [{ op: "create", item: { id: "incomplete" } }],
+    [{ op: "update", id: "item", append: { path: ["text"], text: "x" } }],
+    [{ op: "update", id: "item", append: [{ path: [], text: "x" }] }],
+    [{ op: "update", id: "item", unset: [4] }],
+  ]) {
+    const { client, open } = fixture(async () =>
+      response(
+        frame("delta", "200-0", {
+          run_id: "run_one",
+          attempt: 1,
+          sequence: 1,
+          event: { type: "FUTURE_EVENT" },
+          item: { changes },
+        }),
+      ),
+    );
+    try {
+      await assert.rejects(
+        threadStream(open, new AbortController().signal).next(),
+        UnexpectedResponseError,
+      );
+    } finally {
+      client.close();
+    }
   }
 });
 

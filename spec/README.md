@@ -1,6 +1,6 @@
 # TypeScript SDK Contract
 
-This repository owns the `@converge.ai/a13n` TypeScript SDK: one Fetch transport, an overlay-projected resource surface, Agent workflows, realtime and streaming readers, and its npm packaging. Service owns authorization, durable execution, identities, versioning and wire schemas. [Pinned inputs](../contract/README.md) bind the SDK to Service 0.8.0.
+This repository owns the `@converge.ai/a13n` TypeScript SDK: one Fetch transport, an overlay-projected resource surface, Agent workflows, realtime and streaming readers, and its npm packaging. Service owns authorization, durable execution, identities, versioning and wire schemas. [Pinned inputs](../contract/README.md) bind the SDK to Service 0.9.0.
 
 | Contract                                                       | Responsibility                                         |
 | -------------------------------------------------------------- | ------------------------------------------------------ |

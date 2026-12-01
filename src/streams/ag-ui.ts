@@ -1,7 +1,14 @@
 import { isRecord, UnexpectedResponseError } from "../errors.js";
 import type { SessionStreamSchemas } from "../session-stream-schema.js";
 
-export type Citation = SessionStreamSchemas["Citation"];
+/** Citation content in the raw a13n.text_citations observation and text Items. */
+export type Citation = {
+  anchor?: { kind: "content" | "marker"; start: number; end: number } | null;
+  sources: ({ title?: string | null; excerpts?: string[] } & (
+    | { kind: "web"; url: string }
+    | { kind: "document"; document_id?: string | null }
+  ))[];
+};
 export type TextMessage = Omit<SessionStreamSchemas["Item"], "kind"> & {
   kind: "text_message";
   readonly citations: readonly Citation[];
@@ -12,7 +19,8 @@ export function asTextMessage(
   if (value.kind !== "text_message") return undefined;
   if (!Object.hasOwn(value, "citations"))
     Object.defineProperty(value, "citations", {
-      get: () => value.content.citations ?? [],
+      get: () =>
+        Array.isArray(value.content.citations) ? value.content.citations : [],
     });
   return value as TextMessage;
 }
@@ -136,21 +144,7 @@ export class Fragments {
   private readonly pending = new Map<string, Fragment>();
   private size = 0;
   constructor(private readonly maxBytes = 64 * 1024 * 1024) {}
-  restore(value: Record<string, Fragment>) {
-    this.pending.clear();
-    this.size = 0;
-    for (const [id, part] of Object.entries(value)) {
-      if (Array.isArray(part.parts)) {
-        this.pending.set(id, { count: part.count, parts: [...part.parts] });
-        this.size += part.parts.reduce((sum, text) => sum + text.length, 0);
-      }
-    }
-    if (this.size > this.maxBytes || this.pending.size > 8)
-      throw new UnexpectedResponseError(
-        "Session fragment continuation exceeds assembly bounds.",
-      );
-  }
-  accept(raw: Record<string, unknown>): AGUIEvent | null {
+  accept(raw: Record<string, unknown>): AGUIEvent {
     if (raw.type !== "CUSTOM" || raw.name !== "a13n.stream.fragment")
       return agui(raw);
     const value = raw.value;
@@ -173,8 +167,9 @@ export class Fragments {
       this.pending.set(id, { count: value.count as number, parts: [] });
     }
     const assembly = this.pending.get(id);
+    // A wire snapshot does not seed partial AG-UI fragments. Preserve the raw observation and its patch.
+    if (!assembly) return agui(raw);
     if (
-      !assembly ||
       assembly.count !== value.count ||
       assembly.parts.length !== value.index ||
       this.size + data.length > this.maxBytes
@@ -184,7 +179,7 @@ export class Fragments {
       );
     assembly.parts.push(data);
     this.size += data.length;
-    if (assembly.parts.length !== assembly.count) return null;
+    if (assembly.parts.length !== assembly.count) return agui(raw);
     this.pending.delete(id);
     const encoded = assembly.parts.join("");
     this.size -= encoded.length;

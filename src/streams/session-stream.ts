@@ -4,6 +4,8 @@ import {
   sessionFrameFields,
   type SessionStreamFrame as WireFrame,
 } from "../session-stream-schema.js";
+import { rateLimitStatus } from "../http-policy.js";
+import { isItemPatch } from "./item-patch.js";
 import { delay } from "../transport.js";
 import { Fragments, type AGUIEvent } from "./ag-ui.js";
 import { decodeSseDetailed, TruncatedStreamError } from "./sse.js";
@@ -66,27 +68,14 @@ async function* connection(
         >["data"];
         if (!Array.isArray(items.items))
           throw new UnexpectedResponseError("Invalid Session items frame.");
-        if (items.complete) fragments.delete(items.run_id);
-        else {
-          const assembly = new Fragments();
-          const pending = items.continuation?.fragments?.pending;
-          if (pending)
-            assembly.restore(
-              Object.fromEntries(
-                Object.entries(pending).map(([id, part]) => [
-                  id,
-                  { count: part.count, parts: part.parts ?? [] },
-                ]),
-              ),
-            );
-          fragments.set(items.run_id, assembly);
-        }
+        fragments.delete(items.run_id);
       }
       if (type === "gap" && typeof data.run_id === "string")
         fragments.delete(data.run_id);
       if (type === "delta") {
         if (
           !isRecord(data.event) ||
+          (data.item !== null && !isItemPatch(data.item)) ||
           typeof data.run_id !== "string" ||
           typeof data.sequence !== "number" ||
           typeof data.attempt !== "number"
@@ -98,7 +87,6 @@ async function* connection(
           fragments.set(data.run_id, assembly);
         }
         const event = assembly.accept(data.event);
-        if (!event) continue;
         data = { ...data, event };
       }
       yield { type, data } as SessionStreamFrame;
@@ -132,7 +120,11 @@ export async function* sessionStream(
       )
         throw error;
       if (isA13nError(error) && error.status !== null) {
-        if (error.status >= 400 && error.status < 500 && error.status !== 429)
+        if (
+          error.status >= 400 &&
+          error.status < 500 &&
+          error.status !== rateLimitStatus
+        )
           throw error;
         const header =
           "retryAfter" in error && typeof error.retryAfter === "string"

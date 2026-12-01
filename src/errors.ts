@@ -1,3 +1,5 @@
+import { rateLimitStatus, retryAfterHeader } from "./http-policy.js";
+
 /** Stable across bundles, workers and realms. Narrow on `kind` or `status`. */
 export class A13nError extends Error {
   readonly a13nError = true;
@@ -129,16 +131,15 @@ export class UnknownOutcomeError extends A13nError {
   }
 }
 export class InboxEntryError extends A13nError {
-  constructor(
-    readonly entry: import("./public-models.js").InboxEntry,
-    readonly run?: import("./public-models.js").Run,
-  ) {
+  constructor(readonly entry: import("./public-models.js").InboxEntry) {
     super(
-      `Inbox entry ${entry.id} was ${entry.status} without being consumed. Inspect the entry before submitting again.`,
+      entry.blocked_by_run_id
+        ? `Inbox entry ${entry.id} is blocked by Run ${entry.blocked_by_run_id}. Resolve that Run before waiting again.`
+        : `Inbox entry ${entry.id} was ${entry.status} without being consumed. Inspect the entry before submitting again.`,
       "inbox_entry",
       null,
       null,
-      entry.status,
+      entry.blocked_by_run_id ? "blocked" : entry.status,
     );
   }
 }
@@ -151,7 +152,7 @@ const statusTypes: Record<number, typeof APIStatusError> = {
   412: PreconditionFailedError,
   422: UnprocessableEntityError,
   428: PreconditionRequiredError,
-  429: RateLimitError,
+  [rateLimitStatus]: RateLimitError,
 };
 export function statusError(
   response: Response,
@@ -172,6 +173,6 @@ export function statusError(
     typeof error.request_id === "string"
       ? error.request_id
       : response.headers.get("X-Request-ID"),
-    response.headers.get("Retry-After"),
+    response.headers.get(retryAfterHeader),
   );
 }

@@ -69,10 +69,7 @@ test("all eight Session frame envelopes preserve service data, assemble citation
         entries: [],
       },
     ],
-    [
-      "items",
-      { ...ids, first: 1, continuation: null, complete: false, items: [] },
-    ],
+    ["items", { ...ids, first: 1, complete: false, items: [] }],
     ["delta", delta(fragment(0, encoded.slice(0, 30)))],
     ["delta", delta(fragment(1, encoded.slice(30)), 2)],
     ["delta", delta({ type: "FUTURE_TYPE", future: 1 }, 3)],
@@ -115,6 +112,7 @@ test("all eight Session frame envelopes preserve service data, assemble citation
       "items",
       "delta",
       "delta",
+      "delta",
       "gap",
       "interactions",
       "app_ready",
@@ -122,9 +120,10 @@ test("all eight Session frame envelopes preserve service data, assemble citation
       "occurrence",
     ],
   );
-  assert.equal(isTextCitationsEvent(seen[2].data.event), true);
-  assert.deepEqual(seen[2].data.event, citations);
-  assert.deepEqual(seen[3].data.event, {
+  assert.deepEqual(seen[2].data.event, fragment(0, encoded.slice(0, 30)));
+  assert.equal(isTextCitationsEvent(seen[3].data.event), true);
+  assert.deepEqual(seen[3].data.event, citations);
+  assert.deepEqual(seen[4].data.event, {
     type: "UNKNOWN",
     eventType: "FUTURE_TYPE",
     raw: { type: "FUTURE_TYPE", future: 1 },
@@ -141,7 +140,7 @@ test("all eight Session frame envelopes preserve service data, assemble citation
   );
 });
 
-test("a Session snapshot can seed a partial fragment and reconnect announces reset without cursor", async () => {
+test("a Session snapshot needs no continuation and preserves a patch even without its earlier AG-UI fragment", async () => {
   let connections = 0;
   const client = clientWith(async (request) => {
     connections++;
@@ -153,31 +152,46 @@ test("a Session snapshot can seed a partial fragment and reconnect announces res
         first: 1,
         complete: false,
         items: [],
-        continuation: {
-          fragments: {
-            pending: { assembly: { count: 2, parts: [encoded.slice(0, 30)] } },
+      }) +
+        sse("delta", {
+          ...delta(fragment(1, encoded.slice(30)), 2),
+          item: {
+            changes: [
+              { op: "update", id: "item", fields: { state: "waiting" } },
+            ],
           },
-        },
-      }) + sse("delta", delta(fragment(1, encoded.slice(30)), 2)),
+        }),
     );
   });
   const stream = client.sessions("session").stream({ reconnect: true });
   assert.equal((await stream.next()).value.type, "items");
-  assert.equal(
-    isTextCitationsEvent((await stream.next()).value.data.event),
-    true,
-  );
+  const patch = (await stream.next()).value.data;
+  assert.equal(patch.event.name, "a13n.stream.fragment");
+  assert.equal(patch.item.changes[0].fields.state, "waiting");
   assert.equal((await stream.next()).value.type, "snapshot_reset");
   assert.equal((await stream.next()).value.type, "gap");
   assert.equal(connections, 2);
   await stream.return();
 });
 
-test("malformed Session envelopes, explicit SSE IDs and incomplete fragments cannot look like valid domain events", async () => {
+test("malformed Session envelopes, explicit SSE IDs and legacy ItemRef values cannot look like valid domain events", async () => {
   for (const raw of [
     sse("gap", { run_id: "run" }),
     "id: 1\r\n" + sse("gap", ids),
-    sse("delta", delta(fragment(1, "bad"))),
+    sse("delta", {
+      ...delta(fragment(1, "bad")),
+      item: { id: "legacy", state: "in_progress" },
+    }),
+    sse("delta", {
+      ...delta({ type: "FUTURE_EVENT" }),
+      item: { changes: [{ op: "create", item: { id: "incomplete" } }] },
+    }),
+    sse("delta", {
+      ...delta({ type: "FUTURE_EVENT" }),
+      item: {
+        changes: [{ op: "update", id: "item", fields: { state: "invalid" } }],
+      },
+    }),
   ]) {
     const client = clientWith(async () => response(raw));
     await assert.rejects(

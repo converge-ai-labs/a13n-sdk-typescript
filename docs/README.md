@@ -11,6 +11,6 @@ The [quickstart](../README.md#quickstart) starts a conversation with an existing
 | Authenticate a browser session or connect WebRTC               | [Browser sessions](05-browser-sessions.md)                |
 | Navigate resources and use cursor pages and ETags              | [Generated resources](06-generated-resources.md)          |
 | Recover after errors and verify webhooks                       | [Errors and recovery](07-errors-and-recovery.md)          |
-| Replace a pre-0.8.0 integration                                | [Migration](execution-and-migration.md)                   |
+| Upgrade a prior integration                                    | [Migration](execution-and-migration.md)                   |
 
 Examples that call Service use an existing workspace. Use a disposable workspace when learning workflows that create resources or run tools.

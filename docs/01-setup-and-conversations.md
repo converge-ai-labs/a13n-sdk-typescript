@@ -48,7 +48,9 @@ const entry = await agent.submit("Start the report.", {
 });
 await saveJob({ threadId: entry.threadId, entryId: entry.id });
 // Inside a later process:
-const run = await client.threads(entry.threadId).inbox(entry.id).result();
+const run = await client.threads(entry.threadId).inbox(entry.id).wait();
 ```
+
+If a queued entry has a `blocked_by_run_id`, `wait()`, `agent.run()` and the Run stream raise `InboxEntryError`. Read `error.entry.blocked_by_run_id` to find the Run that needs attention. A `409` with reason `steer_incompatible` means the current Run cannot accept that steering input; select `next_run` if you want to queue a separate turn.
 
 An inbox result binds only after `consumed`. A `withdrawn` or `failed` entry raises `InboxEntryError` even when it has a provisional `assigned_run_id`. A Run reaching `failed`, `waiting`, or `cancelled` is a valid result; inspect `run.status`.

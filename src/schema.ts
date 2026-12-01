@@ -954,6 +954,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/cloudflare-deployments/{deployment_id}/cancel-upgrade": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Cancel Cloudflare Deployment Upgrade */
+    post: operations["cancel_cloudflare_deployment_upgrade"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/cloudflare-deployments/{deployment_id}/retire": {
     parameters: {
       query?: never;
@@ -982,6 +999,23 @@ export interface paths {
     put?: never;
     /** Retry Cloudflare Deployment */
     post: operations["retry_cloudflare_deployment"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/cloudflare-deployments/{deployment_id}/upgrade": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Upgrade Cloudflare Deployment */
+    post: operations["upgrade_cloudflare_deployment"];
     delete?: never;
     options?: never;
     head?: never;
@@ -1817,7 +1851,7 @@ export interface paths {
     put?: never;
     /**
      * Create Environment
-     * @description Reserve a managed sandbox from a template (`creating`), or register an external envd target (`ready`).
+     * @description Create a managed instance from a template or provider recipe, or register an external envd target.
      */
     post: operations["create_environment"];
     delete?: never;
@@ -2114,6 +2148,23 @@ export interface paths {
     put?: never;
     /** Retry Environment Creation */
     post: operations["retry_environment_creation"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/environments/{environment_id}/start": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Start Environment */
+    post: operations["start_environment"];
     delete?: never;
     options?: never;
     head?: never;
@@ -3673,6 +3724,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/runs/{run_id}/cancel": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Cancel Run */
+    post: operations["cancel_run"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/runs/{run_id}/contents/{content_id}": {
     parameters: {
       query?: never;
@@ -3727,23 +3795,6 @@ export interface paths {
     get: operations["run_image"];
     put?: never;
     post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/runs/{run_id}/interrupt": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Interrupt Run */
-    post: operations["interrupt_run"];
     delete?: never;
     options?: never;
     head?: never;
@@ -8231,23 +8282,47 @@ export interface components {
     Deployment: {
       /** Account Id */
       account_id: string;
+      /** Attempts */
+      attempts: number;
+      /** Cancel Requested */
+      cancel_requested: boolean;
       /** Cleanup */
       cleanup: {
         [key: string]: "removed" | "pending" | "not_created";
       };
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Due At
+       * Format: date-time
+       */
+      due_at: string;
       /** Endpoint */
       endpoint: string | null;
+      /** Envd Update Available */
+      envd_update_available: boolean;
+      /** Envd Version */
+      envd_version: string | null;
       /** Error */
       error: string | null;
+      /** Gateway Revision */
+      gateway_revision: number;
       /** Id */
       id: string;
+      /** In Flight */
+      in_flight: boolean;
+      /** Max Attempts */
+      max_attempts: number;
       /** Name */
       name: string;
       /**
        * Operation
        * @enum {string}
        */
-      operation: "deploy" | "retire";
+      operation: "deploy" | "upgrade" | "retire";
       /** Provider Id */
       provider_id: string | null;
       /** Source Image */
@@ -8259,11 +8334,29 @@ export interface components {
        * @enum {string}
        */
       status:
-        "deploying" | "ready" | "retiring" | "needs_attention" | "retired";
+        | "deploying"
+        | "ready"
+        | "upgrading"
+        | "retiring"
+        | "needs_attention"
+        | "retired";
+      /** Target Envd Version */
+      target_envd_version: string | null;
+      /** Target Gateway Revision */
+      target_gateway_revision: number;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      /** Upgrade Target */
+      upgrade_target: ("worker" | "envd" | "all") | null;
       /** Version */
       version: number;
       /** Worker Name */
       worker_name: string;
+      /** Worker Update Available */
+      worker_update_available: boolean;
       readonly etag: string;
     };
     /** DeploymentCreate */
@@ -8304,6 +8397,16 @@ export interface components {
     DeploymentRetry: {
       /** Api Token */
       api_token?: (string | null) | undefined;
+    };
+    /** DeploymentUpgrade */
+    DeploymentUpgrade: {
+      /** Api Token */
+      api_token?: (string | null) | undefined;
+      /**
+       * Target
+       * @enum {string}
+       */
+      target: "worker" | "envd" | "all";
     };
     Description: string;
     /** Device */
@@ -8537,6 +8640,8 @@ export interface components {
       readonly app_id?: (string | null) | undefined;
       /** Assigned Run Id */
       assigned_run_id: string | null;
+      /** Blocked By Run Id */
+      blocked_by_run_id?: (string | null) | undefined;
       /** Child Run Id */
       child_run_id: string | null;
       /**
@@ -8554,6 +8659,7 @@ export interface components {
       finished_at: string | null;
       /** Id */
       id: string;
+      input: components["schemas"]["Preview"];
       /**
        * Kind
        * @enum {string}
@@ -8562,14 +8668,13 @@ export interface components {
       /**
        * Omitted Sections
        * @default [
-       *       "payload",
+       *       "input",
        *       "options"
        *     ]
        */
       omitted_sections?: string[] | undefined;
       /** Origin Run Id */
       origin_run_id: string | null;
-      payload: components["schemas"]["Preview"];
       /** Position */
       position: number;
       /** Principal Id */
@@ -8602,8 +8707,8 @@ export interface components {
       /** Agent Revision Id */
       agent_revision_id?: (string | null) | undefined;
       delivery?: (components["schemas"]["Delivery"] | null) | undefined;
+      input?: (components["schemas"]["MessagePayload"] | null) | undefined;
       options?: (components["schemas"]["RunOptions"] | null) | undefined;
-      payload?: (components["schemas"]["MessagePayload"] | null) | undefined;
     };
     /** EntryView */
     EntryView: {
@@ -8615,6 +8720,8 @@ export interface components {
       readonly app_id?: (string | null) | undefined;
       /** Assigned Run Id */
       assigned_run_id: string | null;
+      /** Blocked By Run Id */
+      blocked_by_run_id?: (string | null) | undefined;
       /** Child Run Id */
       child_run_id: string | null;
       /**
@@ -8630,6 +8737,10 @@ export interface components {
       id: string;
       /** Incorporated Checkpoint Seq */
       incorporated_checkpoint_seq: number | null;
+      /** Input */
+      input: {
+        [key: string]: components["schemas"]["JsonValue"];
+      };
       /**
        * Kind
        * @enum {string}
@@ -8644,10 +8755,6 @@ export interface components {
       options: components["schemas"]["RunOptions"];
       /** Origin Run Id */
       origin_run_id: string | null;
-      /** Payload */
-      payload: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
       /** Position */
       position: number;
       /** Principal Id */
@@ -8967,14 +9074,16 @@ export interface components {
     };
     /**
      * EnvironmentUpdate
-     * @description Fields left out stay unchanged. Only an external target has an endpoint and token; a new endpoint comes with
-     *     its token, so a stored token never reaches an endpoint it was not entered for.
+     * @description Omitted fields stay unchanged. Null idle_policy restores template inheritance. A new external endpoint
+     *     requires its token.
      */
     EnvironmentUpdate: {
       /** Endpoint */
       endpoint?: (string | null) | undefined;
+      idle_policy?: (components["schemas"]["IdlePolicy"] | null) | undefined;
       /** Name */
       name?: (string | null) | undefined;
+      reclamation?: (components["schemas"]["Reclamation"] | null) | undefined;
       /** Token */
       token?: (string | null) | undefined;
     };
@@ -9012,6 +9121,7 @@ export interface components {
       failure: components["schemas"]["EnvironmentFailure"] | null;
       /** Id */
       id: string;
+      idle_policy?: (components["schemas"]["IdlePolicy"] | null) | undefined;
       /**
        * Kind
        * @enum {string}
@@ -9605,6 +9715,7 @@ export interface components {
        * @default false
        */
       fresh_environments?: boolean | undefined;
+      input: components["schemas"]["MessagePayload"];
       /**
        * Kind
        * @default message
@@ -9617,7 +9728,6 @@ export interface components {
        */
       memories?: components["schemas"]["MemoryMount"][] | undefined;
       options?: components["schemas"]["RunOptions"] | undefined;
-      payload: components["schemas"]["MessagePayload"];
     };
     /** FrontendView */
     FrontendView: {
@@ -9779,6 +9889,19 @@ export interface components {
       username?: (string | null) | undefined;
     };
     /**
+     * IdlePolicy
+     * @description Idle stop and deletion thresholds in seconds. Null disables the corresponding timer.
+     */
+    IdlePolicy: {
+      /** Delete After Seconds */
+      delete_after_seconds?: (number | null) | undefined;
+      /**
+       * Stop After Seconds
+       * @default 1800
+       */
+      stop_after_seconds?: (number | null) | undefined;
+    };
+    /**
      * ImageInputPolicy
      * @description Preparation limits for one model's image input, not native ModelSettings.
      */
@@ -9839,6 +9962,32 @@ export interface components {
       /** Id */
       id: string;
       status: components["schemas"]["RunStatus"];
+    };
+    /**
+     * InlineEnvironmentCreate
+     * @description A workspace-managed instance configured directly against a provider.
+     */
+    InlineEnvironmentCreate: {
+      idle_policy?: (components["schemas"]["IdlePolicy"] | null) | undefined;
+      /** Metrics Data Source Id */
+      metrics_data_source_id?: (string | null) | undefined;
+      /** Metrics Labels */
+      metrics_labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
+      /** Name */
+      name: string;
+      /** Provider Id */
+      provider_id: string;
+      /** Recipe */
+      recipe?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      reclamation?: (components["schemas"]["Reclamation"] | null) | undefined;
     };
     /** InstanceDiagnostics */
     InstanceDiagnostics: {
@@ -10026,7 +10175,12 @@ export interface components {
     };
     /** @enum {string} */
     ItemState:
-      "in_progress" | "completed" | "interrupted" | "failed" | OpenString;
+      | "in_progress"
+      | "waiting"
+      | "completed"
+      | "interrupted"
+      | "failed"
+      | OpenString;
     /** ItemSummary */
     ItemSummary: {
       arguments: components["schemas"]["Preview"];
@@ -10254,6 +10408,7 @@ export interface components {
      * @description A workspace-managed sandbox reserved from a template, for threads to mount; maintenance creates it.
      */
     ManagedEnvironmentCreate: {
+      idle_policy?: (components["schemas"]["IdlePolicy"] | null) | undefined;
       /** Metrics Data Source Id */
       metrics_data_source_id?: (string | null) | undefined;
       /** Metrics Labels */
@@ -11049,6 +11204,7 @@ export interface components {
       agent_revision_id?: (string | null) | undefined;
       /** @default steer */
       delivery?: components["schemas"]["Delivery"] | undefined;
+      input: components["schemas"]["MessagePayload"];
       /**
        * Kind
        * @default message
@@ -11056,7 +11212,6 @@ export interface components {
        */
       kind?: "message" | undefined;
       options?: components["schemas"]["RunOptions"] | undefined;
-      payload: components["schemas"]["MessagePayload"];
     };
     /** MessageAuthor */
     MessageAuthor: {
@@ -11559,6 +11714,7 @@ export interface components {
       environments?: components["schemas"]["InitialMounts"] | undefined;
       execution?:
         (components["schemas"]["ExecutionOverride"] | null) | undefined;
+      input: components["schemas"]["MessagePayload"];
       /**
        * Kind
        * @default message
@@ -11573,7 +11729,6 @@ export interface components {
       memories?: components["schemas"]["MemoryMount"][] | undefined;
       message_history?: components["schemas"]["MessageHistory"] | undefined;
       options?: components["schemas"]["RunOptions"] | undefined;
-      payload: components["schemas"]["MessagePayload"];
       session?: (components["schemas"]["SessionCreate"] | null) | undefined;
       /** Session Id */
       session_id?: (string | null) | undefined;
@@ -14271,6 +14426,38 @@ export interface components {
       csrf_token: string;
       user: components["schemas"]["Profile"];
     };
+    /** SessionSummary */
+    SessionSummary: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Id */
+      id: string;
+      /** Title */
+      title: string | null;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      /**
+       * View
+       * @default compact
+       * @constant
+       */
+      view?: "compact" | undefined;
+      /** Workspace Id */
+      workspace_id: string;
+    };
+    /** SessionSummaryPage */
+    SessionSummaryPage: {
+      /** Items */
+      items: components["schemas"]["SessionSummary"][];
+      /** Next Cursor */
+      next_cursor: string | null;
+    };
     /** SessionUpdate */
     SessionUpdate: {
       /** Auto Recreate Lost Environment */
@@ -15184,7 +15371,7 @@ export interface components {
      * @description Fields left out stay unchanged; `description: null` clears it.
      *
      *     A new provider or recipe needs `write` on the provider and applies to environments created afterwards;
-     *     existing ones keep what they were built with, and the idle policy applies to all of them. `enabled: false`
+     *     existing ones keep their accepted recipe. Idle timers apply live to instances that inherit them. `enabled: false`
      *     refuses new environments, including reserved ones never created; created ones keep working.
      */
     TemplateUpdate: {
@@ -15456,6 +15643,33 @@ export interface components {
       previous_cursor: string | null;
       /** Total */
       total: number;
+    };
+    /** ThreadSummary */
+    ThreadSummary: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Id */
+      id: string;
+      /** Session Id */
+      session_id: string;
+      /**
+       * View
+       * @default compact
+       * @constant
+       */
+      view?: "compact" | undefined;
+      /** Workspace Id */
+      workspace_id: string;
+    };
+    /** ThreadSummaryPage */
+    ThreadSummaryPage: {
+      /** Items */
+      items: components["schemas"]["ThreadSummary"][];
+      /** Next Cursor */
+      next_cursor: string | null;
     };
     /** ThreadUpdate */
     ThreadUpdate: {
@@ -16913,6 +17127,18 @@ export interface components {
         "application/json": components["schemas"]["ErrorEnvelope"];
       };
     };
+    /** @description Rate limit or available capacity exceeded */
+    RateLimited: {
+      headers: {
+        /** @description Delay in whole seconds before retrying */
+        "Retry-After"?: number;
+        "X-Request-Id"?: string;
+        [name: string]: unknown;
+      };
+      content: {
+        "application/json": components["schemas"]["ErrorEnvelope"];
+      };
+    };
   };
   parameters: never;
   requestBodies: never;
@@ -17662,6 +17888,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -17707,6 +17934,7 @@ export interface operations {
         content?: never;
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -17733,6 +17961,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -17785,6 +18014,7 @@ export interface operations {
         content?: never;
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -17809,6 +18039,7 @@ export interface operations {
         content?: never;
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -18502,6 +18733,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -18845,6 +19077,35 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
+  cancel_cloudflare_deployment_upgrade: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        deployment_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Deployment"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
   retire_cloudflare_deployment: {
     parameters: {
       query?: never;
@@ -18891,6 +19152,39 @@ export interface operations {
     requestBody: {
       content: {
         "application/json": components["schemas"]["DeploymentRetry"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Deployment"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  upgrade_cloudflare_deployment: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        deployment_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["DeploymentUpgrade"];
       };
     };
     responses: {
@@ -18996,6 +19290,7 @@ export interface operations {
         content?: never;
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -19847,8 +20142,17 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Successful Response */
+      /** @description Replayed request */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorTrigger"];
+        };
+      };
+      /** @description Successful Response */
+      201: {
         headers: {
           [name: string]: unknown;
         };
@@ -20124,6 +20428,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -20813,6 +21118,7 @@ export interface operations {
       content: {
         "application/json":
           | components["schemas"]["ManagedEnvironmentCreate"]
+          | components["schemas"]["InlineEnvironmentCreate"]
           | components["schemas"]["ExternalTargetCreate"];
       };
     };
@@ -21363,10 +21669,40 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
   retry_environment_creation: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        environment_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["EnvironmentView"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  start_environment: {
     parameters: {
       query?: never;
       header?: {
@@ -21494,6 +21830,15 @@ export interface operations {
       };
     };
     responses: {
+      /** @description Replayed request */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Analysis"];
+        };
+      };
       /** @description Successful Response */
       201: {
         headers: {
@@ -21654,6 +21999,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -23510,6 +23856,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -25116,6 +25463,33 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
+  cancel_run: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RunView"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
   get_run_content: {
     parameters: {
       query?: {
@@ -25195,6 +25569,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -25221,33 +25596,6 @@ export interface operations {
         content: {
           "image/jpeg": Binary;
           "image/png": Binary;
-        };
-      };
-      400: components["responses"]["Error"];
-      default: components["responses"]["Error"];
-    };
-  };
-  interrupt_run: {
-    parameters: {
-      query?: never;
-      header?: {
-        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
-        "X-Workspace-ID"?: string | null;
-      };
-      path: {
-        run_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RunView"];
         };
       };
       400: components["responses"]["Error"];
@@ -25467,6 +25815,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -25521,6 +25870,15 @@ export interface operations {
       };
     };
     responses: {
+      /** @description Replayed request */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Schedule"];
+        };
+      };
       /** @description Successful Response */
       201: {
         headers: {
@@ -25531,6 +25889,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -25671,6 +26030,15 @@ export interface operations {
       };
     };
     responses: {
+      /** @description Replayed request */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Occurrence"];
+        };
+      };
       /** @description Successful Response */
       202: {
         headers: {
@@ -25712,6 +26080,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -25877,6 +26246,11 @@ export interface operations {
   list_sessions: {
     parameters: {
       query?: {
+        view?: components["schemas"]["ReadView"];
+        /** @description Literal title substring */
+        title?: string | null;
+        /** @description Only Sessions eligible for new-thread connector events */
+        event_target?: boolean;
         /** @description All search terms must match one run's retained user/assistant text */
         text_query?: string | null;
         /** @description Session/thread ID, title, origin, label value or retained conversation text */
@@ -25909,7 +26283,9 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["SessionPage"];
+          "application/json":
+            | components["schemas"]["SessionPage"]
+            | components["schemas"]["SessionSummaryPage"];
         };
       };
       400: components["responses"]["Error"];
@@ -26151,6 +26527,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -26180,6 +26557,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -26363,6 +26741,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -26740,6 +27119,11 @@ export interface operations {
   list_threads: {
     parameters: {
       query?: {
+        /** @description Use compact for discovery; detailed preserves the original response. */
+        view?: components["schemas"]["ReadView"];
+        /** @description Exact Thread ID, or an ID prefix within session_id */
+        q?: string | null;
+        event_target?: boolean;
         session_id?: string | null;
         occurrence_id?: string | null;
         origin?: ("new" | "fork" | "child")[] | null;
@@ -26764,7 +27148,9 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["ThreadPage"];
+          "application/json":
+            | components["schemas"]["ThreadPage"]
+            | components["schemas"]["ThreadSummaryPage"];
         };
       };
       400: components["responses"]["Error"];
@@ -27155,6 +27541,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -27196,7 +27583,7 @@ export interface operations {
       query?: {
         /** @description Use compact for discovery; detailed preserves the original response. */
         view?: components["schemas"]["ReadView"];
-        section?: ("payload" | "options" | "failure") | null;
+        section?: ("input" | "options" | "failure") | null;
         /** @description Unicode code-point offset; continue with next_offset. */
         offset?: number;
         /** @description Maximum Unicode code points in this fragment. */
@@ -27295,6 +27682,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -28131,6 +28519,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -28463,6 +28852,7 @@ export interface operations {
         };
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -28568,6 +28958,7 @@ export interface operations {
         content?: never;
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
@@ -28718,6 +29109,7 @@ export interface operations {
         content?: never;
       };
       400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
       default: components["responses"]["Error"];
     };
   };
