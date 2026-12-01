@@ -1,28 +1,39 @@
-import { requireSuccess } from "./errors.js";
-import { markDispatch } from "./dispatch.js";
-import { isWorkspaceScopedRoute } from "./workspace-scope.js";
+import {
+  APIConnectionError,
+  APITimeoutError,
+  statusError,
+  UnexpectedResponseError,
+  UnknownOutcomeError,
+} from "./errors.js";
+import type { OperationSpec, RequestOptions } from "./resources/base.js";
 
-export type Authentication =
-  | { type: "session"; csrfToken?: string; workspaceId?: string }
-  | { type: "bearer"; token: string | (() => string | Promise<string>) };
-
-export interface ClientOptions {
-  /** Origin, optionally with a reverse-proxy prefix. */
-  baseUrl: string;
-  auth: Authentication;
-  fetch?: typeof globalThis.fetch;
-  maxReadRetries?: number;
+export interface RequestEvent {
+  readonly operation: string;
+  readonly route: string;
+  readonly method: string;
+  readonly attempt: number;
+  readonly phase: "start" | "response" | "retry" | "error";
+  readonly status?: number;
 }
-
-const publicMutations = new Set([
-  "/api/v1/auth/bootstrap",
-  "/api/v1/auth/login",
-  "/api/v1/auth/password-reset",
-  "/api/v1/auth/password-reset/confirm",
-  "/api/v1/auth/email-change/confirm",
-]);
-
-const retryableStatuses = new Set([429, 502, 503, 504]);
+export interface TransportOptions {
+  fetch?: typeof globalThis.fetch;
+  maxRetries?: number;
+  /** Receives only operation names, route templates, status and attempt counts. */
+  onEvent?: (event: RequestEvent) => void;
+}
+export type Credentials =
+  | { type: "public" }
+  | { type: "key"; apiKey: string }
+  | {
+      type: "session";
+      csrf?: string;
+      cookie?: string;
+      origin: string;
+      browser: boolean;
+    };
+const retryable = new Set([408, 429, 500, 502, 503, 504]);
+const uncertain = new Set([408, 500, 502, 503, 504]);
+const retryWaitLimitMs = 60_000;
 
 export function delay(
   milliseconds: number,
@@ -41,20 +52,18 @@ export function delay(
     signal.addEventListener("abort", abort, { once: true });
   });
 }
-
 export async function abortable<T>(
   promise: Promise<T>,
   signal: AbortSignal,
 ): Promise<T> {
-  signal.throwIfAborted();
   return new Promise<T>((resolve, reject) => {
     const abort = () => reject(signal.reason);
     signal.addEventListener("abort", abort, { once: true });
-    promise.then(
+    if (signal.aborted) abort();
+    void promise.then(
       (value) => {
         signal.removeEventListener("abort", abort);
-        if (signal.aborted) reject(signal.reason);
-        else resolve(value);
+        resolve(value);
       },
       (error: unknown) => {
         signal.removeEventListener("abort", abort);
@@ -63,160 +72,217 @@ export async function abortable<T>(
     );
   });
 }
-
-export function retryAfterMilliseconds(
-  value: string | null,
-  now = Date.now(),
-): number | undefined {
-  if (value === null) return undefined;
-  const seconds = Number(value);
-  const milliseconds = Number.isFinite(seconds)
-    ? seconds * 1000
-    : Date.parse(value) - now;
-  if (!Number.isFinite(milliseconds) || milliseconds < 0) return undefined;
-  return Math.min(milliseconds, 30_000);
+function retryDelay(value: string | null, attempt: number) {
+  const milliseconds =
+    value === null
+      ? NaN
+      : /^\d+(\.\d+)?$/.test(value)
+        ? Number(value) * 1000
+        : Date.parse(value) - Date.now();
+  if (Number.isNaN(milliseconds))
+    return Math.min(retryWaitLimitMs, 250 * 2 ** attempt);
+  return Math.max(0, milliseconds);
 }
-
+export function abortError(signal: AbortSignal): unknown {
+  return signal.reason?.name === "TimeoutError"
+    ? new APITimeoutError(undefined, signal.reason)
+    : signal.reason;
+}
+export function serviceUrl(value: string): string {
+  const url = new URL(value);
+  if (
+    !["http:", "https:"].includes(url.protocol) ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash
+  )
+    throw new TypeError(
+      "serviceUrl must be an HTTP(S) URL without credentials, query or fragment.",
+    );
+  return url.href.replace(/\/+$/, "");
+}
 export class Transport {
   readonly baseUrl: string;
-  private readonly shutdown = new AbortController();
+  readonly shutdown = new AbortController();
+  readonly signal = this.shutdown.signal;
   private readonly fetcher: typeof globalThis.fetch;
-  private csrfToken: string | undefined;
-  private workspaceId: string | undefined;
   private readonly retries: number;
-
-  constructor(private readonly options: ClientOptions) {
-    const url = new URL(options.baseUrl);
-    if (
-      !["http:", "https:"].includes(url.protocol) ||
-      url.username ||
-      url.password ||
-      url.search ||
-      url.hash
-    ) {
-      throw new TypeError(
-        "baseUrl must be an HTTP(S) URL without credentials, query, or fragment.",
-      );
-    }
-    this.baseUrl = url.href.replace(/\/$/, "");
+  private readonly onEvent: TransportOptions["onEvent"];
+  constructor(
+    url: string,
+    readonly auth: Credentials,
+    options: TransportOptions,
+  ) {
+    this.baseUrl = serviceUrl(url);
     this.fetcher = options.fetch ?? globalThis.fetch.bind(globalThis);
-    this.csrfToken =
-      options.auth.type === "session" ? options.auth.csrfToken : undefined;
-    this.workspaceId =
-      options.auth.type === "session" ? options.auth.workspaceId : undefined;
-    this.retries = options.maxReadRetries ?? 2;
-    if (!Number.isInteger(this.retries) || this.retries < 0 || this.retries > 5)
-      throw new RangeError("maxReadRetries must be 0–5.");
+    this.retries = options.maxRetries ?? 2;
+    this.onEvent = options.onEvent;
+    if (!Number.isSafeInteger(this.retries) || this.retries < 0)
+      throw new RangeError("maxRetries must be a nonnegative integer.");
   }
 
-  setCsrfToken(token: string | undefined): void {
-    this.csrfToken = token;
+  requestSignal(signal?: AbortSignal): AbortSignal {
+    return signal ? AbortSignal.any([this.signal, signal]) : this.signal;
   }
 
-  setWorkspaceId(workspaceId: string | undefined): void {
-    if (this.options.auth.type !== "session")
-      throw new TypeError("Only browser sessions select a workspace.");
-    this.workspaceId = workspaceId;
-  }
-
-  get signal(): AbortSignal {
-    return this.shutdown.signal;
-  }
-
-  get closed(): boolean {
-    return this.shutdown.signal.aborted;
-  }
-
-  close(): void {
-    this.csrfToken = undefined;
-    this.workspaceId = undefined;
-    this.shutdown.abort();
-  }
-
-  fetch = async (input: Request): Promise<Response> => {
-    const target = new URL(input.url);
-    const base = new URL(this.baseUrl);
-    const prefix = base.pathname.replace(/\/$/, "");
-    const probe =
-      input.method === "GET" &&
-      ["/healthz", "/readyz"].some(
-        (path) => target.pathname === `${prefix}${path}`,
-      );
-    if (
-      target.origin !== base.origin ||
-      (!target.pathname.startsWith(`${prefix}/api/v1/`) && !probe)
-    ) {
-      throw new TypeError("Requests must target the configured Service API.");
-    }
-    const signal = AbortSignal.any([input.signal, this.shutdown.signal]);
-    signal.throwIfAborted();
-    const headers = new Headers(input.headers);
-    const auth = this.options.auth;
-    const path = target.pathname.slice(prefix.length);
-    const mutation = !["GET", "HEAD", "OPTIONS"].includes(input.method);
-    if (auth.type === "session" && isWorkspaceScopedRoute(input.method, path)) {
-      const selected = headers.get("X-Workspace-ID") ?? this.workspaceId;
-      if (!selected)
+  async fetch(
+    spec: OperationSpec,
+    path: string,
+    request: RequestOptions,
+    workspace: string | undefined,
+    signal: AbortSignal,
+  ): Promise<Response> {
+    if (signal.aborted) throw abortError(signal);
+    const headers = new Headers(request.headers);
+    const auth = this.auth;
+    const read = spec.method === "GET" || spec.method === "HEAD";
+    const write = !read && spec.method !== "OPTIONS";
+    if (auth.type === "key")
+      headers.set("Authorization", `Bearer ${auth.apiKey}`);
+    if (auth.type === "session") {
+      if (spec.workspace && workspace) headers.set("X-Workspace-ID", workspace);
+      if (spec.workspace && !workspace)
         throw new TypeError(
-          "Select a workspace for session business requests.",
+          "Select a workspace with client.withOptions({ workspace }) before accessing workspace resources.",
         );
-      if (this.workspaceId && selected !== this.workspaceId)
-        throw new TypeError(
-          "Request workspace conflicts with the selected session workspace.",
-        );
-      headers.set("X-Workspace-ID", selected);
+      if (!auth.browser && auth.cookie) headers.set("Cookie", auth.cookie);
+      if (write) {
+        // Fetch owns Origin in browsers; server transports have no ambient Origin.
+        if (!auth.browser) headers.set("Origin", auth.origin);
+        if (auth.csrf) headers.set("X-CSRF-Token", auth.csrf);
+      }
     }
-    if (auth.type === "bearer") {
-      const token =
-        typeof auth.token === "function"
-          ? await abortable(Promise.resolve(auth.token()), signal)
-          : auth.token;
-      signal.throwIfAborted();
-      headers.set("Authorization", `Bearer ${token}`);
-    } else if (
-      auth.type === "session" &&
-      mutation &&
-      !publicMutations.has(path) &&
-      !/^\/api\/v1\/invitations\/[^/]+\/accept$/.test(path)
-    ) {
-      if (!this.csrfToken)
-        throw new Error(
-          "Restore the browser CSRF token before mutating Service resources.",
-        );
-      headers.set("X-CSRF-Token", this.csrfToken);
-    }
-    const request = new Request(input, {
-      headers,
-      signal,
-      credentials: auth.type === "session" ? "same-origin" : "omit",
-      redirect: "error",
-    });
-    const retries =
-      request.method === "GET" || request.method === "HEAD" ? this.retries : 0;
-    for (let attempt = 0; ; attempt++) {
-      let response: Response;
+    const idempotencyKey = headers.get("Idempotency-Key");
+    const stream = request.body instanceof ReadableStream;
+    const canRetry =
+      !stream &&
+      !headers.has("If-Match") &&
+      ((spec.retry === "safe_read" && read) ||
+        (spec.retry === "idempotent_keyed_post" && !!idempotencyKey) ||
+        spec.retry === "safe_repeat_post");
+    const emit = (
+      phase: RequestEvent["phase"],
+      attempt: number,
+      status?: number,
+    ) => {
       try {
-        signal.throwIfAborted();
-        markDispatch(input.signal);
-        response = await this.fetcher(retries ? request.clone() : request);
-      } catch (error) {
-        if (signal.aborted) throw error;
-        if (attempt >= retries) {
-          throw error;
+        this.onEvent?.({
+          phase,
+          operation: spec.id,
+          route: spec.path,
+          method: spec.method,
+          attempt,
+          ...(status === undefined ? {} : { status }),
+        });
+      } catch {
+        /* Observers cannot affect a request. */
+      }
+    };
+    let previousUnknownWrite = false;
+    for (let attempt = 0; ; attempt++) {
+      if (signal.aborted) {
+        if (previousUnknownWrite)
+          throw new UnknownOutcomeError(idempotencyKey, abortError(signal));
+        throw abortError(signal);
+      }
+      const init: RequestInit & { duplex?: "half" } = {
+        method: spec.method,
+        headers,
+        signal,
+        credentials: auth.type === "session" ? "include" : "omit",
+        redirect: "error",
+      };
+      if (request.body !== undefined) init.body = request.body;
+      if (stream) init.duplex = "half";
+      const input = new Request(`${this.baseUrl}${path}`, init);
+      let response: Response;
+      emit("start", attempt);
+      try {
+        const pending = this.fetcher(input);
+        void pending.then(
+          (late) => {
+            if (signal.aborted) void late.body?.cancel().catch(() => {});
+          },
+          () => {},
+        );
+        response = await abortable(pending, signal);
+      } catch (cause) {
+        if (!signal.aborted && canRetry && attempt < this.retries) {
+          previousUnknownWrite ||= write;
+          emit("retry", attempt);
+          await delay(retryDelay(null, attempt), signal).catch(
+            (error: unknown) => {
+              throw write
+                ? new UnknownOutcomeError(idempotencyKey, error)
+                : abortError(signal);
+            },
+          );
+          continue;
         }
-        await delay(250 * 2 ** attempt, signal);
+        emit("error", attempt);
+        if (write) throw new UnknownOutcomeError(idempotencyKey, cause);
+        if (signal.aborted) throw abortError(signal);
+        throw new APIConnectionError(cause);
+      }
+      emit("response", attempt, response.status);
+      if (spec.statuses.includes(response.status)) {
+        if (
+          spec.id === "password_login" &&
+          auth.type === "session" &&
+          !auth.browser
+        ) {
+          const cookie = (
+            response.headers.getSetCookie?.() ?? [
+              response.headers.get("Set-Cookie") ?? "",
+            ]
+          )
+            .map((part) => part.split(";", 1)[0]!)
+            .find((part) => /^(?:__Host-)?a13n_session=/.test(part));
+          if (cookie) auth.cookie = cookie;
+        }
+        return response;
+      }
+      if (response.ok) {
+        void response.body?.cancel().catch(() => {});
+        const error = new UnexpectedResponseError(
+          `Unexpected successful status ${response.status} for ${spec.id}.`,
+        );
+        if (write)
+          throw new UnknownOutcomeError(idempotencyKey, error, response);
+        throw error;
+      }
+      // Infrastructure failures do not identify whether the write reached commit.
+      const unknownWrite = write && uncertain.has(response.status);
+      const wait = retryDelay(response.headers.get("Retry-After"), attempt);
+      if (
+        canRetry &&
+        retryable.has(response.status) &&
+        attempt < this.retries &&
+        wait <= retryWaitLimitMs
+      ) {
+        previousUnknownWrite ||= unknownWrite;
+        emit("retry", attempt, response.status);
+        void response.body?.cancel().catch(() => {});
+        await delay(wait, signal).catch((error: unknown) => {
+          throw previousUnknownWrite
+            ? new UnknownOutcomeError(idempotencyKey, error, response)
+            : abortError(signal);
+        });
         continue;
       }
-      if (retryableStatuses.has(response.status) && attempt < retries) {
-        const milliseconds =
-          retryAfterMilliseconds(response.headers.get("Retry-After")) ??
-          250 * 2 ** attempt;
-        await response.body?.cancel();
-        await delay(milliseconds, signal);
-        continue;
-      }
-      await requireSuccess(response);
-      return response;
+      const payload: unknown = await abortable(
+        response.json().catch(() => null),
+        signal,
+      ).catch((cause: unknown) => {
+        if (write)
+          throw new UnknownOutcomeError(idempotencyKey, cause, response);
+        throw abortError(signal);
+      });
+      const error = statusError(response, payload);
+      if (previousUnknownWrite || unknownWrite)
+        throw new UnknownOutcomeError(idempotencyKey, error, response);
+      throw error;
     }
-  };
+  }
 }

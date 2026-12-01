@@ -1,44 +1,77 @@
-export { createClient } from "./client.js";
-export type { Client } from "./client.js";
-export { ServiceResources } from "./resources/generated.js";
-export type { ClientOptions, Authentication } from "./transport.js";
+export { Client } from "./client.js";
+export type { ClientOptions, LoginSessionOptions } from "./client.js";
+export type { RequestEvent, TransportOptions } from "./transport.js";
+export type * from "./public-models.js";
+export type { OpenString, Binary } from "./schema.js";
+export type { ServiceResources } from "./resources/generated.js";
+export { PagePromise } from "./resources/base.js";
+export type { RawResponse, BinaryBody } from "./resources/base.js";
+export type { WaitOptions } from "./resources/interaction.js";
+export type { StandardSchema, OutputSchema } from "./models.js";
+export { OutputValidationError } from "./models.js";
 export {
-  ApiError,
-  ProtocolError,
-  WaitTimeoutError,
-  PreviewInterruptedError,
-  SubmissionUnknownError,
-  data,
+  A13nError,
+  isA13nError,
+  APIError,
+  APIStatusError,
+  APIConnectionError,
+  APITimeoutError,
+  BadRequestError,
+  AuthenticationError,
+  PermissionDeniedError,
+  NotFoundError,
+  ConflictError,
+  PreconditionFailedError,
+  UnprocessableEntityError,
+  PreconditionRequiredError,
+  RateLimitError,
+  InternalServerError,
+  InboxEntryError,
+  UnknownOutcomeError,
+  UnexpectedResponseError,
 } from "./errors.js";
+export type { ErrorKind } from "./errors.js";
+export { RunStream } from "./conversations.js";
 export type {
-  ThreadEvent,
+  InboxEntryHandle,
+  RunHandle,
+  Chat,
+  ChatOptions,
+  AgentMethods,
+  RunEvent,
+  InvocationOptions,
+  RunToolsOptions,
+  AssetUploadOptions,
+} from "./conversations.js";
+export { asTextMessage, isTextCitationsEvent } from "./streams/ag-ui.js";
+export type {
+  AGUIEvent,
+  UnknownEvent,
+  TextCitationsEvent,
+  Citation,
+  TextMessage,
+} from "./streams/ag-ui.js";
+export type {
   ThreadStreamFrame,
+  ThreadEvent,
   ThreadStreamOptions,
 } from "./streams/thread-stream.js";
-export { sessionStream } from "./streams/session-stream.js";
-export type { SessionStreamOptions } from "./streams/session-stream.js";
 export type {
   SessionStreamFrame,
-  SessionStreamSchemas,
-} from "./session-stream-schema.js";
-export type { BinaryResult, ResourceResult } from "./resources/base.js";
-export { textPayload } from "./resources/interaction.js";
-export type { WaitOptions } from "./resources/interaction.js";
+  SessionStreamEvent,
+  SessionStreamOptions,
+} from "./streams/session-stream.js";
+export type { SessionStreamSchemas } from "./session-stream-schema.js";
+export type {
+  RealtimeConnectOptions,
+  RealtimeConnection,
+  RealtimeEvent,
+} from "./realtime/core.js";
 export {
-  AgentHandle,
-  ThreadHandle,
-  EntryHandle,
-  Interaction,
-  RunHandle,
-  RunOutcome,
-  SubmissionDispositionError,
-} from "./semantic.js";
-export type { InteractionIdentity } from "./semantic.js";
-export {
+  asset,
   text,
   json,
   url,
-  asset,
   approve,
   deny,
   returned,
@@ -46,25 +79,11 @@ export {
 } from "./workflow.js";
 export type {
   MessageInput,
-  MessagePayload,
   InputPart,
-  StartOptions,
-  SendOptions,
   ResumeOptions,
-  SubmissionOptions,
   ResumeAnswer,
   ResumeAnswers,
-  ExecutionOverride,
-  ToolExecutionOverride,
-  RunOptions,
-  RunConfiguration,
-  AgentOverride,
-  MemoryMount,
-  EnvironmentMounts,
-  McpHeaders,
-  MessageHistory,
-  PendingCall,
-  RunStatus,
-  Failure,
 } from "./workflow.js";
-export type { paths, components, operations, Binary } from "./schema.js";
+export * as webhooks from "./webhooks.js";
+export type { WebhookEvent } from "./webhooks.js";
+export { WebhookVerificationError } from "./webhooks.js";

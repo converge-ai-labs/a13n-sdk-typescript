@@ -1,16116 +1,14148 @@
-/** Generated resource bindings. Do not edit; run npm run generate. */
-import type { operations, components, Binary } from "../schema.js";
-import type { Transport } from "../transport.js";
-import {
-  jsonRequest,
-  uploadRequest,
-  binaryRequest,
-  multipartBody,
-  selector,
-  snapshot,
-  withCursor,
-  PageIterator,
-  flattenPages,
-  type ResourceResult,
-  type BinaryResult,
+/** Generated from the pinned OpenAPI and SDK overlay. */
+import type {
+  Binary,
+  components,
+  operations as Operations,
+} from "../schema.js";
+import type {
+  Decoded,
+  BinaryBody,
+  PagePromise,
+  RawResponse,
+  OperationSpec,
 } from "./base.js";
-type Operation0 = operations["prepare_composer"];
-type Operation0Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation0["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation140 = operations["prepare_finding_agent"];
-type Operation140Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation140["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation1 = operations["list_agents"];
-type Operation1Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation1["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation1["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation2 = operations["create_agent"];
-type Operation2Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation2["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation3 = operations["validate_agent"];
-type Operation3Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation3["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation4 = operations["get_agent"];
-type Operation4Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation4["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation5 = operations["update_agent"];
-type Operation5Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation5["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation5["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation6 = operations["archive_agent"];
-type Operation6Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation6["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation6["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation10 = operations["duplicate_agent"];
-type Operation10Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation10["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation16 = operations["unarchive_agent"];
-type Operation16Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation16["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation16["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation7 = operations["delete_agent_avatar"];
-type Operation7Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation7["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation7["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation8 = operations["get_agent_avatar"];
-type Operation8Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation8["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation9 = operations["put_agent_avatar"];
-type Operation9Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation9["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation9["parameters"]["header"]
-  >["X-Workspace-ID"];
-  contentType: "image/jpeg" | "image/png" | "image/webp";
-};
-type Operation11 = operations["list_agent_revisions"];
-type Operation11Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation11["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation11["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation11DetailedOptions = Omit<Operation11Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation11["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed" };
-};
-type Operation12 = operations["create_agent_revision"];
-type Operation12Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation12["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation12["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation13 = operations["get_agent_revision"];
-type Operation13Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation13["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation13["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation13DetailedOptions = Omit<Operation13Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation13["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed"; section?: null };
-};
-type Operation15 = operations["set_default_agent_revision"];
-type Operation15Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation15["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation15["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation14 = operations["compare_agent_revisions"];
-type Operation14Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation14["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation14["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation17 = operations["list_assets"];
-type Operation17Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation17["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation17["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation18 = operations["create_asset"];
-type Operation18Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation18["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation19 = operations["retire_asset"];
-type Operation19Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation19["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation19["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation20 = operations["get_asset"];
-type Operation20Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation20["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation21 = operations["read_asset_content"];
-type Operation21Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation21["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation22 = operations["bootstrap_administrator"];
-type Operation22Options = { signal?: AbortSignal };
-type Operation25 = operations["password_login"];
-type Operation25Options = { signal?: AbortSignal };
-type Operation26 = operations["logout"];
-type Operation26Options = { signal?: AbortSignal };
-type Operation23 = operations["auth_configuration"];
-type Operation23Options = { signal?: AbortSignal };
-type Operation24 = operations["confirm_email_change"];
-type Operation24Options = { signal?: AbortSignal };
-type Operation27 = operations["request_password_reset"];
-type Operation27Options = { signal?: AbortSignal };
-type Operation28 = operations["confirm_password_reset"];
-type Operation28Options = { signal?: AbortSignal };
-type Operation29 = operations["session_profile"];
-type Operation29Options = { signal?: AbortSignal };
-type Operation30 = operations["list_browser_providers"];
-type Operation30Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation30["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation30["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation31 = operations["create_browser_provider"];
-type Operation31Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation31["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation32 = operations["delete_browser_provider"];
-type Operation32Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation32["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation32["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation33 = operations["get_browser_provider"];
-type Operation33Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation33["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation34 = operations["update_browser_provider"];
-type Operation34Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation34["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation34["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation35 = operations["test_browser_provider"];
-type Operation35Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation35["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation36 = operations["list_browsers"];
-type Operation36Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation36["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation36["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation37 = operations["create_browser"];
-type Operation37Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation37["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation38 = operations["attach_browser"];
-type Operation38Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation38["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation39 = operations["get_browser"];
-type Operation39Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation39["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation40 = operations["handback_browser"];
-type Operation40Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation40["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation40["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation41 = operations["prepare_browser"];
-type Operation41Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation41["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation42 = operations["release_browser"];
-type Operation42Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation42["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation42["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation43 = operations["renew_browser_control"];
-type Operation43Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation43["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation44 = operations["stop_browser"];
-type Operation44Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation44["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation44["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation45 = operations["takeover_browser"];
-type Operation45Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation45["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation45["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation46 = operations["browser_viewer"];
-type Operation46Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation46["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation47 = operations["list_builtin_skills"];
-type Operation47Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation47["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation48 = operations["get_builtin_skill"];
-type Operation48Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation48["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation49 = operations["read_builtin_skill_archive"];
-type Operation49Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation49["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation49["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation50 = operations["register_client_environment"];
-type Operation50Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation50["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation51 = operations["connect_client_environment"];
-type Operation51Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation51["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation52 = operations["create_client_pairing"];
-type Operation52Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation52["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation53 = operations["get_client_pairing"];
-type Operation53Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation53["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation54 = operations["approve_client_pairing"];
-type Operation54Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation54["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation55 = operations["cancel_client_pairing"];
-type Operation55Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation55["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation56 = operations["claim_client_pairing"];
-type Operation56Options = { signal?: AbortSignal };
-type Operation57 = operations["recognize_client_pairing"];
-type Operation57Options = { signal?: AbortSignal };
-type Operation58 = operations["get_client_environment"];
-type Operation58Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation58["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation59 = operations["revoke_client_environment_credential"];
-type Operation59Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation59["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation59["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation60 = operations["rotate_client_environment_credential"];
-type Operation60Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation60["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation60["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation61 = operations["change_client_environment_status"];
-type Operation61Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation61["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation61["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation62 = operations["list_cloudflare_deployments"];
-type Operation62Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation62["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation63 = operations["create_cloudflare_deployment"];
-type Operation63Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation63["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation64 = operations["get_cloudflare_deployment"];
-type Operation64Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation64["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation65 = operations["retire_cloudflare_deployment"];
-type Operation65Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation65["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation65["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation66 = operations["retry_cloudflare_deployment"];
-type Operation66Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation66["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation66["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation67 = operations["list_connections"];
-type Operation67Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation67["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation67["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation68 = operations["create_connection"];
-type Operation68Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation68["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation69 = operations["complete_authorization"];
-type Operation69Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation69["parameters"]["query"]>;
-};
-type Operation70 = operations["get_redirect_uri"];
-type Operation70Options = { signal?: AbortSignal };
-type Operation71 = operations["get_connection"];
-type Operation71Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation71["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation72 = operations["update_connection"];
-type Operation72Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation72["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation72["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation73 = operations["authorize_connection"];
-type Operation73Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation73["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation73["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation74 = operations["revoke_connection"];
-type Operation74Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation74["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation74["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation75 = operations["test_connection"];
-type Operation75Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation75["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation76 = operations["list_connection_tools"];
-type Operation76Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation76["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation77 = operations["define_connection_tools"];
-type Operation77Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation77["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation77["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation78 = operations["index_connection_tools"];
-type Operation78Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation78["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation78["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation79 = operations["list_connector_providers"];
-type Operation79Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation79["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation79["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation80 = operations["create_connector_provider"];
-type Operation80Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation80["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation81 = operations["delete_connector_provider"];
-type Operation81Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation81["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation81["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation82 = operations["get_connector_provider"];
-type Operation82Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation82["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation83 = operations["update_connector_provider"];
-type Operation83Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation83["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation83["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation89 = operations["test_connector_provider"];
-type Operation89Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation89["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation84 = operations["list_connector_apps"];
-type Operation84Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation84["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation84["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation85 = operations["get_connector_app"];
-type Operation85Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation85["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation86 = operations["list_connector_actions"];
-type Operation86Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation86["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation87 = operations["define_connector_actions"];
-type Operation87Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation87["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation87["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation88 = operations["index_connector_actions"];
-type Operation88Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation88["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation88["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation90 = operations["list_devices"];
-type Operation90Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation90["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation90["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation91 = operations["create_device"];
-type Operation91Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation91["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation92 = operations["delete_device"];
-type Operation92Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation92["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation92["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation93 = operations["get_device"];
-type Operation93Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation93["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation94 = operations["update_device"];
-type Operation94Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation94["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation94["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation96 = operations["rotate_device_credential"];
-type Operation96Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation96["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation96["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation95 = operations["query_device_metrics"];
-type Operation95Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation95["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation97 = operations["list_egress_credentials"];
-type Operation97Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation97["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation97["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation98 = operations["create_egress_credential"];
-type Operation98Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation98["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation99 = operations["get_egress_credential"];
-type Operation99Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation99["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation100 = operations["update_egress_credential"];
-type Operation100Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation100["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation100["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation101 = operations["revoke_egress_credential"];
-type Operation101Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation101["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation101["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation103 = operations["sync_egress_credential"];
-type Operation103Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation103["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation102 = operations["list_credential_sessions"];
-type Operation102Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation102["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation102["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation104 = operations["rotate_egress_credential"];
-type Operation104Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation104["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation104["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation105 = operations["vercel_provider_options"];
-type Operation105Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation105["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation106 = operations["list_environment_providers"];
-type Operation106Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation106["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation106["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation107 = operations["create_environment_provider"];
-type Operation107Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation107["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation108 = operations["delete_environment_provider"];
-type Operation108Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation108["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation108["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation109 = operations["get_environment_provider"];
-type Operation109Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation109["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation110 = operations["update_environment_provider"];
-type Operation110Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation110["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation110["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation112 = operations["test_environment_provider"];
-type Operation112Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation112["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation111 = operations["environment_provider_references"];
-type Operation111Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation111["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation113 = operations["list_environment_templates"];
-type Operation113Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation113["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation113["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation114 = operations["create_environment_template"];
-type Operation114Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation114["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation115 = operations["get_environment_template"];
-type Operation115Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation115["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation116 = operations["update_environment_template"];
-type Operation116Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation116["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation116["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation117 = operations["duplicate_environment_template"];
-type Operation117Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation117["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation118 = operations["list_environments"];
-type Operation118Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation118["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation118["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation119 = operations["create_environment"];
-type Operation119Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation119["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation120 = operations["delete_environment"];
-type Operation120Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation120["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation120["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation121 = operations["get_environment"];
-type Operation121Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation121["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation122 = operations["update_environment"];
-type Operation122Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation122["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation122["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation132 = operations["open_desktop_viewer"];
-type Operation132Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation132["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation138 = operations["retry_environment_creation"];
-type Operation138Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation138["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation138["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation139 = operations["stop_environment"];
-type Operation139Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation139["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation139["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation123 = operations["check_computer"];
-type Operation123Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation123["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation124 = operations["get_environment_creation"];
-type Operation124Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation124["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation125 = operations["list_environment_credential_sessions"];
-type Operation125Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation125["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation125["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation126 = operations["set_environment_debug_hold"];
-type Operation126Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation126["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation126["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation127 = operations["get_desktop_control"];
-type Operation127Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation127["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation128 = operations["return_desktop_control"];
-type Operation128Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation128["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation128["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation129 = operations["renew_desktop_control"];
-type Operation129Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation129["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation130 = operations["take_over_desktop"];
-type Operation130Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation130["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation130["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation131 = operations["get_environment_desktop_preview"];
-type Operation131Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation131["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation133 = operations["get_kubernetes_environment_diagnostics"];
-type Operation133Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation133["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation134 = operations["get_kubernetes_environment_logs"];
-type Operation134Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation134["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation134["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation135 = operations["select_metrics_source"];
-type Operation135Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation135["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation135["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation137 = operations["query_environment_metrics"];
-type Operation137Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation137["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation136 = operations["get_collector_status"];
-type Operation136Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation136["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation141 = operations["list_finding_analyses"];
-type Operation141Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation141["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation141["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation142 = operations["start_analysis"];
-type Operation142Options = {
-  signal?: AbortSignal;
-  idempotencyKey: NonNullable<
-    NonNullable<Operation142["parameters"]["header"]>["Idempotency-Key"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation142["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation143 = operations["list_findings"];
-type Operation143Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation143["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation143["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation144 = operations["create_finding"];
-type Operation144Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation144["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation145 = operations["get_finding"];
-type Operation145Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation145["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation146 = operations["update_finding"];
-type Operation146Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation146["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation146["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation147 = operations["accept"];
-type Operation147Options = { signal?: AbortSignal };
-type Operation148 = operations["list_mcp_servers"];
-type Operation148Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation148["parameters"]["query"]>;
-};
-type Operation149 = operations["get_media_defaults"];
-type Operation149Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation149["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation150 = operations["replace_media_defaults"];
-type Operation150Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation150["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation150["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation151 = operations["list_memories"];
-type Operation151Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation151["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation151["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation152 = operations["create_memory"];
-type Operation152Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation152["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation153 = operations["list_memory_guidance_presets"];
-type Operation153Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation153["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation154 = operations["delete_memory"];
-type Operation154Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation154["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation154["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation155 = operations["get_memory"];
-type Operation155Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation155["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation156 = operations["update_memory"];
-type Operation156Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation156["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation156["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation157 = operations["list_files"];
-type Operation157Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation157["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation157["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation158 = operations["create_file"];
-type Operation158Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation158["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation159 = operations["move_file"];
-type Operation159Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation159["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation159["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation160 = operations["delete_file"];
-type Operation160Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation160["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation160["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation161 = operations["read_file"];
-type Operation161Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation161["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation162 = operations["replace_file"];
-type Operation162Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation162["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation162["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation163 = operations["get_memory_automation"];
-type Operation163Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation163["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation164 = operations["update_memory_automation"];
-type Operation164Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation164["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation164["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation165 = operations["list_records"];
-type Operation165Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation165["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation165["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation166 = operations["add_record"];
-type Operation166Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation166["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation167 = operations["search_records"];
-type Operation167Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation167["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation168 = operations["delete_record"];
-type Operation168Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation168["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation169 = operations["update_record"];
-type Operation169Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation169["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation170 = operations["purge_history"];
-type Operation170Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation170["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation170["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation171 = operations["list_memory_revisions"];
-type Operation171Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation171["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation171["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation172 = operations["get_memory_revision"];
-type Operation172Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation172["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation173 = operations["restore_memory_revision"];
-type Operation173Options = {
-  signal?: AbortSignal;
-  ifMatch?: NonNullable<Operation173["parameters"]["header"]>["If-Match"];
-  xWorkspaceId?: NonNullable<
-    Operation173["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation174 = operations["list_memory_organizations"];
-type Operation174Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation174["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation174["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation175 = operations["create_memory_organization"];
-type Operation175Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation175["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation176 = operations["get_memory_organization"];
-type Operation176Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation176["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation177 = operations["get_organization_candidate"];
-type Operation177Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation177["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation178 = operations["apply_organization_candidate"];
-type Operation178Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation178["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation180 = operations["discard_organization_candidate"];
-type Operation180Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation180["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation179 = operations["get_organization_candidate_diff"];
-type Operation179Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation179["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation179["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation181 = operations["get_organization_candidate_file"];
-type Operation181Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation181["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation181["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation182 = operations["get_organization_candidate_replacement"];
-type Operation182Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation182["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation182["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation183 = operations["list_memory_providers"];
-type Operation183Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation183["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation183["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation184 = operations["create_memory_provider"];
-type Operation184Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation184["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation185 = operations["delete_memory_provider"];
-type Operation185Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation185["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation185["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation186 = operations["get_memory_provider"];
-type Operation186Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation186["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation187 = operations["update_memory_provider"];
-type Operation187Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation187["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation187["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation188 = operations["test_memory_provider"];
-type Operation188Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation188["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation189 = operations["list_spaces"];
-type Operation189Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation189["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation189["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation190 = operations["create_space"];
-type Operation190Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation190["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation191 = operations["delete_space"];
-type Operation191Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation191["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation191["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation192 = operations["get_space"];
-type Operation192Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation192["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation193 = operations["update_space"];
-type Operation193Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation193["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation193["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation194 = operations["get_space_organization"];
-type Operation194Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation194["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation195 = operations["list_space_organizations"];
-type Operation195Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation195["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation195["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation196 = operations["organize_space"];
-type Operation196Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation196["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation197 = operations["list_space_sessions"];
-type Operation197Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation197["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation197["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation198 = operations["list_dashboards"];
-type Operation198Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation198["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation198["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation199 = operations["create_dashboard"];
-type Operation199Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation199["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation200 = operations["get_dashboard_preset"];
-type Operation200Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation200["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation201 = operations["delete_dashboard"];
-type Operation201Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation201["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation201["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation202 = operations["get_dashboard"];
-type Operation202Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation202["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation203 = operations["update_dashboard"];
-type Operation203Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation203["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation203["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation204 = operations["list_metrics_data_sources"];
-type Operation204Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation204["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation204["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation205 = operations["create_metrics_data_source"];
-type Operation205Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation205["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation206 = operations["get_metrics_capabilities"];
-type Operation206Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation206["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation207 = operations["get_metrics_deployment_preset"];
-type Operation207Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation207["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation208 = operations["delete_metrics_data_source"];
-type Operation208Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation208["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation208["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation209 = operations["get_metrics_data_source"];
-type Operation209Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation209["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation210 = operations["update_metrics_data_source"];
-type Operation210Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation210["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation210["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation211 = operations["query_metrics_data_source"];
-type Operation211Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation211["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation212 = operations["get_model_catalog"];
-type Operation212Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation212["parameters"]["query"]>;
-};
-type Operation212DetailedOptions = Omit<Operation212Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation212["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed"; section?: null };
-};
-type Operation213 = operations["list_model_providers"];
-type Operation213Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation213["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation213["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation214 = operations["create_model_provider"];
-type Operation214Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation214["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation215 = operations["delete_model_provider"];
-type Operation215Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation215["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation215["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation216 = operations["get_model_provider"];
-type Operation216Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation216["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation217 = operations["update_model_provider"];
-type Operation217Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation217["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation217["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation221 = operations["authorize_model"];
-type Operation221Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation221["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation223 = operations["test_model_provider"];
-type Operation223Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation223["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation218 = operations["disconnect_model_authorization"];
-type Operation218Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation218["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation219 = operations["model_authorization"];
-type Operation219Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation219["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation220 = operations["complete_model_authorization"];
-type Operation220Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation220["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation222 = operations["discover_model_provider_models"];
-type Operation222Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation222["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation224 = operations["list_models"];
-type Operation224Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation224["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation224["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation225 = operations["create_model"];
-type Operation225Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation225["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation226 = operations["get_model"];
-type Operation226Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation226["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation227 = operations["update_model"];
-type Operation227Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation227["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation227["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation228 = operations["duplicate_model"];
-type Operation228Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation228["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation229 = operations["list_organizations"];
-type Operation229Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation229["parameters"]["query"]>;
-};
-type Operation230 = operations["get_organization"];
-type Operation230Options = { signal?: AbortSignal };
-type Operation231 = operations["update_organization"];
-type Operation231Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation231["parameters"]["header"]>["If-Match"]
-  >;
-};
-type Operation232 = operations["list_app_plugins"];
-type Operation232Options = { signal?: AbortSignal };
-type Operation233 = operations["update_app_plugin"];
-type Operation233Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation233["parameters"]["header"]>["If-Match"]
-  >;
-};
-type Operation234 = operations["list_organization_audit_events"];
-type Operation234Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation234["parameters"]["query"]>;
-};
-type Operation235 = operations["list_organization_grants"];
-type Operation235Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation235["parameters"]["query"]>;
-};
-type Operation236 = operations["create_organization_grant"];
-type Operation236Options = { signal?: AbortSignal };
-type Operation237Options = { signal?: AbortSignal };
-type Operation238 = operations["change_organization_grant"];
-type Operation238Options = { signal?: AbortSignal };
-type Operation239 = operations["delete_organization_icon"];
-type Operation239Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation239["parameters"]["header"]>["If-Match"]
-  >;
-};
-type Operation240Options = { signal?: AbortSignal };
-type Operation241 = operations["put_organization_icon"];
-type Operation241Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation241["parameters"]["header"]>["If-Match"]
+import type {
+  AgentMethods,
+  RunMethods,
+  SessionMethods,
+  ThreadMethods,
+  InboxEntryHandle,
+  ToolExecutionMethods,
+  McpInputMethods,
+  AssetMethods,
+} from "../conversations.js";
+import type { RealtimeMethods } from "../realtime/core.js";
+import type { ModelProjection } from "../models.js";
+type Schemas = components["schemas"];
+type Options0 = { signal?: AbortSignal | undefined };
+type Options1 = {
+  signal?: AbortSignal | undefined;
+  label?: NonNullable<
+    Operations["list_agents"]["parameters"]["query"]
+  >["label"];
+  q?: NonNullable<Operations["list_agents"]["parameters"]["query"]>["q"];
+  archived?: NonNullable<
+    Operations["list_agents"]["parameters"]["query"]
+  >["archived"];
+  source?: NonNullable<
+    Operations["list_agents"]["parameters"]["query"]
+  >["source"];
+  presetKind?: NonNullable<
+    Operations["list_agents"]["parameters"]["query"]
+  >["preset_kind"];
+  skillId?: NonNullable<
+    Operations["list_agents"]["parameters"]["query"]
+  >["skill_id"];
+  skillRevisionId?: NonNullable<
+    Operations["list_agents"]["parameters"]["query"]
+  >["skill_revision_id"];
+  limit?: NonNullable<
+    Operations["list_agents"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_agents"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options2 = { signal?: AbortSignal | undefined };
+type Options3 = { signal?: AbortSignal | undefined };
+type Options4 = { signal?: AbortSignal | undefined };
+type Options5 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["update_agent"]["parameters"]["header"]>["If-Match"]
+  >;
+};
+type Options6 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["archive_agent"]["parameters"]["header"]>["If-Match"]
+  >;
+};
+type Options7 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["delete_agent_avatar"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options8 = { signal?: AbortSignal | undefined };
+type Options9 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["put_agent_avatar"]["parameters"]["header"]
+    >["If-Match"]
   >;
   contentType: "image/jpeg" | "image/png" | "image/webp";
 };
-type Operation242 = operations["list_organization_invitations"];
-type Operation242Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation242["parameters"]["query"]>;
+type Options10 = { signal?: AbortSignal | undefined };
+type Options11 = {
+  signal?: AbortSignal | undefined;
+  view?: NonNullable<
+    Operations["list_agent_revisions"]["parameters"]["query"]
+  >["view"];
+  limit?: NonNullable<
+    Operations["list_agent_revisions"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_agent_revisions"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation243 = operations["create_organization_invitation"];
-type Operation243Options = { signal?: AbortSignal };
-type Operation244 = operations["resend_organization_invitation"];
-type Operation244Options = {
-  signal?: AbortSignal;
+type Options12 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation244["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["create_agent_revision"]["parameters"]["header"]
+    >["If-Match"]
   >;
 };
-type Operation245 = operations["revoke_organization_invitation"];
-type Operation245Options = {
-  signal?: AbortSignal;
+type Options13 = {
+  signal?: AbortSignal | undefined;
+  view?: NonNullable<
+    Operations["get_agent_revision"]["parameters"]["query"]
+  >["view"];
+  section?: NonNullable<
+    Operations["get_agent_revision"]["parameters"]["query"]
+  >["section"];
+  offset?: NonNullable<
+    Operations["get_agent_revision"]["parameters"]["query"]
+  >["offset"];
+  limit?: NonNullable<
+    Operations["get_agent_revision"]["parameters"]["query"]
+  >["limit"];
+  version?: NonNullable<
+    Operations["get_agent_revision"]["parameters"]["query"]
+  >["version"];
+  query?: NonNullable<
+    Operations["get_agent_revision"]["parameters"]["query"]
+  >["query"];
+};
+type Options14 = {
+  signal?: AbortSignal | undefined;
+  baseRevisionId: NonNullable<
+    Operations["compare_agent_revisions"]["parameters"]["query"]
+  >["base_revision_id"];
+  section?: NonNullable<
+    Operations["compare_agent_revisions"]["parameters"]["query"]
+  >["section"];
+  offset?: NonNullable<
+    Operations["compare_agent_revisions"]["parameters"]["query"]
+  >["offset"];
+  limit?: NonNullable<
+    Operations["compare_agent_revisions"]["parameters"]["query"]
+  >["limit"];
+  version?: NonNullable<
+    Operations["compare_agent_revisions"]["parameters"]["query"]
+  >["version"];
+  query?: NonNullable<
+    Operations["compare_agent_revisions"]["parameters"]["query"]
+  >["query"];
+};
+type Options15 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation245["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["set_default_agent_revision"]["parameters"]["header"]
+    >["If-Match"]
   >;
 };
-type Operation246 = operations["list_members"];
-type Operation246Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation246["parameters"]["query"]>;
-};
-type Operation247 = operations["reset_member_password"];
-type Operation247Options = { signal?: AbortSignal };
-type Operation248 = operations["get_update_notices"];
-type Operation248Options = { signal?: AbortSignal };
-type Operation249 = operations["list_organization_workspaces"];
-type Operation249Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation249["parameters"]["query"]>;
-};
-type Operation250 = operations["create_workspace"];
-type Operation250Options = { signal?: AbortSignal };
-type Operation251 = operations["list_plugins"];
-type Operation251Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation251["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation252 = operations["list_provider_types"];
-type Operation252Options = { signal?: AbortSignal };
-type Operation253 = operations["list_runs"];
-type Operation253Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation253["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation253["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation254 = operations["get_run"];
-type Operation254Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation254["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation254["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation254DetailedOptions = Omit<Operation254Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation254["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed"; section?: null };
-};
-type Operation255 = operations["update_run"];
-type Operation255Options = {
-  signal?: AbortSignal;
+type Options16 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation255["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["unarchive_agent"]["parameters"]["header"]
+    >["If-Match"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation255["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation264 = operations["fork_run"];
-type Operation264Options = {
-  signal?: AbortSignal;
+type Options17 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_assets"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_assets"]["parameters"]["query"]
+  >["cursor"];
+  query?: NonNullable<
+    Operations["list_assets"]["parameters"]["query"]
+  >["query"];
+  createdById?: NonNullable<
+    Operations["list_assets"]["parameters"]["query"]
+  >["created_by_id"];
+  sourceKind?: NonNullable<
+    Operations["list_assets"]["parameters"]["query"]
+  >["source_kind"];
+  status?: NonNullable<
+    Operations["list_assets"]["parameters"]["query"]
+  >["status"];
+  order?: NonNullable<
+    Operations["list_assets"]["parameters"]["query"]
+  >["order"];
+};
+type Options18 = { signal?: AbortSignal | undefined };
+type Options19 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["retire_asset"]["parameters"]["header"]>["If-Match"]
+  >;
+};
+type Options20 = { signal?: AbortSignal | undefined };
+type Options21 = { signal?: AbortSignal | undefined };
+type Options22 = { signal?: AbortSignal | undefined };
+type Options23 = { signal?: AbortSignal | undefined };
+type Options24 = { signal?: AbortSignal | undefined };
+type Options25 = { signal?: AbortSignal | undefined };
+type Options26 = { signal?: AbortSignal | undefined };
+type Options27 = { signal?: AbortSignal | undefined };
+type Options28 = { signal?: AbortSignal | undefined };
+type Options29 = { signal?: AbortSignal | undefined };
+type Options30 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_browser_providers"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_browser_providers"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options31 = { signal?: AbortSignal | undefined };
+type Options32 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["delete_browser_provider"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options33 = { signal?: AbortSignal | undefined };
+type Options34 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_browser_provider"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options35 = { signal?: AbortSignal | undefined };
+type Options36 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_browsers"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_browsers"]["parameters"]["query"]
+  >["cursor"];
+  appId?: NonNullable<
+    Operations["list_browsers"]["parameters"]["query"]
+  >["app_id"];
+};
+type Options37 = { signal?: AbortSignal | undefined };
+type Options38 = { signal?: AbortSignal | undefined };
+type Options39 = { signal?: AbortSignal | undefined };
+type Options40 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["handback_browser"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options41 = { signal?: AbortSignal | undefined };
+type Options42 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["release_browser"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options43 = { signal?: AbortSignal | undefined };
+type Options44 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["stop_browser"]["parameters"]["header"]>["If-Match"]
+  >;
+};
+type Options45 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["takeover_browser"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options46 = { signal?: AbortSignal | undefined };
+type Options47 = { signal?: AbortSignal | undefined };
+type Options48 = { signal?: AbortSignal | undefined };
+type Options49 = {
+  signal?: AbortSignal | undefined;
+  packageDigest?: NonNullable<
+    Operations["read_builtin_skill_archive"]["parameters"]["query"]
+  >["package_digest"];
+};
+type Options50 = { signal?: AbortSignal | undefined };
+type Options51 = { signal?: AbortSignal | undefined };
+type Options52 = { signal?: AbortSignal | undefined };
+type Options53 = { signal?: AbortSignal | undefined };
+type Options54 = { signal?: AbortSignal | undefined };
+type Options55 = { signal?: AbortSignal | undefined };
+type Options56 = { signal?: AbortSignal | undefined };
+type Options57 = { signal?: AbortSignal | undefined };
+type Options58 = { signal?: AbortSignal | undefined };
+type Options59 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["revoke_client_environment_credential"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options60 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["rotate_client_environment_credential"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options61 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["change_client_environment_status"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options62 = { signal?: AbortSignal | undefined };
+type Options63 = { signal?: AbortSignal | undefined };
+type Options64 = { signal?: AbortSignal | undefined };
+type Options65 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["retire_cloudflare_deployment"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options66 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["retry_cloudflare_deployment"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options67 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_connections"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_connections"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options68 = { signal?: AbortSignal | undefined };
+type Options69 = {
+  signal?: AbortSignal | undefined;
+  state: NonNullable<
+    Operations["complete_authorization"]["parameters"]["query"]
+  >["state"];
+  code?: NonNullable<
+    Operations["complete_authorization"]["parameters"]["query"]
+  >["code"];
+  error?: NonNullable<
+    Operations["complete_authorization"]["parameters"]["query"]
+  >["error"];
+  iss?: NonNullable<
+    Operations["complete_authorization"]["parameters"]["query"]
+  >["iss"];
+  sessionUri?: NonNullable<
+    Operations["complete_authorization"]["parameters"]["query"]
+  >["session_uri"];
+};
+type Options70 = { signal?: AbortSignal | undefined };
+type Options71 = { signal?: AbortSignal | undefined };
+type Options72 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_connection"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options73 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["authorize_connection"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options74 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["revoke_connection"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options75 = { signal?: AbortSignal | undefined };
+type Options76 = { signal?: AbortSignal | undefined };
+type Options77 = {
+  signal?: AbortSignal | undefined;
+  name: NonNullable<
+    Operations["define_connection_tools"]["parameters"]["query"]
+  >["name"];
+  offset?: NonNullable<
+    Operations["define_connection_tools"]["parameters"]["query"]
+  >["offset"];
+  limit?: NonNullable<
+    Operations["define_connection_tools"]["parameters"]["query"]
+  >["limit"];
+  version?: NonNullable<
+    Operations["define_connection_tools"]["parameters"]["query"]
+  >["version"];
+  query?: NonNullable<
+    Operations["define_connection_tools"]["parameters"]["query"]
+  >["query"];
+};
+type Options78 = {
+  signal?: AbortSignal | undefined;
+  query?: NonNullable<
+    Operations["index_connection_tools"]["parameters"]["query"]
+  >["query"];
+  limit?: NonNullable<
+    Operations["index_connection_tools"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["index_connection_tools"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options79 = {
+  signal?: AbortSignal | undefined;
+  triggerId?: NonNullable<
+    Operations["list_connector_events"]["parameters"]["query"]
+  >["trigger_id"];
+  limit?: NonNullable<
+    Operations["list_connector_events"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_connector_events"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options80 = { signal?: AbortSignal | undefined };
+type Options81 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["retry_connector_event"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options82 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_connector_providers"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_connector_providers"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options83 = { signal?: AbortSignal | undefined };
+type Options84 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["delete_connector_provider"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options85 = { signal?: AbortSignal | undefined };
+type Options86 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_connector_provider"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options87 = {
+  signal?: AbortSignal | undefined;
+  query?: NonNullable<
+    Operations["list_connector_apps"]["parameters"]["query"]
+  >["query"];
+  limit?: NonNullable<
+    Operations["list_connector_apps"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_connector_apps"]["parameters"]["query"]
+  >["cursor"];
+  refresh?: NonNullable<
+    Operations["list_connector_apps"]["parameters"]["query"]
+  >["refresh"];
+};
+type Options88 = { signal?: AbortSignal | undefined };
+type Options89 = { signal?: AbortSignal | undefined };
+type Options90 = {
+  signal?: AbortSignal | undefined;
+  name: NonNullable<
+    Operations["define_connector_actions"]["parameters"]["query"]
+  >["name"];
+  offset?: NonNullable<
+    Operations["define_connector_actions"]["parameters"]["query"]
+  >["offset"];
+  limit?: NonNullable<
+    Operations["define_connector_actions"]["parameters"]["query"]
+  >["limit"];
+  version?: NonNullable<
+    Operations["define_connector_actions"]["parameters"]["query"]
+  >["version"];
+  query?: NonNullable<
+    Operations["define_connector_actions"]["parameters"]["query"]
+  >["query"];
+};
+type Options91 = {
+  signal?: AbortSignal | undefined;
+  query?: NonNullable<
+    Operations["index_connector_actions"]["parameters"]["query"]
+  >["query"];
+  limit?: NonNullable<
+    Operations["index_connector_actions"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["index_connector_actions"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options92 = {
+  signal?: AbortSignal | undefined;
+  refresh?: NonNullable<
+    Operations["list_connector_event_types"]["parameters"]["query"]
+  >["refresh"];
+};
+type Options93 = { signal?: AbortSignal | undefined };
+type Options94 = { signal?: AbortSignal | undefined };
+type Options95 = {
+  signal?: AbortSignal | undefined;
+  rotate?: NonNullable<
+    Operations["configure_connector_event_webhook"]["parameters"]["query"]
+  >["rotate"];
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["configure_connector_event_webhook"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options96 = { signal?: AbortSignal | undefined };
+type Options97 = {
+  signal?: AbortSignal | undefined;
+  connectionId?: NonNullable<
+    Operations["list_connector_triggers"]["parameters"]["query"]
+  >["connection_id"];
+  limit?: NonNullable<
+    Operations["list_connector_triggers"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_connector_triggers"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options98 = {
+  signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
-    NonNullable<Operation264["parameters"]["header"]>["Idempotency-Key"]
+    NonNullable<
+      Operations["create_connector_trigger"]["parameters"]["header"]
+    >["Idempotency-Key"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation264["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation266 = operations["interrupt_run"];
-type Operation266Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation266["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options99 = { signal?: AbortSignal | undefined };
+type Options100 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_connector_trigger"]["parameters"]["header"]
+    >["If-Match"]
+  >;
 };
-type Operation272 = operations["resume_run"];
-type Operation272Options = {
-  signal?: AbortSignal;
+type Options101 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["transition_connector_trigger"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options102 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_devices"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_devices"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options103 = { signal?: AbortSignal | undefined };
+type Options104 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["delete_device"]["parameters"]["header"]>["If-Match"]
+  >;
+};
+type Options105 = { signal?: AbortSignal | undefined };
+type Options106 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["update_device"]["parameters"]["header"]>["If-Match"]
+  >;
+};
+type Options107 = { signal?: AbortSignal | undefined };
+type Options108 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["rotate_device_credential"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options109 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_egress_credentials"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_egress_credentials"]["parameters"]["query"]
+  >["cursor"];
+  appId?: NonNullable<
+    Operations["list_egress_credentials"]["parameters"]["query"]
+  >["app_id"];
+};
+type Options110 = { signal?: AbortSignal | undefined };
+type Options111 = { signal?: AbortSignal | undefined };
+type Options112 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_egress_credential"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options113 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["revoke_egress_credential"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options114 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_credential_sessions"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_credential_sessions"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options115 = { signal?: AbortSignal | undefined };
+type Options116 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["rotate_egress_credential"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options117 = { signal?: AbortSignal | undefined };
+type Options118 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_environment_providers"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_environment_providers"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options119 = { signal?: AbortSignal | undefined };
+type Options120 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["delete_environment_provider"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options121 = { signal?: AbortSignal | undefined };
+type Options122 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_environment_provider"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options123 = { signal?: AbortSignal | undefined };
+type Options124 = { signal?: AbortSignal | undefined };
+type Options125 = {
+  signal?: AbortSignal | undefined;
+  label?: NonNullable<
+    Operations["list_environment_templates"]["parameters"]["query"]
+  >["label"];
+  limit?: NonNullable<
+    Operations["list_environment_templates"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_environment_templates"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options126 = { signal?: AbortSignal | undefined };
+type Options127 = { signal?: AbortSignal | undefined };
+type Options128 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_environment_template"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options129 = { signal?: AbortSignal | undefined };
+type Options130 = {
+  signal?: AbortSignal | undefined;
+  status?: NonNullable<
+    Operations["list_environments"]["parameters"]["query"]
+  >["status"];
+  appId?: NonNullable<
+    Operations["list_environments"]["parameters"]["query"]
+  >["app_id"];
+  limit?: NonNullable<
+    Operations["list_environments"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_environments"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options131 = { signal?: AbortSignal | undefined };
+type Options132 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["delete_environment"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options133 = { signal?: AbortSignal | undefined };
+type Options134 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_environment"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options135 = { signal?: AbortSignal | undefined };
+type Options136 = { signal?: AbortSignal | undefined };
+type Options137 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_environment_credential_sessions"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_environment_credential_sessions"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options138 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["set_environment_debug_hold"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options139 = { signal?: AbortSignal | undefined };
+type Options140 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["return_desktop_control"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options141 = { signal?: AbortSignal | undefined };
+type Options142 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["take_over_desktop"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options143 = { signal?: AbortSignal | undefined };
+type Options144 = { signal?: AbortSignal | undefined };
+type Options145 = { signal?: AbortSignal | undefined };
+type Options146 = {
+  signal?: AbortSignal | undefined;
+  container?: NonNullable<
+    Operations["get_kubernetes_environment_logs"]["parameters"]["query"]
+  >["container"];
+  previous?: NonNullable<
+    Operations["get_kubernetes_environment_logs"]["parameters"]["query"]
+  >["previous"];
+  tailLines?: NonNullable<
+    Operations["get_kubernetes_environment_logs"]["parameters"]["query"]
+  >["tail_lines"];
+};
+type Options147 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["select_metrics_source"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options148 = { signal?: AbortSignal | undefined };
+type Options149 = { signal?: AbortSignal | undefined };
+type Options150 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["retry_environment_creation"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options151 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["stop_environment"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options152 = { signal?: AbortSignal | undefined };
+type Options153 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_finding_analyses"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_finding_analyses"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options154 = {
+  signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
-    NonNullable<Operation272["parameters"]["header"]>["Idempotency-Key"]
+    NonNullable<
+      Operations["start_analysis"]["parameters"]["header"]
+    >["Idempotency-Key"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation272["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation256 = operations["get_run_agent"];
-type Operation256Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation256["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation256["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options155 = {
+  signal?: AbortSignal | undefined;
+  agentId?: NonNullable<
+    Operations["list_findings"]["parameters"]["query"]
+  >["agent_id"];
+  category?: NonNullable<
+    Operations["list_findings"]["parameters"]["query"]
+  >["category"];
+  severity?: NonNullable<
+    Operations["list_findings"]["parameters"]["query"]
+  >["severity"];
+  assessment?: NonNullable<
+    Operations["list_findings"]["parameters"]["query"]
+  >["assessment"];
+  closed?: NonNullable<
+    Operations["list_findings"]["parameters"]["query"]
+  >["closed"];
+  limit?: NonNullable<
+    Operations["list_findings"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_findings"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation256DetailedOptions = Omit<Operation256Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation256["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed"; section?: null };
+type Options156 = { signal?: AbortSignal | undefined };
+type Options157 = { signal?: AbortSignal | undefined };
+type Options158 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_finding"]["parameters"]["header"]
+    >["If-Match"]
+  >;
 };
-type Operation257 = operations["open_run_app"];
-type Operation257Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation257["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options159 = { signal?: AbortSignal | undefined };
+type Options160 = {
+  signal?: AbortSignal | undefined;
+  query?: NonNullable<
+    Operations["list_mcp_servers"]["parameters"]["query"]
+  >["query"];
+  limit?: NonNullable<
+    Operations["list_mcp_servers"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_mcp_servers"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation258 = operations["read_run_app_resource"];
-type Operation258Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation258["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options161 = { signal?: AbortSignal | undefined };
+type Options162 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["replace_media_defaults"]["parameters"]["header"]
+    >["If-Match"]
+  >;
 };
-type Operation259 = operations["call_run_app_tool"];
-type Operation259Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation259["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options163 = {
+  signal?: AbortSignal | undefined;
+  label?: NonNullable<
+    Operations["list_memories"]["parameters"]["query"]
+  >["label"];
+  kind?: NonNullable<
+    Operations["list_memories"]["parameters"]["query"]
+  >["kind"];
+  type?: NonNullable<
+    Operations["list_memories"]["parameters"]["query"]
+  >["type"];
+  limit?: NonNullable<
+    Operations["list_memories"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_memories"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation260 = operations["list_run_attempts"];
-type Operation260Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation260["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options164 = { signal?: AbortSignal | undefined };
+type Options165 = { signal?: AbortSignal | undefined };
+type Options166 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["delete_memory"]["parameters"]["header"]>["If-Match"]
+  >;
 };
-type Operation261 = operations["get_run_attempt"];
-type Operation261Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation261["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options167 = { signal?: AbortSignal | undefined };
+type Options168 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["update_memory"]["parameters"]["header"]>["If-Match"]
+  >;
 };
-type Operation262 = operations["list_attempt_spans"];
-type Operation262Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation262["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation262["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options169 = {
+  signal?: AbortSignal | undefined;
+  prefix?: NonNullable<
+    Operations["list_files"]["parameters"]["query"]
+  >["prefix"];
+  limit?: NonNullable<Operations["list_files"]["parameters"]["query"]>["limit"];
+  cursor?: NonNullable<
+    Operations["list_files"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation262DetailedOptions = Omit<Operation262Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation262["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed" };
+type Options170 = { signal?: AbortSignal | undefined };
+type Options171 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["move_file"]["parameters"]["header"]>["If-Match"]
+  >;
 };
-type Operation263 = operations["get_run_content"];
-type Operation263Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation263["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation263["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options172 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["delete_file"]["parameters"]["header"]>["If-Match"]
+  >;
 };
-type Operation263DetailedOptions = Omit<Operation263Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation263["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed" };
+type Options173 = { signal?: AbortSignal | undefined };
+type Options174 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["replace_file"]["parameters"]["header"]>["If-Match"]
+  >;
 };
-type Operation265 = operations["run_image"];
-type Operation265Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation265["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options175 = { signal?: AbortSignal | undefined };
+type Options176 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_memory_automation"]["parameters"]["header"]
+    >["If-Match"]
+  >;
 };
-type Operation267 = operations["list_run_items"];
-type Operation267Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation267["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation267["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options177 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_records"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_records"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation267DetailedOptions = Omit<Operation267Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation267["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed" };
+type Options178 = { signal?: AbortSignal | undefined };
+type Options179 = { signal?: AbortSignal | undefined };
+type Options180 = { signal?: AbortSignal | undefined };
+type Options181 = { signal?: AbortSignal | undefined };
+type Options182 = {
+  signal?: AbortSignal | undefined;
+  path: NonNullable<Operations["purge_history"]["parameters"]["query"]>["path"];
 };
-type Operation268 = operations["read_run_item_content"];
-type Operation268Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation268["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation268["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options183 = {
+  signal?: AbortSignal | undefined;
+  path?: NonNullable<
+    Operations["list_memory_revisions"]["parameters"]["query"]
+  >["path"];
+  runId?: NonNullable<
+    Operations["list_memory_revisions"]["parameters"]["query"]
+  >["run_id"];
+  limit?: NonNullable<
+    Operations["list_memory_revisions"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_memory_revisions"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation269 = operations["get_run_lineage"];
-type Operation269Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation269["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation269["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options184 = { signal?: AbortSignal | undefined };
+type Options185 = {
+  signal?: AbortSignal | undefined;
+  ifMatch?: NonNullable<
+    Operations["restore_memory_revision"]["parameters"]["header"]
+  >["If-Match"];
 };
-type Operation270 = operations["list_mcp_inputs"];
-type Operation270Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation270["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options186 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_memory_organizations"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_memory_organizations"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation271 = operations["respond_to_mcp_input"];
-type Operation271Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation271["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options187 = { signal?: AbortSignal | undefined };
+type Options188 = { signal?: AbortSignal | undefined };
+type Options189 = { signal?: AbortSignal | undefined };
+type Options190 = { signal?: AbortSignal | undefined };
+type Options191 = {
+  signal?: AbortSignal | undefined;
+  path: NonNullable<
+    Operations["get_organization_candidate_diff"]["parameters"]["query"]
+  >["path"];
 };
-type Operation273 = operations["list_schedules"];
-type Operation273Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation273["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation273["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options192 = { signal?: AbortSignal | undefined };
+type Options193 = {
+  signal?: AbortSignal | undefined;
+  path: NonNullable<
+    Operations["get_organization_candidate_file"]["parameters"]["query"]
+  >["path"];
+  candidateSeq: NonNullable<
+    Operations["get_organization_candidate_file"]["parameters"]["query"]
+  >["candidate_seq"];
 };
-type Operation274 = operations["create_schedule"];
-type Operation274Options = {
-  signal?: AbortSignal;
+type Options194 = {
+  signal?: AbortSignal | undefined;
+  candidateSeq: NonNullable<
+    Operations["get_organization_candidate_replacement"]["parameters"]["query"]
+  >["candidate_seq"];
+  targetSeq: NonNullable<
+    Operations["get_organization_candidate_replacement"]["parameters"]["query"]
+  >["target_seq"];
+};
+type Options195 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_memory_providers"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_memory_providers"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options196 = { signal?: AbortSignal | undefined };
+type Options197 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["delete_memory_provider"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options198 = { signal?: AbortSignal | undefined };
+type Options199 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_memory_provider"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options200 = { signal?: AbortSignal | undefined };
+type Options201 = {
+  signal?: AbortSignal | undefined;
+  label?: NonNullable<
+    Operations["list_spaces"]["parameters"]["query"]
+  >["label"];
+  enabled?: NonNullable<
+    Operations["list_spaces"]["parameters"]["query"]
+  >["enabled"];
+  appId?: NonNullable<
+    Operations["list_spaces"]["parameters"]["query"]
+  >["app_id"];
+  limit?: NonNullable<
+    Operations["list_spaces"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_spaces"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options202 = { signal?: AbortSignal | undefined };
+type Options203 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["delete_space"]["parameters"]["header"]>["If-Match"]
+  >;
+};
+type Options204 = { signal?: AbortSignal | undefined };
+type Options205 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["update_space"]["parameters"]["header"]>["If-Match"]
+  >;
+};
+type Options206 = { signal?: AbortSignal | undefined };
+type Options207 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_space_organizations"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_space_organizations"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options208 = { signal?: AbortSignal | undefined };
+type Options209 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_space_sessions"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_space_sessions"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options210 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_dashboards"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_dashboards"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options211 = { signal?: AbortSignal | undefined };
+type Options212 = { signal?: AbortSignal | undefined };
+type Options213 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["delete_dashboard"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options214 = { signal?: AbortSignal | undefined };
+type Options215 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_dashboard"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options216 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_metrics_data_sources"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_metrics_data_sources"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options217 = { signal?: AbortSignal | undefined };
+type Options218 = { signal?: AbortSignal | undefined };
+type Options219 = { signal?: AbortSignal | undefined };
+type Options220 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["delete_metrics_data_source"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options221 = { signal?: AbortSignal | undefined };
+type Options222 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_metrics_data_source"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options223 = { signal?: AbortSignal | undefined };
+type Options224 = {
+  signal?: AbortSignal | undefined;
+  provider?: NonNullable<
+    Operations["get_model_catalog"]["parameters"]["query"]
+  >["provider"];
+  model?: NonNullable<
+    Operations["get_model_catalog"]["parameters"]["query"]
+  >["model"];
+  view?: NonNullable<
+    Operations["get_model_catalog"]["parameters"]["query"]
+  >["view"];
+  query?: NonNullable<
+    Operations["get_model_catalog"]["parameters"]["query"]
+  >["query"];
+  capability?: NonNullable<
+    Operations["get_model_catalog"]["parameters"]["query"]
+  >["capability"];
+  limit?: NonNullable<
+    Operations["get_model_catalog"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["get_model_catalog"]["parameters"]["query"]
+  >["cursor"];
+  section?: NonNullable<
+    Operations["get_model_catalog"]["parameters"]["query"]
+  >["section"];
+  offset?: NonNullable<
+    Operations["get_model_catalog"]["parameters"]["query"]
+  >["offset"];
+  textLimit?: NonNullable<
+    Operations["get_model_catalog"]["parameters"]["query"]
+  >["text_limit"];
+  version?: NonNullable<
+    Operations["get_model_catalog"]["parameters"]["query"]
+  >["version"];
+};
+type Options225 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_model_providers"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_model_providers"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options226 = { signal?: AbortSignal | undefined };
+type Options227 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["delete_model_provider"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options228 = { signal?: AbortSignal | undefined };
+type Options229 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_model_provider"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options230 = { signal?: AbortSignal | undefined };
+type Options231 = { signal?: AbortSignal | undefined };
+type Options232 = { signal?: AbortSignal | undefined };
+type Options233 = { signal?: AbortSignal | undefined };
+type Options234 = { signal?: AbortSignal | undefined };
+type Options235 = { signal?: AbortSignal | undefined };
+type Options236 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_models"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_models"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options237 = { signal?: AbortSignal | undefined };
+type Options238 = { signal?: AbortSignal | undefined };
+type Options239 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["update_model"]["parameters"]["header"]>["If-Match"]
+  >;
+};
+type Options240 = { signal?: AbortSignal | undefined };
+type Options241 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_organizations"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_organizations"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options242 = { signal?: AbortSignal | undefined };
+type Options243 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_organization"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options244 = { signal?: AbortSignal | undefined };
+type Options245 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_app_plugin"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options246 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_organization_audit_events"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_organization_audit_events"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options247 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_organization_grants"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_organization_grants"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options248 = { signal?: AbortSignal | undefined };
+type Options249 = { signal?: AbortSignal | undefined };
+type Options250 = { signal?: AbortSignal | undefined };
+type Options251 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["delete_organization_icon"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options252 = { signal?: AbortSignal | undefined };
+type Options253 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["put_organization_icon"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+  contentType: "image/jpeg" | "image/png" | "image/webp";
+};
+type Options254 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_organization_invitations"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_organization_invitations"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options255 = { signal?: AbortSignal | undefined };
+type Options256 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["resend_organization_invitation"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options257 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["revoke_organization_invitation"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options258 = {
+  signal?: AbortSignal | undefined;
+  kind?: NonNullable<Operations["list_members"]["parameters"]["query"]>["kind"];
+  limit?: NonNullable<
+    Operations["list_members"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_members"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options259 = { signal?: AbortSignal | undefined };
+type Options260 = { signal?: AbortSignal | undefined };
+type Options261 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_organization_workspaces"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_organization_workspaces"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options262 = { signal?: AbortSignal | undefined };
+type Options263 = { signal?: AbortSignal | undefined };
+type Options264 = { signal?: AbortSignal | undefined };
+type Options265 = {
+  signal?: AbortSignal | undefined;
+  agentId: NonNullable<
+    Operations["realtime_availability"]["parameters"]["query"]
+  >["agent_id"];
+  agentRevisionId?: NonNullable<
+    Operations["realtime_availability"]["parameters"]["query"]
+  >["agent_revision_id"];
+  threadId?: NonNullable<
+    Operations["realtime_availability"]["parameters"]["query"]
+  >["thread_id"];
+  forkRunId?: NonNullable<
+    Operations["realtime_availability"]["parameters"]["query"]
+  >["fork_run_id"];
+  model?: NonNullable<
+    Operations["realtime_availability"]["parameters"]["query"]
+  >["model"];
+};
+type Options266 = { signal?: AbortSignal | undefined };
+type Options267 = {
+  signal?: AbortSignal | undefined;
+  textQuery?: NonNullable<
+    Operations["list_runs"]["parameters"]["query"]
+  >["text_query"];
+  agentId?: NonNullable<
+    Operations["list_runs"]["parameters"]["query"]
+  >["agent_id"];
+  sessionId?: NonNullable<
+    Operations["list_runs"]["parameters"]["query"]
+  >["session_id"];
+  threadId?: NonNullable<
+    Operations["list_runs"]["parameters"]["query"]
+  >["thread_id"];
+  principalId?: NonNullable<
+    Operations["list_runs"]["parameters"]["query"]
+  >["principal_id"];
+  status?: NonNullable<
+    Operations["list_runs"]["parameters"]["query"]
+  >["status"];
+  createdAfter?: NonNullable<
+    Operations["list_runs"]["parameters"]["query"]
+  >["created_after"];
+  createdBefore?: NonNullable<
+    Operations["list_runs"]["parameters"]["query"]
+  >["created_before"];
+  limit?: NonNullable<Operations["list_runs"]["parameters"]["query"]>["limit"];
+  cursor?: NonNullable<
+    Operations["list_runs"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options268 = {
+  signal?: AbortSignal | undefined;
+  view?: NonNullable<Operations["get_run"]["parameters"]["query"]>["view"];
+  section?: NonNullable<
+    Operations["get_run"]["parameters"]["query"]
+  >["section"];
+  offset?: NonNullable<Operations["get_run"]["parameters"]["query"]>["offset"];
+  limit?: NonNullable<Operations["get_run"]["parameters"]["query"]>["limit"];
+  version?: NonNullable<
+    Operations["get_run"]["parameters"]["query"]
+  >["version"];
+  query?: NonNullable<Operations["get_run"]["parameters"]["query"]>["query"];
+};
+type Options269 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["update_run"]["parameters"]["header"]>["If-Match"]
+  >;
+};
+type Options270 = {
+  signal?: AbortSignal | undefined;
+  view?: NonNullable<
+    Operations["get_run_agent"]["parameters"]["query"]
+  >["view"];
+  section?: NonNullable<
+    Operations["get_run_agent"]["parameters"]["query"]
+  >["section"];
+  part?: NonNullable<
+    Operations["get_run_agent"]["parameters"]["query"]
+  >["part"];
+  offset?: NonNullable<
+    Operations["get_run_agent"]["parameters"]["query"]
+  >["offset"];
+  limit?: NonNullable<
+    Operations["get_run_agent"]["parameters"]["query"]
+  >["limit"];
+  version?: NonNullable<
+    Operations["get_run_agent"]["parameters"]["query"]
+  >["version"];
+  query?: NonNullable<
+    Operations["get_run_agent"]["parameters"]["query"]
+  >["query"];
+};
+type Options271 = { signal?: AbortSignal | undefined };
+type Options272 = { signal?: AbortSignal | undefined };
+type Options273 = { signal?: AbortSignal | undefined };
+type Options274 = { signal?: AbortSignal | undefined };
+type Options275 = { signal?: AbortSignal | undefined };
+type Options276 = {
+  signal?: AbortSignal | undefined;
+  view?: NonNullable<
+    Operations["list_attempt_spans"]["parameters"]["query"]
+  >["view"];
+  status?: NonNullable<
+    Operations["list_attempt_spans"]["parameters"]["query"]
+  >["status"];
+  kind?: NonNullable<
+    Operations["list_attempt_spans"]["parameters"]["query"]
+  >["kind"];
+  toolName?: NonNullable<
+    Operations["list_attempt_spans"]["parameters"]["query"]
+  >["tool_name"];
+  limit?: NonNullable<
+    Operations["list_attempt_spans"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_attempt_spans"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options277 = {
+  signal?: AbortSignal | undefined;
+  view?: NonNullable<
+    Operations["get_run_content"]["parameters"]["query"]
+  >["view"];
+  offset?: NonNullable<
+    Operations["get_run_content"]["parameters"]["query"]
+  >["offset"];
+  limit?: NonNullable<
+    Operations["get_run_content"]["parameters"]["query"]
+  >["limit"];
+  version?: NonNullable<
+    Operations["get_run_content"]["parameters"]["query"]
+  >["version"];
+  query?: NonNullable<
+    Operations["get_run_content"]["parameters"]["query"]
+  >["query"];
+};
+type Options278 = {
+  signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
-    NonNullable<Operation274["parameters"]["header"]>["Idempotency-Key"]
+    NonNullable<
+      Operations["fork_run"]["parameters"]["header"]
+    >["Idempotency-Key"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation274["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation275 = operations["preview_schedule"];
-type Operation275Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation275["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options279 = { signal?: AbortSignal | undefined };
+type Options280 = { signal?: AbortSignal | undefined };
+type Options281 = {
+  signal?: AbortSignal | undefined;
+  before?: NonNullable<
+    Operations["list_run_items"]["parameters"]["query"]
+  >["before"];
+  after?: NonNullable<
+    Operations["list_run_items"]["parameters"]["query"]
+  >["after"];
+  limit?: NonNullable<
+    Operations["list_run_items"]["parameters"]["query"]
+  >["limit"];
+  view?: NonNullable<
+    Operations["list_run_items"]["parameters"]["query"]
+  >["view"];
+  kind?: NonNullable<
+    Operations["list_run_items"]["parameters"]["query"]
+  >["kind"];
+  state?: NonNullable<
+    Operations["list_run_items"]["parameters"]["query"]
+  >["state"];
+  toolName?: NonNullable<
+    Operations["list_run_items"]["parameters"]["query"]
+  >["tool_name"];
 };
-type Operation276 = operations["archive_schedule"];
-type Operation276Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation276["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation276["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options282 = {
+  signal?: AbortSignal | undefined;
+  ordinal: NonNullable<
+    Operations["read_run_item_content"]["parameters"]["query"]
+  >["ordinal"];
+  field?: NonNullable<
+    Operations["read_run_item_content"]["parameters"]["query"]
+  >["field"];
+  offset?: NonNullable<
+    Operations["read_run_item_content"]["parameters"]["query"]
+  >["offset"];
+  limit?: NonNullable<
+    Operations["read_run_item_content"]["parameters"]["query"]
+  >["limit"];
+  version?: NonNullable<
+    Operations["read_run_item_content"]["parameters"]["query"]
+  >["version"];
+  query?: NonNullable<
+    Operations["read_run_item_content"]["parameters"]["query"]
+  >["query"];
 };
-type Operation277 = operations["get_schedule"];
-type Operation277Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation277["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options283 = {
+  signal?: AbortSignal | undefined;
+  cursor?: NonNullable<
+    Operations["get_run_lineage"]["parameters"]["query"]
+  >["cursor"];
+  limit?: NonNullable<
+    Operations["get_run_lineage"]["parameters"]["query"]
+  >["limit"];
 };
-type Operation278 = operations["update_schedule"];
-type Operation278Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation278["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation278["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation279 = operations["dispatch_schedule"];
-type Operation279Options = {
-  signal?: AbortSignal;
+type Options284 = { signal?: AbortSignal | undefined };
+type Options285 = { signal?: AbortSignal | undefined };
+type Options286 = {
+  signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
-    NonNullable<Operation279["parameters"]["header"]>["Idempotency-Key"]
+    NonNullable<
+      Operations["resume_run"]["parameters"]["header"]
+    >["Idempotency-Key"]
   >;
-  ifMatch: NonNullable<
-    NonNullable<Operation279["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation279["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation280 = operations["duplicate_schedule"];
-type Operation280Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation280["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options287 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_schedules"]["parameters"]["query"]
+  >["limit"];
+  appId?: NonNullable<
+    Operations["list_schedules"]["parameters"]["query"]
+  >["app_id"];
+  cursor?: NonNullable<
+    Operations["list_schedules"]["parameters"]["query"]
+  >["cursor"];
+  state?: NonNullable<
+    Operations["list_schedules"]["parameters"]["query"]
+  >["state"];
+  agentId?: NonNullable<
+    Operations["list_schedules"]["parameters"]["query"]
+  >["agent_id"];
+  principalId?: NonNullable<
+    Operations["list_schedules"]["parameters"]["query"]
+  >["principal_id"];
+  label?: NonNullable<
+    Operations["list_schedules"]["parameters"]["query"]
+  >["label"];
+  q?: NonNullable<Operations["list_schedules"]["parameters"]["query"]>["q"];
 };
-type Operation281 = operations["enable_schedule"];
-type Operation281Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation281["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation281["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation284 = operations["pause_schedule"];
-type Operation284Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation284["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation284["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation282 = operations["list_schedule_occurrences"];
-type Operation282Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation282["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation282["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation283 = operations["get_schedule_occurrence"];
-type Operation283Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation283["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation283["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation285 = operations["get_schedule_status"];
-type Operation285Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation285["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation286 = operations["list_sessions"];
-type Operation286Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation286["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation286["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation287 = operations["create_session"];
-type Operation287Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation287["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation288 = operations["get_session"];
-type Operation288Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation288["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation289 = operations["update_session"];
-type Operation289Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation289["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation289["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation290 = operations["get_message_authors"];
-type Operation290Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation290["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation290["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation291 = operations["session_stream"];
-type Operation291Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation291["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation292 = operations["list_session_threads"];
-type Operation292Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation292["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation292["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation293 = operations["list_skills"];
-type Operation293Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation293["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation293["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation294 = operations["create_skill"];
-type Operation294Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation294["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation295 = operations["validate_skill"];
-type Operation295Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation295["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation296 = operations["get_skill"];
-type Operation296Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation296["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation297 = operations["update_skill"];
-type Operation297Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation297["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation297["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation298 = operations["archive_skill"];
-type Operation298Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation298["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation298["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation299 = operations["duplicate_skill"];
-type Operation299Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation299["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation306 = operations["unarchive_skill"];
-type Operation306Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation306["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation306["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation300 = operations["list_skill_revisions"];
-type Operation300Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation300["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation300["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation301 = operations["create_skill_revision"];
-type Operation301Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation301["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation301["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation302 = operations["get_skill_revision"];
-type Operation302Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation302["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation305 = operations["set_default_skill_revision"];
-type Operation305Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation305["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation305["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation303 = operations["read_skill_archive"];
-type Operation303Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation303["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation304 = operations["read_skill_file"];
-type Operation304Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation304["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation307 = operations["get_workspace_storage"];
-type Operation307Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation307["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation308 = operations["list_subscriptions"];
-type Operation308Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation308["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation308["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation309 = operations["create_subscription"];
-type Operation309Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation309["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation310 = operations["delete_subscription"];
-type Operation310Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation310["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation310["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation311 = operations["get_subscription"];
-type Operation311Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation311["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation312 = operations["update_subscription"];
-type Operation312Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation312["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation312["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation313 = operations["list_deliveries"];
-type Operation313Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation313["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation313["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation314 = operations["redeliver"];
-type Operation314Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation314["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation315 = operations["list_threads"];
-type Operation315Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation315["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation315["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation316 = operations["create_thread"];
-type Operation316Options = {
-  signal?: AbortSignal;
+type Options288 = {
+  signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
-    NonNullable<Operation316["parameters"]["header"]>["Idempotency-Key"]
+    NonNullable<
+      Operations["create_schedule"]["parameters"]["header"]
+    >["Idempotency-Key"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation316["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation317 = operations["get_thread"];
-type Operation317Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation317["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation318 = operations["update_thread"];
-type Operation318Options = {
-  signal?: AbortSignal;
+type Options289 = { signal?: AbortSignal | undefined };
+type Options290 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation318["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["archive_schedule"]["parameters"]["header"]
+    >["If-Match"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation318["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation319 = operations["archive_thread"];
-type Operation319Options = {
-  signal?: AbortSignal;
+type Options291 = { signal?: AbortSignal | undefined };
+type Options292 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation319["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["update_schedule"]["parameters"]["header"]
+    >["If-Match"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation319["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation320 = operations["get_binding"];
-type Operation320Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation320["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation321 = operations["bind_browser"];
-type Operation321Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation321["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation321["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation322 = operations["list_environment_mounts"];
-type Operation322Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation322["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation323 = operations["add_environment_mount"];
-type Operation323Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation323["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation323["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation324 = operations["remove_environment_mount"];
-type Operation324Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation324["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation324["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation325 = operations["update_environment_mount"];
-type Operation325Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation325["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation325["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation326 = operations["list_inbox"];
-type Operation326Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation326["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation326["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation326DetailedOptions = Omit<Operation326Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation326["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed" };
-};
-type Operation327 = operations["submit_message"];
-type Operation327Options = {
-  signal?: AbortSignal;
+type Options293 = {
+  signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
-    NonNullable<Operation327["parameters"]["header"]>["Idempotency-Key"]
+    NonNullable<
+      Operations["dispatch_schedule"]["parameters"]["header"]
+    >["Idempotency-Key"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation327["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation328 = operations["reorder_inbox"];
-type Operation328Options = {
-  signal?: AbortSignal;
   ifMatch: NonNullable<
-    NonNullable<Operation328["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["dispatch_schedule"]["parameters"]["header"]
+    >["If-Match"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation328["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation329 = operations["withdraw_entry"];
-type Operation329Options = {
-  signal?: AbortSignal;
+type Options294 = { signal?: AbortSignal | undefined };
+type Options295 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation329["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["enable_schedule"]["parameters"]["header"]
+    >["If-Match"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation329["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation330 = operations["get_inbox_entry"];
-type Operation330Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation330["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation330["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options296 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_schedule_occurrences"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_schedule_occurrences"]["parameters"]["query"]
+  >["cursor"];
+  status?: NonNullable<
+    Operations["list_schedule_occurrences"]["parameters"]["query"]
+  >["status"];
+  trigger?: NonNullable<
+    Operations["list_schedule_occurrences"]["parameters"]["query"]
+  >["trigger"];
+  createdAfter?: NonNullable<
+    Operations["list_schedule_occurrences"]["parameters"]["query"]
+  >["created_after"];
+  createdBefore?: NonNullable<
+    Operations["list_schedule_occurrences"]["parameters"]["query"]
+  >["created_before"];
+  unfinished?: NonNullable<
+    Operations["list_schedule_occurrences"]["parameters"]["query"]
+  >["unfinished"];
+  include?: NonNullable<
+    Operations["list_schedule_occurrences"]["parameters"]["query"]
+  >["include"];
 };
-type Operation330DetailedOptions = Omit<Operation330Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation330["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed"; section?: null };
+type Options297 = {
+  signal?: AbortSignal | undefined;
+  include?: NonNullable<
+    Operations["get_schedule_occurrence"]["parameters"]["query"]
+  >["include"];
 };
-type Operation331 = operations["edit_entry"];
-type Operation331Options = {
-  signal?: AbortSignal;
+type Options298 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation331["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["pause_schedule"]["parameters"]["header"]
+    >["If-Match"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation331["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation332 = operations["list_memory_mounts"];
-type Operation332Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation332["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options299 = { signal?: AbortSignal | undefined };
+type Options300 = {
+  signal?: AbortSignal | undefined;
+  textQuery?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["text_query"];
+  q?: NonNullable<Operations["list_sessions"]["parameters"]["query"]>["q"];
+  application?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["application"];
+  appId?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["app_id"];
+  agentId?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["agent_id"];
+  status?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["status"];
+  trigger?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["trigger"];
+  updatedAfter?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["updated_after"];
+  updatedBefore?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["updated_before"];
+  label?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["label"];
+  sort?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["sort"];
+  direction?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["direction"];
+  limit?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation333 = operations["add_memory_mount"];
-type Operation333Options = {
-  signal?: AbortSignal;
+type Options301 = { signal?: AbortSignal | undefined };
+type Options302 = { signal?: AbortSignal | undefined };
+type Options303 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation333["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["update_session"]["parameters"]["header"]
+    >["If-Match"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation333["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation334 = operations["remove_memory_mount"];
-type Operation334Options = {
-  signal?: AbortSignal;
+type Options304 = {
+  signal?: AbortSignal | undefined;
+  entryId: NonNullable<
+    Operations["get_message_authors"]["parameters"]["query"]
+  >["entry_id"];
+};
+type Options305 = { signal?: AbortSignal | undefined };
+type Options306 = {
+  signal?: AbortSignal | undefined;
+  origin?: NonNullable<
+    Operations["list_session_threads"]["parameters"]["query"]
+  >["origin"];
+  threadId?: NonNullable<
+    Operations["list_session_threads"]["parameters"]["query"]
+  >["thread_id"];
+  limit?: NonNullable<
+    Operations["list_session_threads"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_session_threads"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options307 = {
+  signal?: AbortSignal | undefined;
+  label?: NonNullable<
+    Operations["list_skills"]["parameters"]["query"]
+  >["label"];
+  q?: NonNullable<Operations["list_skills"]["parameters"]["query"]>["q"];
+  source?: NonNullable<
+    Operations["list_skills"]["parameters"]["query"]
+  >["source"];
+  archived?: NonNullable<
+    Operations["list_skills"]["parameters"]["query"]
+  >["archived"];
+  limit?: NonNullable<
+    Operations["list_skills"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_skills"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options308 = { signal?: AbortSignal | undefined };
+type Options309 = { signal?: AbortSignal | undefined };
+type Options310 = { signal?: AbortSignal | undefined };
+type Options311 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation334["parameters"]["header"]>["If-Match"]
+    NonNullable<Operations["update_skill"]["parameters"]["header"]>["If-Match"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation334["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation335 = operations["update_memory_mount"];
-type Operation335Options = {
-  signal?: AbortSignal;
+type Options312 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation335["parameters"]["header"]>["If-Match"]
+    NonNullable<Operations["archive_skill"]["parameters"]["header"]>["If-Match"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation335["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation336 = operations["list_thread_runs"];
-type Operation336Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation336["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation336["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options313 = { signal?: AbortSignal | undefined };
+type Options314 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_skill_revisions"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_skill_revisions"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation337 = operations["get_session_binding"];
-type Operation337Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation337["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation338 = operations["update_session_binding"];
-type Operation338Options = {
-  signal?: AbortSignal;
+type Options315 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation338["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["create_skill_revision"]["parameters"]["header"]
+    >["If-Match"]
   >;
-  xWorkspaceId?: NonNullable<
-    Operation338["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation339 = operations["thread_stream"];
-type Operation339Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation339["parameters"]["query"]>;
+type Options316 = { signal?: AbortSignal | undefined };
+type Options317 = { signal?: AbortSignal | undefined };
+type Options318 = { signal?: AbortSignal | undefined };
+type Options319 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["set_default_skill_revision"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options320 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["unarchive_skill"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options321 = { signal?: AbortSignal | undefined };
+type Options322 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_subscriptions"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_subscriptions"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options323 = { signal?: AbortSignal | undefined };
+type Options324 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["delete_subscription"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options325 = { signal?: AbortSignal | undefined };
+type Options326 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_subscription"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options327 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_deliveries"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_deliveries"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options328 = { signal?: AbortSignal | undefined };
+type Options329 = {
+  signal?: AbortSignal | undefined;
+  sessionId?: NonNullable<
+    Operations["list_threads"]["parameters"]["query"]
+  >["session_id"];
+  occurrenceId?: NonNullable<
+    Operations["list_threads"]["parameters"]["query"]
+  >["occurrence_id"];
+  origin?: NonNullable<
+    Operations["list_threads"]["parameters"]["query"]
+  >["origin"];
+  originRunId?: NonNullable<
+    Operations["list_threads"]["parameters"]["query"]
+  >["origin_run_id"];
+  textQuery?: NonNullable<
+    Operations["list_threads"]["parameters"]["query"]
+  >["text_query"];
+  label?: NonNullable<
+    Operations["list_threads"]["parameters"]["query"]
+  >["label"];
+  limit?: NonNullable<
+    Operations["list_threads"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_threads"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options330 = {
+  signal?: AbortSignal | undefined;
+  idempotencyKey: NonNullable<
+    NonNullable<
+      Operations["create_thread"]["parameters"]["header"]
+    >["Idempotency-Key"]
+  >;
+};
+type Options331 = { signal?: AbortSignal | undefined };
+type Options332 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["update_thread"]["parameters"]["header"]>["If-Match"]
+  >;
+};
+type Options333 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["archive_thread"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options334 = { signal?: AbortSignal | undefined };
+type Options335 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["bind_browser"]["parameters"]["header"]>["If-Match"]
+  >;
+};
+type Options336 = { signal?: AbortSignal | undefined };
+type Options337 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["add_environment_mount"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options338 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["remove_environment_mount"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options339 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_environment_mount"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options340 = {
+  signal?: AbortSignal | undefined;
+  status?: NonNullable<
+    Operations["list_inbox"]["parameters"]["query"]
+  >["status"];
+  view?: NonNullable<Operations["list_inbox"]["parameters"]["query"]>["view"];
+  kind?: NonNullable<Operations["list_inbox"]["parameters"]["query"]>["kind"];
+  limit?: NonNullable<Operations["list_inbox"]["parameters"]["query"]>["limit"];
+  cursor?: NonNullable<
+    Operations["list_inbox"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options341 = {
+  signal?: AbortSignal | undefined;
+  idempotencyKey: NonNullable<
+    NonNullable<
+      Operations["submit_message"]["parameters"]["header"]
+    >["Idempotency-Key"]
+  >;
+};
+type Options342 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["reorder_inbox"]["parameters"]["header"]>["If-Match"]
+  >;
+};
+type Options343 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["withdraw_entry"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options344 = {
+  signal?: AbortSignal | undefined;
+  view?: NonNullable<
+    Operations["get_inbox_entry"]["parameters"]["query"]
+  >["view"];
+  section?: NonNullable<
+    Operations["get_inbox_entry"]["parameters"]["query"]
+  >["section"];
+  offset?: NonNullable<
+    Operations["get_inbox_entry"]["parameters"]["query"]
+  >["offset"];
+  limit?: NonNullable<
+    Operations["get_inbox_entry"]["parameters"]["query"]
+  >["limit"];
+  version?: NonNullable<
+    Operations["get_inbox_entry"]["parameters"]["query"]
+  >["version"];
+  query?: NonNullable<
+    Operations["get_inbox_entry"]["parameters"]["query"]
+  >["query"];
+};
+type Options345 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<Operations["edit_entry"]["parameters"]["header"]>["If-Match"]
+  >;
+};
+type Options346 = { signal?: AbortSignal | undefined };
+type Options347 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["add_memory_mount"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options348 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["remove_memory_mount"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options349 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_memory_mount"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options350 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_thread_runs"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_thread_runs"]["parameters"]["query"]
+  >["cursor"];
+  anchor?: NonNullable<
+    Operations["list_thread_runs"]["parameters"]["query"]
+  >["anchor"];
+  sort?: NonNullable<
+    Operations["list_thread_runs"]["parameters"]["query"]
+  >["sort"];
+  direction?: NonNullable<
+    Operations["list_thread_runs"]["parameters"]["query"]
+  >["direction"];
+};
+type Options351 = { signal?: AbortSignal | undefined };
+type Options352 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["update_session_binding"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options353 = {
+  signal?: AbortSignal | undefined;
+  run?: NonNullable<Operations["thread_stream"]["parameters"]["query"]>["run"];
+  position?: NonNullable<
+    Operations["thread_stream"]["parameters"]["query"]
+  >["position"];
   lastEventId?: NonNullable<
-    Operation339["parameters"]["header"]
+    Operations["thread_stream"]["parameters"]["header"]
   >["Last-Event-ID"];
-  xWorkspaceId?: NonNullable<
-    Operation339["parameters"]["header"]
-  >["X-Workspace-ID"];
 };
-type Operation340 = operations["list_tool_executions"];
-type Operation340Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation340["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation340["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options354 = {
+  signal?: AbortSignal | undefined;
+  runId?: NonNullable<
+    Operations["list_tool_executions"]["parameters"]["query"]
+  >["run_id"];
+  active?: NonNullable<
+    Operations["list_tool_executions"]["parameters"]["query"]
+  >["active"];
+  limit?: NonNullable<
+    Operations["list_tool_executions"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_tool_executions"]["parameters"]["query"]
+  >["cursor"];
+  kind?: NonNullable<
+    Operations["list_tool_executions"]["parameters"]["query"]
+  >["kind"];
 };
-type Operation341 = operations["get_tool_execution"];
-type Operation341Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation341["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options355 = { signal?: AbortSignal | undefined };
+type Options356 = { signal?: AbortSignal | undefined };
+type Options357 = { signal?: AbortSignal | undefined };
+type Options358 = { signal?: AbortSignal | undefined };
+type Options359 = {
+  signal?: AbortSignal | undefined;
+  offset?: NonNullable<
+    Operations["get_tool_execution_result"]["parameters"]["query"]
+  >["offset"];
+  limit?: NonNullable<
+    Operations["get_tool_execution_result"]["parameters"]["query"]
+  >["limit"];
+  version?: NonNullable<
+    Operations["get_tool_execution_result"]["parameters"]["query"]
+  >["version"];
 };
-type Operation342 = operations["cancel_tool_execution"];
-type Operation342Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation342["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options360 = {
+  signal?: AbortSignal | undefined;
+  connectionIds?: NonNullable<
+    Operations["list_toolsets"]["parameters"]["query"]
+  >["connection_ids"];
 };
-type Operation343 = operations["observe_tool_execution"];
-type Operation343Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation343["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options361 = {
+  signal?: AbortSignal | undefined;
+  name: NonNullable<
+    Operations["define_toolsets"]["parameters"]["query"]
+  >["name"];
+  offset?: NonNullable<
+    Operations["define_toolsets"]["parameters"]["query"]
+  >["offset"];
+  limit?: NonNullable<
+    Operations["define_toolsets"]["parameters"]["query"]
+  >["limit"];
+  version?: NonNullable<
+    Operations["define_toolsets"]["parameters"]["query"]
+  >["version"];
+  query?: NonNullable<
+    Operations["define_toolsets"]["parameters"]["query"]
+  >["query"];
 };
-type Operation344 = operations["get_tool_execution_result"];
-type Operation344Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation344["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation344["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options362 = {
+  signal?: AbortSignal | undefined;
+  query?: NonNullable<
+    Operations["index_toolsets"]["parameters"]["query"]
+  >["query"];
+  limit?: NonNullable<
+    Operations["index_toolsets"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["index_toolsets"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation345 = operations["list_toolsets"];
-type Operation345Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation345["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation345["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options363 = { signal?: AbortSignal | undefined };
+type Options364 = {
+  signal?: AbortSignal | undefined;
+  sessionId?: NonNullable<
+    Operations["list_traces"]["parameters"]["query"]
+  >["session_id"];
+  threadId?: NonNullable<
+    Operations["list_traces"]["parameters"]["query"]
+  >["thread_id"];
+  runId?: NonNullable<
+    Operations["list_traces"]["parameters"]["query"]
+  >["run_id"];
+  agentId?: NonNullable<
+    Operations["list_traces"]["parameters"]["query"]
+  >["agent_id"];
+  attribute?: NonNullable<
+    Operations["list_traces"]["parameters"]["query"]
+  >["attribute"];
+  startedAfter?: NonNullable<
+    Operations["list_traces"]["parameters"]["query"]
+  >["started_after"];
+  startedBefore?: NonNullable<
+    Operations["list_traces"]["parameters"]["query"]
+  >["started_before"];
+  view?: NonNullable<Operations["list_traces"]["parameters"]["query"]>["view"];
+  status?: NonNullable<
+    Operations["list_traces"]["parameters"]["query"]
+  >["status"];
+  kind?: NonNullable<Operations["list_traces"]["parameters"]["query"]>["kind"];
+  toolName?: NonNullable<
+    Operations["list_traces"]["parameters"]["query"]
+  >["tool_name"];
+  limit?: NonNullable<
+    Operations["list_traces"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_traces"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation346 = operations["define_toolsets"];
-type Operation346Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation346["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation346["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options365 = {
+  signal?: AbortSignal | undefined;
+  sessionId?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["session_id"];
+  threadId?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["thread_id"];
+  runId?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["run_id"];
+  agentId?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["agent_id"];
+  attribute?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["attribute"];
+  startedAfter: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["started_after"];
+  startedBefore: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["started_before"];
+  orderBy?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["order_by"];
+  direction?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["direction"];
+  minDurationSeconds?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["min_duration_seconds"];
+  maxDurationSeconds?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["max_duration_seconds"];
+  minCostUsd?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["min_cost_usd"];
+  maxCostUsd?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["max_cost_usd"];
+  limit?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation347 = operations["index_toolsets"];
-type Operation347Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation347["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation347["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options366 = {
+  signal?: AbortSignal | undefined;
+  view?: NonNullable<Operations["get_trace"]["parameters"]["query"]>["view"];
+  section?: NonNullable<
+    Operations["get_trace"]["parameters"]["query"]
+  >["section"];
+  offset?: NonNullable<
+    Operations["get_trace"]["parameters"]["query"]
+  >["offset"];
+  limit?: NonNullable<Operations["get_trace"]["parameters"]["query"]>["limit"];
+  version?: NonNullable<
+    Operations["get_trace"]["parameters"]["query"]
+  >["version"];
+  query?: NonNullable<Operations["get_trace"]["parameters"]["query"]>["query"];
 };
-type Operation348 = operations["get_trace_backend"];
-type Operation348Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation348["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options367 = {
+  signal?: AbortSignal | undefined;
+  view?: NonNullable<
+    Operations["list_trace_spans"]["parameters"]["query"]
+  >["view"];
+  status?: NonNullable<
+    Operations["list_trace_spans"]["parameters"]["query"]
+  >["status"];
+  kind?: NonNullable<
+    Operations["list_trace_spans"]["parameters"]["query"]
+  >["kind"];
+  toolName?: NonNullable<
+    Operations["list_trace_spans"]["parameters"]["query"]
+  >["tool_name"];
+  limit?: NonNullable<
+    Operations["list_trace_spans"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_trace_spans"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation349 = operations["list_traces"];
-type Operation349Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation349["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation349["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options368 = { signal?: AbortSignal | undefined };
+type Options369 = {
+  signal?: AbortSignal | undefined;
+  section?: NonNullable<
+    Operations["read_span_content"]["parameters"]["query"]
+  >["section"];
+  offset?: NonNullable<
+    Operations["read_span_content"]["parameters"]["query"]
+  >["offset"];
+  limit?: NonNullable<
+    Operations["read_span_content"]["parameters"]["query"]
+  >["limit"];
+  version?: NonNullable<
+    Operations["read_span_content"]["parameters"]["query"]
+  >["version"];
+  query?: NonNullable<
+    Operations["read_span_content"]["parameters"]["query"]
+  >["query"];
 };
-type Operation349DetailedOptions = Omit<Operation349Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation349["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed" };
-};
-type Operation350 = operations["search_traces"];
-type Operation350Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation350["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation350["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation351 = operations["get_trace"];
-type Operation351Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation351["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation351["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation351DetailedOptions = Omit<Operation351Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation351["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed"; section?: null };
-};
-type Operation352 = operations["list_trace_spans"];
-type Operation352Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation352["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation352["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation352DetailedOptions = Omit<Operation352Options, "query"> & {
-  query?: Omit<
-    NonNullable<Operation352["parameters"]["query"]>,
-    "view" | "section"
-  > & { view?: "detailed" };
-};
-type Operation353 = operations["get_trace_span"];
-type Operation353Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation353["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation354 = operations["read_span_content"];
-type Operation354Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation354["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation354["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation355 = operations["create_upload"];
-type Operation355Options = {
-  signal?: AbortSignal;
+type Options370 = {
+  signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
-    NonNullable<Operation355["parameters"]["header"]>["Idempotency-Key"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation355["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation356 = operations["summarize_usage"];
-type Operation356Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation356["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation356["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation357 = operations["usage_agents"];
-type Operation357Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation357["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation357["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation358 = operations["context_usage"];
-type Operation358Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation358["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation358["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation359 = operations["list_usage_members"];
-type Operation359Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation359["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation359["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation360 = operations["usage_models"];
-type Operation360Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation360["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation360["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation361 = operations["usage_overview"];
-type Operation361Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation361["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation361["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation362 = operations["model_request_metrics"];
-type Operation362Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation362["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation363 = operations["list_run_usage"];
-type Operation363Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation363["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation363["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation364 = operations["list_session_usage"];
-type Operation364Options = {
-  signal?: AbortSignal;
-  query: NonNullable<Operation364["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation364["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation365 = operations["get_profile"];
-type Operation365Options = { signal?: AbortSignal };
-type Operation366 = operations["update_profile"];
-type Operation366Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation366["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["create_upload"]["parameters"]["header"]
+    >["Idempotency-Key"]
   >;
 };
-type Operation370 = operations["disable_account"];
-type Operation370Options = { signal?: AbortSignal };
-type Operation376 = operations["change_password"];
-type Operation376Options = { signal?: AbortSignal };
-type Operation367 = operations["list_account_audit_events"];
-type Operation367Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation367["parameters"]["query"]>;
+type Options371 = {
+  signal?: AbortSignal | undefined;
+  runId?: NonNullable<
+    Operations["summarize_usage"]["parameters"]["query"]
+  >["run_id"];
+  threadId?: NonNullable<
+    Operations["summarize_usage"]["parameters"]["query"]
+  >["thread_id"];
+  sessionId?: NonNullable<
+    Operations["summarize_usage"]["parameters"]["query"]
+  >["session_id"];
+  ingestedAfter?: NonNullable<
+    Operations["summarize_usage"]["parameters"]["query"]
+  >["ingested_after"];
+  ingestedBefore?: NonNullable<
+    Operations["summarize_usage"]["parameters"]["query"]
+  >["ingested_before"];
 };
-type Operation368 = operations["delete_user_avatar"];
-type Operation368Options = {
-  signal?: AbortSignal;
+type Options372 = {
+  signal?: AbortSignal | undefined;
+  start: NonNullable<
+    Operations["usage_agents"]["parameters"]["query"]
+  >["start"];
+  end: NonNullable<Operations["usage_agents"]["parameters"]["query"]>["end"];
+  principalId?: NonNullable<
+    Operations["usage_agents"]["parameters"]["query"]
+  >["principal_id"];
+  limit?: NonNullable<
+    Operations["usage_agents"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["usage_agents"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options373 = {
+  signal?: AbortSignal | undefined;
+  threadId?: NonNullable<
+    Operations["context_usage"]["parameters"]["query"]
+  >["thread_id"];
+  runId?: NonNullable<
+    Operations["context_usage"]["parameters"]["query"]
+  >["run_id"];
+  recordId?: NonNullable<
+    Operations["context_usage"]["parameters"]["query"]
+  >["record_id"];
+};
+type Options374 = {
+  signal?: AbortSignal | undefined;
+  start: NonNullable<
+    Operations["list_usage_members"]["parameters"]["query"]
+  >["start"];
+  end: NonNullable<
+    Operations["list_usage_members"]["parameters"]["query"]
+  >["end"];
+  principalId?: NonNullable<
+    Operations["list_usage_members"]["parameters"]["query"]
+  >["principal_id"];
+  limit?: NonNullable<
+    Operations["list_usage_members"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_usage_members"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options375 = {
+  signal?: AbortSignal | undefined;
+  start: NonNullable<
+    Operations["usage_models"]["parameters"]["query"]
+  >["start"];
+  end: NonNullable<Operations["usage_models"]["parameters"]["query"]>["end"];
+  principalId?: NonNullable<
+    Operations["usage_models"]["parameters"]["query"]
+  >["principal_id"];
+  limit?: NonNullable<
+    Operations["usage_models"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["usage_models"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options376 = {
+  signal?: AbortSignal | undefined;
+  start: NonNullable<
+    Operations["usage_overview"]["parameters"]["query"]
+  >["start"];
+  end: NonNullable<Operations["usage_overview"]["parameters"]["query"]>["end"];
+  principalId?: NonNullable<
+    Operations["usage_overview"]["parameters"]["query"]
+  >["principal_id"];
+  groupBy?: NonNullable<
+    Operations["usage_overview"]["parameters"]["query"]
+  >["group_by"];
+  metric?: NonNullable<
+    Operations["usage_overview"]["parameters"]["query"]
+  >["metric"];
+  timezone?: NonNullable<
+    Operations["usage_overview"]["parameters"]["query"]
+  >["timezone"];
+};
+type Options377 = { signal?: AbortSignal | undefined };
+type Options378 = {
+  signal?: AbortSignal | undefined;
+  runId?: NonNullable<
+    Operations["list_run_usage"]["parameters"]["query"]
+  >["run_id"];
+  threadId?: NonNullable<
+    Operations["list_run_usage"]["parameters"]["query"]
+  >["thread_id"];
+  sessionId?: NonNullable<
+    Operations["list_run_usage"]["parameters"]["query"]
+  >["session_id"];
+  ingestedAfter?: NonNullable<
+    Operations["list_run_usage"]["parameters"]["query"]
+  >["ingested_after"];
+  ingestedBefore?: NonNullable<
+    Operations["list_run_usage"]["parameters"]["query"]
+  >["ingested_before"];
+  limit?: NonNullable<
+    Operations["list_run_usage"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_run_usage"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options379 = {
+  signal?: AbortSignal | undefined;
+  start: NonNullable<
+    Operations["list_session_usage"]["parameters"]["query"]
+  >["start"];
+  end: NonNullable<
+    Operations["list_session_usage"]["parameters"]["query"]
+  >["end"];
+  principalId?: NonNullable<
+    Operations["list_session_usage"]["parameters"]["query"]
+  >["principal_id"];
+  limit?: NonNullable<
+    Operations["list_session_usage"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_session_usage"]["parameters"]["query"]
+  >["cursor"];
+  agentId: NonNullable<
+    Operations["list_session_usage"]["parameters"]["query"]
+  >["agent_id"];
+};
+type Options380 = { signal?: AbortSignal | undefined };
+type Options381 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation368["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["update_profile"]["parameters"]["header"]
+    >["If-Match"]
   >;
 };
-type Operation369 = operations["put_user_avatar"];
-type Operation369Options = {
-  signal?: AbortSignal;
+type Options382 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_account_audit_events"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_account_audit_events"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options383 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation369["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["delete_user_avatar"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options384 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["put_user_avatar"]["parameters"]["header"]
+    >["If-Match"]
   >;
   contentType: "image/jpeg" | "image/png" | "image/webp";
 };
-type Operation371 = operations["list_user_keys"];
-type Operation371Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation371["parameters"]["query"]>;
+type Options385 = { signal?: AbortSignal | undefined };
+type Options386 = {
+  signal?: AbortSignal | undefined;
+  workspaceId?: NonNullable<
+    Operations["list_user_keys"]["parameters"]["query"]
+  >["workspace_id"];
+  limit?: NonNullable<
+    Operations["list_user_keys"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_user_keys"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation372 = operations["create_user_key"];
-type Operation372Options = { signal?: AbortSignal };
-type Operation373 = operations["revoke_user_key"];
-type Operation373Options = {
-  signal?: AbortSignal;
+type Options387 = { signal?: AbortSignal | undefined };
+type Options388 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation373["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["revoke_user_key"]["parameters"]["header"]
+    >["If-Match"]
   >;
 };
-type Operation374 = operations["list_login_sessions"];
-type Operation374Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation374["parameters"]["query"]>;
+type Options389 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_login_sessions"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_login_sessions"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation375Options = { signal?: AbortSignal };
-type Operation377Options = { signal?: AbortSignal };
-type Operation378 = operations["list_web_providers"];
-type Operation378Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation378["parameters"]["query"]>;
-  xWorkspaceId?: NonNullable<
-    Operation378["parameters"]["header"]
-  >["X-Workspace-ID"];
+type Options390 = { signal?: AbortSignal | undefined };
+type Options391 = { signal?: AbortSignal | undefined };
+type Options392 = { signal?: AbortSignal | undefined };
+type Options393 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_web_providers"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_web_providers"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation379 = operations["create_web_provider"];
-type Operation379Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation379["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation380 = operations["delete_web_provider"];
-type Operation380Options = {
-  signal?: AbortSignal;
+type Options394 = { signal?: AbortSignal | undefined };
+type Options395 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation380["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation380["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation381 = operations["get_web_provider"];
-type Operation381Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation381["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation382 = operations["update_web_provider"];
-type Operation382Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation382["parameters"]["header"]>["If-Match"]
-  >;
-  xWorkspaceId?: NonNullable<
-    Operation382["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation383 = operations["test_web_provider"];
-type Operation383Options = {
-  signal?: AbortSignal;
-  xWorkspaceId?: NonNullable<
-    Operation383["parameters"]["header"]
-  >["X-Workspace-ID"];
-};
-type Operation384 = operations["list_workspaces"];
-type Operation384Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation384["parameters"]["query"]>;
-};
-type Operation385 = operations["get_workspace"];
-type Operation385Options = { signal?: AbortSignal };
-type Operation386 = operations["update_workspace"];
-type Operation386Options = {
-  signal?: AbortSignal;
-  ifMatch: NonNullable<
-    NonNullable<Operation386["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["delete_web_provider"]["parameters"]["header"]
+    >["If-Match"]
   >;
 };
-type Operation387 = operations["archive_workspace"];
-type Operation387Options = {
-  signal?: AbortSignal;
+type Options396 = { signal?: AbortSignal | undefined };
+type Options397 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation387["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["update_web_provider"]["parameters"]["header"]
+    >["If-Match"]
   >;
 };
-type Operation388 = operations["list_workspace_audit_events"];
-type Operation388Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation388["parameters"]["query"]>;
+type Options398 = { signal?: AbortSignal | undefined };
+type Options399 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_workspaces"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_workspaces"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation389 = operations["list_workspace_grants"];
-type Operation389Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation389["parameters"]["query"]>;
-};
-type Operation390 = operations["create_workspace_grant"];
-type Operation390Options = { signal?: AbortSignal };
-type Operation391Options = { signal?: AbortSignal };
-type Operation392 = operations["change_workspace_grant"];
-type Operation392Options = { signal?: AbortSignal };
-type Operation393 = operations["delete_workspace_icon"];
-type Operation393Options = {
-  signal?: AbortSignal;
+type Options400 = { signal?: AbortSignal | undefined };
+type Options401 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation393["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["update_workspace"]["parameters"]["header"]
+    >["If-Match"]
   >;
 };
-type Operation394Options = { signal?: AbortSignal };
-type Operation395 = operations["put_workspace_icon"];
-type Operation395Options = {
-  signal?: AbortSignal;
+type Options402 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation395["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["archive_workspace"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options403 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_workspace_audit_events"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_workspace_audit_events"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options404 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_workspace_grants"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_workspace_grants"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options405 = { signal?: AbortSignal | undefined };
+type Options406 = { signal?: AbortSignal | undefined };
+type Options407 = { signal?: AbortSignal | undefined };
+type Options408 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["delete_workspace_icon"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options409 = { signal?: AbortSignal | undefined };
+type Options410 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["put_workspace_icon"]["parameters"]["header"]
+    >["If-Match"]
   >;
   contentType: "image/jpeg" | "image/png" | "image/webp";
 };
-type Operation396 = operations["list_workspace_invitations"];
-type Operation396Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation396["parameters"]["query"]>;
+type Options411 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_workspace_invitations"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_workspace_invitations"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation397 = operations["create_workspace_invitation"];
-type Operation397Options = { signal?: AbortSignal };
-type Operation398 = operations["resend_workspace_invitation"];
-type Operation398Options = {
-  signal?: AbortSignal;
+type Options412 = { signal?: AbortSignal | undefined };
+type Options413 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation398["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["resend_workspace_invitation"]["parameters"]["header"]
+    >["If-Match"]
   >;
 };
-type Operation399 = operations["revoke_workspace_invitation"];
-type Operation399Options = {
-  signal?: AbortSignal;
+type Options414 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation399["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["revoke_workspace_invitation"]["parameters"]["header"]
+    >["If-Match"]
   >;
 };
-type Operation400 = operations["list_workspace_keys"];
-type Operation400Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation400["parameters"]["query"]>;
+type Options415 = {
+  signal?: AbortSignal | undefined;
+  principalId?: NonNullable<
+    Operations["list_workspace_keys"]["parameters"]["query"]
+  >["principal_id"];
+  limit?: NonNullable<
+    Operations["list_workspace_keys"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_workspace_keys"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation401 = operations["revoke_workspace_key"];
-type Operation401Options = {
-  signal?: AbortSignal;
+type Options416 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation401["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["revoke_workspace_key"]["parameters"]["header"]
+    >["If-Match"]
   >;
 };
-type Operation402 = operations["list_service_accounts"];
-type Operation402Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation402["parameters"]["query"]>;
+type Options417 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_service_accounts"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_service_accounts"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation403 = operations["create_service_account"];
-type Operation403Options = { signal?: AbortSignal };
-type Operation404 = operations["delete_service_account"];
-type Operation404Options = {
-  signal?: AbortSignal;
+type Options418 = { signal?: AbortSignal | undefined };
+type Options419 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation404["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["delete_service_account"]["parameters"]["header"]
+    >["If-Match"]
   >;
 };
-type Operation405 = operations["get_service_account"];
-type Operation405Options = { signal?: AbortSignal };
-type Operation406 = operations["update_service_account"];
-type Operation406Options = {
-  signal?: AbortSignal;
+type Options420 = { signal?: AbortSignal | undefined };
+type Options421 = {
+  signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
-    NonNullable<Operation406["parameters"]["header"]>["If-Match"]
+    NonNullable<
+      Operations["update_service_account"]["parameters"]["header"]
+    >["If-Match"]
   >;
 };
-type Operation407 = operations["list_service_account_keys"];
-type Operation407Options = {
-  signal?: AbortSignal;
-  query?: NonNullable<Operation407["parameters"]["query"]>;
+type Options422 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_service_account_keys"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_service_account_keys"]["parameters"]["query"]
+  >["cursor"];
 };
-type Operation408 = operations["create_service_account_key"];
-type Operation408Options = { signal?: AbortSignal };
-type Operation409 = operations["health"];
-type Operation409Options = { signal?: AbortSignal };
-type Operation410 = operations["ready"];
-type Operation410Options = { signal?: AbortSignal };
-export class ServiceResources {
-  constructor(private readonly transport: Transport) {}
-  /** POST /api/v1/agent-composer. Preserves response metadata; mutations are not replayed. */
-  agentComposer(
-    options: Operation0Options = {},
-  ): Promise<
-    ResourceResult<Operation0["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      "/api/v1/agent-composer",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get agents(): AgentsResource {
-    return new AgentsResource(this.transport, "/api/v1/agents");
-  }
-  get assets(): AssetsResource {
-    return new AssetsResource(this.transport, "/api/v1/assets");
-  }
-  get auth(): AuthResource {
-    return new AuthResource(this.transport, "/api/v1/auth");
-  }
-  get browserProviders(): BrowserProvidersResource {
-    return new BrowserProvidersResource(
-      this.transport,
-      "/api/v1/browser-providers",
-    );
-  }
-  get browsers(): BrowsersResource {
-    return new BrowsersResource(this.transport, "/api/v1/browsers");
-  }
-  get builtinSkills(): BuiltinSkillsResource {
-    return new BuiltinSkillsResource(this.transport, "/api/v1/builtin-skills");
-  }
-  get clientEnvironments(): ClientEnvironmentsResource {
-    return new ClientEnvironmentsResource(
-      this.transport,
-      "/api/v1/client-environments",
-    );
-  }
-  get cloudflareDeployments(): CloudflareDeploymentsResource {
-    return new CloudflareDeploymentsResource(
-      this.transport,
-      "/api/v1/cloudflare-deployments",
-    );
-  }
-  get connections(): ConnectionsResource {
-    return new ConnectionsResource(this.transport, "/api/v1/connections");
-  }
-  get connectorProviders(): ConnectorProvidersResource {
-    return new ConnectorProvidersResource(
-      this.transport,
-      "/api/v1/connector-providers",
-    );
-  }
-  get devices(): DevicesResource {
-    return new DevicesResource(this.transport, "/api/v1/devices");
-  }
-  get egressCredentials(): EgressCredentialsResource {
-    return new EgressCredentialsResource(
-      this.transport,
-      "/api/v1/egress-credentials",
-    );
-  }
-  get environmentProviderOptions(): EnvironmentProviderOptionsResource {
-    return new EnvironmentProviderOptionsResource(
-      this.transport,
-      "/api/v1/environment-provider-options",
-    );
-  }
-  get environmentProviders(): EnvironmentProvidersResource {
-    return new EnvironmentProvidersResource(
-      this.transport,
-      "/api/v1/environment-providers",
-    );
-  }
-  get environmentTemplates(): EnvironmentTemplatesResource {
-    return new EnvironmentTemplatesResource(
-      this.transport,
-      "/api/v1/environment-templates",
-    );
-  }
-  get environments(): EnvironmentsResource {
-    return new EnvironmentsResource(this.transport, "/api/v1/environments");
-  }
-  /** POST /api/v1/finding-agent. Preserves response metadata; mutations are not replayed. */
-  findingAgent(
-    options: Operation140Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation140["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      "/api/v1/finding-agent",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get findingAnalyses(): FindingAnalysesResource {
-    return new FindingAnalysesResource(
-      this.transport,
-      "/api/v1/finding-analyses",
-    );
-  }
-  get findings(): FindingsResource {
-    return new FindingsResource(this.transport, "/api/v1/findings");
-  }
-  get invitations(): InvitationsResource {
-    return new InvitationsResource(this.transport, "/api/v1/invitations");
-  }
-  get mcpServers(): McpServersResource {
-    return new McpServersResource(this.transport, "/api/v1/mcp-servers");
-  }
-  get mediaUnderstandingDefaults(): MediaUnderstandingDefaultsResource {
-    return new MediaUnderstandingDefaultsResource(
-      this.transport,
-      "/api/v1/media-understanding-defaults",
-    );
-  }
-  get memories(): MemoriesResource {
-    return new MemoriesResource(this.transport, "/api/v1/memories");
-  }
-  get memoryOrganizations(): MemoryOrganizationsResource {
-    return new MemoryOrganizationsResource(
-      this.transport,
-      "/api/v1/memory-organizations",
-    );
-  }
-  get memoryProviders(): MemoryProvidersResource {
-    return new MemoryProvidersResource(
-      this.transport,
-      "/api/v1/memory-providers",
-    );
-  }
-  get memorySpaces(): MemorySpacesResource {
-    return new MemorySpacesResource(this.transport, "/api/v1/memory-spaces");
-  }
-  get metricsDashboards(): MetricsDashboardsResource {
-    return new MetricsDashboardsResource(
-      this.transport,
-      "/api/v1/metrics-dashboards",
-    );
-  }
-  get metricsDataSources(): MetricsDataSourcesResource {
-    return new MetricsDataSourcesResource(
-      this.transport,
-      "/api/v1/metrics-data-sources",
-    );
-  }
-  get modelCatalog(): ModelCatalogResource {
-    return new ModelCatalogResource(this.transport, "/api/v1/model-catalog");
-  }
-  get modelProviders(): ModelProvidersResource {
-    return new ModelProvidersResource(
-      this.transport,
-      "/api/v1/model-providers",
-    );
-  }
-  get models(): ModelsResource {
-    return new ModelsResource(this.transport, "/api/v1/models");
-  }
-  get organizations(): OrganizationsResource {
-    return new OrganizationsResource(this.transport, "/api/v1/organizations");
-  }
-  get plugins(): PluginsResource {
-    return new PluginsResource(this.transport, "/api/v1/plugins");
-  }
-  get providerTypes(): ProviderTypesResource {
-    return new ProviderTypesResource(this.transport, "/api/v1/provider-types");
-  }
-  get runs(): RunsResource {
-    return new RunsResource(this.transport, "/api/v1/runs");
-  }
-  get schedules(): SchedulesResource {
-    return new SchedulesResource(this.transport, "/api/v1/schedules");
-  }
-  get sessions(): SessionsResource {
-    return new SessionsResource(this.transport, "/api/v1/sessions");
-  }
-  get skills(): SkillsResource {
-    return new SkillsResource(this.transport, "/api/v1/skills");
-  }
-  get storage(): StorageResource {
-    return new StorageResource(this.transport, "/api/v1/storage");
-  }
-  get subscriptions(): SubscriptionsResource {
-    return new SubscriptionsResource(this.transport, "/api/v1/subscriptions");
-  }
-  get threads(): ThreadsResource {
-    return new ThreadsResource(this.transport, "/api/v1/threads");
-  }
-  get toolsets(): ToolsetsResource {
-    return new ToolsetsResource(this.transport, "/api/v1/toolsets");
-  }
-  get traceBackend(): TraceBackendResource {
-    return new TraceBackendResource(this.transport, "/api/v1/trace-backend");
-  }
-  get traces(): TracesResource {
-    return new TracesResource(this.transport, "/api/v1/traces");
-  }
-  get uploads(): UploadsResource {
-    return new UploadsResource(this.transport, "/api/v1/uploads");
-  }
-  get usage(): UsageResource {
-    return new UsageResource(this.transport, "/api/v1/usage");
-  }
-  get users(): UsersResource {
-    return new UsersResource(this.transport, "/api/v1/users");
-  }
-  get webProviders(): WebProvidersResource {
-    return new WebProvidersResource(this.transport, "/api/v1/web-providers");
-  }
-  get workspaces(): WorkspacesResource {
-    return new WorkspacesResource(this.transport, "/api/v1/workspaces");
-  }
-  get healthz(): HealthzResource {
-    return new HealthzResource(this.transport, "/healthz");
-  }
-  get readyz(): ReadyzResource {
-    return new ReadyzResource(this.transport, "/readyz");
-  }
-}
-
-export class AgentsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/agents. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation1Options = {},
-  ): Promise<
-    ResourceResult<Operation1["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation1Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation1["responses"][200]["content"]["application/json"],
-      Operation1["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation1Options = {}) {
-    return flattenPages<
-      Operation1["responses"][200]["content"]["application/json"],
-      Operation1["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/agents. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<Operation2["requestBody"]>["content"]["application/json"],
-    options: Operation2Options = {},
-  ): Promise<
-    ResourceResult<Operation2["responses"][201]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/agents/validate. Preserves response metadata; mutations are not replayed. */
-  validate(
-    body: NonNullable<Operation3["requestBody"]>["content"]["application/json"],
-    options: Operation3Options = {},
-  ): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/validate",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_agent"]["parameters"]["path"]["agent_id"],
-  ): AgentsAgentIdResource {
-    return new AgentsAgentIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class AgentsAgentIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/agents/{agent_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation4Options = {},
-  ): Promise<
-    ResourceResult<Operation4["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/agents/{agent_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<Operation5["requestBody"]>["content"]["application/json"],
-    options: Operation5Options,
-  ): Promise<
-    ResourceResult<Operation5["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/agents/{agent_id}/archive. Preserves response metadata; mutations are not replayed. */
-  archive(
-    options: Operation6Options,
-  ): Promise<
-    ResourceResult<Operation6["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/archive",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get avatar(): AgentsAgentIdAvatarResource {
-    return new AgentsAgentIdAvatarResource(
-      this.transport,
-      this.path + "/avatar",
-    );
-  }
-  /** POST /api/v1/agents/{agent_id}/duplicate. Preserves response metadata; mutations are not replayed. */
-  duplicate(
-    body: NonNullable<
-      Operation10["requestBody"]
-    >["content"]["application/json"],
-    options: Operation10Options = {},
-  ): Promise<
-    ResourceResult<Operation10["responses"][201]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/duplicate",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get revisions(): AgentsAgentIdRevisionsResource {
-    return new AgentsAgentIdRevisionsResource(
-      this.transport,
-      this.path + "/revisions",
-    );
-  }
-  /** POST /api/v1/agents/{agent_id}/unarchive. Preserves response metadata; mutations are not replayed. */
-  unarchive(
-    options: Operation16Options,
-  ): Promise<
-    ResourceResult<Operation16["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/unarchive",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class AgentsAgentIdAvatarResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/agents/{agent_id}/avatar. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation7Options,
-  ): Promise<
-    ResourceResult<Operation7["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/agents/{agent_id}/avatar. Caller owns and closes the unbuffered body. */
-  get(options: Operation8Options = {}): Promise<BinaryResult> {
-    return binaryRequest(this.transport, this.path, {
-      ...{ signal: options.signal },
-      headers: Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
+type Options423 = { signal?: AbortSignal | undefined };
+type Options424 = { signal?: AbortSignal | undefined };
+type Options425 = { signal?: AbortSignal | undefined };
+type Resource2<A extends boolean = false> = {
+  delete: {
+    (
+      options: Options7,
+    ): Decoded<
+      A,
+      Operations["delete_agent_avatar"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  get: { (options?: Options8): Decoded<A, BinaryBody> };
+  replace: {
+    (
+      body: Binary,
+      options: Options9,
+    ): Decoded<
+      A,
+      Operations["put_agent_avatar"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource5<A extends boolean = false> = {
+  get: {
+    (
+      options: Options14,
+    ): Decoded<
+      A,
+      Operations["compare_agent_revisions"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource4<A extends boolean = false> = {
+  get: {
+    (
+      options?: Omit<Options13, "view" | "section"> & {
+        view?: "detailed";
+        section?: null;
+      },
+    ): Decoded<A, Schemas["AgentRevision"]>;
+    (
+      options?: Options13,
+    ): Decoded<
+      A,
+      Operations["get_agent_revision"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  setDefault: {
+    (
+      options: Options15,
+    ): Decoded<
+      A,
+      Operations["set_default_agent_revision"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly compare: Resource5<A>;
+};
+type Resource3<A extends boolean = false> = {
+  (
+    id: Operations["get_agent_revision"]["parameters"]["path"]["revision_id"],
+  ): Resource4<A>;
+  list: {
+    (
+      options?: Options11,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_agent_revisions"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_agent_revisions"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_agent_revision"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options12,
+    ): Decoded<
+      A,
+      Operations["create_agent_revision"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource1<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options4,
+    ): Decoded<
+      A,
+      Operations["get_agent"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_agent"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options5,
+    ): Decoded<
+      A,
+      Operations["update_agent"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  archive: {
+    (
+      options: Options6,
+    ): Decoded<
+      A,
+      Operations["archive_agent"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  duplicate: {
+    (
+      body: NonNullable<
+        Operations["duplicate_agent"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options10,
+    ): Decoded<
+      A,
+      Operations["duplicate_agent"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  unarchive: {
+    (
+      options: Options16,
+    ): Decoded<
+      A,
+      Operations["unarchive_agent"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly avatar: Resource2<A>;
+  readonly revisions: Resource3<A>;
+} & (A extends true ? unknown : AgentMethods);
+type Resource6<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options263,
+    ): Decoded<
+      A,
+      Operations["list_plugins"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource8<A extends boolean = false> = {
+  get: {
+    (
+      options: Options361,
+    ): Decoded<
+      A,
+      Operations["define_toolsets"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource9<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options362,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["index_toolsets"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["index_toolsets"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource7<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options360,
+    ): Decoded<
+      A,
+      Operations["list_toolsets"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly definitions: Resource8<A>;
+  readonly index: Resource9<A>;
+};
+type Resource0<A extends boolean = false> = {
+  (id: Operations["get_agent"]["parameters"]["path"]["agent_id"]): Resource1<A>;
+  prepareComposer: {
+    (
+      options?: Options0,
+    ): Decoded<
+      A,
+      Operations["prepare_composer"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  list: {
+    (
+      options?: Options1,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_agents"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_agents"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_agent"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options2,
+    ): Decoded<
+      A,
+      Operations["create_agent"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  validate: {
+    (
+      body: NonNullable<
+        Operations["validate_agent"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options3,
+    ): Decoded<A, undefined>;
+  };
+  readonly plugins: Resource6<A>;
+  readonly toolsets: Resource7<A>;
+};
+type Resource12<A extends boolean = false> = {
+  get: { (options?: Options21): Decoded<A, BinaryBody> };
+};
+type Resource11<A extends boolean = false> = {
+  delete: {
+    (
+      options: Options19,
+    ): Decoded<
+      A,
+      Operations["retire_asset"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  get: {
+    (
+      options?: Options20,
+    ): Decoded<
+      A,
+      Operations["get_asset"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly content: Resource12<A>;
+};
+type Resource13<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options321,
+    ): Decoded<
+      A,
+      Operations["get_workspace_storage"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource14<A extends boolean = false> = {
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_upload"]["requestBody"]
+      >["content"]["multipart/form-data"],
+      options: Options370,
+    ): Decoded<
+      A,
+      Operations["create_upload"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource10<A extends boolean = false> = {
+  (
+    id: Operations["retire_asset"]["parameters"]["path"]["asset_id"],
+  ): Resource11<A>;
+  list: {
+    (
+      options?: Options17,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_assets"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_assets"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_asset"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options18,
+    ): Decoded<
+      A,
+      | Operations["create_asset"]["responses"][200]["content"]["application/json"]
+      | Operations["create_asset"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  readonly storage: Resource13<A>;
+  readonly uploads: Resource14<A>;
+} & (A extends true ? unknown : AssetMethods);
+type Resource16<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options23,
+    ): Decoded<
+      A,
+      Operations["auth_configuration"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource17<A extends boolean = false> = {
+  confirm: {
+    (
+      body: NonNullable<
+        Operations["confirm_email_change"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options24,
+    ): Decoded<A, undefined>;
+  };
+};
+type Resource18<A extends boolean = false> = {
+  request: {
+    (
+      body: NonNullable<
+        Operations["request_password_reset"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options27,
+    ): Decoded<A, undefined>;
+  };
+  confirm: {
+    (
+      body: NonNullable<
+        Operations["confirm_password_reset"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options28,
+    ): Decoded<A, undefined>;
+  };
+};
+type Resource19<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options29,
+    ): Decoded<
+      A,
+      Operations["session_profile"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource21<A extends boolean = false> = {
+  accept: {
+    (
+      body: NonNullable<
+        Operations["accept"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options159,
+    ): Decoded<
+      A,
+      Operations["accept"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource20<A extends boolean = false> = {
+  (
+    id: Operations["accept"]["parameters"]["path"]["invitation_id"],
+  ): Resource21<A>;
+};
+type Resource15<A extends boolean = false> = {
+  bootstrap: {
+    (
+      body: NonNullable<
+        Operations["bootstrap_administrator"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options22,
+    ): Decoded<
+      A,
+      Operations["bootstrap_administrator"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  login: {
+    (
+      body: NonNullable<
+        Operations["password_login"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options25,
+    ): Decoded<
+      A,
+      Operations["password_login"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  logout: {
+    (
+      options?: Options26,
+    ): Decoded<
+      A,
+      | Operations["logout"]["responses"][200]["content"]["application/json"]
+      | undefined
+    >;
+  };
+  readonly configuration: Resource16<A>;
+  readonly emailChange: Resource17<A>;
+  readonly passwordReset: Resource18<A>;
+  readonly session: Resource19<A>;
+  readonly invitations: Resource20<A>;
+};
+type Resource24<A extends boolean = false> = {
+  delete: { (options: Options32): Decoded<A, undefined> };
+  get: {
+    (
+      options?: Options33,
+    ): Decoded<
+      A,
+      Operations["get_browser_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_browser_provider"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options34,
+    ): Decoded<
+      A,
+      Operations["update_browser_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  test: {
+    (
+      options?: Options35,
+    ): Decoded<
+      A,
+      Operations["test_browser_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource23<A extends boolean = false> = {
+  (
+    id: Operations["delete_browser_provider"]["parameters"]["path"]["provider_id"],
+  ): Resource24<A>;
+  list: {
+    (
+      options?: Options30,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_browser_providers"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_browser_providers"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_browser_provider"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options31,
+    ): Decoded<
+      A,
+      Operations["create_browser_provider"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource26<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options64,
+    ): Decoded<
+      A,
+      Operations["get_cloudflare_deployment"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  retire: {
+    (
+      options: Options65,
+    ): Decoded<
+      A,
+      Operations["retire_cloudflare_deployment"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+  retry: {
+    (
+      body: NonNullable<
+        Operations["retry_cloudflare_deployment"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options66,
+    ): Decoded<
+      A,
+      Operations["retry_cloudflare_deployment"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+};
+type Resource25<A extends boolean = false> = {
+  (
+    id: Operations["get_cloudflare_deployment"]["parameters"]["path"]["deployment_id"],
+  ): Resource26<A>;
+  list: {
+    (
+      options?: Options62,
+    ): Decoded<
+      A,
+      Operations["list_cloudflare_deployments"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_cloudflare_deployment"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options63,
+    ): Decoded<
+      A,
+      Operations["create_cloudflare_deployment"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+};
+type Resource32<A extends boolean = false> = {
+  get: {
+    (
+      options: Options90,
+    ): Decoded<
+      A,
+      Operations["define_connector_actions"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource33<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options91,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["index_connector_actions"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["index_connector_actions"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource31<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options89,
+    ): Decoded<
+      A,
+      Operations["list_connector_actions"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly definitions: Resource32<A>;
+  readonly index: Resource33<A>;
+};
+type Resource35<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options93,
+    ): Decoded<
+      A,
+      Operations["get_connector_event_type"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource34<A extends boolean = false> = {
+  (
+    id: Operations["get_connector_event_type"]["parameters"]["path"]["event_type"],
+  ): Resource35<A>;
+  list: {
+    (
+      options?: Options92,
+    ): Decoded<
+      A,
+      Operations["list_connector_event_types"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource30<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options88,
+    ): Decoded<
+      A,
+      Operations["get_connector_app"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly actions: Resource31<A>;
+  readonly eventTypes: Resource34<A>;
+};
+type Resource29<A extends boolean = false> = {
+  (
+    id: Operations["get_connector_app"]["parameters"]["path"]["app"],
+  ): Resource30<A>;
+  list: {
+    (
+      options?: Options87,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_connector_apps"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_connector_apps"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource36<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options94,
+    ): Decoded<
+      A,
+      Operations["get_connector_event_webhook"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  create: {
+    (
+      options: Options95,
+    ): Decoded<
+      A,
+      Operations["configure_connector_event_webhook"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource28<A extends boolean = false> = {
+  delete: { (options: Options84): Decoded<A, undefined> };
+  get: {
+    (
+      options?: Options85,
+    ): Decoded<
+      A,
+      Operations["get_connector_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_connector_provider"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options86,
+    ): Decoded<
+      A,
+      Operations["update_connector_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  test: {
+    (
+      options?: Options96,
+    ): Decoded<
+      A,
+      Operations["test_connector_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly apps: Resource29<A>;
+  readonly eventWebhook: Resource36<A>;
+};
+type Resource27<A extends boolean = false> = {
+  (
+    id: Operations["delete_connector_provider"]["parameters"]["path"]["provider_id"],
+  ): Resource28<A>;
+  list: {
+    (
+      options?: Options82,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_connector_providers"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_connector_providers"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_connector_provider"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options83,
+    ): Decoded<
+      A,
+      Operations["create_connector_provider"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource39<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options123,
+    ): Decoded<
+      A,
+      Operations["environment_provider_references"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource38<A extends boolean = false> = {
+  delete: { (options: Options120): Decoded<A, undefined> };
+  get: {
+    (
+      options?: Options121,
+    ): Decoded<
+      A,
+      Operations["get_environment_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_environment_provider"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options122,
+    ): Decoded<
+      A,
+      Operations["update_environment_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  test: {
+    (
+      options?: Options124,
+    ): Decoded<
+      A,
+      Operations["test_environment_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly references: Resource39<A>;
+};
+type Resource37<A extends boolean = false> = {
+  (
+    id: Operations["delete_environment_provider"]["parameters"]["path"]["provider_id"],
+  ): Resource38<A>;
+  vercelOptions: {
+    (
+      body: NonNullable<
+        Operations["vercel_provider_options"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options117,
+    ): Decoded<
+      A,
+      Operations["vercel_provider_options"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  list: {
+    (
+      options?: Options118,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_environment_providers"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_environment_providers"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_environment_provider"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options119,
+    ): Decoded<
+      A,
+      Operations["create_environment_provider"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource41<A extends boolean = false> = {
+  delete: { (options: Options197): Decoded<A, undefined> };
+  get: {
+    (
+      options?: Options198,
+    ): Decoded<
+      A,
+      Operations["get_memory_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_memory_provider"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options199,
+    ): Decoded<
+      A,
+      Operations["update_memory_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  test: {
+    (
+      options?: Options200,
+    ): Decoded<
+      A,
+      Operations["test_memory_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource40<A extends boolean = false> = {
+  (
+    id: Operations["delete_memory_provider"]["parameters"]["path"]["provider_id"],
+  ): Resource41<A>;
+  list: {
+    (
+      options?: Options195,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_memory_providers"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_memory_providers"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_memory_provider"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options196,
+    ): Decoded<
+      A,
+      Operations["create_memory_provider"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource45<A extends boolean = false> = {
+  create: {
+    (
+      body: NonNullable<
+        Operations["complete_model_authorization"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options232,
+    ): Decoded<
+      A,
+      Operations["complete_model_authorization"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource44<A extends boolean = false> = {
+  delete: {
+    (
+      options?: Options230,
+    ): Decoded<
+      A,
+      Operations["disconnect_model_authorization"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  get: {
+    (
+      options?: Options231,
+    ): Decoded<
+      A,
+      Operations["model_authorization"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly callback: Resource45<A>;
+};
+type Resource46<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options234,
+    ): Decoded<
+      A,
+      Operations["discover_model_provider_models"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource43<A extends boolean = false> = {
+  delete: { (options: Options227): Decoded<A, undefined> };
+  get: {
+    (
+      options?: Options228,
+    ): Decoded<
+      A,
+      Operations["get_model_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_model_provider"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options229,
+    ): Decoded<
+      A,
+      Operations["update_model_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  authorize: {
+    (
+      body: NonNullable<
+        Operations["authorize_model"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options233,
+    ): Decoded<
+      A,
+      Operations["authorize_model"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  test: {
+    (
+      options?: Options235,
+    ): Decoded<
+      A,
+      Operations["test_model_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly authorization: Resource44<A>;
+  readonly models: Resource46<A>;
+};
+type Resource42<A extends boolean = false> = {
+  (
+    id: Operations["delete_model_provider"]["parameters"]["path"]["provider_id"],
+  ): Resource43<A>;
+  list: {
+    (
+      options?: Options225,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_model_providers"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_model_providers"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_model_provider"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options226,
+    ): Decoded<
+      A,
+      Operations["create_model_provider"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource48<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options264,
+    ): Decoded<
+      A,
+      Operations["list_provider_types"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource47<A extends boolean = false> = {
+  (
+    id: Operations["list_provider_types"]["parameters"]["path"]["kind"],
+  ): Resource48<A>;
+};
+type Resource50<A extends boolean = false> = {
+  delete: { (options: Options395): Decoded<A, undefined> };
+  get: {
+    (
+      options?: Options396,
+    ): Decoded<
+      A,
+      Operations["get_web_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_web_provider"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options397,
+    ): Decoded<
+      A,
+      Operations["update_web_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  test: {
+    (
+      options?: Options398,
+    ): Decoded<
+      A,
+      Operations["test_web_provider"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource49<A extends boolean = false> = {
+  (
+    id: Operations["delete_web_provider"]["parameters"]["path"]["provider_id"],
+  ): Resource50<A>;
+  list: {
+    (
+      options?: Options393,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_web_providers"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_web_providers"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_web_provider"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options394,
+    ): Decoded<
+      A,
+      Operations["create_web_provider"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource22<A extends boolean = false> = {
+  readonly browsers: Resource23<A>;
+  readonly cloudflareDeployments: Resource25<A>;
+  readonly connectors: Resource27<A>;
+  readonly environments: Resource37<A>;
+  readonly memories: Resource40<A>;
+  readonly models: Resource42<A>;
+  readonly types: Resource47<A>;
+  readonly web: Resource49<A>;
+};
+type Resource52<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options39,
+    ): Decoded<
+      A,
+      Operations["get_browser"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  handback: {
+    (
+      options: Options40,
+    ): Decoded<
+      A,
+      Operations["handback_browser"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  prepare: {
+    (
+      options?: Options41,
+    ): Decoded<
+      A,
+      Operations["prepare_browser"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  release: {
+    (
+      options: Options42,
+    ): Decoded<
+      A,
+      Operations["release_browser"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  renew: {
+    (
+      body: NonNullable<
+        Operations["renew_browser_control"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options43,
+    ): Decoded<
+      A,
+      Operations["renew_browser_control"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  stop: {
+    (
+      options: Options44,
+    ): Decoded<
+      A,
+      Operations["stop_browser"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  takeover: {
+    (
+      body: NonNullable<
+        Operations["takeover_browser"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options45,
+    ): Decoded<
+      A,
+      Operations["takeover_browser"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  viewer: {
+    (
+      options?: Options46,
+    ): Decoded<
+      A,
+      Operations["browser_viewer"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource51<A extends boolean = false> = {
+  (
+    id: Operations["get_browser"]["parameters"]["path"]["browser_id"],
+  ): Resource52<A>;
+  list: {
+    (
+      options?: Options36,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_browsers"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_browsers"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_browser"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options37,
+    ): Decoded<
+      A,
+      Operations["create_browser"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  attach: {
+    (
+      body: NonNullable<
+        Operations["attach_browser"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options38,
+    ): Decoded<
+      A,
+      Operations["attach_browser"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource57<A extends boolean = false> = {
+  get: { (options?: Options317): Decoded<A, BinaryBody> };
+};
+type Resource59<A extends boolean = false> = {
+  get: { (options?: Options318): Decoded<A, BinaryBody> };
+};
+type Resource58<A extends boolean = false> = {
+  (
+    id: Operations["read_skill_file"]["parameters"]["path"]["path"],
+  ): Resource59<A>;
+};
+type Resource56<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options316,
+    ): Decoded<
+      A,
+      Operations["get_skill_revision"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  setDefault: {
+    (
+      options: Options319,
+    ): Decoded<
+      A,
+      Operations["set_default_skill_revision"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly content: Resource57<A>;
+  readonly files: Resource58<A>;
+};
+type Resource55<A extends boolean = false> = {
+  (
+    id: Operations["get_skill_revision"]["parameters"]["path"]["revision_id"],
+  ): Resource56<A>;
+  list: {
+    (
+      options?: Options314,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_skill_revisions"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_skill_revisions"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_skill_revision"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options315,
+    ): Decoded<
+      A,
+      Operations["create_skill_revision"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource54<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options310,
+    ): Decoded<
+      A,
+      Operations["get_skill"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_skill"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options311,
+    ): Decoded<
+      A,
+      Operations["update_skill"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  archive: {
+    (
+      options: Options312,
+    ): Decoded<
+      A,
+      Operations["archive_skill"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  duplicate: {
+    (
+      body: NonNullable<
+        Operations["duplicate_skill"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options313,
+    ): Decoded<
+      A,
+      Operations["duplicate_skill"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  unarchive: {
+    (
+      options: Options320,
+    ): Decoded<
+      A,
+      Operations["unarchive_skill"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly revisions: Resource55<A>;
+};
+type Resource62<A extends boolean = false> = {
+  get: { (options?: Options49): Decoded<A, BinaryBody> };
+};
+type Resource61<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options48,
+    ): Decoded<
+      A,
+      Operations["get_builtin_skill"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly content: Resource62<A>;
+};
+type Resource60<A extends boolean = false> = {
+  (
+    id: Operations["get_builtin_skill"]["parameters"]["path"]["name"],
+  ): Resource61<A>;
+  list: {
+    (
+      options?: Options47,
+    ): Decoded<
+      A,
+      Operations["list_builtin_skills"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource53<A extends boolean = false> = {
+  (
+    id: Operations["get_skill"]["parameters"]["path"]["skill_id"],
+  ): Resource54<A>;
+  list: {
+    (
+      options?: Options307,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_skills"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_skills"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_skill"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options308,
+    ): Decoded<
+      A,
+      Operations["create_skill"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  validate: {
+    (
+      body: NonNullable<
+        Operations["validate_skill"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options309,
+    ): Decoded<
+      A,
+      Operations["validate_skill"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly builtin: Resource60<A>;
+};
+type Resource65<A extends boolean = false> = {
+  check: {
+    (
+      options?: Options135,
+    ): Decoded<
+      A,
+      Operations["check_computer"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource66<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options136,
+    ): Decoded<
+      A,
+      Operations["get_environment_creation"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource67<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options137,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_environment_credential_sessions"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_environment_credential_sessions"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource68<A extends boolean = false> = {
+  replace: {
+    (
+      body: NonNullable<
+        Operations["set_environment_debug_hold"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options138,
+    ): Decoded<
+      A,
+      Operations["set_environment_debug_hold"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource69<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options139,
+    ): Decoded<
+      A,
+      Operations["get_desktop_control"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  handback: {
+    (
+      options: Options140,
+    ): Decoded<
+      A,
+      Operations["return_desktop_control"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  renew: {
+    (
+      body: NonNullable<
+        Operations["renew_desktop_control"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options141,
+    ): Decoded<
+      A,
+      Operations["renew_desktop_control"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  takeover: {
+    (
+      body: NonNullable<
+        Operations["take_over_desktop"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options142,
+    ): Decoded<
+      A,
+      Operations["take_over_desktop"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource70<A extends boolean = false> = {
+  get: { (options?: Options143): Decoded<A, BinaryBody> };
+};
+type Resource72<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options145,
+    ): Decoded<
+      A,
+      Operations["get_kubernetes_environment_diagnostics"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource73<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options146,
+    ): Decoded<
+      A,
+      Operations["get_kubernetes_environment_logs"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource71<A extends boolean = false> = {
+  readonly diagnostics: Resource72<A>;
+  readonly logs: Resource73<A>;
+};
+type Resource74<A extends boolean = false> = {
+  replace: {
+    (
+      body: NonNullable<
+        Operations["select_metrics_source"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options147,
+    ): Decoded<
+      A,
+      Operations["select_metrics_source"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource76<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options148,
+    ): Decoded<
+      A,
+      Operations["get_collector_status"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource75<A extends boolean = false> = {
+  query: {
+    (
+      body: NonNullable<
+        Operations["query_environment_metrics"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options149,
+    ): Decoded<
+      A,
+      Operations["query_environment_metrics"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly collector: Resource76<A>;
+};
+type Resource64<A extends boolean = false> = {
+  delete: {
+    (
+      options: Options132,
+    ): Decoded<
+      A,
+      Operations["delete_environment"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+  get: {
+    (
+      options?: Options133,
+    ): Decoded<
+      A,
+      Operations["get_environment"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_environment"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options134,
+    ): Decoded<
+      A,
+      Operations["update_environment"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  desktopViewer: {
+    (
+      body: NonNullable<
+        Operations["open_desktop_viewer"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options144,
+    ): Decoded<
+      A,
+      Operations["open_desktop_viewer"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  retryCreation: {
+    (
+      options: Options150,
+    ): Decoded<
+      A,
+      Operations["retry_environment_creation"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+  stop: {
+    (
+      options: Options151,
+    ): Decoded<
+      A,
+      Operations["stop_environment"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+  readonly computer: Resource65<A>;
+  readonly creation: Resource66<A>;
+  readonly credentialSessions: Resource67<A>;
+  readonly debugHold: Resource68<A>;
+  readonly desktopControl: Resource69<A>;
+  readonly desktopPreview: Resource70<A>;
+  readonly kubernetes: Resource71<A>;
+  readonly metricsBinding: Resource74<A>;
+  readonly metrics: Resource75<A>;
+};
+type Resource79<A extends boolean = false> = {
+  update: {
+    (
+      body: NonNullable<
+        Operations["change_client_environment_status"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options61,
+    ): Decoded<
+      A,
+      Operations["change_client_environment_status"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource78<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options58,
+    ): Decoded<
+      A,
+      Operations["get_client_environment"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  revokeCredential: {
+    (
+      options: Options59,
+    ): Decoded<
+      A,
+      Operations["revoke_client_environment_credential"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  rotateCredential: {
+    (
+      options: Options60,
+    ): Decoded<
+      A,
+      Operations["rotate_client_environment_credential"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly status: Resource79<A>;
+};
+type Resource81<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options53,
+    ): Decoded<
+      A,
+      Operations["get_client_pairing"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  approve: {
+    (
+      body: NonNullable<
+        Operations["approve_client_pairing"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options54,
+    ): Decoded<
+      A,
+      Operations["approve_client_pairing"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  cancel: {
+    (
+      options?: Options55,
+    ): Decoded<
+      A,
+      Operations["cancel_client_pairing"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  claim: {
+    (
+      body: NonNullable<
+        Operations["claim_client_pairing"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options56,
+    ): Decoded<
+      A,
+      Operations["claim_client_pairing"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  recognize: {
+    (
+      body: NonNullable<
+        Operations["recognize_client_pairing"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options57,
+    ): Decoded<
+      A,
+      Operations["recognize_client_pairing"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource80<A extends boolean = false> = {
+  (
+    id: Operations["get_client_pairing"]["parameters"]["path"]["pairing_id"],
+  ): Resource81<A>;
+  create: {
+    (
+      options?: Options52,
+    ): Decoded<
+      A,
+      Operations["create_client_pairing"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource77<A extends boolean = false> = {
+  (
+    id: Operations["get_client_environment"]["parameters"]["path"]["environment_id"],
+  ): Resource78<A>;
+  create: {
+    (
+      body: NonNullable<
+        Operations["register_client_environment"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options50,
+    ): Decoded<
+      A,
+      | Operations["register_client_environment"]["responses"][200]["content"]["application/json"]
+      | Operations["register_client_environment"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  connect: {
+    (
+      body: NonNullable<
+        Operations["connect_client_environment"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options51,
+    ): Decoded<
+      A,
+      | Operations["connect_client_environment"]["responses"][200]["content"]["application/json"]
+      | Operations["connect_client_environment"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  readonly pairings: Resource80<A>;
+};
+type Resource84<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options114,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_credential_sessions"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_credential_sessions"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource85<A extends boolean = false> = {
+  replace: {
+    (
+      body: NonNullable<
+        Operations["rotate_egress_credential"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options116,
+    ): Decoded<
+      A,
+      Operations["rotate_egress_credential"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+};
+type Resource83<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options111,
+    ): Decoded<
+      A,
+      Operations["get_egress_credential"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_egress_credential"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options112,
+    ): Decoded<
+      A,
+      Operations["update_egress_credential"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  revoke: {
+    (
+      options: Options113,
+    ): Decoded<
+      A,
+      Operations["revoke_egress_credential"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+  sync: {
+    (
+      options?: Options115,
+    ): Decoded<
+      A,
+      Operations["sync_egress_credential"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+  readonly sessions: Resource84<A>;
+  readonly value: Resource85<A>;
+};
+type Resource82<A extends boolean = false> = {
+  (
+    id: Operations["get_egress_credential"]["parameters"]["path"]["credential_id"],
+  ): Resource83<A>;
+  list: {
+    (
+      options?: Options109,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_egress_credentials"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_egress_credentials"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_egress_credential"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options110,
+    ): Decoded<
+      A,
+      Operations["create_egress_credential"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource87<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options127,
+    ): Decoded<
+      A,
+      Operations["get_environment_template"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_environment_template"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options128,
+    ): Decoded<
+      A,
+      Operations["update_environment_template"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  duplicate: {
+    (
+      body: NonNullable<
+        Operations["duplicate_environment_template"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options129,
+    ): Decoded<
+      A,
+      Operations["duplicate_environment_template"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource86<A extends boolean = false> = {
+  (
+    id: Operations["get_environment_template"]["parameters"]["path"]["template_id"],
+  ): Resource87<A>;
+  list: {
+    (
+      options?: Options125,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_environment_templates"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_environment_templates"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_environment_template"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options126,
+    ): Decoded<
+      A,
+      Operations["create_environment_template"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource63<A extends boolean = false> = {
+  (
+    id: Operations["delete_environment"]["parameters"]["path"]["environment_id"],
+  ): Resource64<A>;
+  list: {
+    (
+      options?: Options130,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_environments"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_environments"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_environment"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options131,
+    ): Decoded<
+      A,
+      Operations["create_environment"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  readonly clients: Resource77<A>;
+  readonly egressCredentials: Resource82<A>;
+  readonly templates: Resource86<A>;
+};
+type Resource91<A extends boolean = false> = {
+  get: {
+    (
+      options: Options77,
+    ): Decoded<
+      A,
+      Operations["define_connection_tools"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource92<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options78,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["index_connection_tools"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["index_connection_tools"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource90<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options76,
+    ): Decoded<
+      A,
+      Operations["list_connection_tools"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly definitions: Resource91<A>;
+  readonly index: Resource92<A>;
+};
+type Resource89<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options71,
+    ): Decoded<
+      A,
+      Operations["get_connection"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_connection"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options72,
+    ): Decoded<
+      A,
+      Operations["update_connection"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  authorize: {
+    (
+      body: NonNullable<
+        Operations["authorize_connection"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options73,
+    ): Decoded<
+      A,
+      Operations["authorize_connection"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  revoke: {
+    (
+      options: Options74,
+    ): Decoded<
+      A,
+      Operations["revoke_connection"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  test: {
+    (
+      options?: Options75,
+    ): Decoded<
+      A,
+      Operations["test_connection"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly tools: Resource90<A>;
+};
+type Resource93<A extends boolean = false> = {
+  get: {
+    (
+      options: Options69,
+    ): Decoded<
+      A,
+      Operations["complete_authorization"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource94<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options70,
+    ): Decoded<
+      A,
+      Operations["get_redirect_uri"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource95<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options160,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_mcp_servers"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_mcp_servers"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource88<A extends boolean = false> = {
+  (
+    id: Operations["get_connection"]["parameters"]["path"]["connection_id"],
+  ): Resource89<A>;
+  list: {
+    (
+      options?: Options67,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_connections"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_connections"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_connection"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options68,
+    ): Decoded<
+      A,
+      Operations["create_connection"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  readonly callback: Resource93<A>;
+  readonly redirectUri: Resource94<A>;
+  readonly mcpServers: Resource95<A>;
+};
+type Resource98<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options80,
+    ): Decoded<
+      A,
+      Operations["get_connector_event"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  retry: {
+    (
+      options: Options81,
+    ): Decoded<
+      A,
+      Operations["retry_connector_event"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource97<A extends boolean = false> = {
+  (
+    id: Operations["get_connector_event"]["parameters"]["path"]["event_id"],
+  ): Resource98<A>;
+  list: {
+    (
+      options?: Options79,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_connector_events"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_connector_events"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource101<A extends boolean = false> = {
+  create: {
+    (
+      options: Options101,
+    ): Decoded<
+      A,
+      Operations["transition_connector_trigger"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource100<A extends boolean = false> = {
+  (
+    id: Operations["transition_connector_trigger"]["parameters"]["path"]["command"],
+  ): Resource101<A>;
+  get: {
+    (
+      options?: Options99,
+    ): Decoded<
+      A,
+      Operations["get_connector_trigger"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_connector_trigger"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options100,
+    ): Decoded<
+      A,
+      Operations["update_connector_trigger"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource99<A extends boolean = false> = {
+  (
+    id: Operations["get_connector_trigger"]["parameters"]["path"]["trigger_id"],
+  ): Resource100<A>;
+  list: {
+    (
+      options?: Options97,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_connector_triggers"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_connector_triggers"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_connector_trigger"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options98,
+    ): Decoded<
+      A,
+      Operations["create_connector_trigger"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource96<A extends boolean = false> = {
+  readonly events: Resource97<A>;
+  readonly triggers: Resource99<A>;
+};
+type Resource105<A extends boolean = false> = {
+  query: {
+    (
+      body: NonNullable<
+        Operations["query_device_metrics"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options107,
+    ): Decoded<
+      A,
+      Operations["query_device_metrics"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource104<A extends boolean = false> = {
+  delete: { (options: Options104): Decoded<A, undefined> };
+  get: {
+    (
+      options?: Options105,
+    ): Decoded<
+      A,
+      Operations["get_device"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_device"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options106,
+    ): Decoded<
+      A,
+      Operations["update_device"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  rotateCredential: {
+    (
+      options: Options108,
+    ): Decoded<
+      A,
+      Operations["rotate_device_credential"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly metrics: Resource105<A>;
+};
+type Resource103<A extends boolean = false> = {
+  (
+    id: Operations["delete_device"]["parameters"]["path"]["device_id"],
+  ): Resource104<A>;
+  list: {
+    (
+      options?: Options102,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_devices"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_devices"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_device"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options103,
+    ): Decoded<
+      A,
+      Operations["create_device"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource107<A extends boolean = false> = {
+  delete: { (options: Options213): Decoded<A, undefined> };
+  get: {
+    (
+      options?: Options214,
+    ): Decoded<
+      A,
+      Operations["get_dashboard"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_dashboard"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options215,
+    ): Decoded<
+      A,
+      Operations["update_dashboard"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource108<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options212,
+    ): Decoded<
+      A,
+      Operations["get_dashboard_preset"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource106<A extends boolean = false> = {
+  (
+    id: Operations["delete_dashboard"]["parameters"]["path"]["dashboard_id"],
+  ): Resource107<A>;
+  list: {
+    (
+      options?: Options210,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_dashboards"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_dashboards"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_dashboard"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options211,
+    ): Decoded<
+      A,
+      Operations["create_dashboard"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  readonly preset: Resource108<A>;
+};
+type Resource110<A extends boolean = false> = {
+  delete: { (options: Options220): Decoded<A, undefined> };
+  get: {
+    (
+      options?: Options221,
+    ): Decoded<
+      A,
+      Operations["get_metrics_data_source"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_metrics_data_source"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options222,
+    ): Decoded<
+      A,
+      Operations["update_metrics_data_source"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  query: {
+    (
+      body: NonNullable<
+        Operations["query_metrics_data_source"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options223,
+    ): Decoded<
+      A,
+      Operations["query_metrics_data_source"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource111<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options218,
+    ): Decoded<
+      A,
+      Operations["get_metrics_capabilities"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource112<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options219,
+    ): Decoded<
+      A,
+      Operations["get_metrics_deployment_preset"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource109<A extends boolean = false> = {
+  (
+    id: Operations["delete_metrics_data_source"]["parameters"]["path"]["source_id"],
+  ): Resource110<A>;
+  list: {
+    (
+      options?: Options216,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_metrics_data_sources"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_metrics_data_sources"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_metrics_data_source"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options217,
+    ): Decoded<
+      A,
+      Operations["create_metrics_data_source"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  readonly capabilities: Resource111<A>;
+  readonly deploymentPreset: Resource112<A>;
+};
+type Resource102<A extends boolean = false> = {
+  readonly devices: Resource103<A>;
+  readonly dashboards: Resource106<A>;
+  readonly dataSources: Resource109<A>;
+};
+type Resource114<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options157,
+    ): Decoded<
+      A,
+      Operations["get_finding"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_finding"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options158,
+    ): Decoded<
+      A,
+      Operations["update_finding"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource115<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options153,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_finding_analyses"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_finding_analyses"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["start_analysis"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options154,
+    ): Decoded<
+      A,
+      Operations["start_analysis"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource113<A extends boolean = false> = {
+  (
+    id: Operations["get_finding"]["parameters"]["path"]["finding_id"],
+  ): Resource114<A>;
+  prepareAgent: {
+    (
+      options?: Options152,
+    ): Decoded<
+      A,
+      Operations["prepare_finding_agent"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  list: {
+    (
+      options?: Options155,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_findings"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_findings"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_finding"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options156,
+    ): Decoded<
+      A,
+      Operations["create_finding"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  readonly analyses: Resource115<A>;
+};
+type Resource117<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options238,
+    ): Decoded<
+      A,
+      Operations["get_model"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_model"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options239,
+    ): Decoded<
+      A,
+      Operations["update_model"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  duplicate: {
+    (
+      body: NonNullable<
+        Operations["duplicate_model"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options240,
+    ): Decoded<
+      A,
+      Operations["duplicate_model"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource118<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options161,
+    ): Decoded<
+      A,
+      Operations["get_media_defaults"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  replace: {
+    (
+      body: NonNullable<
+        Operations["replace_media_defaults"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options162,
+    ): Decoded<
+      A,
+      Operations["replace_media_defaults"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource119<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options224 & {
+        view?: "detailed";
+        query?: null | undefined;
+        capability?: null | undefined;
+        limit?: null | undefined;
+        cursor?: null | undefined;
+        section?: null | undefined;
+      },
+    ): Decoded<A, Schemas["ModelCatalog"]>;
+    (
+      options: Options224 &
+        (
+          | { limit: number }
+          | { cursor: string }
+          | { view: "compact" }
+          | { query: string }
+          | { capability: string }
+        ) & { section?: null | undefined },
+    ): A extends true
+      ? Promise<RawResponse<Schemas["ModelCatalogPage"]>>
+      : PagePromise<Schemas["ModelCatalogPage"]>;
+    (
+      options?: Options224,
+    ): Decoded<
+      A,
+      Operations["get_model_catalog"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource116<A extends boolean = false> = {
+  (id: Operations["get_model"]["parameters"]["path"]["key"]): Resource117<A>;
+  list: {
+    (
+      options?: Options236,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_models"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_models"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_model"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options237,
+    ): Decoded<
+      A,
+      Operations["create_model"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  readonly mediaDefaults: Resource118<A>;
+  readonly catalog: Resource119<A>;
+};
+type Resource123<A extends boolean = false> = {
+  delete: { (options: Options172): Decoded<A, undefined> };
+  read: {
+    (
+      options?: Options173,
+    ): Decoded<
+      A,
+      Operations["read_file"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  replace: {
+    (
+      body: NonNullable<
+        Operations["replace_file"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options174,
+    ): Decoded<
+      A,
+      Operations["replace_file"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource122<A extends boolean = false> = {
+  (id: Operations["delete_file"]["parameters"]["path"]["path"]): Resource123<A>;
+  list: {
+    (
+      options?: Options169,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_files"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_files"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_file"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options170,
+    ): Decoded<
+      A,
+      Operations["create_file"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  move: {
+    (
+      body: NonNullable<
+        Operations["move_file"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options171,
+    ): Decoded<
+      A,
+      Operations["move_file"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource124<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options175,
+    ): Decoded<
+      A,
+      Operations["get_memory_automation"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  replace: {
+    (
+      body: NonNullable<
+        Operations["update_memory_automation"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options176,
+    ): Decoded<
+      A,
+      Operations["update_memory_automation"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource126<A extends boolean = false> = {
+  delete: { (options?: Options180): Decoded<A, undefined> };
+  replace: {
+    (
+      body: NonNullable<
+        Operations["update_record"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options181,
+    ): Decoded<
+      A,
+      Operations["update_record"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource125<A extends boolean = false> = {
+  (
+    id: Operations["delete_record"]["parameters"]["path"]["record_id"],
+  ): Resource126<A>;
+  list: {
+    (
+      options?: Options177,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_records"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_records"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["add_record"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options178,
+    ): Decoded<
+      A,
+      Operations["add_record"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  search: {
+    (
+      body: NonNullable<
+        Operations["search_records"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options179,
+    ): Decoded<
+      A,
+      Operations["search_records"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource128<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options184,
+    ): Decoded<
+      A,
+      Operations["get_memory_revision"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  restore: {
+    (
+      options?: Options185,
+    ): Decoded<
+      A,
+      Operations["restore_memory_revision"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource127<A extends boolean = false> = {
+  (
+    id: Operations["get_memory_revision"]["parameters"]["path"]["seq"],
+  ): Resource128<A>;
+  delete: {
+    (
+      options: Options182,
+    ): Decoded<
+      A,
+      Operations["purge_history"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  list: {
+    (
+      options?: Options183,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_memory_revisions"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_memory_revisions"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource121<A extends boolean = false> = {
+  delete: { (options: Options166): Decoded<A, undefined> };
+  get: {
+    (
+      options?: Options167,
+    ): Decoded<
+      A,
+      Operations["get_memory"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_memory"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options168,
+    ): Decoded<
+      A,
+      Operations["update_memory"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly files: Resource122<A>;
+  readonly organization: Resource124<A>;
+  readonly records: Resource125<A>;
+  readonly revisions: Resource127<A>;
+};
+type Resource129<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options165,
+    ): Decoded<
+      A,
+      Operations["list_memory_guidance_presets"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource133<A extends boolean = false> = {
+  get: {
+    (
+      options: Options191,
+    ): Decoded<
+      A,
+      Operations["get_organization_candidate_diff"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource134<A extends boolean = false> = {
+  get: {
+    (
+      options: Options193,
+    ): Decoded<
+      A,
+      Operations["get_organization_candidate_file"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource135<A extends boolean = false> = {
+  get: {
+    (
+      options: Options194,
+    ): Decoded<
+      A,
+      Operations["get_organization_candidate_replacement"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource132<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options189,
+    ): Decoded<
+      A,
+      Operations["get_organization_candidate"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  apply: {
+    (
+      body: NonNullable<
+        Operations["apply_organization_candidate"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options190,
+    ): Decoded<
+      A,
+      Operations["apply_organization_candidate"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  discard: {
+    (
+      options?: Options192,
+    ): Decoded<
+      A,
+      Operations["discard_organization_candidate"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly diff: Resource133<A>;
+  readonly file: Resource134<A>;
+  readonly replacement: Resource135<A>;
+};
+type Resource131<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options188,
+    ): Decoded<
+      A,
+      Operations["get_memory_organization"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly candidate: Resource132<A>;
+};
+type Resource130<A extends boolean = false> = {
+  (
+    id: Operations["get_memory_organization"]["parameters"]["path"]["organization_id"],
+  ): Resource131<A>;
+  list: {
+    (
+      options?: Options186,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_memory_organizations"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_memory_organizations"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_memory_organization"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options187,
+    ): Decoded<
+      A,
+      Operations["create_memory_organization"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+};
+type Resource138<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options206,
+    ): Decoded<
+      A,
+      Operations["get_space_organization"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource139<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options207,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_space_organizations"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_space_organizations"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      options?: Options208,
+    ): Decoded<
+      A,
+      Operations["organize_space"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+};
+type Resource140<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options209,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_space_sessions"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_space_sessions"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource137<A extends boolean = false> = {
+  delete: { (options: Options203): Decoded<A, undefined> };
+  get: {
+    (
+      options?: Options204,
+    ): Decoded<
+      A,
+      Operations["get_space"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_space"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options205,
+    ): Decoded<
+      A,
+      Operations["update_space"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly organization: Resource138<A>;
+  readonly organizations: Resource139<A>;
+  readonly sessions: Resource140<A>;
+};
+type Resource136<A extends boolean = false> = {
+  (
+    id: Operations["delete_space"]["parameters"]["path"]["space_id"],
+  ): Resource137<A>;
+  list: {
+    (
+      options?: Options201,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_spaces"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_spaces"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_space"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options202,
+    ): Decoded<
+      A,
+      Operations["create_space"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource120<A extends boolean = false> = {
+  (
+    id: Operations["delete_memory"]["parameters"]["path"]["memory_id"],
+  ): Resource121<A>;
+  list: {
+    (
+      options?: Options163,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_memories"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_memories"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_memory"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options164,
+    ): Decoded<
+      A,
+      Operations["create_memory"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  readonly guidancePresets: Resource129<A>;
+  readonly organizations: Resource130<A>;
+  readonly spaces: Resource136<A>;
+};
+type Resource144<A extends boolean = false> = {
+  replace: {
+    (
+      body: NonNullable<
+        Operations["update_app_plugin"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options245,
+    ): Decoded<
+      A,
+      Operations["update_app_plugin"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource143<A extends boolean = false> = {
+  (
+    id: Operations["update_app_plugin"]["parameters"]["path"]["app_id"],
+  ): Resource144<A>;
+  list: {
+    (
+      options?: Options244,
+    ): Decoded<
+      A,
+      Operations["list_app_plugins"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource145<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options246,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_organization_audit_events"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_organization_audit_events"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource147<A extends boolean = false> = {
+  delete: { (options?: Options249): Decoded<A, undefined> };
+  update: {
+    (
+      body: NonNullable<
+        Operations["change_organization_grant"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options250,
+    ): Decoded<
+      A,
+      Operations["change_organization_grant"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource146<A extends boolean = false> = {
+  (
+    id: Operations["delete_organization_grant"]["parameters"]["path"]["grant_id"],
+  ): Resource147<A>;
+  list: {
+    (
+      options?: Options247,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_organization_grants"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_organization_grants"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_organization_grant"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options248,
+    ): Decoded<
+      A,
+      Operations["create_organization_grant"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource148<A extends boolean = false> = {
+  delete: {
+    (
+      options: Options251,
+    ): Decoded<
+      A,
+      Operations["delete_organization_icon"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  get: { (options?: Options252): Decoded<A, BinaryBody> };
+  replace: {
+    (
+      body: Binary,
+      options: Options253,
+    ): Decoded<
+      A,
+      Operations["put_organization_icon"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource150<A extends boolean = false> = {
+  resend: {
+    (
+      options: Options256,
+    ): Decoded<
+      A,
+      Operations["resend_organization_invitation"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  revoke: {
+    (
+      options: Options257,
+    ): Decoded<
+      A,
+      Operations["revoke_organization_invitation"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource149<A extends boolean = false> = {
+  (
+    id: Operations["resend_organization_invitation"]["parameters"]["path"]["invitation_id"],
+  ): Resource150<A>;
+  list: {
+    (
+      options?: Options254,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_organization_invitations"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_organization_invitations"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_organization_invitation"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options255,
+    ): Decoded<
+      A,
+      Operations["create_organization_invitation"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource153<A extends boolean = false> = {
+  create: {
+    (
+      options?: Options259,
+    ): Decoded<
+      A,
+      Operations["reset_member_password"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource152<A extends boolean = false> = {
+  readonly passwordReset: Resource153<A>;
+};
+type Resource151<A extends boolean = false> = {
+  (
+    id: Operations["reset_member_password"]["parameters"]["path"]["user_id"],
+  ): Resource152<A>;
+  list: {
+    (
+      options?: Options258,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_members"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_members"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource154<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options260,
+    ): Decoded<
+      A,
+      Operations["get_update_notices"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource155<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options261,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_organization_workspaces"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_organization_workspaces"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_workspace"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options262,
+    ): Decoded<
+      A,
+      Operations["create_workspace"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource142<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options242,
+    ): Decoded<
+      A,
+      Operations["get_organization"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_organization"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options243,
+    ): Decoded<
+      A,
+      Operations["update_organization"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly appPlugins: Resource143<A>;
+  readonly auditEvents: Resource145<A>;
+  readonly grants: Resource146<A>;
+  readonly icon: Resource148<A>;
+  readonly invitations: Resource149<A>;
+  readonly members: Resource151<A>;
+  readonly updateNotices: Resource154<A>;
+  readonly workspaces: Resource155<A>;
+};
+type Resource141<A extends boolean = false> = {
+  (
+    id: Operations["get_organization"]["parameters"]["path"]["organization_id"],
+  ): Resource142<A>;
+  list: {
+    (
+      options?: Options241,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_organizations"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_organizations"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource156<A extends boolean = false> = {
+  availability: {
+    (
+      options: Options265,
+    ): Decoded<
+      A,
+      Operations["realtime_availability"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  createSession: {
+    (
+      body: NonNullable<
+        Operations["create_realtime_session"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options266,
+    ): Decoded<
+      A,
+      Operations["create_realtime_session"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+} & (A extends true ? unknown : RealtimeMethods);
+type Resource159<A extends boolean = false> = {
+  get: {
+    (
+      options?: Omit<Options270, "view" | "section"> & {
+        view?: "detailed";
+        section?: null;
+      },
+    ): Decoded<A, Schemas["RunAgent"]>;
+    (
+      options?: Options270,
+    ): Decoded<
+      A,
+      Operations["get_run_agent"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource162<A extends boolean = false> = {
+  create: {
+    (
+      options?: Options271,
+    ): Decoded<
+      A,
+      Operations["open_run_app"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource164<A extends boolean = false> = {
+  create: {
+    (
+      body: NonNullable<
+        Operations["read_run_app_resource"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options272,
+    ): Decoded<
+      A,
+      Operations["read_run_app_resource"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource163<A extends boolean = false> = { readonly read: Resource164<A> };
+type Resource165<A extends boolean = false> = {
+  call: {
+    (
+      body: NonNullable<
+        Operations["call_run_app_tool"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options273,
+    ): Decoded<
+      A,
+      Operations["call_run_app_tool"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource161<A extends boolean = false> = {
+  readonly open: Resource162<A>;
+  readonly resources: Resource163<A>;
+  readonly tools: Resource165<A>;
+};
+type Resource160<A extends boolean = false> = {
+  (
+    id: Operations["open_run_app"]["parameters"]["path"]["app_id"],
+  ): Resource161<A>;
+};
+type Resource168<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options276,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_attempt_spans"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_attempt_spans"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource167<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options275,
+    ): Decoded<
+      A,
+      Operations["get_run_attempt"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly trace: Resource168<A>;
+};
+type Resource166<A extends boolean = false> = {
+  (
+    id: Operations["get_run_attempt"]["parameters"]["path"]["attempt_id"],
+  ): Resource167<A>;
+  list: {
+    (
+      options?: Options274,
+    ): Decoded<
+      A,
+      Operations["list_run_attempts"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource170<A extends boolean = false> = {
+  get: {
+    (
+      options?: Omit<Options277, "view"> & { view?: "detailed" },
+    ): Decoded<A, Schemas["RunContent"]>;
+    (
+      options?: Options277,
+    ): Decoded<
+      A,
+      Operations["get_run_content"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource169<A extends boolean = false> = {
+  (
+    id: Operations["get_run_content"]["parameters"]["path"]["content_id"],
+  ): Resource170<A>;
+};
+type Resource172<A extends boolean = false> = {
+  get: { (options?: Options279): Decoded<A, BinaryBody> };
+};
+type Resource171<A extends boolean = false> = {
+  (
+    id: Operations["run_image"]["parameters"]["path"]["image_id"],
+  ): Resource172<A>;
+};
+type Resource175<A extends boolean = false> = {
+  get: {
+    (
+      options: Options282,
+    ): Decoded<
+      A,
+      Operations["read_run_item_content"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource174<A extends boolean = false> = {
+  readonly content: Resource175<A>;
+};
+type Resource173<A extends boolean = false> = {
+  (
+    id: Operations["read_run_item_content"]["parameters"]["path"]["item_id"],
+  ): Resource174<A>;
+  get: {
+    (
+      options?: Options281,
+    ): Decoded<
+      A,
+      Operations["list_run_items"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource176<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options283,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["get_run_lineage"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["get_run_lineage"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource178<A extends boolean = false> = {
+  respond: {
+    (
+      body: NonNullable<
+        Operations["respond_to_mcp_input"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options285,
+    ): Decoded<A, undefined>;
+  };
+} & (A extends true ? unknown : McpInputMethods);
+type Resource177<A extends boolean = false> = {
+  (
+    id: Operations["respond_to_mcp_input"]["parameters"]["path"]["request_id"],
+  ): Resource178<A>;
+  list: {
+    (
+      options?: Options284,
+    ): Decoded<
+      A,
+      Operations["list_mcp_inputs"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource158<A extends boolean = false> = {
+  get: {
+    (
+      options?: Omit<Options268, "view" | "section"> & {
+        view?: "detailed";
+        section?: null;
+      },
+    ): Decoded<A, Schemas["RunView"]>;
+    (
+      options?: Options268,
+    ): Decoded<
+      A,
+      Operations["get_run"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_run"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options269,
+    ): Decoded<
+      A,
+      Operations["update_run"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  fork: {
+    (
+      body: NonNullable<
+        Operations["fork_run"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options278,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            | Operations["fork_run"]["responses"][200]["content"]["application/json"]
+            | Operations["fork_run"]["responses"][201]["content"]["application/json"]
+          >
+        >
+      : Promise<InboxEntryHandle>;
+  };
+  cancel: {
+    (
+      options?: Options280,
+    ): Decoded<
+      A,
+      Operations["interrupt_run"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  resume: A extends true
+    ? {
+        (
+          body: NonNullable<
+            Operations["resume_run"]["requestBody"]
+          >["content"]["application/json"],
+          options: Options286,
+        ): Decoded<
+          A,
+          | Operations["resume_run"]["responses"][200]["content"]["application/json"]
+          | Operations["resume_run"]["responses"][201]["content"]["application/json"]
+        >;
+      }
+    : RunMethods["resume"];
+  readonly agent: Resource159<A>;
+  readonly apps: Resource160<A>;
+  readonly attempts: Resource166<A>;
+  readonly contents: Resource169<A>;
+  readonly images: Resource171<A>;
+  readonly items: Resource173<A>;
+  readonly lineage: Resource176<A>;
+  readonly mcpInputs: Resource177<A>;
+} & (A extends true ? unknown : Omit<RunMethods, "resume">);
+type Resource157<A extends boolean = false> = {
+  (id: Operations["get_run"]["parameters"]["path"]["run_id"]): Resource158<A>;
+  list: {
+    (
+      options?: Options267,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_runs"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_runs"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource182<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options297,
+    ): Decoded<
+      A,
+      Operations["get_schedule_occurrence"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource181<A extends boolean = false> = {
+  (
+    id: Operations["get_schedule_occurrence"]["parameters"]["path"]["occurrence_id"],
+  ): Resource182<A>;
+  list: {
+    (
+      options?: Options296,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_schedule_occurrences"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_schedule_occurrences"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource183<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options299,
+    ): Decoded<
+      A,
+      Operations["get_schedule_status"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource180<A extends boolean = false> = {
+  delete: { (options: Options290): Decoded<A, undefined> };
+  get: {
+    (
+      options?: Options291,
+    ): Decoded<
+      A,
+      Operations["get_schedule"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_schedule"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options292,
+    ): Decoded<
+      A,
+      Operations["update_schedule"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  dispatch: {
+    (
+      body: NonNullable<
+        Operations["dispatch_schedule"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options293,
+    ): Decoded<
+      A,
+      Operations["dispatch_schedule"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+  duplicate: {
+    (
+      body: NonNullable<
+        Operations["duplicate_schedule"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options294,
+    ): Decoded<
+      A,
+      Operations["duplicate_schedule"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  enable: {
+    (
+      body: NonNullable<
+        Operations["enable_schedule"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options295,
+    ): Decoded<
+      A,
+      Operations["enable_schedule"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  pause: {
+    (
+      body: NonNullable<
+        Operations["pause_schedule"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options298,
+    ): Decoded<
+      A,
+      Operations["pause_schedule"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly occurrences: Resource181<A>;
+  readonly status: Resource183<A>;
+};
+type Resource184<A extends boolean = false> = {
+  create: {
+    (
+      body: NonNullable<
+        Operations["preview_schedule"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options289,
+    ): Decoded<
+      A,
+      Operations["preview_schedule"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource179<A extends boolean = false> = {
+  (
+    id: Operations["archive_schedule"]["parameters"]["path"]["schedule_id"],
+  ): Resource180<A>;
+  list: {
+    (
+      options?: Options287,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_schedules"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_schedules"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_schedule"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options288,
+    ): Decoded<
+      A,
+      Operations["create_schedule"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+  readonly preview: Resource184<A>;
+};
+type Resource187<A extends boolean = false> = {
+  get: {
+    (
+      options: Options304,
+    ): Decoded<
+      A,
+      Operations["get_message_authors"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource188<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options306,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_session_threads"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_session_threads"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource186<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options302,
+    ): Decoded<
+      A,
+      Operations["get_session"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_session"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options303,
+    ): Decoded<
+      A,
+      Operations["update_session"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  stream: A extends true
+    ? { (options?: Options305): Decoded<A, BinaryBody> }
+    : SessionMethods["stream"];
+  readonly messageAuthors: Resource187<A>;
+  readonly threads: Resource188<A>;
+};
+type Resource185<A extends boolean = false> = {
+  (
+    id: Operations["get_session"]["parameters"]["path"]["session_id"],
+  ): Resource186<A>;
+  list: {
+    (
+      options?: Options300,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_sessions"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_sessions"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_session"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options301,
+    ): Decoded<
+      A,
+      Operations["create_session"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource192<A extends boolean = false> = {
+  redeliver: {
+    (
+      options?: Options328,
+    ): Decoded<
+      A,
+      Operations["redeliver"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource191<A extends boolean = false> = {
+  (
+    id: Operations["redeliver"]["parameters"]["path"]["delivery_id"],
+  ): Resource192<A>;
+  list: {
+    (
+      options?: Options327,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_deliveries"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_deliveries"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource190<A extends boolean = false> = {
+  delete: { (options: Options324): Decoded<A, undefined> };
+  get: {
+    (
+      options?: Options325,
+    ): Decoded<
+      A,
+      Operations["get_subscription"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_subscription"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options326,
+    ): Decoded<
+      A,
+      Operations["update_subscription"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly deliveries: Resource191<A>;
+};
+type Resource189<A extends boolean = false> = {
+  (
+    id: Operations["delete_subscription"]["parameters"]["path"]["subscription_id"],
+  ): Resource190<A>;
+  list: {
+    (
+      options?: Options322,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_subscriptions"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_subscriptions"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_subscription"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options323,
+    ): Decoded<
+      A,
+      Operations["create_subscription"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource195<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options334,
+    ): Decoded<
+      A,
+      Operations["get_binding"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  replace: {
+    (
+      body:
+        | NonNullable<
+            Operations["bind_browser"]["requestBody"]
+          >["content"]["application/json"]
+        | undefined,
+      options: Options335,
+    ): Decoded<
+      A,
+      Operations["bind_browser"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource197<A extends boolean = false> = {
+  delete: { (options: Options338): Decoded<A, undefined> };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_environment_mount"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options339,
+    ): Decoded<
+      A,
+      Operations["update_environment_mount"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource196<A extends boolean = false> = {
+  (
+    id: Operations["remove_environment_mount"]["parameters"]["path"]["name"],
+  ): Resource197<A>;
+  list: {
+    (
+      options?: Options336,
+    ): Decoded<
+      A,
+      Operations["list_environment_mounts"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["add_environment_mount"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options337,
+    ): Decoded<
+      A,
+      Operations["add_environment_mount"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource199<A extends boolean = false> = {
+  withdraw: {
+    (
+      options: Options343,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["withdraw_entry"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : Promise<InboxEntryHandle>;
+  };
+  get: {
+    (
+      options?: Omit<Options344, "view" | "section"> & {
+        view?: "detailed";
+        section?: null;
+      },
+    ): Decoded<A, Schemas["EntryView"]>;
+    (
+      options?: Options344,
+    ): Decoded<
+      A,
+      Operations["get_inbox_entry"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  edit: {
+    (
+      body: NonNullable<
+        Operations["edit_entry"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options345,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["edit_entry"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : Promise<InboxEntryHandle>;
+  };
+} & (A extends true ? unknown : InboxEntryHandle);
+type Resource198<A extends boolean = false> = {
+  (
+    id: Operations["withdraw_entry"]["parameters"]["path"]["entry_id"],
+  ): Resource199<A>;
+  list: {
+    (
+      options?: Options340,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_inbox"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_inbox"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["submit_message"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options341,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            | Operations["submit_message"]["responses"][200]["content"]["application/json"]
+            | Operations["submit_message"]["responses"][201]["content"]["application/json"]
+          >
+        >
+      : Promise<InboxEntryHandle>;
+  };
+  reorder: {
+    (
+      body: NonNullable<
+        Operations["reorder_inbox"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options342,
+    ): Decoded<
+      A,
+      Operations["reorder_inbox"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource201<A extends boolean = false> = {
+  delete: { (options: Options348): Decoded<A, undefined> };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_memory_mount"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options349,
+    ): Decoded<
+      A,
+      Operations["update_memory_mount"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource200<A extends boolean = false> = {
+  (
+    id: Operations["remove_memory_mount"]["parameters"]["path"]["name"],
+  ): Resource201<A>;
+  list: {
+    (
+      options?: Options346,
+    ): Decoded<
+      A,
+      Operations["list_memory_mounts"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["add_memory_mount"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options347,
+    ): Decoded<
+      A,
+      Operations["add_memory_mount"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource202<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options350,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_thread_runs"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_thread_runs"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource205<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options351,
+    ): Decoded<
+      A,
+      Operations["get_session_binding"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  replace: {
+    (
+      body: NonNullable<
+        Operations["update_session_binding"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options352,
+    ): Decoded<
+      A,
+      Operations["update_session_binding"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource204<A extends boolean = false> = {
+  (
+    id: Operations["get_session_binding"]["parameters"]["path"]["name"],
+  ): Resource205<A>;
+};
+type Resource203<A extends boolean = false> = {
+  (
+    id: Operations["get_session_binding"]["parameters"]["path"]["environment_id"],
+  ): Resource204<A>;
+};
+type Resource207<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options355,
+    ): Decoded<
+      A,
+      Operations["get_tool_execution"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  cancel: {
+    (
+      options?: Options356,
+    ): Decoded<
+      A,
+      Operations["cancel_tool_execution"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+  observation: {
+    (
+      options?: Options357,
+    ): Decoded<
+      A,
+      Operations["observe_tool_execution"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  respond: {
+    (
+      body: NonNullable<
+        Operations["respond_to_tool_execution"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options358,
+    ): Decoded<
+      A,
+      Operations["respond_to_tool_execution"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  result: {
+    (
+      options?: Options359,
+    ): Decoded<
+      A,
+      Operations["get_tool_execution_result"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+} & (A extends true ? unknown : ToolExecutionMethods);
+type Resource206<A extends boolean = false> = {
+  (
+    id: Operations["get_tool_execution"]["parameters"]["path"]["execution_id"],
+  ): Resource207<A>;
+  list: {
+    (
+      options?: Options354,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_tool_executions"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_tool_executions"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource194<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options331,
+    ): Decoded<
+      A,
+      Operations["get_thread"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_thread"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options332,
+    ): Decoded<
+      A,
+      Operations["update_thread"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  archive: {
+    (
+      options: Options333,
+    ): Decoded<
+      A,
+      Operations["archive_thread"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  stream: A extends true
+    ? { (options?: Options353): Decoded<A, BinaryBody> }
+    : ThreadMethods["stream"];
+  readonly browser: Resource195<A>;
+  readonly environments: Resource196<A>;
+  readonly inbox: Resource198<A>;
+  readonly memories: Resource200<A>;
+  readonly runs: Resource202<A>;
+  readonly sessionBindings: Resource203<A>;
+  readonly toolExecutions: Resource206<A>;
+};
+type Resource193<A extends boolean = false> = {
+  (
+    id: Operations["get_thread"]["parameters"]["path"]["thread_id"],
+  ): Resource194<A>;
+  list: {
+    (
+      options?: Options329,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_threads"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_threads"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_thread"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options330,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            | Operations["create_thread"]["responses"][200]["content"]["application/json"]
+            | Operations["create_thread"]["responses"][201]["content"]["application/json"]
+          >
+        >
+      : Promise<InboxEntryHandle>;
+  };
+};
+type Resource212<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options369,
+    ): Decoded<
+      A,
+      Operations["read_span_content"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource211<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options368,
+    ): Decoded<
+      A,
+      Operations["get_trace_span"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly content: Resource212<A>;
+};
+type Resource210<A extends boolean = false> = {
+  (
+    id: Operations["get_trace_span"]["parameters"]["path"]["span_id"],
+  ): Resource211<A>;
+  list: {
+    (
+      options?: Options367,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_trace_spans"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_trace_spans"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource209<A extends boolean = false> = {
+  get: {
+    (
+      options?: Omit<Options366, "view" | "section"> & {
+        view?: "detailed";
+        section?: null;
+      },
+    ): Decoded<A, Schemas["Span"]>;
+    (
+      options?: Options366,
+    ): Decoded<
+      A,
+      Operations["get_trace"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly spans: Resource210<A>;
+};
+type Resource213<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options363,
+    ): Decoded<
+      A,
+      Operations["get_trace_backend"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource214<A extends boolean = false> = {
+  list: {
+    (
+      options: Options365,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["search_traces"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["search_traces"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource208<A extends boolean = false> = {
+  (
+    id: Operations["get_trace"]["parameters"]["path"]["trace_id"],
+  ): Resource209<A>;
+  list: {
+    (
+      options?: Options364,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_traces"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_traces"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  readonly backend: Resource213<A>;
+  readonly search: Resource214<A>;
+};
+type Resource216<A extends boolean = false> = {
+  list: {
+    (
+      options: Options372,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["usage_agents"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["usage_agents"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource217<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options373,
+    ): Decoded<
+      A,
+      Operations["context_usage"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource218<A extends boolean = false> = {
+  list: {
+    (
+      options: Options374,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_usage_members"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_usage_members"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource219<A extends boolean = false> = {
+  list: {
+    (
+      options: Options375,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["usage_models"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["usage_models"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource220<A extends boolean = false> = {
+  get: {
+    (
+      options: Options376,
+    ): Decoded<
+      A,
+      Operations["usage_overview"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource223<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options377,
+    ): Decoded<
+      A,
+      Operations["model_request_metrics"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource222<A extends boolean = false> = {
+  readonly metrics: Resource223<A>;
+};
+type Resource221<A extends boolean = false> = {
+  (
+    id: Operations["model_request_metrics"]["parameters"]["path"]["record_id"],
+  ): Resource222<A>;
+};
+type Resource224<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options378,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_run_usage"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_run_usage"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource225<A extends boolean = false> = {
+  list: {
+    (
+      options: Options379,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_session_usage"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_session_usage"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource215<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options371,
+    ): Decoded<
+      A,
+      Operations["summarize_usage"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly agents: Resource216<A>;
+  readonly context: Resource217<A>;
+  readonly members: Resource218<A>;
+  readonly models: Resource219<A>;
+  readonly overview: Resource220<A>;
+  readonly records: Resource221<A>;
+  readonly runs: Resource224<A>;
+  readonly sessions: Resource225<A>;
+};
+type Resource228<A extends boolean = false> = {
+  get: { (options?: Options392): Decoded<A, BinaryBody> };
+};
+type Resource227<A extends boolean = false> = {
+  readonly avatar: Resource228<A>;
+};
+type Resource230<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options382,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_account_audit_events"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_account_audit_events"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource231<A extends boolean = false> = {
+  delete: {
+    (
+      options: Options383,
+    ): Decoded<
+      A,
+      Operations["delete_user_avatar"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  replace: {
+    (
+      body: Binary,
+      options: Options384,
+    ): Decoded<
+      A,
+      Operations["put_user_avatar"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource233<A extends boolean = false> = {
+  delete: {
+    (
+      options: Options388,
+    ): Decoded<
+      A,
+      Operations["revoke_user_key"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource232<A extends boolean = false> = {
+  (
+    id: Operations["revoke_user_key"]["parameters"]["path"]["key_id"],
+  ): Resource233<A>;
+  list: {
+    (
+      options?: Options386,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_user_keys"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_user_keys"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_user_key"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options387,
+    ): Decoded<
+      A,
+      Operations["create_user_key"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource235<A extends boolean = false> = {
+  delete: { (options?: Options390): Decoded<A, undefined> };
+};
+type Resource234<A extends boolean = false> = {
+  (
+    id: Operations["revoke_login_session"]["parameters"]["path"]["session_id"],
+  ): Resource235<A>;
+  list: {
+    (
+      options?: Options389,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_login_sessions"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_login_sessions"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource229<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options380,
+    ): Decoded<
+      A,
+      Operations["get_profile"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_profile"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options381,
+    ): Decoded<
+      A,
+      Operations["update_profile"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  disable: {
+    (
+      body: NonNullable<
+        Operations["disable_account"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options385,
+    ): Decoded<A, undefined>;
+  };
+  password: {
+    (
+      body: NonNullable<
+        Operations["change_password"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options391,
+    ): Decoded<A, undefined>;
+  };
+  readonly auditEvents: Resource230<A>;
+  readonly avatar: Resource231<A>;
+  readonly keys: Resource232<A>;
+  readonly loginSessions: Resource234<A>;
+};
+type Resource226<A extends boolean = false> = {
+  (
+    id: Operations["get_user_avatar"]["parameters"]["path"]["user_id"],
+  ): Resource227<A>;
+  readonly me: Resource229<A>;
+};
+type Resource238<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options403,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_workspace_audit_events"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_workspace_audit_events"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource240<A extends boolean = false> = {
+  delete: { (options?: Options406): Decoded<A, undefined> };
+  update: {
+    (
+      body: NonNullable<
+        Operations["change_workspace_grant"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options407,
+    ): Decoded<
+      A,
+      Operations["change_workspace_grant"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource239<A extends boolean = false> = {
+  (
+    id: Operations["delete_workspace_grant"]["parameters"]["path"]["grant_id"],
+  ): Resource240<A>;
+  list: {
+    (
+      options?: Options404,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_workspace_grants"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_workspace_grants"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_workspace_grant"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options405,
+    ): Decoded<
+      A,
+      Operations["create_workspace_grant"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource241<A extends boolean = false> = {
+  delete: {
+    (
+      options: Options408,
+    ): Decoded<
+      A,
+      Operations["delete_workspace_icon"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  get: { (options?: Options409): Decoded<A, BinaryBody> };
+  replace: {
+    (
+      body: Binary,
+      options: Options410,
+    ): Decoded<
+      A,
+      Operations["put_workspace_icon"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource243<A extends boolean = false> = {
+  resend: {
+    (
+      options: Options413,
+    ): Decoded<
+      A,
+      Operations["resend_workspace_invitation"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  revoke: {
+    (
+      options: Options414,
+    ): Decoded<
+      A,
+      Operations["revoke_workspace_invitation"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource242<A extends boolean = false> = {
+  (
+    id: Operations["resend_workspace_invitation"]["parameters"]["path"]["invitation_id"],
+  ): Resource243<A>;
+  list: {
+    (
+      options?: Options411,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_workspace_invitations"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_workspace_invitations"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_workspace_invitation"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options412,
+    ): Decoded<
+      A,
+      Operations["create_workspace_invitation"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource245<A extends boolean = false> = {
+  delete: {
+    (
+      options: Options416,
+    ): Decoded<
+      A,
+      Operations["revoke_workspace_key"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+};
+type Resource244<A extends boolean = false> = {
+  (
+    id: Operations["revoke_workspace_key"]["parameters"]["path"]["key_id"],
+  ): Resource245<A>;
+  list: {
+    (
+      options?: Options415,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_workspace_keys"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_workspace_keys"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+type Resource248<A extends boolean = false> = {
+  list: {
+    (
+      options?: Options422,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_service_account_keys"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_service_account_keys"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_service_account_key"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options423,
+    ): Decoded<
+      A,
+      Operations["create_service_account_key"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource247<A extends boolean = false> = {
+  delete: {
+    (
+      options: Options419,
+    ): Decoded<
+      A,
+      Operations["delete_service_account"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  get: {
+    (
+      options?: Options420,
+    ): Decoded<
+      A,
+      Operations["get_service_account"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_service_account"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options421,
+    ): Decoded<
+      A,
+      Operations["update_service_account"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly keys: Resource248<A>;
+};
+type Resource246<A extends boolean = false> = {
+  (
+    id: Operations["delete_service_account"]["parameters"]["path"]["account_id"],
+  ): Resource247<A>;
+  list: {
+    (
+      options?: Options417,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_service_accounts"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_service_accounts"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+  create: {
+    (
+      body: NonNullable<
+        Operations["create_service_account"]["requestBody"]
+      >["content"]["application/json"],
+      options?: Options418,
+    ): Decoded<
+      A,
+      Operations["create_service_account"]["responses"][201]["content"]["application/json"]
+    >;
+  };
+};
+type Resource237<A extends boolean = false> = {
+  get: {
+    (
+      options?: Options400,
+    ): Decoded<
+      A,
+      Operations["get_workspace"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  update: {
+    (
+      body: NonNullable<
+        Operations["update_workspace"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options401,
+    ): Decoded<
+      A,
+      Operations["update_workspace"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  archive: {
+    (
+      options: Options402,
+    ): Decoded<
+      A,
+      Operations["archive_workspace"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly auditEvents: Resource238<A>;
+  readonly grants: Resource239<A>;
+  readonly icon: Resource241<A>;
+  readonly invitations: Resource242<A>;
+  readonly keys: Resource244<A>;
+  readonly serviceAccounts: Resource246<A>;
+};
+type Resource236<A extends boolean = false> = {
+  (
+    id: Operations["get_workspace"]["parameters"]["path"]["workspace_id"],
+  ): Resource237<A>;
+  list: {
+    (
+      options?: Options399,
+    ): A extends true
+      ? Promise<
+          RawResponse<
+            Operations["list_workspaces"]["responses"][200]["content"]["application/json"]
+          >
+        >
+      : PagePromise<
+          Operations["list_workspaces"]["responses"][200]["content"]["application/json"]
+        >;
+  };
+};
+export type ServiceResources<A extends boolean = false> = {
+  health: {
+    (
+      options?: Options424,
+    ): Decoded<
+      A,
+      Operations["health"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  ready: {
+    (
+      options?: Options425,
+    ): Decoded<
+      A,
+      Operations["ready"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  readonly agents: Resource0<A>;
+  readonly assets: Resource10<A>;
+  readonly auth: Resource15<A>;
+  readonly providers: Resource22<A>;
+  readonly browsers: Resource51<A>;
+  readonly skills: Resource53<A>;
+  readonly environments: Resource63<A>;
+  readonly connections: Resource88<A>;
+  readonly connectors: Resource96<A>;
+  readonly metrics: Resource102<A>;
+  readonly findings: Resource113<A>;
+  readonly models: Resource116<A>;
+  readonly memories: Resource120<A>;
+  readonly organizations: Resource141<A>;
+  readonly realtime: Resource156<A>;
+  readonly runs: Resource157<A>;
+  readonly schedules: Resource179<A>;
+  readonly sessions: Resource185<A>;
+  readonly subscriptions: Resource189<A>;
+  readonly threads: Resource193<A>;
+  readonly traces: Resource208<A>;
+  readonly usage: Resource215<A>;
+  readonly users: Resource226<A>;
+  readonly workspaces: Resource236<A>;
+};
+export const operations: readonly (readonly [
+  readonly string[],
+  string,
+  OperationSpec,
+])[] = [
+  [
+    ["agents"],
+    "prepareComposer",
+    {
+      id: "prepare_composer",
+      path: "/api/v1/agent-composer",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+      model: "Agent",
+    },
+  ],
+  [
+    ["agents"],
+    "list",
+    {
+      id: "list_agents",
+      path: "/api/v1/agents",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: [
+        "label",
+        "q",
+        "archived",
+        "source",
+        "preset_kind",
+        "skill_id",
+        "skill_revision_id",
+        "limit",
+        "cursor",
+      ],
+      accept: "application/json",
+      model: "AgentPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["agents"],
+    "create",
+    {
+      id: "create_agent",
+      path: "/api/v1/agents",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Agent",
+    },
+  ],
+  [
+    ["agents"],
+    "validate",
+    {
+      id: "validate_agent",
+      path: "/api/v1/agents/validate",
+      method: "POST",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+    },
+  ],
+  [
+    ["agents", "{agent_id}"],
+    "get",
+    {
+      id: "get_agent",
+      path: "/api/v1/agents/{agent_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Agent",
+    },
+  ],
+  [
+    ["agents", "{agent_id}"],
+    "update",
+    {
+      id: "update_agent",
+      path: "/api/v1/agents/{agent_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Agent",
+    },
+  ],
+  [
+    ["agents", "{agent_id}"],
+    "archive",
+    {
+      id: "archive_agent",
+      path: "/api/v1/agents/{agent_id}/archive",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Agent",
+    },
+  ],
+  [
+    ["agents", "{agent_id}", "avatar"],
+    "delete",
+    {
+      id: "delete_agent_avatar",
+      path: "/api/v1/agents/{agent_id}/avatar",
+      method: "DELETE",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Agent",
+    },
+  ],
+  [
+    ["agents", "{agent_id}", "avatar"],
+    "get",
+    {
+      id: "get_agent_avatar",
+      path: "/api/v1/agents/{agent_id}/avatar",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      binary: true,
       accept: "image/jpeg, image/png, image/webp",
-    });
-  }
-  /** PUT /api/v1/agents/{agent_id}/avatar. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body: Binary,
-    options: Operation9Options,
-  ): Promise<
-    ResourceResult<Operation9["responses"][200]["content"]["application/json"]>
-  > {
-    return uploadRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      options.contentType,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class AgentsAgentIdRevisionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/agents/{agent_id}/revisions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options?: Operation11DetailedOptions,
-  ): Promise<ResourceResult<components["schemas"]["AgentRevisionPage"]>>;
-  list(
-    options: Operation11Options,
-  ): Promise<
-    ResourceResult<Operation11["responses"][200]["content"]["application/json"]>
-  >;
-  list(
-    options: Operation11Options = {},
-  ): Promise<
-    ResourceResult<Operation11["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation11Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation11["responses"][200]["content"]["application/json"],
-      Operation11["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation11Options = {}) {
-    return flattenPages<
-      Operation11["responses"][200]["content"]["application/json"],
-      Operation11["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/agents/{agent_id}/revisions. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation12["requestBody"]
-    >["content"]["application/json"],
-    options: Operation12Options,
-  ): Promise<
-    ResourceResult<Operation12["responses"][201]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_agent_revision"]["parameters"]["path"]["revision_id"],
-  ): AgentsAgentIdRevisionsRevisionIdResource {
-    return new AgentsAgentIdRevisionsRevisionIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class AgentsAgentIdRevisionsRevisionIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/agents/{agent_id}/revisions/{revision_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options?: Operation13DetailedOptions,
-  ): Promise<ResourceResult<components["schemas"]["AgentRevision"]>>;
-  get(
-    options: Operation13Options,
-  ): Promise<
-    ResourceResult<Operation13["responses"][200]["content"]["application/json"]>
-  >;
-  get(
-    options: Operation13Options = {},
-  ): Promise<
-    ResourceResult<Operation13["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  get compare(): AgentsAgentIdRevisionsRevisionIdCompareResource {
-    return new AgentsAgentIdRevisionsRevisionIdCompareResource(
-      this.transport,
-      this.path + "/compare",
-    );
-  }
-  /** POST /api/v1/agents/{agent_id}/revisions/{revision_id}/set-default. Preserves response metadata; mutations are not replayed. */
-  setDefault(
-    options: Operation15Options,
-  ): Promise<
-    ResourceResult<Operation15["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/set-default",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class AgentsAgentIdRevisionsRevisionIdCompareResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/agents/{agent_id}/revisions/{revision_id}/compare. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation14Options,
-  ): Promise<
-    ResourceResult<Operation14["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class AssetsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/assets. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation17Options = {},
-  ): Promise<
-    ResourceResult<Operation17["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation17Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation17["responses"][200]["content"]["application/json"],
-      Operation17["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation17Options = {}) {
-    return flattenPages<
-      Operation17["responses"][200]["content"]["application/json"],
-      Operation17["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/assets. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation18["requestBody"]
-    >["content"]["application/json"],
-    options: Operation18Options = {},
-  ): Promise<
-    ResourceResult<
-      | Operation18["responses"][200]["content"]["application/json"]
-      | Operation18["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["retire_asset"]["parameters"]["path"]["asset_id"],
-  ): AssetsAssetIdResource {
-    return new AssetsAssetIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class AssetsAssetIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/assets/{asset_id}. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation19Options,
-  ): Promise<
-    ResourceResult<Operation19["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/assets/{asset_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation20Options = {},
-  ): Promise<
-    ResourceResult<Operation20["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get content(): AssetsAssetIdContentResource {
-    return new AssetsAssetIdContentResource(
-      this.transport,
-      this.path + "/content",
-    );
-  }
-}
-
-export class AssetsAssetIdContentResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/assets/{asset_id}/content. Caller owns and closes the unbuffered body. */
-  get(options: Operation21Options = {}): Promise<BinaryResult> {
-    return binaryRequest(this.transport, this.path, {
-      ...{ signal: options.signal },
-      headers: Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
+    },
+  ],
+  [
+    ["agents", "{agent_id}", "avatar"],
+    "replace",
+    {
+      id: "put_agent_avatar",
+      path: "/api/v1/agents/{agent_id}/avatar",
+      method: "PUT",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "binary",
+      accept: "application/json",
+      model: "Agent",
+    },
+  ],
+  [
+    ["agents", "{agent_id}"],
+    "duplicate",
+    {
+      id: "duplicate_agent",
+      path: "/api/v1/agents/{agent_id}/duplicate",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Agent",
+    },
+  ],
+  [
+    ["agents", "{agent_id}", "revisions"],
+    "list",
+    {
+      id: "list_agent_revisions",
+      path: "/api/v1/agents/{agent_id}/revisions",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["view", "limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["agents", "{agent_id}", "revisions"],
+    "create",
+    {
+      id: "create_agent_revision",
+      path: "/api/v1/agents/{agent_id}/revisions",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["agents", "{agent_id}", "revisions", "{revision_id}"],
+    "get",
+    {
+      id: "get_agent_revision",
+      path: "/api/v1/agents/{agent_id}/revisions/{revision_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["view", "section", "offset", "limit", "version", "query"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["agents", "{agent_id}", "revisions", "{revision_id}", "compare"],
+    "get",
+    {
+      id: "compare_agent_revisions",
+      path: "/api/v1/agents/{agent_id}/revisions/{revision_id}/compare",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: [
+        "base_revision_id",
+        "section",
+        "offset",
+        "limit",
+        "version",
+        "query",
+      ],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["agents", "{agent_id}", "revisions", "{revision_id}"],
+    "setDefault",
+    {
+      id: "set_default_agent_revision",
+      path: "/api/v1/agents/{agent_id}/revisions/{revision_id}/set-default",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Agent",
+    },
+  ],
+  [
+    ["agents", "{agent_id}"],
+    "unarchive",
+    {
+      id: "unarchive_agent",
+      path: "/api/v1/agents/{agent_id}/unarchive",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Agent",
+    },
+  ],
+  [
+    ["assets"],
+    "list",
+    {
+      id: "list_assets",
+      path: "/api/v1/assets",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: [
+        "limit",
+        "cursor",
+        "query",
+        "created_by_id",
+        "source_kind",
+        "status",
+        "order",
+      ],
+      accept: "application/json",
+      model: "AssetPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["assets"],
+    "create",
+    {
+      id: "create_asset",
+      path: "/api/v1/assets",
+      method: "POST",
+      statuses: [200, 201],
+      workspace: true,
+      retry: "safe_repeat_post",
+      media: "application/json",
+      accept: "application/json",
+      model: "Asset",
+    },
+  ],
+  [
+    ["assets", "{asset_id}"],
+    "delete",
+    {
+      id: "retire_asset",
+      path: "/api/v1/assets/{asset_id}",
+      method: "DELETE",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Asset",
+    },
+  ],
+  [
+    ["assets", "{asset_id}"],
+    "get",
+    {
+      id: "get_asset",
+      path: "/api/v1/assets/{asset_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Asset",
+    },
+  ],
+  [
+    ["assets", "{asset_id}", "content"],
+    "get",
+    {
+      id: "read_asset_content",
+      path: "/api/v1/assets/{asset_id}/content",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      binary: true,
       accept: "*/*",
-    });
-  }
-}
-
-export class AuthResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/auth/bootstrap. Preserves response metadata; mutations are not replayed. */
-  bootstrap(
-    body: NonNullable<
-      Operation22["requestBody"]
-    >["content"]["application/json"],
-    options: Operation22Options = {},
-  ): Promise<
-    ResourceResult<Operation22["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/bootstrap",
-      body,
-      undefined,
-      { signal: options.signal },
-    );
-  }
-  get configuration(): AuthConfigurationResource {
-    return new AuthConfigurationResource(
-      this.transport,
-      this.path + "/configuration",
-    );
-  }
-  get emailChange(): AuthEmailChangeResource {
-    return new AuthEmailChangeResource(
-      this.transport,
-      this.path + "/email-change",
-    );
-  }
-  /** POST /api/v1/auth/login. Preserves response metadata; mutations are not replayed. */
-  login(
-    body: NonNullable<
-      Operation25["requestBody"]
-    >["content"]["application/json"],
-    options: Operation25Options = {},
-  ): Promise<
-    ResourceResult<Operation25["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/login",
-      body,
-      undefined,
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/auth/logout. Preserves response metadata; mutations are not replayed. */
-  logout(
-    options: Operation26Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation26["responses"][200]["content"]["application/json"] | undefined
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/logout",
-      undefined,
-      undefined,
-      { signal: options.signal },
-    );
-  }
-  get passwordReset(): AuthPasswordResetResource {
-    return new AuthPasswordResetResource(
-      this.transport,
-      this.path + "/password-reset",
-    );
-  }
-  get session(): AuthSessionResource {
-    return new AuthSessionResource(this.transport, this.path + "/session");
-  }
-}
-
-export class AuthConfigurationResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/auth/configuration. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation23Options = {},
-  ): Promise<
-    ResourceResult<Operation23["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-    });
-  }
-}
-
-export class AuthEmailChangeResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/auth/email-change/confirm. Preserves response metadata; mutations are not replayed. */
-  confirm(
-    body: NonNullable<
-      Operation24["requestBody"]
-    >["content"]["application/json"],
-    options: Operation24Options = {},
-  ): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/confirm",
-      body,
-      undefined,
-      { signal: options.signal },
-    );
-  }
-}
-
-export class AuthPasswordResetResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/auth/password-reset. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation27["requestBody"]
-    >["content"]["application/json"],
-    options: Operation27Options = {},
-  ): Promise<ResourceResult<undefined>> {
-    return jsonRequest(this.transport, "POST", this.path, body, undefined, {
-      signal: options.signal,
-    });
-  }
-  /** POST /api/v1/auth/password-reset/confirm. Preserves response metadata; mutations are not replayed. */
-  confirm(
-    body: NonNullable<
-      Operation28["requestBody"]
-    >["content"]["application/json"],
-    options: Operation28Options = {},
-  ): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/confirm",
-      body,
-      undefined,
-      { signal: options.signal },
-    );
-  }
-}
-
-export class AuthSessionResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/auth/session. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation29Options = {},
-  ): Promise<
-    ResourceResult<Operation29["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-    });
-  }
-}
-
-export class BrowserProvidersResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/browser-providers. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation30Options = {},
-  ): Promise<
-    ResourceResult<Operation30["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation30Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation30["responses"][200]["content"]["application/json"],
-      Operation30["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation30Options = {}) {
-    return flattenPages<
-      Operation30["responses"][200]["content"]["application/json"],
-      Operation30["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/browser-providers. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation31["requestBody"]
-    >["content"]["application/json"],
-    options: Operation31Options = {},
-  ): Promise<
-    ResourceResult<Operation31["responses"][201]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["delete_browser_provider"]["parameters"]["path"]["provider_id"],
-  ): BrowserProvidersProviderIdResource {
-    return new BrowserProvidersProviderIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class BrowserProvidersProviderIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/browser-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation32Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/browser-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation33Options = {},
-  ): Promise<
-    ResourceResult<Operation33["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/browser-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation34["requestBody"]
-    >["content"]["application/json"],
-    options: Operation34Options,
-  ): Promise<
-    ResourceResult<Operation34["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/browser-providers/{provider_id}/test. Preserves response metadata; mutations are not replayed. */
-  test(
-    options: Operation35Options = {},
-  ): Promise<
-    ResourceResult<Operation35["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/test",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class BrowsersResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/browsers. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation36Options = {},
-  ): Promise<
-    ResourceResult<Operation36["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      {
-        signal: options.signal,
-        query:
-          options.query?.app_id === null
-            ? { ...options.query, app_id: undefined }
-            : options.query,
-      },
-    );
-  }
-  pages(options: Operation36Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation36["responses"][200]["content"]["application/json"],
-      Operation36["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation36Options = {}) {
-    return flattenPages<
-      Operation36["responses"][200]["content"]["application/json"],
-      Operation36["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/browsers. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation37["requestBody"]
-    >["content"]["application/json"],
-    options: Operation37Options = {},
-  ): Promise<
-    ResourceResult<Operation37["responses"][201]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/browsers/attach. Preserves response metadata; mutations are not replayed. */
-  attach(
-    body: NonNullable<
-      Operation38["requestBody"]
-    >["content"]["application/json"],
-    options: Operation38Options = {},
-  ): Promise<
-    ResourceResult<Operation38["responses"][201]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/attach",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_browser"]["parameters"]["path"]["browser_id"],
-  ): BrowsersBrowserIdResource {
-    return new BrowsersBrowserIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class BrowsersBrowserIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/browsers/{browser_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation39Options = {},
-  ): Promise<
-    ResourceResult<Operation39["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/browsers/{browser_id}/handback. Preserves response metadata; mutations are not replayed. */
-  handback(
-    options: Operation40Options,
-  ): Promise<
-    ResourceResult<Operation40["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/handback",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/browsers/{browser_id}/prepare. Preserves response metadata; mutations are not replayed. */
-  prepare(
-    options: Operation41Options = {},
-  ): Promise<
-    ResourceResult<Operation41["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/prepare",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/browsers/{browser_id}/release. Preserves response metadata; mutations are not replayed. */
-  release(
-    options: Operation42Options,
-  ): Promise<
-    ResourceResult<Operation42["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/release",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/browsers/{browser_id}/renew. Preserves response metadata; mutations are not replayed. */
-  renew(
-    body: NonNullable<
-      Operation43["requestBody"]
-    >["content"]["application/json"],
-    options: Operation43Options = {},
-  ): Promise<
-    ResourceResult<Operation43["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/renew",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/browsers/{browser_id}/stop. Preserves response metadata; mutations are not replayed. */
-  stop(
-    options: Operation44Options,
-  ): Promise<
-    ResourceResult<Operation44["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/stop",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/browsers/{browser_id}/takeover. Preserves response metadata; mutations are not replayed. */
-  takeover(
-    body: NonNullable<
-      Operation45["requestBody"]
-    >["content"]["application/json"],
-    options: Operation45Options,
-  ): Promise<
-    ResourceResult<Operation45["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/takeover",
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/browsers/{browser_id}/viewer. Preserves response metadata; mutations are not replayed. */
-  viewer(
-    options: Operation46Options = {},
-  ): Promise<
-    ResourceResult<Operation46["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/viewer",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class BuiltinSkillsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/builtin-skills. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation47Options = {},
-  ): Promise<
-    ResourceResult<Operation47["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_builtin_skill"]["parameters"]["path"]["name"],
-  ): BuiltinSkillsNameResource {
-    return new BuiltinSkillsNameResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class BuiltinSkillsNameResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/builtin-skills/{name}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation48Options = {},
-  ): Promise<
-    ResourceResult<Operation48["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get content(): BuiltinSkillsNameContentResource {
-    return new BuiltinSkillsNameContentResource(
-      this.transport,
-      this.path + "/content",
-    );
-  }
-}
-
-export class BuiltinSkillsNameContentResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/builtin-skills/{name}/content. Caller owns and closes the unbuffered body. */
-  get(options: Operation49Options = {}): Promise<BinaryResult> {
-    return binaryRequest(this.transport, this.path, {
-      ...{ signal: options.signal, query: options.query },
-      headers: Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
+    },
+  ],
+  [
+    ["auth"],
+    "bootstrap",
+    {
+      id: "bootstrap_administrator",
+      path: "/api/v1/auth/bootstrap",
+      method: "POST",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["auth", "configuration"],
+    "get",
+    {
+      id: "auth_configuration",
+      path: "/api/v1/auth/configuration",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["auth", "emailChange"],
+    "confirm",
+    {
+      id: "confirm_email_change",
+      path: "/api/v1/auth/email-change/confirm",
+      method: "POST",
+      statuses: [204],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+    },
+  ],
+  [
+    ["auth"],
+    "login",
+    {
+      id: "password_login",
+      path: "/api/v1/auth/login",
+      method: "POST",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["auth"],
+    "logout",
+    {
+      id: "logout",
+      path: "/api/v1/auth/logout",
+      method: "POST",
+      statuses: [200, 204],
+      workspace: false,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["auth", "passwordReset"],
+    "request",
+    {
+      id: "request_password_reset",
+      path: "/api/v1/auth/password-reset",
+      method: "POST",
+      statuses: [204],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+    },
+  ],
+  [
+    ["auth", "passwordReset"],
+    "confirm",
+    {
+      id: "confirm_password_reset",
+      path: "/api/v1/auth/password-reset/confirm",
+      method: "POST",
+      statuses: [204],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+    },
+  ],
+  [
+    ["auth", "session"],
+    "get",
+    {
+      id: "session_profile",
+      path: "/api/v1/auth/session",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "SessionProfile",
+    },
+  ],
+  [
+    ["providers", "browsers"],
+    "list",
+    {
+      id: "list_browser_providers",
+      path: "/api/v1/browser-providers",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "ProviderPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["providers", "browsers"],
+    "create",
+    {
+      id: "create_browser_provider",
+      path: "/api/v1/browser-providers",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "browsers", "{provider_id}"],
+    "delete",
+    {
+      id: "delete_browser_provider",
+      path: "/api/v1/browser-providers/{provider_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["providers", "browsers", "{provider_id}"],
+    "get",
+    {
+      id: "get_browser_provider",
+      path: "/api/v1/browser-providers/{provider_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "browsers", "{provider_id}"],
+    "update",
+    {
+      id: "update_browser_provider",
+      path: "/api/v1/browser-providers/{provider_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "browsers", "{provider_id}"],
+    "test",
+    {
+      id: "test_browser_provider",
+      path: "/api/v1/browser-providers/{provider_id}/test",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["browsers"],
+    "list",
+    {
+      id: "list_browsers",
+      path: "/api/v1/browsers",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor", "app_id"],
+      accept: "application/json",
+      model: "BrowserPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["browsers"],
+    "create",
+    {
+      id: "create_browser",
+      path: "/api/v1/browsers",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Browser",
+    },
+  ],
+  [
+    ["browsers"],
+    "attach",
+    {
+      id: "attach_browser",
+      path: "/api/v1/browsers/attach",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Browser",
+    },
+  ],
+  [
+    ["browsers", "{browser_id}"],
+    "get",
+    {
+      id: "get_browser",
+      path: "/api/v1/browsers/{browser_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Browser",
+    },
+  ],
+  [
+    ["browsers", "{browser_id}"],
+    "handback",
+    {
+      id: "handback_browser",
+      path: "/api/v1/browsers/{browser_id}/handback",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Browser",
+    },
+  ],
+  [
+    ["browsers", "{browser_id}"],
+    "prepare",
+    {
+      id: "prepare_browser",
+      path: "/api/v1/browsers/{browser_id}/prepare",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+      model: "Browser",
+    },
+  ],
+  [
+    ["browsers", "{browser_id}"],
+    "release",
+    {
+      id: "release_browser",
+      path: "/api/v1/browsers/{browser_id}/release",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Browser",
+    },
+  ],
+  [
+    ["browsers", "{browser_id}"],
+    "renew",
+    {
+      id: "renew_browser_control",
+      path: "/api/v1/browsers/{browser_id}/renew",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Browser",
+    },
+  ],
+  [
+    ["browsers", "{browser_id}"],
+    "stop",
+    {
+      id: "stop_browser",
+      path: "/api/v1/browsers/{browser_id}/stop",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Browser",
+    },
+  ],
+  [
+    ["browsers", "{browser_id}"],
+    "takeover",
+    {
+      id: "takeover_browser",
+      path: "/api/v1/browsers/{browser_id}/takeover",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Browser",
+    },
+  ],
+  [
+    ["browsers", "{browser_id}"],
+    "viewer",
+    {
+      id: "browser_viewer",
+      path: "/api/v1/browsers/{browser_id}/viewer",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["skills", "builtin"],
+    "list",
+    {
+      id: "list_builtin_skills",
+      path: "/api/v1/builtin-skills",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["skills", "builtin", "{name}"],
+    "get",
+    {
+      id: "get_builtin_skill",
+      path: "/api/v1/builtin-skills/{name}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["skills", "builtin", "{name}", "content"],
+    "get",
+    {
+      id: "read_builtin_skill_archive",
+      path: "/api/v1/builtin-skills/{name}/content",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["package_digest"],
+      binary: true,
       accept: "application/zip",
-    });
-  }
-}
-
-export class ClientEnvironmentsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/client-environments. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation50["requestBody"]
-    >["content"]["application/json"],
-    options: Operation50Options = {},
-  ): Promise<
-    ResourceResult<
-      | Operation50["responses"][200]["content"]["application/json"]
-      | Operation50["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/client-environments/connect. Preserves response metadata; mutations are not replayed. */
-  connect(
-    body: NonNullable<
-      Operation51["requestBody"]
-    >["content"]["application/json"],
-    options: Operation51Options = {},
-  ): Promise<
-    ResourceResult<
-      | Operation51["responses"][200]["content"]["application/json"]
-      | Operation51["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/connect",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get pairings(): ClientEnvironmentsPairingsResource {
-    return new ClientEnvironmentsPairingsResource(
-      this.transport,
-      this.path + "/pairings",
-    );
-  }
-  ref(
-    value: operations["get_client_environment"]["parameters"]["path"]["environment_id"],
-  ): ClientEnvironmentsEnvironmentIdResource {
-    return new ClientEnvironmentsEnvironmentIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ClientEnvironmentsPairingsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/client-environments/pairings. Preserves response metadata; mutations are not replayed. */
-  create(
-    options: Operation52Options = {},
-  ): Promise<
-    ResourceResult<Operation52["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_client_pairing"]["parameters"]["path"]["pairing_id"],
-  ): ClientEnvironmentsPairingsPairingIdResource {
-    return new ClientEnvironmentsPairingsPairingIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ClientEnvironmentsPairingsPairingIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/client-environments/pairings/{pairing_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation53Options = {},
-  ): Promise<
-    ResourceResult<Operation53["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/client-environments/pairings/{pairing_id}/approve. Preserves response metadata; mutations are not replayed. */
-  approve(
-    body: NonNullable<
-      Operation54["requestBody"]
-    >["content"]["application/json"],
-    options: Operation54Options = {},
-  ): Promise<
-    ResourceResult<Operation54["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/approve",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/client-environments/pairings/{pairing_id}/cancel. Preserves response metadata; mutations are not replayed. */
-  cancel(
-    options: Operation55Options = {},
-  ): Promise<
-    ResourceResult<Operation55["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/cancel",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/client-environments/pairings/{pairing_id}/claim. Preserves response metadata; mutations are not replayed. */
-  claim(
-    body: NonNullable<
-      Operation56["requestBody"]
-    >["content"]["application/json"],
-    options: Operation56Options = {},
-  ): Promise<
-    ResourceResult<Operation56["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/claim",
-      body,
-      undefined,
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/client-environments/pairings/{pairing_id}/recognize. Preserves response metadata; mutations are not replayed. */
-  recognize(
-    body: NonNullable<
-      Operation57["requestBody"]
-    >["content"]["application/json"],
-    options: Operation57Options = {},
-  ): Promise<
-    ResourceResult<Operation57["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/recognize",
-      body,
-      undefined,
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ClientEnvironmentsEnvironmentIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/client-environments/{environment_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation58Options = {},
-  ): Promise<
-    ResourceResult<Operation58["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/client-environments/{environment_id}/revoke-credential. Preserves response metadata; mutations are not replayed. */
-  revokeCredential(
-    options: Operation59Options,
-  ): Promise<
-    ResourceResult<Operation59["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/revoke-credential",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/client-environments/{environment_id}/rotate-credential. Preserves response metadata; mutations are not replayed. */
-  rotateCredential(
-    options: Operation60Options,
-  ): Promise<
-    ResourceResult<Operation60["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/rotate-credential",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get status(): ClientEnvironmentsEnvironmentIdStatusResource {
-    return new ClientEnvironmentsEnvironmentIdStatusResource(
-      this.transport,
-      this.path + "/status",
-    );
-  }
-}
-
-export class ClientEnvironmentsEnvironmentIdStatusResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** PATCH /api/v1/client-environments/{environment_id}/status. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation61["requestBody"]
-    >["content"]["application/json"],
-    options: Operation61Options,
-  ): Promise<
-    ResourceResult<Operation61["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class CloudflareDeploymentsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/cloudflare-deployments. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation62Options = {},
-  ): Promise<
-    ResourceResult<Operation62["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/cloudflare-deployments. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation63["requestBody"]
-    >["content"]["application/json"],
-    options: Operation63Options = {},
-  ): Promise<
-    ResourceResult<Operation63["responses"][202]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_cloudflare_deployment"]["parameters"]["path"]["deployment_id"],
-  ): CloudflareDeploymentsDeploymentIdResource {
-    return new CloudflareDeploymentsDeploymentIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class CloudflareDeploymentsDeploymentIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/cloudflare-deployments/{deployment_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation64Options = {},
-  ): Promise<
-    ResourceResult<Operation64["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/cloudflare-deployments/{deployment_id}/retire. Preserves response metadata; mutations are not replayed. */
-  retire(
-    options: Operation65Options,
-  ): Promise<
-    ResourceResult<Operation65["responses"][202]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/retire",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/cloudflare-deployments/{deployment_id}/retry. Preserves response metadata; mutations are not replayed. */
-  retry(
-    body: NonNullable<
-      Operation66["requestBody"]
-    >["content"]["application/json"],
-    options: Operation66Options,
-  ): Promise<
-    ResourceResult<Operation66["responses"][202]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/retry",
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ConnectionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/connections. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation67Options = {},
-  ): Promise<
-    ResourceResult<Operation67["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation67Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation67["responses"][200]["content"]["application/json"],
-      Operation67["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation67Options = {}) {
-    return flattenPages<
-      Operation67["responses"][200]["content"]["application/json"],
-      Operation67["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/connections. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation68["requestBody"]
-    >["content"]["application/json"],
-    options: Operation68Options = {},
-  ): Promise<
-    ResourceResult<Operation68["responses"][201]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get callback(): ConnectionsCallbackResource {
-    return new ConnectionsCallbackResource(
-      this.transport,
-      this.path + "/callback",
-    );
-  }
-  get redirectUri(): ConnectionsRedirectUriResource {
-    return new ConnectionsRedirectUriResource(
-      this.transport,
-      this.path + "/redirect-uri",
-    );
-  }
-  ref(
-    value: operations["get_connection"]["parameters"]["path"]["connection_id"],
-  ): ConnectionsConnectionIdResource {
-    return new ConnectionsConnectionIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ConnectionsCallbackResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/connections/callback. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation69Options,
-  ): Promise<
-    ResourceResult<Operation69["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-}
-
-export class ConnectionsRedirectUriResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/connections/redirect-uri. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation70Options = {},
-  ): Promise<
-    ResourceResult<Operation70["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-    });
-  }
-}
-
-export class ConnectionsConnectionIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/connections/{connection_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation71Options = {},
-  ): Promise<
-    ResourceResult<Operation71["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/connections/{connection_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation72["requestBody"]
-    >["content"]["application/json"],
-    options: Operation72Options,
-  ): Promise<
-    ResourceResult<Operation72["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/connections/{connection_id}/authorize. Preserves response metadata; mutations are not replayed. */
-  authorize(
-    body: NonNullable<
-      Operation73["requestBody"]
-    >["content"]["application/json"],
-    options: Operation73Options,
-  ): Promise<
-    ResourceResult<Operation73["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/authorize",
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/connections/{connection_id}/revoke. Preserves response metadata; mutations are not replayed. */
-  revoke(
-    options: Operation74Options,
-  ): Promise<
-    ResourceResult<Operation74["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/revoke",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/connections/{connection_id}/test. Preserves response metadata; mutations are not replayed. */
-  test(
-    options: Operation75Options = {},
-  ): Promise<
-    ResourceResult<Operation75["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/test",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get tools(): ConnectionsConnectionIdToolsResource {
-    return new ConnectionsConnectionIdToolsResource(
-      this.transport,
-      this.path + "/tools",
-    );
-  }
-}
-
-export class ConnectionsConnectionIdToolsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/connections/{connection_id}/tools. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation76Options = {},
-  ): Promise<
-    ResourceResult<Operation76["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get definitions(): ConnectionsConnectionIdToolsDefinitionsResource {
-    return new ConnectionsConnectionIdToolsDefinitionsResource(
-      this.transport,
-      this.path + "/definitions",
-    );
-  }
-  get index(): ConnectionsConnectionIdToolsIndexResource {
-    return new ConnectionsConnectionIdToolsIndexResource(
-      this.transport,
-      this.path + "/index",
-    );
-  }
-}
-
-export class ConnectionsConnectionIdToolsDefinitionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/connections/{connection_id}/tools/definitions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation77Options,
-  ): Promise<
-    ResourceResult<Operation77["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class ConnectionsConnectionIdToolsIndexResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/connections/{connection_id}/tools/index. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation78Options = {},
-  ): Promise<
-    ResourceResult<Operation78["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation78Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation78["responses"][200]["content"]["application/json"],
-      Operation78["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation78Options = {}) {
-    return flattenPages<
-      Operation78["responses"][200]["content"]["application/json"],
-      Operation78["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class ConnectorProvidersResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/connector-providers. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation79Options = {},
-  ): Promise<
-    ResourceResult<Operation79["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation79Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation79["responses"][200]["content"]["application/json"],
-      Operation79["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation79Options = {}) {
-    return flattenPages<
-      Operation79["responses"][200]["content"]["application/json"],
-      Operation79["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/connector-providers. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation80["requestBody"]
-    >["content"]["application/json"],
-    options: Operation80Options = {},
-  ): Promise<
-    ResourceResult<Operation80["responses"][201]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["delete_connector_provider"]["parameters"]["path"]["provider_id"],
-  ): ConnectorProvidersProviderIdResource {
-    return new ConnectorProvidersProviderIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ConnectorProvidersProviderIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/connector-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation81Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/connector-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation82Options = {},
-  ): Promise<
-    ResourceResult<Operation82["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/connector-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation83["requestBody"]
-    >["content"]["application/json"],
-    options: Operation83Options,
-  ): Promise<
-    ResourceResult<Operation83["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get apps(): ConnectorProvidersProviderIdAppsResource {
-    return new ConnectorProvidersProviderIdAppsResource(
-      this.transport,
-      this.path + "/apps",
-    );
-  }
-  /** POST /api/v1/connector-providers/{provider_id}/test. Preserves response metadata; mutations are not replayed. */
-  test(
-    options: Operation89Options = {},
-  ): Promise<
-    ResourceResult<Operation89["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/test",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ConnectorProvidersProviderIdAppsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/connector-providers/{provider_id}/apps. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation84Options = {},
-  ): Promise<
-    ResourceResult<Operation84["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation84Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation84["responses"][200]["content"]["application/json"],
-      Operation84["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation84Options = {}) {
-    return flattenPages<
-      Operation84["responses"][200]["content"]["application/json"],
-      Operation84["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  ref(
-    value: operations["get_connector_app"]["parameters"]["path"]["app"],
-  ): ConnectorProvidersProviderIdAppsAppResource {
-    return new ConnectorProvidersProviderIdAppsAppResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ConnectorProvidersProviderIdAppsAppResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/connector-providers/{provider_id}/apps/{app}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation85Options = {},
-  ): Promise<
-    ResourceResult<Operation85["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get actions(): ConnectorProvidersProviderIdAppsAppActionsResource {
-    return new ConnectorProvidersProviderIdAppsAppActionsResource(
-      this.transport,
-      this.path + "/actions",
-    );
-  }
-}
-
-export class ConnectorProvidersProviderIdAppsAppActionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/connector-providers/{provider_id}/apps/{app}/actions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation86Options = {},
-  ): Promise<
-    ResourceResult<Operation86["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get definitions(): ConnectorProvidersProviderIdAppsAppActionsDefinitionsResource {
-    return new ConnectorProvidersProviderIdAppsAppActionsDefinitionsResource(
-      this.transport,
-      this.path + "/definitions",
-    );
-  }
-  get index(): ConnectorProvidersProviderIdAppsAppActionsIndexResource {
-    return new ConnectorProvidersProviderIdAppsAppActionsIndexResource(
-      this.transport,
-      this.path + "/index",
-    );
-  }
-}
-
-export class ConnectorProvidersProviderIdAppsAppActionsDefinitionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/connector-providers/{provider_id}/apps/{app}/actions/definitions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation87Options,
-  ): Promise<
-    ResourceResult<Operation87["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class ConnectorProvidersProviderIdAppsAppActionsIndexResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/connector-providers/{provider_id}/apps/{app}/actions/index. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation88Options = {},
-  ): Promise<
-    ResourceResult<Operation88["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation88Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation88["responses"][200]["content"]["application/json"],
-      Operation88["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation88Options = {}) {
-    return flattenPages<
-      Operation88["responses"][200]["content"]["application/json"],
-      Operation88["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class DevicesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/devices. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation90Options = {},
-  ): Promise<
-    ResourceResult<Operation90["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation90Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation90["responses"][200]["content"]["application/json"],
-      Operation90["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation90Options = {}) {
-    return flattenPages<
-      Operation90["responses"][200]["content"]["application/json"],
-      Operation90["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/devices. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation91["requestBody"]
-    >["content"]["application/json"],
-    options: Operation91Options = {},
-  ): Promise<
-    ResourceResult<Operation91["responses"][201]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["delete_device"]["parameters"]["path"]["device_id"],
-  ): DevicesDeviceIdResource {
-    return new DevicesDeviceIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class DevicesDeviceIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/devices/{device_id}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation92Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/devices/{device_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation93Options = {},
-  ): Promise<
-    ResourceResult<Operation93["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/devices/{device_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation94["requestBody"]
-    >["content"]["application/json"],
-    options: Operation94Options,
-  ): Promise<
-    ResourceResult<Operation94["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get metrics(): DevicesDeviceIdMetricsResource {
-    return new DevicesDeviceIdMetricsResource(
-      this.transport,
-      this.path + "/metrics",
-    );
-  }
-  /** POST /api/v1/devices/{device_id}/rotate-credential. Preserves response metadata; mutations are not replayed. */
-  rotateCredential(
-    options: Operation96Options,
-  ): Promise<
-    ResourceResult<Operation96["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/rotate-credential",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class DevicesDeviceIdMetricsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/devices/{device_id}/metrics/query. Preserves response metadata; mutations are not replayed. */
-  query(
-    body: NonNullable<
-      Operation95["requestBody"]
-    >["content"]["application/json"],
-    options: Operation95Options = {},
-  ): Promise<
-    ResourceResult<Operation95["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/query",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class EgressCredentialsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/egress-credentials. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation97Options = {},
-  ): Promise<
-    ResourceResult<Operation97["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      {
-        signal: options.signal,
-        query:
-          options.query?.app_id === null
-            ? { ...options.query, app_id: undefined }
-            : options.query,
-      },
-    );
-  }
-  pages(options: Operation97Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation97["responses"][200]["content"]["application/json"],
-      Operation97["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation97Options = {}) {
-    return flattenPages<
-      Operation97["responses"][200]["content"]["application/json"],
-      Operation97["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/egress-credentials. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation98["requestBody"]
-    >["content"]["application/json"],
-    options: Operation98Options = {},
-  ): Promise<
-    ResourceResult<Operation98["responses"][201]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_egress_credential"]["parameters"]["path"]["credential_id"],
-  ): EgressCredentialsCredentialIdResource {
-    return new EgressCredentialsCredentialIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class EgressCredentialsCredentialIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/egress-credentials/{credential_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation99Options = {},
-  ): Promise<
-    ResourceResult<Operation99["responses"][200]["content"]["application/json"]>
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/egress-credentials/{credential_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation100["requestBody"]
-    >["content"]["application/json"],
-    options: Operation100Options,
-  ): Promise<
-    ResourceResult<
-      Operation100["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/egress-credentials/{credential_id}/revoke. Preserves response metadata; mutations are not replayed. */
-  revoke(
-    options: Operation101Options,
-  ): Promise<
-    ResourceResult<
-      Operation101["responses"][202]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/revoke",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get sessions(): EgressCredentialsCredentialIdSessionsResource {
-    return new EgressCredentialsCredentialIdSessionsResource(
-      this.transport,
-      this.path + "/sessions",
-    );
-  }
-  /** POST /api/v1/egress-credentials/{credential_id}/sync. Preserves response metadata; mutations are not replayed. */
-  sync(
-    options: Operation103Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation103["responses"][202]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/sync",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get value(): EgressCredentialsCredentialIdValueResource {
-    return new EgressCredentialsCredentialIdValueResource(
-      this.transport,
-      this.path + "/value",
-    );
-  }
-}
-
-export class EgressCredentialsCredentialIdSessionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/egress-credentials/{credential_id}/sessions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation102Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation102["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation102Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation102["responses"][200]["content"]["application/json"],
-      Operation102["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation102Options = {}) {
-    return flattenPages<
-      Operation102["responses"][200]["content"]["application/json"],
-      Operation102["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class EgressCredentialsCredentialIdValueResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** PUT /api/v1/egress-credentials/{credential_id}/value. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body: NonNullable<
-      Operation104["requestBody"]
-    >["content"]["application/json"],
-    options: Operation104Options,
-  ): Promise<
-    ResourceResult<
-      Operation104["responses"][202]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class EnvironmentProviderOptionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/environment-provider-options/vercel. Preserves response metadata; mutations are not replayed. */
-  vercel(
-    body: NonNullable<
-      Operation105["requestBody"]
-    >["content"]["application/json"],
-    options: Operation105Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation105["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/vercel",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class EnvironmentProvidersResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/environment-providers. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation106Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation106["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation106Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation106["responses"][200]["content"]["application/json"],
-      Operation106["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation106Options = {}) {
-    return flattenPages<
-      Operation106["responses"][200]["content"]["application/json"],
-      Operation106["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/environment-providers. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation107["requestBody"]
-    >["content"]["application/json"],
-    options: Operation107Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation107["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["delete_environment_provider"]["parameters"]["path"]["provider_id"],
-  ): EnvironmentProvidersProviderIdResource {
-    return new EnvironmentProvidersProviderIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class EnvironmentProvidersProviderIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/environment-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation108Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/environment-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation109Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation109["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/environment-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation110["requestBody"]
-    >["content"]["application/json"],
-    options: Operation110Options,
-  ): Promise<
-    ResourceResult<
-      Operation110["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get references(): EnvironmentProvidersProviderIdReferencesResource {
-    return new EnvironmentProvidersProviderIdReferencesResource(
-      this.transport,
-      this.path + "/references",
-    );
-  }
-  /** POST /api/v1/environment-providers/{provider_id}/test. Preserves response metadata; mutations are not replayed. */
-  test(
-    options: Operation112Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation112["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/test",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class EnvironmentProvidersProviderIdReferencesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/environment-providers/{provider_id}/references. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation111Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation111["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class EnvironmentTemplatesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/environment-templates. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation113Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation113["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation113Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation113["responses"][200]["content"]["application/json"],
-      Operation113["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation113Options = {}) {
-    return flattenPages<
-      Operation113["responses"][200]["content"]["application/json"],
-      Operation113["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/environment-templates. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation114["requestBody"]
-    >["content"]["application/json"],
-    options: Operation114Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation114["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_environment_template"]["parameters"]["path"]["template_id"],
-  ): EnvironmentTemplatesTemplateIdResource {
-    return new EnvironmentTemplatesTemplateIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class EnvironmentTemplatesTemplateIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/environment-templates/{template_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation115Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation115["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/environment-templates/{template_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation116["requestBody"]
-    >["content"]["application/json"],
-    options: Operation116Options,
-  ): Promise<
-    ResourceResult<
-      Operation116["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/environment-templates/{template_id}/duplicate. Preserves response metadata; mutations are not replayed. */
-  duplicate(
-    body: NonNullable<
-      Operation117["requestBody"]
-    >["content"]["application/json"],
-    options: Operation117Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation117["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/duplicate",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class EnvironmentsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/environments. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation118Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation118["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      {
-        signal: options.signal,
-        query:
-          options.query?.app_id === null
-            ? { ...options.query, app_id: undefined }
-            : options.query,
-      },
-    );
-  }
-  pages(options: Operation118Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation118["responses"][200]["content"]["application/json"],
-      Operation118["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation118Options = {}) {
-    return flattenPages<
-      Operation118["responses"][200]["content"]["application/json"],
-      Operation118["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/environments. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation119["requestBody"]
-    >["content"]["application/json"],
-    options: Operation119Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation119["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["delete_environment"]["parameters"]["path"]["environment_id"],
-  ): EnvironmentsEnvironmentIdResource {
-    return new EnvironmentsEnvironmentIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class EnvironmentsEnvironmentIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/environments/{environment_id}. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation120Options,
-  ): Promise<
-    ResourceResult<
-      Operation120["responses"][202]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/environments/{environment_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation121Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation121["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/environments/{environment_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation122["requestBody"]
-    >["content"]["application/json"],
-    options: Operation122Options,
-  ): Promise<
-    ResourceResult<
-      Operation122["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get computer(): EnvironmentsEnvironmentIdComputerResource {
-    return new EnvironmentsEnvironmentIdComputerResource(
-      this.transport,
-      this.path + "/computer",
-    );
-  }
-  get creation(): EnvironmentsEnvironmentIdCreationResource {
-    return new EnvironmentsEnvironmentIdCreationResource(
-      this.transport,
-      this.path + "/creation",
-    );
-  }
-  get credentialSessions(): EnvironmentsEnvironmentIdCredentialSessionsResource {
-    return new EnvironmentsEnvironmentIdCredentialSessionsResource(
-      this.transport,
-      this.path + "/credential-sessions",
-    );
-  }
-  get debugHold(): EnvironmentsEnvironmentIdDebugHoldResource {
-    return new EnvironmentsEnvironmentIdDebugHoldResource(
-      this.transport,
-      this.path + "/debug-hold",
-    );
-  }
-  get desktopControl(): EnvironmentsEnvironmentIdDesktopControlResource {
-    return new EnvironmentsEnvironmentIdDesktopControlResource(
-      this.transport,
-      this.path + "/desktop-control",
-    );
-  }
-  get desktopPreview(): EnvironmentsEnvironmentIdDesktopPreviewResource {
-    return new EnvironmentsEnvironmentIdDesktopPreviewResource(
-      this.transport,
-      this.path + "/desktop-preview",
-    );
-  }
-  /** POST /api/v1/environments/{environment_id}/desktop-viewer. Preserves response metadata; mutations are not replayed. */
-  desktopViewer(
-    body: NonNullable<
-      Operation132["requestBody"]
-    >["content"]["application/json"],
-    options: Operation132Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation132["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/desktop-viewer",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get kubernetes(): EnvironmentsEnvironmentIdKubernetesResource {
-    return new EnvironmentsEnvironmentIdKubernetesResource(
-      this.transport,
-      this.path + "/kubernetes",
-    );
-  }
-  get metricsBinding(): EnvironmentsEnvironmentIdMetricsBindingResource {
-    return new EnvironmentsEnvironmentIdMetricsBindingResource(
-      this.transport,
-      this.path + "/metrics-binding",
-    );
-  }
-  get metrics(): EnvironmentsEnvironmentIdMetricsResource {
-    return new EnvironmentsEnvironmentIdMetricsResource(
-      this.transport,
-      this.path + "/metrics",
-    );
-  }
-  /** POST /api/v1/environments/{environment_id}/retry-creation. Preserves response metadata; mutations are not replayed. */
-  retryCreation(
-    options: Operation138Options,
-  ): Promise<
-    ResourceResult<
-      Operation138["responses"][202]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/retry-creation",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/environments/{environment_id}/stop. Preserves response metadata; mutations are not replayed. */
-  stop(
-    options: Operation139Options,
-  ): Promise<
-    ResourceResult<
-      Operation139["responses"][202]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/stop",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class EnvironmentsEnvironmentIdComputerResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/environments/{environment_id}/computer/check. Preserves response metadata; mutations are not replayed. */
-  check(
-    options: Operation123Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation123["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/check",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class EnvironmentsEnvironmentIdCreationResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/environments/{environment_id}/creation. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation124Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation124["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class EnvironmentsEnvironmentIdCredentialSessionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/environments/{environment_id}/credential-sessions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation125Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation125["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation125Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation125["responses"][200]["content"]["application/json"],
-      Operation125["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation125Options = {}) {
-    return flattenPages<
-      Operation125["responses"][200]["content"]["application/json"],
-      Operation125["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class EnvironmentsEnvironmentIdDebugHoldResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** PUT /api/v1/environments/{environment_id}/debug-hold. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body: NonNullable<
-      Operation126["requestBody"]
-    >["content"]["application/json"],
-    options: Operation126Options,
-  ): Promise<
-    ResourceResult<
-      Operation126["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class EnvironmentsEnvironmentIdDesktopControlResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/environments/{environment_id}/desktop-control. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation127Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation127["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/environments/{environment_id}/desktop-control/handback. Preserves response metadata; mutations are not replayed. */
-  handback(
-    options: Operation128Options,
-  ): Promise<
-    ResourceResult<
-      Operation128["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/handback",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/environments/{environment_id}/desktop-control/renew. Preserves response metadata; mutations are not replayed. */
-  renew(
-    body: NonNullable<
-      Operation129["requestBody"]
-    >["content"]["application/json"],
-    options: Operation129Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation129["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/renew",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/environments/{environment_id}/desktop-control/takeover. Preserves response metadata; mutations are not replayed. */
-  takeover(
-    body: NonNullable<
-      Operation130["requestBody"]
-    >["content"]["application/json"],
-    options: Operation130Options,
-  ): Promise<
-    ResourceResult<
-      Operation130["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/takeover",
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class EnvironmentsEnvironmentIdDesktopPreviewResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/environments/{environment_id}/desktop-preview. Caller owns and closes the unbuffered body. */
-  get(options: Operation131Options = {}): Promise<BinaryResult> {
-    return binaryRequest(this.transport, this.path, {
-      ...{ signal: options.signal },
-      headers: Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
+    },
+  ],
+  [
+    ["environments", "clients"],
+    "create",
+    {
+      id: "register_client_environment",
+      path: "/api/v1/client-environments",
+      method: "POST",
+      statuses: [200, 201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Registered",
+    },
+  ],
+  [
+    ["environments", "clients"],
+    "connect",
+    {
+      id: "connect_client_environment",
+      path: "/api/v1/client-environments/connect",
+      method: "POST",
+      statuses: [200, 201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Registered",
+    },
+  ],
+  [
+    ["environments", "clients", "pairings"],
+    "create",
+    {
+      id: "create_client_pairing",
+      path: "/api/v1/client-environments/pairings",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["environments", "clients", "pairings", "{pairing_id}"],
+    "get",
+    {
+      id: "get_client_pairing",
+      path: "/api/v1/client-environments/pairings/{pairing_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["environments", "clients", "pairings", "{pairing_id}"],
+    "approve",
+    {
+      id: "approve_client_pairing",
+      path: "/api/v1/client-environments/pairings/{pairing_id}/approve",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["environments", "clients", "pairings", "{pairing_id}"],
+    "cancel",
+    {
+      id: "cancel_client_pairing",
+      path: "/api/v1/client-environments/pairings/{pairing_id}/cancel",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["environments", "clients", "pairings", "{pairing_id}"],
+    "claim",
+    {
+      id: "claim_client_pairing",
+      path: "/api/v1/client-environments/pairings/{pairing_id}/claim",
+      method: "POST",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["environments", "clients", "pairings", "{pairing_id}"],
+    "recognize",
+    {
+      id: "recognize_client_pairing",
+      path: "/api/v1/client-environments/pairings/{pairing_id}/recognize",
+      method: "POST",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["environments", "clients", "{environment_id}"],
+    "get",
+    {
+      id: "get_client_environment",
+      path: "/api/v1/client-environments/{environment_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "ClientEnvironment",
+    },
+  ],
+  [
+    ["environments", "clients", "{environment_id}"],
+    "revokeCredential",
+    {
+      id: "revoke_client_environment_credential",
+      path: "/api/v1/client-environments/{environment_id}/revoke-credential",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Registered",
+    },
+  ],
+  [
+    ["environments", "clients", "{environment_id}"],
+    "rotateCredential",
+    {
+      id: "rotate_client_environment_credential",
+      path: "/api/v1/client-environments/{environment_id}/rotate-credential",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Registered",
+    },
+  ],
+  [
+    ["environments", "clients", "{environment_id}", "status"],
+    "update",
+    {
+      id: "change_client_environment_status",
+      path: "/api/v1/client-environments/{environment_id}/status",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "ClientEnvironment",
+    },
+  ],
+  [
+    ["providers", "cloudflareDeployments"],
+    "list",
+    {
+      id: "list_cloudflare_deployments",
+      path: "/api/v1/cloudflare-deployments",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "DeploymentList",
+    },
+  ],
+  [
+    ["providers", "cloudflareDeployments"],
+    "create",
+    {
+      id: "create_cloudflare_deployment",
+      path: "/api/v1/cloudflare-deployments",
+      method: "POST",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Deployment",
+    },
+  ],
+  [
+    ["providers", "cloudflareDeployments", "{deployment_id}"],
+    "get",
+    {
+      id: "get_cloudflare_deployment",
+      path: "/api/v1/cloudflare-deployments/{deployment_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Deployment",
+    },
+  ],
+  [
+    ["providers", "cloudflareDeployments", "{deployment_id}"],
+    "retire",
+    {
+      id: "retire_cloudflare_deployment",
+      path: "/api/v1/cloudflare-deployments/{deployment_id}/retire",
+      method: "POST",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Deployment",
+    },
+  ],
+  [
+    ["providers", "cloudflareDeployments", "{deployment_id}"],
+    "retry",
+    {
+      id: "retry_cloudflare_deployment",
+      path: "/api/v1/cloudflare-deployments/{deployment_id}/retry",
+      method: "POST",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Deployment",
+    },
+  ],
+  [
+    ["connections"],
+    "list",
+    {
+      id: "list_connections",
+      path: "/api/v1/connections",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "ConnectionPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["connections"],
+    "create",
+    {
+      id: "create_connection",
+      path: "/api/v1/connections",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Connection",
+    },
+  ],
+  [
+    ["connections", "callback"],
+    "get",
+    {
+      id: "complete_authorization",
+      path: "/api/v1/connections/callback",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["state", "code", "error", "iss", "session_uri"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["connections", "redirectUri"],
+    "get",
+    {
+      id: "get_redirect_uri",
+      path: "/api/v1/connections/redirect-uri",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["connections", "{connection_id}"],
+    "get",
+    {
+      id: "get_connection",
+      path: "/api/v1/connections/{connection_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Connection",
+    },
+  ],
+  [
+    ["connections", "{connection_id}"],
+    "update",
+    {
+      id: "update_connection",
+      path: "/api/v1/connections/{connection_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Connection",
+    },
+  ],
+  [
+    ["connections", "{connection_id}"],
+    "authorize",
+    {
+      id: "authorize_connection",
+      path: "/api/v1/connections/{connection_id}/authorize",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["connections", "{connection_id}"],
+    "revoke",
+    {
+      id: "revoke_connection",
+      path: "/api/v1/connections/{connection_id}/revoke",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "RevokedConnection",
+    },
+  ],
+  [
+    ["connections", "{connection_id}"],
+    "test",
+    {
+      id: "test_connection",
+      path: "/api/v1/connections/{connection_id}/test",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["connections", "{connection_id}", "tools"],
+    "list",
+    {
+      id: "list_connection_tools",
+      path: "/api/v1/connections/{connection_id}/tools",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["connections", "{connection_id}", "tools", "definitions"],
+    "get",
+    {
+      id: "define_connection_tools",
+      path: "/api/v1/connections/{connection_id}/tools/definitions",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["name", "offset", "limit", "version", "query"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["connections", "{connection_id}", "tools", "index"],
+    "list",
+    {
+      id: "index_connection_tools",
+      path: "/api/v1/connections/{connection_id}/tools/index",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["query", "limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["connectors", "events"],
+    "list",
+    {
+      id: "list_connector_events",
+      path: "/api/v1/connector-events",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["trigger_id", "limit", "cursor"],
+      accept: "application/json",
+      model: "EventPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["connectors", "events", "{event_id}"],
+    "get",
+    {
+      id: "get_connector_event",
+      path: "/api/v1/connector-events/{event_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "ConnectorEvent",
+    },
+  ],
+  [
+    ["connectors", "events", "{event_id}"],
+    "retry",
+    {
+      id: "retry_connector_event",
+      path: "/api/v1/connector-events/{event_id}/retry",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "ConnectorEvent",
+    },
+  ],
+  [
+    ["providers", "connectors"],
+    "list",
+    {
+      id: "list_connector_providers",
+      path: "/api/v1/connector-providers",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "ProviderPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["providers", "connectors"],
+    "create",
+    {
+      id: "create_connector_provider",
+      path: "/api/v1/connector-providers",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "connectors", "{provider_id}"],
+    "delete",
+    {
+      id: "delete_connector_provider",
+      path: "/api/v1/connector-providers/{provider_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["providers", "connectors", "{provider_id}"],
+    "get",
+    {
+      id: "get_connector_provider",
+      path: "/api/v1/connector-providers/{provider_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "connectors", "{provider_id}"],
+    "update",
+    {
+      id: "update_connector_provider",
+      path: "/api/v1/connector-providers/{provider_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "connectors", "{provider_id}", "apps"],
+    "list",
+    {
+      id: "list_connector_apps",
+      path: "/api/v1/connector-providers/{provider_id}/apps",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["query", "limit", "cursor", "refresh"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["providers", "connectors", "{provider_id}", "apps", "{app}"],
+    "get",
+    {
+      id: "get_connector_app",
+      path: "/api/v1/connector-providers/{provider_id}/apps/{app}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["providers", "connectors", "{provider_id}", "apps", "{app}", "actions"],
+    "list",
+    {
+      id: "list_connector_actions",
+      path: "/api/v1/connector-providers/{provider_id}/apps/{app}/actions",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    [
+      "providers",
+      "connectors",
+      "{provider_id}",
+      "apps",
+      "{app}",
+      "actions",
+      "definitions",
+    ],
+    "get",
+    {
+      id: "define_connector_actions",
+      path: "/api/v1/connector-providers/{provider_id}/apps/{app}/actions/definitions",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["name", "offset", "limit", "version", "query"],
+      accept: "application/json",
+    },
+  ],
+  [
+    [
+      "providers",
+      "connectors",
+      "{provider_id}",
+      "apps",
+      "{app}",
+      "actions",
+      "index",
+    ],
+    "list",
+    {
+      id: "index_connector_actions",
+      path: "/api/v1/connector-providers/{provider_id}/apps/{app}/actions/index",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["query", "limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["providers", "connectors", "{provider_id}", "apps", "{app}", "eventTypes"],
+    "list",
+    {
+      id: "list_connector_event_types",
+      path: "/api/v1/connector-providers/{provider_id}/apps/{app}/event-types",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["refresh"],
+      accept: "application/json",
+    },
+  ],
+  [
+    [
+      "providers",
+      "connectors",
+      "{provider_id}",
+      "apps",
+      "{app}",
+      "eventTypes",
+      "{event_type}",
+    ],
+    "get",
+    {
+      id: "get_connector_event_type",
+      path: "/api/v1/connector-providers/{provider_id}/apps/{app}/event-types/{event_type}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["providers", "connectors", "{provider_id}", "eventWebhook"],
+    "get",
+    {
+      id: "get_connector_event_webhook",
+      path: "/api/v1/connector-providers/{provider_id}/event-webhook",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["providers", "connectors", "{provider_id}", "eventWebhook"],
+    "create",
+    {
+      id: "configure_connector_event_webhook",
+      path: "/api/v1/connector-providers/{provider_id}/event-webhook",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      query: ["rotate"],
+      headers: ["If-Match"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["providers", "connectors", "{provider_id}"],
+    "test",
+    {
+      id: "test_connector_provider",
+      path: "/api/v1/connector-providers/{provider_id}/test",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["connectors", "triggers"],
+    "list",
+    {
+      id: "list_connector_triggers",
+      path: "/api/v1/connector-triggers",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["connection_id", "limit", "cursor"],
+      accept: "application/json",
+      model: "TriggerPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["connectors", "triggers"],
+    "create",
+    {
+      id: "create_connector_trigger",
+      path: "/api/v1/connector-triggers",
+      method: "POST",
+      statuses: [200, 201],
+      workspace: true,
+      retry: "idempotent_keyed_post",
+      headers: ["Idempotency-Key"],
+      media: "application/json",
+      accept: "application/json",
+      model: "ConnectorTrigger",
+    },
+  ],
+  [
+    ["connectors", "triggers", "{trigger_id}"],
+    "get",
+    {
+      id: "get_connector_trigger",
+      path: "/api/v1/connector-triggers/{trigger_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "ConnectorTrigger",
+    },
+  ],
+  [
+    ["connectors", "triggers", "{trigger_id}"],
+    "update",
+    {
+      id: "update_connector_trigger",
+      path: "/api/v1/connector-triggers/{trigger_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "ConnectorTrigger",
+    },
+  ],
+  [
+    ["connectors", "triggers", "{trigger_id}", "{command}"],
+    "create",
+    {
+      id: "transition_connector_trigger",
+      path: "/api/v1/connector-triggers/{trigger_id}/{command}",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "ConnectorTrigger",
+    },
+  ],
+  [
+    ["metrics", "devices"],
+    "list",
+    {
+      id: "list_devices",
+      path: "/api/v1/devices",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "DevicePage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["metrics", "devices"],
+    "create",
+    {
+      id: "create_device",
+      path: "/api/v1/devices",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "DeviceCredential",
+    },
+  ],
+  [
+    ["metrics", "devices", "{device_id}"],
+    "delete",
+    {
+      id: "delete_device",
+      path: "/api/v1/devices/{device_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["metrics", "devices", "{device_id}"],
+    "get",
+    {
+      id: "get_device",
+      path: "/api/v1/devices/{device_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Device",
+    },
+  ],
+  [
+    ["metrics", "devices", "{device_id}"],
+    "update",
+    {
+      id: "update_device",
+      path: "/api/v1/devices/{device_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Device",
+    },
+  ],
+  [
+    ["metrics", "devices", "{device_id}", "metrics"],
+    "query",
+    {
+      id: "query_device_metrics",
+      path: "/api/v1/devices/{device_id}/metrics/query",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_repeat_post",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["metrics", "devices", "{device_id}"],
+    "rotateCredential",
+    {
+      id: "rotate_device_credential",
+      path: "/api/v1/devices/{device_id}/rotate-credential",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "DeviceCredential",
+    },
+  ],
+  [
+    ["environments", "egressCredentials"],
+    "list",
+    {
+      id: "list_egress_credentials",
+      path: "/api/v1/egress-credentials",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor", "app_id"],
+      accept: "application/json",
+      model: "CredentialPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["environments", "egressCredentials"],
+    "create",
+    {
+      id: "create_egress_credential",
+      path: "/api/v1/egress-credentials",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Credential",
+    },
+  ],
+  [
+    ["environments", "egressCredentials", "{credential_id}"],
+    "get",
+    {
+      id: "get_egress_credential",
+      path: "/api/v1/egress-credentials/{credential_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Credential",
+    },
+  ],
+  [
+    ["environments", "egressCredentials", "{credential_id}"],
+    "update",
+    {
+      id: "update_egress_credential",
+      path: "/api/v1/egress-credentials/{credential_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Credential",
+    },
+  ],
+  [
+    ["environments", "egressCredentials", "{credential_id}"],
+    "revoke",
+    {
+      id: "revoke_egress_credential",
+      path: "/api/v1/egress-credentials/{credential_id}/revoke",
+      method: "POST",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Credential",
+    },
+  ],
+  [
+    ["environments", "egressCredentials", "{credential_id}", "sessions"],
+    "list",
+    {
+      id: "list_credential_sessions",
+      path: "/api/v1/egress-credentials/{credential_id}/sessions",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["environments", "egressCredentials", "{credential_id}"],
+    "sync",
+    {
+      id: "sync_egress_credential",
+      path: "/api/v1/egress-credentials/{credential_id}/sync",
+      method: "POST",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+      model: "Credential",
+    },
+  ],
+  [
+    ["environments", "egressCredentials", "{credential_id}", "value"],
+    "replace",
+    {
+      id: "rotate_egress_credential",
+      path: "/api/v1/egress-credentials/{credential_id}/value",
+      method: "PUT",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Credential",
+    },
+  ],
+  [
+    ["providers", "environments"],
+    "vercelOptions",
+    {
+      id: "vercel_provider_options",
+      path: "/api/v1/environment-provider-options/vercel",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_repeat_post",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["providers", "environments"],
+    "list",
+    {
+      id: "list_environment_providers",
+      path: "/api/v1/environment-providers",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "ProviderPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["providers", "environments"],
+    "create",
+    {
+      id: "create_environment_provider",
+      path: "/api/v1/environment-providers",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "environments", "{provider_id}"],
+    "delete",
+    {
+      id: "delete_environment_provider",
+      path: "/api/v1/environment-providers/{provider_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["providers", "environments", "{provider_id}"],
+    "get",
+    {
+      id: "get_environment_provider",
+      path: "/api/v1/environment-providers/{provider_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "environments", "{provider_id}"],
+    "update",
+    {
+      id: "update_environment_provider",
+      path: "/api/v1/environment-providers/{provider_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "environments", "{provider_id}", "references"],
+    "get",
+    {
+      id: "environment_provider_references",
+      path: "/api/v1/environment-providers/{provider_id}/references",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["providers", "environments", "{provider_id}"],
+    "test",
+    {
+      id: "test_environment_provider",
+      path: "/api/v1/environment-providers/{provider_id}/test",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["environments", "templates"],
+    "list",
+    {
+      id: "list_environment_templates",
+      path: "/api/v1/environment-templates",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["label", "limit", "cursor"],
+      accept: "application/json",
+      model: "TemplatePage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["environments", "templates"],
+    "create",
+    {
+      id: "create_environment_template",
+      path: "/api/v1/environment-templates",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Template",
+    },
+  ],
+  [
+    ["environments", "templates", "{template_id}"],
+    "get",
+    {
+      id: "get_environment_template",
+      path: "/api/v1/environment-templates/{template_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Template",
+    },
+  ],
+  [
+    ["environments", "templates", "{template_id}"],
+    "update",
+    {
+      id: "update_environment_template",
+      path: "/api/v1/environment-templates/{template_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Template",
+    },
+  ],
+  [
+    ["environments", "templates", "{template_id}"],
+    "duplicate",
+    {
+      id: "duplicate_environment_template",
+      path: "/api/v1/environment-templates/{template_id}/duplicate",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Template",
+    },
+  ],
+  [
+    ["environments"],
+    "list",
+    {
+      id: "list_environments",
+      path: "/api/v1/environments",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["status", "app_id", "limit", "cursor"],
+      accept: "application/json",
+      model: "EnvironmentPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["environments"],
+    "create",
+    {
+      id: "create_environment",
+      path: "/api/v1/environments",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "EnvironmentView",
+    },
+  ],
+  [
+    ["environments", "{environment_id}"],
+    "delete",
+    {
+      id: "delete_environment",
+      path: "/api/v1/environments/{environment_id}",
+      method: "DELETE",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "EnvironmentView",
+    },
+  ],
+  [
+    ["environments", "{environment_id}"],
+    "get",
+    {
+      id: "get_environment",
+      path: "/api/v1/environments/{environment_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "EnvironmentView",
+    },
+  ],
+  [
+    ["environments", "{environment_id}"],
+    "update",
+    {
+      id: "update_environment",
+      path: "/api/v1/environments/{environment_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "EnvironmentView",
+    },
+  ],
+  [
+    ["environments", "{environment_id}", "computer"],
+    "check",
+    {
+      id: "check_computer",
+      path: "/api/v1/environments/{environment_id}/computer/check",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["environments", "{environment_id}", "creation"],
+    "get",
+    {
+      id: "get_environment_creation",
+      path: "/api/v1/environments/{environment_id}/creation",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["environments", "{environment_id}", "credentialSessions"],
+    "list",
+    {
+      id: "list_environment_credential_sessions",
+      path: "/api/v1/environments/{environment_id}/credential-sessions",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["environments", "{environment_id}", "debugHold"],
+    "replace",
+    {
+      id: "set_environment_debug_hold",
+      path: "/api/v1/environments/{environment_id}/debug-hold",
+      method: "PUT",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "EnvironmentView",
+    },
+  ],
+  [
+    ["environments", "{environment_id}", "desktopControl"],
+    "get",
+    {
+      id: "get_desktop_control",
+      path: "/api/v1/environments/{environment_id}/desktop-control",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Control",
+    },
+  ],
+  [
+    ["environments", "{environment_id}", "desktopControl"],
+    "handback",
+    {
+      id: "return_desktop_control",
+      path: "/api/v1/environments/{environment_id}/desktop-control/handback",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Control",
+    },
+  ],
+  [
+    ["environments", "{environment_id}", "desktopControl"],
+    "renew",
+    {
+      id: "renew_desktop_control",
+      path: "/api/v1/environments/{environment_id}/desktop-control/renew",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Control",
+    },
+  ],
+  [
+    ["environments", "{environment_id}", "desktopControl"],
+    "takeover",
+    {
+      id: "take_over_desktop",
+      path: "/api/v1/environments/{environment_id}/desktop-control/takeover",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Control",
+    },
+  ],
+  [
+    ["environments", "{environment_id}", "desktopPreview"],
+    "get",
+    {
+      id: "get_environment_desktop_preview",
+      path: "/api/v1/environments/{environment_id}/desktop-preview",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      binary: true,
       accept: "image/jpeg, image/png",
-    });
-  }
-}
-
-export class EnvironmentsEnvironmentIdKubernetesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  get diagnostics(): EnvironmentsEnvironmentIdKubernetesDiagnosticsResource {
-    return new EnvironmentsEnvironmentIdKubernetesDiagnosticsResource(
-      this.transport,
-      this.path + "/diagnostics",
-    );
-  }
-  get logs(): EnvironmentsEnvironmentIdKubernetesLogsResource {
-    return new EnvironmentsEnvironmentIdKubernetesLogsResource(
-      this.transport,
-      this.path + "/logs",
-    );
-  }
-}
-
-export class EnvironmentsEnvironmentIdKubernetesDiagnosticsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/environments/{environment_id}/kubernetes/diagnostics. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation133Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation133["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class EnvironmentsEnvironmentIdKubernetesLogsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/environments/{environment_id}/kubernetes/logs. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation134Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation134["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class EnvironmentsEnvironmentIdMetricsBindingResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** PUT /api/v1/environments/{environment_id}/metrics-binding. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body: NonNullable<
-      Operation135["requestBody"]
-    >["content"]["application/json"],
-    options: Operation135Options,
-  ): Promise<
-    ResourceResult<
-      Operation135["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class EnvironmentsEnvironmentIdMetricsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  get collector(): EnvironmentsEnvironmentIdMetricsCollectorResource {
-    return new EnvironmentsEnvironmentIdMetricsCollectorResource(
-      this.transport,
-      this.path + "/collector",
-    );
-  }
-  /** POST /api/v1/environments/{environment_id}/metrics/query. Preserves response metadata; mutations are not replayed. */
-  query(
-    body: NonNullable<
-      Operation137["requestBody"]
-    >["content"]["application/json"],
-    options: Operation137Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation137["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/query",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class EnvironmentsEnvironmentIdMetricsCollectorResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/environments/{environment_id}/metrics/collector. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation136Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation136["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class FindingAnalysesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/finding-analyses. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation141Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation141["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation141Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation141["responses"][200]["content"]["application/json"],
-      Operation141["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation141Options = {}) {
-    return flattenPages<
-      Operation141["responses"][200]["content"]["application/json"],
-      Operation141["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/finding-analyses. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation142["requestBody"]
-    >["content"]["application/json"],
-    options: Operation142Options,
-  ): Promise<
-    ResourceResult<
-      Operation142["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "Idempotency-Key": options.idempotencyKey,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class FindingsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/findings. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation143Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation143["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation143Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation143["responses"][200]["content"]["application/json"],
-      Operation143["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation143Options = {}) {
-    return flattenPages<
-      Operation143["responses"][200]["content"]["application/json"],
-      Operation143["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/findings. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation144["requestBody"]
-    >["content"]["application/json"],
-    options: Operation144Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation144["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_finding"]["parameters"]["path"]["finding_id"],
-  ): FindingsFindingIdResource {
-    return new FindingsFindingIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class FindingsFindingIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/findings/{finding_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation145Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation145["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/findings/{finding_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation146["requestBody"]
-    >["content"]["application/json"],
-    options: Operation146Options,
-  ): Promise<
-    ResourceResult<
-      Operation146["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class InvitationsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  ref(
-    value: operations["accept"]["parameters"]["path"]["invitation_id"],
-  ): InvitationsInvitationIdResource {
-    return new InvitationsInvitationIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class InvitationsInvitationIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/invitations/{invitation_id}/accept. Preserves response metadata; mutations are not replayed. */
-  accept(
-    body: NonNullable<
-      Operation147["requestBody"]
-    >["content"]["application/json"],
-    options: Operation147Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation147["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/accept",
-      body,
-      undefined,
-      { signal: options.signal },
-    );
-  }
-}
-
-export class McpServersResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/mcp-servers. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation148Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation148["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation148Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation148["responses"][200]["content"]["application/json"],
-      Operation148["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation148Options = {}) {
-    return flattenPages<
-      Operation148["responses"][200]["content"]["application/json"],
-      Operation148["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class MediaUnderstandingDefaultsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/media-understanding-defaults. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation149Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation149["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PUT /api/v1/media-understanding-defaults. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body: NonNullable<
-      Operation150["requestBody"]
-    >["content"]["application/json"],
-    options: Operation150Options,
-  ): Promise<
-    ResourceResult<
-      Operation150["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class MemoriesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memories. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation151Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation151["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation151Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation151["responses"][200]["content"]["application/json"],
-      Operation151["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation151Options = {}) {
-    return flattenPages<
-      Operation151["responses"][200]["content"]["application/json"],
-      Operation151["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/memories. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation152["requestBody"]
-    >["content"]["application/json"],
-    options: Operation152Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation152["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get guidancePresets(): MemoriesGuidancePresetsResource {
-    return new MemoriesGuidancePresetsResource(
-      this.transport,
-      this.path + "/guidance-presets",
-    );
-  }
-  ref(
-    value: operations["delete_memory"]["parameters"]["path"]["memory_id"],
-  ): MemoriesMemoryIdResource {
-    return new MemoriesMemoryIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class MemoriesGuidancePresetsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memories/guidance-presets. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation153Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation153["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class MemoriesMemoryIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/memories/{memory_id}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation154Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/memories/{memory_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation155Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation155["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/memories/{memory_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation156["requestBody"]
-    >["content"]["application/json"],
-    options: Operation156Options,
-  ): Promise<
-    ResourceResult<
-      Operation156["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get files(): MemoriesMemoryIdFilesResource {
-    return new MemoriesMemoryIdFilesResource(
-      this.transport,
-      this.path + "/files",
-    );
-  }
-  get organization(): MemoriesMemoryIdOrganizationResource {
-    return new MemoriesMemoryIdOrganizationResource(
-      this.transport,
-      this.path + "/organization",
-    );
-  }
-  get records(): MemoriesMemoryIdRecordsResource {
-    return new MemoriesMemoryIdRecordsResource(
-      this.transport,
-      this.path + "/records",
-    );
-  }
-  get revisions(): MemoriesMemoryIdRevisionsResource {
-    return new MemoriesMemoryIdRevisionsResource(
-      this.transport,
-      this.path + "/revisions",
-    );
-  }
-}
-
-export class MemoriesMemoryIdFilesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memories/{memory_id}/files. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation157Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation157["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation157Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation157["responses"][200]["content"]["application/json"],
-      Operation157["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation157Options = {}) {
-    return flattenPages<
-      Operation157["responses"][200]["content"]["application/json"],
-      Operation157["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/memories/{memory_id}/files. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation158["requestBody"]
-    >["content"]["application/json"],
-    options: Operation158Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation158["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/memories/{memory_id}/files/move. Preserves response metadata; mutations are not replayed. */
-  move(
-    body: NonNullable<
-      Operation159["requestBody"]
-    >["content"]["application/json"],
-    options: Operation159Options,
-  ): Promise<
-    ResourceResult<
-      Operation159["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/move",
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["delete_file"]["parameters"]["path"]["path"],
-  ): MemoriesMemoryIdFilesPathResource {
-    return new MemoriesMemoryIdFilesPathResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class MemoriesMemoryIdFilesPathResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/memories/{memory_id}/files/{path}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation160Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/memories/{memory_id}/files/{path}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation161Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation161["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PUT /api/v1/memories/{memory_id}/files/{path}. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body: NonNullable<
-      Operation162["requestBody"]
-    >["content"]["application/json"],
-    options: Operation162Options,
-  ): Promise<
-    ResourceResult<
-      Operation162["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class MemoriesMemoryIdOrganizationResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memories/{memory_id}/organization. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation163Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation163["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PUT /api/v1/memories/{memory_id}/organization. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body: NonNullable<
-      Operation164["requestBody"]
-    >["content"]["application/json"],
-    options: Operation164Options,
-  ): Promise<
-    ResourceResult<
-      Operation164["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class MemoriesMemoryIdRecordsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memories/{memory_id}/records. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation165Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation165["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation165Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation165["responses"][200]["content"]["application/json"],
-      Operation165["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation165Options = {}) {
-    return flattenPages<
-      Operation165["responses"][200]["content"]["application/json"],
-      Operation165["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/memories/{memory_id}/records. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation166["requestBody"]
-    >["content"]["application/json"],
-    options: Operation166Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation166["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/memories/{memory_id}/records/search. Preserves response metadata; mutations are not replayed. */
-  search(
-    body: NonNullable<
-      Operation167["requestBody"]
-    >["content"]["application/json"],
-    options: Operation167Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation167["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/search",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["delete_record"]["parameters"]["path"]["record_id"],
-  ): MemoriesMemoryIdRecordsRecordIdResource {
-    return new MemoriesMemoryIdRecordsRecordIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class MemoriesMemoryIdRecordsRecordIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/memories/{memory_id}/records/{record_id}. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation168Options = {},
-  ): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PUT /api/v1/memories/{memory_id}/records/{record_id}. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body: NonNullable<
-      Operation169["requestBody"]
-    >["content"]["application/json"],
-    options: Operation169Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation169["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class MemoriesMemoryIdRevisionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/memories/{memory_id}/revisions. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation170Options,
-  ): Promise<
-    ResourceResult<
-      Operation170["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  /** GET /api/v1/memories/{memory_id}/revisions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation171Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation171["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation171Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation171["responses"][200]["content"]["application/json"],
-      Operation171["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation171Options = {}) {
-    return flattenPages<
-      Operation171["responses"][200]["content"]["application/json"],
-      Operation171["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  ref(
-    value: operations["get_memory_revision"]["parameters"]["path"]["seq"],
-  ): MemoriesMemoryIdRevisionsSeqResource {
-    return new MemoriesMemoryIdRevisionsSeqResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class MemoriesMemoryIdRevisionsSeqResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memories/{memory_id}/revisions/{seq}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation172Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation172["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/memories/{memory_id}/revisions/{seq}/restore. Preserves response metadata; mutations are not replayed. */
-  restore(
-    options: Operation173Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation173["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/restore",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class MemoryOrganizationsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memory-organizations. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation174Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation174["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation174Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation174["responses"][200]["content"]["application/json"],
-      Operation174["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation174Options = {}) {
-    return flattenPages<
-      Operation174["responses"][200]["content"]["application/json"],
-      Operation174["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/memory-organizations. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation175["requestBody"]
-    >["content"]["application/json"],
-    options: Operation175Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation175["responses"][202]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_memory_organization"]["parameters"]["path"]["organization_id"],
-  ): MemoryOrganizationsOrganizationIdResource {
-    return new MemoryOrganizationsOrganizationIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class MemoryOrganizationsOrganizationIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memory-organizations/{organization_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation176Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation176["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get candidate(): MemoryOrganizationsOrganizationIdCandidateResource {
-    return new MemoryOrganizationsOrganizationIdCandidateResource(
-      this.transport,
-      this.path + "/candidate",
-    );
-  }
-}
-
-export class MemoryOrganizationsOrganizationIdCandidateResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memory-organizations/{organization_id}/candidate. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation177Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation177["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/memory-organizations/{organization_id}/candidate/apply. Preserves response metadata; mutations are not replayed. */
-  apply(
-    body: NonNullable<
-      Operation178["requestBody"]
-    >["content"]["application/json"],
-    options: Operation178Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation178["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/apply",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get diff(): MemoryOrganizationsOrganizationIdCandidateDiffResource {
-    return new MemoryOrganizationsOrganizationIdCandidateDiffResource(
-      this.transport,
-      this.path + "/diff",
-    );
-  }
-  /** POST /api/v1/memory-organizations/{organization_id}/candidate/discard. Preserves response metadata; mutations are not replayed. */
-  discard(
-    options: Operation180Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation180["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/discard",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get file(): MemoryOrganizationsOrganizationIdCandidateFileResource {
-    return new MemoryOrganizationsOrganizationIdCandidateFileResource(
-      this.transport,
-      this.path + "/file",
-    );
-  }
-  get replacement(): MemoryOrganizationsOrganizationIdCandidateReplacementResource {
-    return new MemoryOrganizationsOrganizationIdCandidateReplacementResource(
-      this.transport,
-      this.path + "/replacement",
-    );
-  }
-}
-
-export class MemoryOrganizationsOrganizationIdCandidateDiffResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memory-organizations/{organization_id}/candidate/diff. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation179Options,
-  ): Promise<
-    ResourceResult<
-      Operation179["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class MemoryOrganizationsOrganizationIdCandidateFileResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memory-organizations/{organization_id}/candidate/file. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation181Options,
-  ): Promise<
-    ResourceResult<
-      Operation181["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class MemoryOrganizationsOrganizationIdCandidateReplacementResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memory-organizations/{organization_id}/candidate/replacement. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation182Options,
-  ): Promise<
-    ResourceResult<
-      Operation182["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class MemoryProvidersResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memory-providers. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation183Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation183["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation183Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation183["responses"][200]["content"]["application/json"],
-      Operation183["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation183Options = {}) {
-    return flattenPages<
-      Operation183["responses"][200]["content"]["application/json"],
-      Operation183["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/memory-providers. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation184["requestBody"]
-    >["content"]["application/json"],
-    options: Operation184Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation184["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["delete_memory_provider"]["parameters"]["path"]["provider_id"],
-  ): MemoryProvidersProviderIdResource {
-    return new MemoryProvidersProviderIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class MemoryProvidersProviderIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/memory-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation185Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/memory-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation186Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation186["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/memory-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation187["requestBody"]
-    >["content"]["application/json"],
-    options: Operation187Options,
-  ): Promise<
-    ResourceResult<
-      Operation187["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/memory-providers/{provider_id}/test. Preserves response metadata; mutations are not replayed. */
-  test(
-    options: Operation188Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation188["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/test",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class MemorySpacesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memory-spaces. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation189Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation189["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      {
-        signal: options.signal,
-        query:
-          options.query?.app_id === null
-            ? { ...options.query, app_id: undefined }
-            : options.query,
-      },
-    );
-  }
-  pages(options: Operation189Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation189["responses"][200]["content"]["application/json"],
-      Operation189["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation189Options = {}) {
-    return flattenPages<
-      Operation189["responses"][200]["content"]["application/json"],
-      Operation189["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/memory-spaces. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation190["requestBody"]
-    >["content"]["application/json"],
-    options: Operation190Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation190["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["delete_space"]["parameters"]["path"]["space_id"],
-  ): MemorySpacesSpaceIdResource {
-    return new MemorySpacesSpaceIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class MemorySpacesSpaceIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/memory-spaces/{space_id}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation191Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/memory-spaces/{space_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation192Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation192["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/memory-spaces/{space_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation193["requestBody"]
-    >["content"]["application/json"],
-    options: Operation193Options,
-  ): Promise<
-    ResourceResult<
-      Operation193["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get organization(): MemorySpacesSpaceIdOrganizationResource {
-    return new MemorySpacesSpaceIdOrganizationResource(
-      this.transport,
-      this.path + "/organization",
-    );
-  }
-  get organizations(): MemorySpacesSpaceIdOrganizationsResource {
-    return new MemorySpacesSpaceIdOrganizationsResource(
-      this.transport,
-      this.path + "/organizations",
-    );
-  }
-  get sessions(): MemorySpacesSpaceIdSessionsResource {
-    return new MemorySpacesSpaceIdSessionsResource(
-      this.transport,
-      this.path + "/sessions",
-    );
-  }
-}
-
-export class MemorySpacesSpaceIdOrganizationResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memory-spaces/{space_id}/organization. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation194Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation194["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class MemorySpacesSpaceIdOrganizationsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memory-spaces/{space_id}/organizations. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation195Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation195["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation195Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation195["responses"][200]["content"]["application/json"],
-      Operation195["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation195Options = {}) {
-    return flattenPages<
-      Operation195["responses"][200]["content"]["application/json"],
-      Operation195["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/memory-spaces/{space_id}/organizations. Preserves response metadata; mutations are not replayed. */
-  create(
-    options: Operation196Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation196["responses"][202]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class MemorySpacesSpaceIdSessionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/memory-spaces/{space_id}/sessions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation197Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation197["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation197Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation197["responses"][200]["content"]["application/json"],
-      Operation197["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation197Options = {}) {
-    return flattenPages<
-      Operation197["responses"][200]["content"]["application/json"],
-      Operation197["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class MetricsDashboardsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/metrics-dashboards. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation198Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation198["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation198Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation198["responses"][200]["content"]["application/json"],
-      Operation198["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation198Options = {}) {
-    return flattenPages<
-      Operation198["responses"][200]["content"]["application/json"],
-      Operation198["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/metrics-dashboards. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation199["requestBody"]
-    >["content"]["application/json"],
-    options: Operation199Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation199["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get preset(): MetricsDashboardsPresetResource {
-    return new MetricsDashboardsPresetResource(
-      this.transport,
-      this.path + "/preset",
-    );
-  }
-  ref(
-    value: operations["delete_dashboard"]["parameters"]["path"]["dashboard_id"],
-  ): MetricsDashboardsDashboardIdResource {
-    return new MetricsDashboardsDashboardIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class MetricsDashboardsPresetResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/metrics-dashboards/preset. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation200Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation200["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class MetricsDashboardsDashboardIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/metrics-dashboards/{dashboard_id}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation201Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/metrics-dashboards/{dashboard_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation202Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation202["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/metrics-dashboards/{dashboard_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation203["requestBody"]
-    >["content"]["application/json"],
-    options: Operation203Options,
-  ): Promise<
-    ResourceResult<
-      Operation203["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class MetricsDataSourcesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/metrics-data-sources. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation204Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation204["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation204Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation204["responses"][200]["content"]["application/json"],
-      Operation204["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation204Options = {}) {
-    return flattenPages<
-      Operation204["responses"][200]["content"]["application/json"],
-      Operation204["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/metrics-data-sources. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation205["requestBody"]
-    >["content"]["application/json"],
-    options: Operation205Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation205["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get capabilities(): MetricsDataSourcesCapabilitiesResource {
-    return new MetricsDataSourcesCapabilitiesResource(
-      this.transport,
-      this.path + "/capabilities",
-    );
-  }
-  get deploymentPreset(): MetricsDataSourcesDeploymentPresetResource {
-    return new MetricsDataSourcesDeploymentPresetResource(
-      this.transport,
-      this.path + "/deployment-preset",
-    );
-  }
-  ref(
-    value: operations["delete_metrics_data_source"]["parameters"]["path"]["source_id"],
-  ): MetricsDataSourcesSourceIdResource {
-    return new MetricsDataSourcesSourceIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class MetricsDataSourcesCapabilitiesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/metrics-data-sources/capabilities. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation206Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation206["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class MetricsDataSourcesDeploymentPresetResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/metrics-data-sources/deployment-preset. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation207Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation207["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class MetricsDataSourcesSourceIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/metrics-data-sources/{source_id}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation208Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/metrics-data-sources/{source_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation209Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation209["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/metrics-data-sources/{source_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation210["requestBody"]
-    >["content"]["application/json"],
-    options: Operation210Options,
-  ): Promise<
-    ResourceResult<
-      Operation210["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/metrics-data-sources/{source_id}/query. Preserves response metadata; mutations are not replayed. */
-  query(
-    body: NonNullable<
-      Operation211["requestBody"]
-    >["content"]["application/json"],
-    options: Operation211Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation211["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/query",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ModelCatalogResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/model-catalog. Preserves response metadata; mutations are not replayed. */
-  list(
-    options?: Operation212DetailedOptions,
-  ): Promise<ResourceResult<components["schemas"]["ModelCatalog"]>>;
-  list(
-    options: Operation212Options,
-  ): Promise<
-    ResourceResult<
-      Operation212["responses"][200]["content"]["application/json"]
-    >
-  >;
-  list(
-    options: Operation212Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation212["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-}
-
-export class ModelProvidersResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/model-providers. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation213Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation213["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation213Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation213["responses"][200]["content"]["application/json"],
-      Operation213["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation213Options = {}) {
-    return flattenPages<
-      Operation213["responses"][200]["content"]["application/json"],
-      Operation213["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/model-providers. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation214["requestBody"]
-    >["content"]["application/json"],
-    options: Operation214Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation214["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["delete_model_provider"]["parameters"]["path"]["provider_id"],
-  ): ModelProvidersProviderIdResource {
-    return new ModelProvidersProviderIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ModelProvidersProviderIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/model-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation215Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/model-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation216Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation216["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/model-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation217["requestBody"]
-    >["content"]["application/json"],
-    options: Operation217Options,
-  ): Promise<
-    ResourceResult<
-      Operation217["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get authorization(): ModelProvidersProviderIdAuthorizationResource {
-    return new ModelProvidersProviderIdAuthorizationResource(
-      this.transport,
-      this.path + "/authorization",
-    );
-  }
-  /** POST /api/v1/model-providers/{provider_id}/authorize. Preserves response metadata; mutations are not replayed. */
-  authorize(
-    body: NonNullable<
-      Operation221["requestBody"]
-    >["content"]["application/json"],
-    options: Operation221Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation221["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/authorize",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get models(): ModelProvidersProviderIdModelsResource {
-    return new ModelProvidersProviderIdModelsResource(
-      this.transport,
-      this.path + "/models",
-    );
-  }
-  /** POST /api/v1/model-providers/{provider_id}/test. Preserves response metadata; mutations are not replayed. */
-  test(
-    options: Operation223Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation223["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/test",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ModelProvidersProviderIdAuthorizationResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/model-providers/{provider_id}/authorization. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation218Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation218["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/model-providers/{provider_id}/authorization. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation219Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation219["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/model-providers/{provider_id}/authorization/callback. Preserves response metadata; mutations are not replayed. */
-  callback(
-    body: NonNullable<
-      Operation220["requestBody"]
-    >["content"]["application/json"],
-    options: Operation220Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation220["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/callback",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ModelProvidersProviderIdModelsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/model-providers/{provider_id}/models. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation222Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation222["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ModelsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/models. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation224Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation224["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation224Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation224["responses"][200]["content"]["application/json"],
-      Operation224["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation224Options = {}) {
-    return flattenPages<
-      Operation224["responses"][200]["content"]["application/json"],
-      Operation224["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/models. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation225["requestBody"]
-    >["content"]["application/json"],
-    options: Operation225Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation225["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_model"]["parameters"]["path"]["key"],
-  ): ModelsKeyResource {
-    return new ModelsKeyResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ModelsKeyResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/models/{key}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation226Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation226["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/models/{key}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation227["requestBody"]
-    >["content"]["application/json"],
-    options: Operation227Options,
-  ): Promise<
-    ResourceResult<
-      Operation227["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/models/{key}/duplicate. Preserves response metadata; mutations are not replayed. */
-  duplicate(
-    body: NonNullable<
-      Operation228["requestBody"]
-    >["content"]["application/json"],
-    options: Operation228Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation228["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/duplicate",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class OrganizationsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/organizations. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation229Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation229["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation229Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation229["responses"][200]["content"]["application/json"],
-      Operation229["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation229Options = {}) {
-    return flattenPages<
-      Operation229["responses"][200]["content"]["application/json"],
-      Operation229["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  ref(
-    value: operations["get_organization"]["parameters"]["path"]["organization_id"],
-  ): OrganizationsOrganizationIdResource {
-    return new OrganizationsOrganizationIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class OrganizationsOrganizationIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/organizations/{organization_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation230Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation230["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-    });
-  }
-  /** PATCH /api/v1/organizations/{organization_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation231["requestBody"]
-    >["content"]["application/json"],
-    options: Operation231Options,
-  ): Promise<
-    ResourceResult<
-      Operation231["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get appPlugins(): OrganizationsOrganizationIdAppPluginsResource {
-    return new OrganizationsOrganizationIdAppPluginsResource(
-      this.transport,
-      this.path + "/app-plugins",
-    );
-  }
-  get auditEvents(): OrganizationsOrganizationIdAuditEventsResource {
-    return new OrganizationsOrganizationIdAuditEventsResource(
-      this.transport,
-      this.path + "/audit-events",
-    );
-  }
-  get grants(): OrganizationsOrganizationIdGrantsResource {
-    return new OrganizationsOrganizationIdGrantsResource(
-      this.transport,
-      this.path + "/grants",
-    );
-  }
-  get icon(): OrganizationsOrganizationIdIconResource {
-    return new OrganizationsOrganizationIdIconResource(
-      this.transport,
-      this.path + "/icon",
-    );
-  }
-  get invitations(): OrganizationsOrganizationIdInvitationsResource {
-    return new OrganizationsOrganizationIdInvitationsResource(
-      this.transport,
-      this.path + "/invitations",
-    );
-  }
-  get members(): OrganizationsOrganizationIdMembersResource {
-    return new OrganizationsOrganizationIdMembersResource(
-      this.transport,
-      this.path + "/members",
-    );
-  }
-  get updateNotices(): OrganizationsOrganizationIdUpdateNoticesResource {
-    return new OrganizationsOrganizationIdUpdateNoticesResource(
-      this.transport,
-      this.path + "/update-notices",
-    );
-  }
-  get workspaces(): OrganizationsOrganizationIdWorkspacesResource {
-    return new OrganizationsOrganizationIdWorkspacesResource(
-      this.transport,
-      this.path + "/workspaces",
-    );
-  }
-}
-
-export class OrganizationsOrganizationIdAppPluginsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/organizations/{organization_id}/app-plugins. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation232Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation232["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-    });
-  }
-  ref(
-    value: operations["update_app_plugin"]["parameters"]["path"]["app_id"],
-  ): OrganizationsOrganizationIdAppPluginsAppIdResource {
-    return new OrganizationsOrganizationIdAppPluginsAppIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class OrganizationsOrganizationIdAppPluginsAppIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** PUT /api/v1/organizations/{organization_id}/app-plugins/{app_id}. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body: NonNullable<
-      Operation233["requestBody"]
-    >["content"]["application/json"],
-    options: Operation233Options,
-  ): Promise<
-    ResourceResult<
-      Operation233["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class OrganizationsOrganizationIdAuditEventsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/organizations/{organization_id}/audit-events. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation234Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation234["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation234Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation234["responses"][200]["content"]["application/json"],
-      Operation234["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation234Options = {}) {
-    return flattenPages<
-      Operation234["responses"][200]["content"]["application/json"],
-      Operation234["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class OrganizationsOrganizationIdGrantsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/organizations/{organization_id}/grants. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation235Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation235["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation235Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation235["responses"][200]["content"]["application/json"],
-      Operation235["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation235Options = {}) {
-    return flattenPages<
-      Operation235["responses"][200]["content"]["application/json"],
-      Operation235["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/organizations/{organization_id}/grants. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation236["requestBody"]
-    >["content"]["application/json"],
-    options: Operation236Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation236["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "POST", this.path, body, undefined, {
-      signal: options.signal,
-    });
-  }
-  ref(
-    value: operations["delete_organization_grant"]["parameters"]["path"]["grant_id"],
-  ): OrganizationsOrganizationIdGrantsGrantIdResource {
-    return new OrganizationsOrganizationIdGrantsGrantIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class OrganizationsOrganizationIdGrantsGrantIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/organizations/{organization_id}/grants/{grant_id}. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation237Options = {},
-  ): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      undefined,
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/organizations/{organization_id}/grants/{grant_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation238["requestBody"]
-    >["content"]["application/json"],
-    options: Operation238Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation238["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "PATCH", this.path, body, undefined, {
-      signal: options.signal,
-    });
-  }
-}
-
-export class OrganizationsOrganizationIdIconResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/organizations/{organization_id}/icon. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation239Options,
-  ): Promise<
-    ResourceResult<
-      Operation239["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/organizations/{organization_id}/icon. Caller owns and closes the unbuffered body. */
-  get(options: Operation240Options = {}): Promise<BinaryResult> {
-    return binaryRequest(this.transport, this.path, {
-      ...{ signal: options.signal },
-      headers: undefined,
+    },
+  ],
+  [
+    ["environments", "{environment_id}"],
+    "desktopViewer",
+    {
+      id: "open_desktop_viewer",
+      path: "/api/v1/environments/{environment_id}/desktop-viewer",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["environments", "{environment_id}", "kubernetes", "diagnostics"],
+    "get",
+    {
+      id: "get_kubernetes_environment_diagnostics",
+      path: "/api/v1/environments/{environment_id}/kubernetes/diagnostics",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "InstanceDiagnostics",
+    },
+  ],
+  [
+    ["environments", "{environment_id}", "kubernetes", "logs"],
+    "get",
+    {
+      id: "get_kubernetes_environment_logs",
+      path: "/api/v1/environments/{environment_id}/kubernetes/logs",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["container", "previous", "tail_lines"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["environments", "{environment_id}", "metricsBinding"],
+    "replace",
+    {
+      id: "select_metrics_source",
+      path: "/api/v1/environments/{environment_id}/metrics-binding",
+      method: "PUT",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "EnvironmentView",
+    },
+  ],
+  [
+    ["environments", "{environment_id}", "metrics", "collector"],
+    "get",
+    {
+      id: "get_collector_status",
+      path: "/api/v1/environments/{environment_id}/metrics/collector",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["environments", "{environment_id}", "metrics"],
+    "query",
+    {
+      id: "query_environment_metrics",
+      path: "/api/v1/environments/{environment_id}/metrics/query",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_repeat_post",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["environments", "{environment_id}"],
+    "retryCreation",
+    {
+      id: "retry_environment_creation",
+      path: "/api/v1/environments/{environment_id}/retry-creation",
+      method: "POST",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "EnvironmentView",
+    },
+  ],
+  [
+    ["environments", "{environment_id}"],
+    "stop",
+    {
+      id: "stop_environment",
+      path: "/api/v1/environments/{environment_id}/stop",
+      method: "POST",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "EnvironmentView",
+    },
+  ],
+  [
+    ["findings"],
+    "prepareAgent",
+    {
+      id: "prepare_finding_agent",
+      path: "/api/v1/finding-agent",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+      model: "Agent",
+    },
+  ],
+  [
+    ["findings", "analyses"],
+    "list",
+    {
+      id: "list_finding_analyses",
+      path: "/api/v1/finding-analyses",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["findings", "analyses"],
+    "create",
+    {
+      id: "start_analysis",
+      path: "/api/v1/finding-analyses",
+      method: "POST",
+      statuses: [200, 201],
+      workspace: true,
+      retry: "idempotent_keyed_post",
+      headers: ["Idempotency-Key"],
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["findings"],
+    "list",
+    {
+      id: "list_findings",
+      path: "/api/v1/findings",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: [
+        "agent_id",
+        "category",
+        "severity",
+        "assessment",
+        "closed",
+        "limit",
+        "cursor",
+      ],
+      accept: "application/json",
+      model: "FindingPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["findings"],
+    "create",
+    {
+      id: "create_finding",
+      path: "/api/v1/findings",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Finding",
+    },
+  ],
+  [
+    ["findings", "{finding_id}"],
+    "get",
+    {
+      id: "get_finding",
+      path: "/api/v1/findings/{finding_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Finding",
+    },
+  ],
+  [
+    ["findings", "{finding_id}"],
+    "update",
+    {
+      id: "update_finding",
+      path: "/api/v1/findings/{finding_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Finding",
+    },
+  ],
+  [
+    ["auth", "invitations", "{invitation_id}"],
+    "accept",
+    {
+      id: "accept",
+      path: "/api/v1/invitations/{invitation_id}/accept",
+      method: "POST",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["connections", "mcpServers"],
+    "list",
+    {
+      id: "list_mcp_servers",
+      path: "/api/v1/mcp-servers",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["query", "limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["models", "mediaDefaults"],
+    "get",
+    {
+      id: "get_media_defaults",
+      path: "/api/v1/media-understanding-defaults",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "MediaDefaults",
+    },
+  ],
+  [
+    ["models", "mediaDefaults"],
+    "replace",
+    {
+      id: "replace_media_defaults",
+      path: "/api/v1/media-understanding-defaults",
+      method: "PUT",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "MediaDefaults",
+    },
+  ],
+  [
+    ["memories"],
+    "list",
+    {
+      id: "list_memories",
+      path: "/api/v1/memories",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["label", "kind", "type", "limit", "cursor"],
+      accept: "application/json",
+      model: "MemoryPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["memories"],
+    "create",
+    {
+      id: "create_memory",
+      path: "/api/v1/memories",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Memory",
+    },
+  ],
+  [
+    ["memories", "guidancePresets"],
+    "list",
+    {
+      id: "list_memory_guidance_presets",
+      path: "/api/v1/memories/guidance-presets",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "{memory_id}"],
+    "delete",
+    {
+      id: "delete_memory",
+      path: "/api/v1/memories/{memory_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["memories", "{memory_id}"],
+    "get",
+    {
+      id: "get_memory",
+      path: "/api/v1/memories/{memory_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Memory",
+    },
+  ],
+  [
+    ["memories", "{memory_id}"],
+    "update",
+    {
+      id: "update_memory",
+      path: "/api/v1/memories/{memory_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Memory",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "files"],
+    "list",
+    {
+      id: "list_files",
+      path: "/api/v1/memories/{memory_id}/files",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["prefix", "limit", "cursor"],
+      accept: "application/json",
+      model: "MemoryFilePage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "files"],
+    "create",
+    {
+      id: "create_file",
+      path: "/api/v1/memories/{memory_id}/files",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "MemoryFile",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "files"],
+    "move",
+    {
+      id: "move_file",
+      path: "/api/v1/memories/{memory_id}/files/move",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "MemoryFile",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "files", "{path}"],
+    "delete",
+    {
+      id: "delete_file",
+      path: "/api/v1/memories/{memory_id}/files/{path}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "files", "{path}"],
+    "read",
+    {
+      id: "read_file",
+      path: "/api/v1/memories/{memory_id}/files/{path}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "MemoryFile",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "files", "{path}"],
+    "replace",
+    {
+      id: "replace_file",
+      path: "/api/v1/memories/{memory_id}/files/{path}",
+      method: "PUT",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "MemoryFile",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "organization"],
+    "get",
+    {
+      id: "get_memory_automation",
+      path: "/api/v1/memories/{memory_id}/organization",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "MemoryAutomation",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "organization"],
+    "replace",
+    {
+      id: "update_memory_automation",
+      path: "/api/v1/memories/{memory_id}/organization",
+      method: "PUT",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "MemoryAutomation",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "records"],
+    "list",
+    {
+      id: "list_records",
+      path: "/api/v1/memories/{memory_id}/records",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "records"],
+    "create",
+    {
+      id: "add_record",
+      path: "/api/v1/memories/{memory_id}/records",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "records"],
+    "search",
+    {
+      id: "search_records",
+      path: "/api/v1/memories/{memory_id}/records/search",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_repeat_post",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "records", "{record_id}"],
+    "delete",
+    {
+      id: "delete_record",
+      path: "/api/v1/memories/{memory_id}/records/{record_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "records", "{record_id}"],
+    "replace",
+    {
+      id: "update_record",
+      path: "/api/v1/memories/{memory_id}/records/{record_id}",
+      method: "PUT",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "revisions"],
+    "delete",
+    {
+      id: "purge_history",
+      path: "/api/v1/memories/{memory_id}/revisions",
+      method: "DELETE",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      query: ["path"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "revisions"],
+    "list",
+    {
+      id: "list_memory_revisions",
+      path: "/api/v1/memories/{memory_id}/revisions",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["path", "run_id", "limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "revisions", "{seq}"],
+    "get",
+    {
+      id: "get_memory_revision",
+      path: "/api/v1/memories/{memory_id}/revisions/{seq}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "{memory_id}", "revisions", "{seq}"],
+    "restore",
+    {
+      id: "restore_memory_revision",
+      path: "/api/v1/memories/{memory_id}/revisions/{seq}/restore",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "MemoryFileState",
+    },
+  ],
+  [
+    ["memories", "organizations"],
+    "list",
+    {
+      id: "list_memory_organizations",
+      path: "/api/v1/memory-organizations",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["memories", "organizations"],
+    "create",
+    {
+      id: "create_memory_organization",
+      path: "/api/v1/memory-organizations",
+      method: "POST",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "organizations", "{organization_id}"],
+    "get",
+    {
+      id: "get_memory_organization",
+      path: "/api/v1/memory-organizations/{organization_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "organizations", "{organization_id}", "candidate"],
+    "get",
+    {
+      id: "get_organization_candidate",
+      path: "/api/v1/memory-organizations/{organization_id}/candidate",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "organizations", "{organization_id}", "candidate"],
+    "apply",
+    {
+      id: "apply_organization_candidate",
+      path: "/api/v1/memory-organizations/{organization_id}/candidate/apply",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "organizations", "{organization_id}", "candidate", "diff"],
+    "get",
+    {
+      id: "get_organization_candidate_diff",
+      path: "/api/v1/memory-organizations/{organization_id}/candidate/diff",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["path"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "organizations", "{organization_id}", "candidate"],
+    "discard",
+    {
+      id: "discard_organization_candidate",
+      path: "/api/v1/memory-organizations/{organization_id}/candidate/discard",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "organizations", "{organization_id}", "candidate", "file"],
+    "get",
+    {
+      id: "get_organization_candidate_file",
+      path: "/api/v1/memory-organizations/{organization_id}/candidate/file",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["path", "candidate_seq"],
+      accept: "application/json",
+    },
+  ],
+  [
+    [
+      "memories",
+      "organizations",
+      "{organization_id}",
+      "candidate",
+      "replacement",
+    ],
+    "get",
+    {
+      id: "get_organization_candidate_replacement",
+      path: "/api/v1/memory-organizations/{organization_id}/candidate/replacement",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["candidate_seq", "target_seq"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["providers", "memories"],
+    "list",
+    {
+      id: "list_memory_providers",
+      path: "/api/v1/memory-providers",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "ProviderPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["providers", "memories"],
+    "create",
+    {
+      id: "create_memory_provider",
+      path: "/api/v1/memory-providers",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "memories", "{provider_id}"],
+    "delete",
+    {
+      id: "delete_memory_provider",
+      path: "/api/v1/memory-providers/{provider_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["providers", "memories", "{provider_id}"],
+    "get",
+    {
+      id: "get_memory_provider",
+      path: "/api/v1/memory-providers/{provider_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "memories", "{provider_id}"],
+    "update",
+    {
+      id: "update_memory_provider",
+      path: "/api/v1/memory-providers/{provider_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "memories", "{provider_id}"],
+    "test",
+    {
+      id: "test_memory_provider",
+      path: "/api/v1/memory-providers/{provider_id}/test",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "spaces"],
+    "list",
+    {
+      id: "list_spaces",
+      path: "/api/v1/memory-spaces",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["label", "enabled", "app_id", "limit", "cursor"],
+      accept: "application/json",
+      model: "MemorySpacePage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["memories", "spaces"],
+    "create",
+    {
+      id: "create_space",
+      path: "/api/v1/memory-spaces",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "MemorySpace",
+    },
+  ],
+  [
+    ["memories", "spaces", "{space_id}"],
+    "delete",
+    {
+      id: "delete_space",
+      path: "/api/v1/memory-spaces/{space_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["memories", "spaces", "{space_id}"],
+    "get",
+    {
+      id: "get_space",
+      path: "/api/v1/memory-spaces/{space_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "MemorySpace",
+    },
+  ],
+  [
+    ["memories", "spaces", "{space_id}"],
+    "update",
+    {
+      id: "update_space",
+      path: "/api/v1/memory-spaces/{space_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "MemorySpace",
+    },
+  ],
+  [
+    ["memories", "spaces", "{space_id}", "organization"],
+    "get",
+    {
+      id: "get_space_organization",
+      path: "/api/v1/memory-spaces/{space_id}/organization",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "spaces", "{space_id}", "organizations"],
+    "list",
+    {
+      id: "list_space_organizations",
+      path: "/api/v1/memory-spaces/{space_id}/organizations",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "RunPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["memories", "spaces", "{space_id}", "organizations"],
+    "create",
+    {
+      id: "organize_space",
+      path: "/api/v1/memory-spaces/{space_id}/organizations",
+      method: "POST",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["memories", "spaces", "{space_id}", "sessions"],
+    "list",
+    {
+      id: "list_space_sessions",
+      path: "/api/v1/memory-spaces/{space_id}/sessions",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "SessionPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["metrics", "dashboards"],
+    "list",
+    {
+      id: "list_dashboards",
+      path: "/api/v1/metrics-dashboards",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "DashboardPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["metrics", "dashboards"],
+    "create",
+    {
+      id: "create_dashboard",
+      path: "/api/v1/metrics-dashboards",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Dashboard",
+    },
+  ],
+  [
+    ["metrics", "dashboards", "preset"],
+    "get",
+    {
+      id: "get_dashboard_preset",
+      path: "/api/v1/metrics-dashboards/preset",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["metrics", "dashboards", "{dashboard_id}"],
+    "delete",
+    {
+      id: "delete_dashboard",
+      path: "/api/v1/metrics-dashboards/{dashboard_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["metrics", "dashboards", "{dashboard_id}"],
+    "get",
+    {
+      id: "get_dashboard",
+      path: "/api/v1/metrics-dashboards/{dashboard_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Dashboard",
+    },
+  ],
+  [
+    ["metrics", "dashboards", "{dashboard_id}"],
+    "update",
+    {
+      id: "update_dashboard",
+      path: "/api/v1/metrics-dashboards/{dashboard_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Dashboard",
+    },
+  ],
+  [
+    ["metrics", "dataSources"],
+    "list",
+    {
+      id: "list_metrics_data_sources",
+      path: "/api/v1/metrics-data-sources",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "DataSourcePage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["metrics", "dataSources"],
+    "create",
+    {
+      id: "create_metrics_data_source",
+      path: "/api/v1/metrics-data-sources",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "DataSource",
+    },
+  ],
+  [
+    ["metrics", "dataSources", "capabilities"],
+    "get",
+    {
+      id: "get_metrics_capabilities",
+      path: "/api/v1/metrics-data-sources/capabilities",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["metrics", "dataSources", "deploymentPreset"],
+    "get",
+    {
+      id: "get_metrics_deployment_preset",
+      path: "/api/v1/metrics-data-sources/deployment-preset",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["metrics", "dataSources", "{source_id}"],
+    "delete",
+    {
+      id: "delete_metrics_data_source",
+      path: "/api/v1/metrics-data-sources/{source_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["metrics", "dataSources", "{source_id}"],
+    "get",
+    {
+      id: "get_metrics_data_source",
+      path: "/api/v1/metrics-data-sources/{source_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "DataSource",
+    },
+  ],
+  [
+    ["metrics", "dataSources", "{source_id}"],
+    "update",
+    {
+      id: "update_metrics_data_source",
+      path: "/api/v1/metrics-data-sources/{source_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "DataSource",
+    },
+  ],
+  [
+    ["metrics", "dataSources", "{source_id}"],
+    "query",
+    {
+      id: "query_metrics_data_source",
+      path: "/api/v1/metrics-data-sources/{source_id}/query",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_repeat_post",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["models", "catalog"],
+    "list",
+    {
+      id: "get_model_catalog",
+      path: "/api/v1/model-catalog",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: [
+        "provider",
+        "model",
+        "view",
+        "query",
+        "capability",
+        "limit",
+        "cursor",
+        "section",
+        "offset",
+        "text_limit",
+        "version",
+      ],
+      accept: "application/json",
+      page: "hybrid",
+    },
+  ],
+  [
+    ["providers", "models"],
+    "list",
+    {
+      id: "list_model_providers",
+      path: "/api/v1/model-providers",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "ProviderPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["providers", "models"],
+    "create",
+    {
+      id: "create_model_provider",
+      path: "/api/v1/model-providers",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "models", "{provider_id}"],
+    "delete",
+    {
+      id: "delete_model_provider",
+      path: "/api/v1/model-providers/{provider_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["providers", "models", "{provider_id}"],
+    "get",
+    {
+      id: "get_model_provider",
+      path: "/api/v1/model-providers/{provider_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "models", "{provider_id}"],
+    "update",
+    {
+      id: "update_model_provider",
+      path: "/api/v1/model-providers/{provider_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "models", "{provider_id}", "authorization"],
+    "delete",
+    {
+      id: "disconnect_model_authorization",
+      path: "/api/v1/model-providers/{provider_id}/authorization",
+      method: "DELETE",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["providers", "models", "{provider_id}", "authorization"],
+    "get",
+    {
+      id: "model_authorization",
+      path: "/api/v1/model-providers/{provider_id}/authorization",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["providers", "models", "{provider_id}", "authorization", "callback"],
+    "create",
+    {
+      id: "complete_model_authorization",
+      path: "/api/v1/model-providers/{provider_id}/authorization/callback",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["providers", "models", "{provider_id}"],
+    "authorize",
+    {
+      id: "authorize_model",
+      path: "/api/v1/model-providers/{provider_id}/authorize",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["providers", "models", "{provider_id}", "models"],
+    "get",
+    {
+      id: "discover_model_provider_models",
+      path: "/api/v1/model-providers/{provider_id}/models",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["providers", "models", "{provider_id}"],
+    "test",
+    {
+      id: "test_model_provider",
+      path: "/api/v1/model-providers/{provider_id}/test",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["models"],
+    "list",
+    {
+      id: "list_models",
+      path: "/api/v1/models",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "ModelPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["models"],
+    "create",
+    {
+      id: "create_model",
+      path: "/api/v1/models",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Model",
+    },
+  ],
+  [
+    ["models", "{key}"],
+    "get",
+    {
+      id: "get_model",
+      path: "/api/v1/models/{key}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Model",
+    },
+  ],
+  [
+    ["models", "{key}"],
+    "update",
+    {
+      id: "update_model",
+      path: "/api/v1/models/{key}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Model",
+    },
+  ],
+  [
+    ["models", "{key}"],
+    "duplicate",
+    {
+      id: "duplicate_model",
+      path: "/api/v1/models/{key}/duplicate",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Model",
+    },
+  ],
+  [
+    ["organizations"],
+    "list",
+    {
+      id: "list_organizations",
+      path: "/api/v1/organizations",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "OrganizationPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}"],
+    "get",
+    {
+      id: "get_organization",
+      path: "/api/v1/organizations/{organization_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Organization",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}"],
+    "update",
+    {
+      id: "update_organization",
+      path: "/api/v1/organizations/{organization_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Organization",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "appPlugins"],
+    "list",
+    {
+      id: "list_app_plugins",
+      path: "/api/v1/organizations/{organization_id}/app-plugins",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "AppPlugins",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "appPlugins", "{app_id}"],
+    "replace",
+    {
+      id: "update_app_plugin",
+      path: "/api/v1/organizations/{organization_id}/app-plugins/{app_id}",
+      method: "PUT",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "AppPlugins",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "auditEvents"],
+    "list",
+    {
+      id: "list_organization_audit_events",
+      path: "/api/v1/organizations/{organization_id}/audit-events",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "grants"],
+    "list",
+    {
+      id: "list_organization_grants",
+      path: "/api/v1/organizations/{organization_id}/grants",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "grants"],
+    "create",
+    {
+      id: "create_organization_grant",
+      path: "/api/v1/organizations/{organization_id}/grants",
+      method: "POST",
+      statuses: [201],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "grants", "{grant_id}"],
+    "delete",
+    {
+      id: "delete_organization_grant",
+      path: "/api/v1/organizations/{organization_id}/grants/{grant_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: false,
+      retry: "none",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "grants", "{grant_id}"],
+    "update",
+    {
+      id: "change_organization_grant",
+      path: "/api/v1/organizations/{organization_id}/grants/{grant_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "icon"],
+    "delete",
+    {
+      id: "delete_organization_icon",
+      path: "/api/v1/organizations/{organization_id}/icon",
+      method: "DELETE",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Organization",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "icon"],
+    "get",
+    {
+      id: "get_organization_icon",
+      path: "/api/v1/organizations/{organization_id}/icon",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      binary: true,
       accept: "image/jpeg, image/png, image/webp",
-    });
-  }
-  /** PUT /api/v1/organizations/{organization_id}/icon. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body: Binary,
-    options: Operation241Options,
-  ): Promise<
-    ResourceResult<
-      Operation241["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return uploadRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      options.contentType,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class OrganizationsOrganizationIdInvitationsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/organizations/{organization_id}/invitations. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation242Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation242["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation242Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation242["responses"][200]["content"]["application/json"],
-      Operation242["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation242Options = {}) {
-    return flattenPages<
-      Operation242["responses"][200]["content"]["application/json"],
-      Operation242["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/organizations/{organization_id}/invitations. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation243["requestBody"]
-    >["content"]["application/json"],
-    options: Operation243Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation243["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "POST", this.path, body, undefined, {
-      signal: options.signal,
-    });
-  }
-  ref(
-    value: operations["resend_organization_invitation"]["parameters"]["path"]["invitation_id"],
-  ): OrganizationsOrganizationIdInvitationsInvitationIdResource {
-    return new OrganizationsOrganizationIdInvitationsInvitationIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class OrganizationsOrganizationIdInvitationsInvitationIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/organizations/{organization_id}/invitations/{invitation_id}/resend. Preserves response metadata; mutations are not replayed. */
-  resend(
-    options: Operation244Options,
-  ): Promise<
-    ResourceResult<
-      Operation244["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/resend",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/organizations/{organization_id}/invitations/{invitation_id}/revoke. Preserves response metadata; mutations are not replayed. */
-  revoke(
-    options: Operation245Options,
-  ): Promise<
-    ResourceResult<
-      Operation245["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/revoke",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class OrganizationsOrganizationIdMembersResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/organizations/{organization_id}/members. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation246Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation246["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation246Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation246["responses"][200]["content"]["application/json"],
-      Operation246["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation246Options = {}) {
-    return flattenPages<
-      Operation246["responses"][200]["content"]["application/json"],
-      Operation246["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  ref(
-    value: operations["reset_member_password"]["parameters"]["path"]["user_id"],
-  ): OrganizationsOrganizationIdMembersUserIdResource {
-    return new OrganizationsOrganizationIdMembersUserIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class OrganizationsOrganizationIdMembersUserIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/organizations/{organization_id}/members/{user_id}/password-reset. Preserves response metadata; mutations are not replayed. */
-  passwordReset(
-    options: Operation247Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation247["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/password-reset",
-      undefined,
-      undefined,
-      { signal: options.signal },
-    );
-  }
-}
-
-export class OrganizationsOrganizationIdUpdateNoticesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/organizations/{organization_id}/update-notices. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation248Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation248["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-    });
-  }
-}
-
-export class OrganizationsOrganizationIdWorkspacesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/organizations/{organization_id}/workspaces. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation249Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation249["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation249Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation249["responses"][200]["content"]["application/json"],
-      Operation249["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation249Options = {}) {
-    return flattenPages<
-      Operation249["responses"][200]["content"]["application/json"],
-      Operation249["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/organizations/{organization_id}/workspaces. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation250["requestBody"]
-    >["content"]["application/json"],
-    options: Operation250Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation250["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "POST", this.path, body, undefined, {
-      signal: options.signal,
-    });
-  }
-}
-
-export class PluginsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/plugins. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation251Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation251["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ProviderTypesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  ref(
-    value: operations["list_provider_types"]["parameters"]["path"]["kind"],
-  ): ProviderTypesKindResource {
-    return new ProviderTypesKindResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ProviderTypesKindResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/provider-types/{kind}. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation252Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation252["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-    });
-  }
-}
-
-export class RunsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/runs. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation253Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation253["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation253Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation253["responses"][200]["content"]["application/json"],
-      Operation253["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation253Options = {}) {
-    return flattenPages<
-      Operation253["responses"][200]["content"]["application/json"],
-      Operation253["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  ref(
-    value: operations["get_run"]["parameters"]["path"]["run_id"],
-  ): RunsRunIdResource {
-    return new RunsRunIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class RunsRunIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/runs/{run_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options?: Operation254DetailedOptions,
-  ): Promise<ResourceResult<components["schemas"]["RunView"]>>;
-  get(
-    options: Operation254Options,
-  ): Promise<
-    ResourceResult<
-      Operation254["responses"][200]["content"]["application/json"]
-    >
-  >;
-  get(
-    options: Operation254Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation254["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  /** PATCH /api/v1/runs/{run_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation255["requestBody"]
-    >["content"]["application/json"],
-    options: Operation255Options,
-  ): Promise<
-    ResourceResult<
-      Operation255["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get agent(): RunsRunIdAgentResource {
-    return new RunsRunIdAgentResource(this.transport, this.path + "/agent");
-  }
-  get apps(): RunsRunIdAppsResource {
-    return new RunsRunIdAppsResource(this.transport, this.path + "/apps");
-  }
-  get attempts(): RunsRunIdAttemptsResource {
-    return new RunsRunIdAttemptsResource(
-      this.transport,
-      this.path + "/attempts",
-    );
-  }
-  get contents(): RunsRunIdContentsResource {
-    return new RunsRunIdContentsResource(
-      this.transport,
-      this.path + "/contents",
-    );
-  }
-  /** POST /api/v1/runs/{run_id}/fork. Preserves response metadata; mutations are not replayed. */
-  fork(
-    body: NonNullable<
-      Operation264["requestBody"]
-    >["content"]["application/json"],
-    options: Operation264Options,
-  ): Promise<
-    ResourceResult<
-      | Operation264["responses"][200]["content"]["application/json"]
-      | Operation264["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/fork",
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "Idempotency-Key": options.idempotencyKey,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get images(): RunsRunIdImagesResource {
-    return new RunsRunIdImagesResource(this.transport, this.path + "/images");
-  }
-  /** POST /api/v1/runs/{run_id}/interrupt. Preserves response metadata; mutations are not replayed. */
-  interrupt(
-    options: Operation266Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation266["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/interrupt",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get items(): RunsRunIdItemsResource {
-    return new RunsRunIdItemsResource(this.transport, this.path + "/items");
-  }
-  get lineage(): RunsRunIdLineageResource {
-    return new RunsRunIdLineageResource(this.transport, this.path + "/lineage");
-  }
-  get mcpInputs(): RunsRunIdMcpInputsResource {
-    return new RunsRunIdMcpInputsResource(
-      this.transport,
-      this.path + "/mcp-inputs",
-    );
-  }
-  /** POST /api/v1/runs/{run_id}/resume. Preserves response metadata; mutations are not replayed. */
-  resume(
-    body: NonNullable<
-      Operation272["requestBody"]
-    >["content"]["application/json"],
-    options: Operation272Options,
-  ): Promise<
-    ResourceResult<
-      | Operation272["responses"][200]["content"]["application/json"]
-      | Operation272["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/resume",
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "Idempotency-Key": options.idempotencyKey,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class RunsRunIdAgentResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/runs/{run_id}/agent. Preserves response metadata; mutations are not replayed. */
-  get(
-    options?: Operation256DetailedOptions,
-  ): Promise<ResourceResult<components["schemas"]["RunAgent"]>>;
-  get(
-    options: Operation256Options,
-  ): Promise<
-    ResourceResult<
-      Operation256["responses"][200]["content"]["application/json"]
-    >
-  >;
-  get(
-    options: Operation256Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation256["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class RunsRunIdAppsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  ref(
-    value: operations["open_run_app"]["parameters"]["path"]["app_id"],
-  ): RunsRunIdAppsAppIdResource {
-    return new RunsRunIdAppsAppIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class RunsRunIdAppsAppIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/runs/{run_id}/apps/{app_id}/open. Preserves response metadata; mutations are not replayed. */
-  open(
-    options: Operation257Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation257["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/open",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get resources(): RunsRunIdAppsAppIdResourcesResource {
-    return new RunsRunIdAppsAppIdResourcesResource(
-      this.transport,
-      this.path + "/resources",
-    );
-  }
-  get tools(): RunsRunIdAppsAppIdToolsResource {
-    return new RunsRunIdAppsAppIdToolsResource(
-      this.transport,
-      this.path + "/tools",
-    );
-  }
-}
-
-export class RunsRunIdAppsAppIdResourcesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/runs/{run_id}/apps/{app_id}/resources/read. Preserves response metadata; mutations are not replayed. */
-  read(
-    body: NonNullable<
-      Operation258["requestBody"]
-    >["content"]["application/json"],
-    options: Operation258Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation258["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/read",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class RunsRunIdAppsAppIdToolsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/runs/{run_id}/apps/{app_id}/tools/call. Preserves response metadata; mutations are not replayed. */
-  call(
-    body: NonNullable<
-      Operation259["requestBody"]
-    >["content"]["application/json"],
-    options: Operation259Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation259["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/call",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class RunsRunIdAttemptsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/runs/{run_id}/attempts. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation260Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation260["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_run_attempt"]["parameters"]["path"]["attempt_id"],
-  ): RunsRunIdAttemptsAttemptIdResource {
-    return new RunsRunIdAttemptsAttemptIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class RunsRunIdAttemptsAttemptIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/runs/{run_id}/attempts/{attempt_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation261Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation261["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get trace(): RunsRunIdAttemptsAttemptIdTraceResource {
-    return new RunsRunIdAttemptsAttemptIdTraceResource(
-      this.transport,
-      this.path + "/trace",
-    );
-  }
-}
-
-export class RunsRunIdAttemptsAttemptIdTraceResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/runs/{run_id}/attempts/{attempt_id}/trace. Preserves response metadata; mutations are not replayed. */
-  list(
-    options?: Operation262DetailedOptions,
-  ): Promise<ResourceResult<components["schemas"]["SpanPage"]>>;
-  list(
-    options: Operation262Options,
-  ): Promise<
-    ResourceResult<
-      Operation262["responses"][200]["content"]["application/json"]
-    >
-  >;
-  list(
-    options: Operation262Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation262["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation262Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation262["responses"][200]["content"]["application/json"],
-      Operation262["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation262Options = {}) {
-    return flattenPages<
-      Operation262["responses"][200]["content"]["application/json"],
-      Operation262["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class RunsRunIdContentsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  ref(
-    value: operations["get_run_content"]["parameters"]["path"]["content_id"],
-  ): RunsRunIdContentsContentIdResource {
-    return new RunsRunIdContentsContentIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class RunsRunIdContentsContentIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/runs/{run_id}/contents/{content_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options?: Operation263DetailedOptions,
-  ): Promise<ResourceResult<components["schemas"]["RunContent"]>>;
-  get(
-    options: Operation263Options,
-  ): Promise<
-    ResourceResult<
-      Operation263["responses"][200]["content"]["application/json"]
-    >
-  >;
-  get(
-    options: Operation263Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation263["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class RunsRunIdImagesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  ref(
-    value: operations["run_image"]["parameters"]["path"]["image_id"],
-  ): RunsRunIdImagesImageIdResource {
-    return new RunsRunIdImagesImageIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class RunsRunIdImagesImageIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/runs/{run_id}/images/{image_id}. Caller owns and closes the unbuffered body. */
-  get(options: Operation265Options = {}): Promise<BinaryResult> {
-    return binaryRequest(this.transport, this.path, {
-      ...{ signal: options.signal },
-      headers: Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "icon"],
+    "replace",
+    {
+      id: "put_organization_icon",
+      path: "/api/v1/organizations/{organization_id}/icon",
+      method: "PUT",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "binary",
+      accept: "application/json",
+      model: "Organization",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "invitations"],
+    "list",
+    {
+      id: "list_organization_invitations",
+      path: "/api/v1/organizations/{organization_id}/invitations",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "InvitationPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "invitations"],
+    "create",
+    {
+      id: "create_organization_invitation",
+      path: "/api/v1/organizations/{organization_id}/invitations",
+      method: "POST",
+      statuses: [201],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "InvitationReceipt",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "invitations", "{invitation_id}"],
+    "resend",
+    {
+      id: "resend_organization_invitation",
+      path: "/api/v1/organizations/{organization_id}/invitations/{invitation_id}/resend",
+      method: "POST",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "InvitationReceipt",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "invitations", "{invitation_id}"],
+    "revoke",
+    {
+      id: "revoke_organization_invitation",
+      path: "/api/v1/organizations/{organization_id}/invitations/{invitation_id}/revoke",
+      method: "POST",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Invitation",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "members"],
+    "list",
+    {
+      id: "list_members",
+      path: "/api/v1/organizations/{organization_id}/members",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["kind", "limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    [
+      "organizations",
+      "{organization_id}",
+      "members",
+      "{user_id}",
+      "passwordReset",
+    ],
+    "create",
+    {
+      id: "reset_member_password",
+      path: "/api/v1/organizations/{organization_id}/members/{user_id}/password-reset",
+      method: "POST",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "updateNotices"],
+    "get",
+    {
+      id: "get_update_notices",
+      path: "/api/v1/organizations/{organization_id}/update-notices",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "workspaces"],
+    "list",
+    {
+      id: "list_organization_workspaces",
+      path: "/api/v1/organizations/{organization_id}/workspaces",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "WorkspacePage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["organizations", "{organization_id}", "workspaces"],
+    "create",
+    {
+      id: "create_workspace",
+      path: "/api/v1/organizations/{organization_id}/workspaces",
+      method: "POST",
+      statuses: [201],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Workspace",
+    },
+  ],
+  [
+    ["agents", "plugins"],
+    "list",
+    {
+      id: "list_plugins",
+      path: "/api/v1/plugins",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["providers", "types", "{kind}"],
+    "list",
+    {
+      id: "list_provider_types",
+      path: "/api/v1/provider-types/{kind}",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["realtime"],
+    "availability",
+    {
+      id: "realtime_availability",
+      path: "/api/v1/realtime",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: [
+        "agent_id",
+        "agent_revision_id",
+        "thread_id",
+        "fork_run_id",
+        "model",
+      ],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["realtime"],
+    "createSession",
+    {
+      id: "create_realtime_session",
+      path: "/api/v1/realtime/sessions",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["runs"],
+    "list",
+    {
+      id: "list_runs",
+      path: "/api/v1/runs",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: [
+        "text_query",
+        "agent_id",
+        "session_id",
+        "thread_id",
+        "principal_id",
+        "status",
+        "created_after",
+        "created_before",
+        "limit",
+        "cursor",
+      ],
+      accept: "application/json",
+      model: "RunPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["runs", "{run_id}"],
+    "get",
+    {
+      id: "get_run",
+      path: "/api/v1/runs/{run_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["view", "section", "offset", "limit", "version", "query"],
+      accept: "application/json",
+      model: { alternatives: ["RunView", "RunSummary"] },
+    },
+  ],
+  [
+    ["runs", "{run_id}"],
+    "update",
+    {
+      id: "update_run",
+      path: "/api/v1/runs/{run_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "RunView",
+    },
+  ],
+  [
+    ["runs", "{run_id}", "agent"],
+    "get",
+    {
+      id: "get_run_agent",
+      path: "/api/v1/runs/{run_id}/agent",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["view", "section", "part", "offset", "limit", "version", "query"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["runs", "{run_id}", "apps", "{app_id}", "open"],
+    "create",
+    {
+      id: "open_run_app",
+      path: "/api/v1/runs/{run_id}/apps/{app_id}/open",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["runs", "{run_id}", "apps", "{app_id}", "resources", "read"],
+    "create",
+    {
+      id: "read_run_app_resource",
+      path: "/api/v1/runs/{run_id}/apps/{app_id}/resources/read",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["runs", "{run_id}", "apps", "{app_id}", "tools"],
+    "call",
+    {
+      id: "call_run_app_tool",
+      path: "/api/v1/runs/{run_id}/apps/{app_id}/tools/call",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["runs", "{run_id}", "attempts"],
+    "list",
+    {
+      id: "list_run_attempts",
+      path: "/api/v1/runs/{run_id}/attempts",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["runs", "{run_id}", "attempts", "{attempt_id}"],
+    "get",
+    {
+      id: "get_run_attempt",
+      path: "/api/v1/runs/{run_id}/attempts/{attempt_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["runs", "{run_id}", "attempts", "{attempt_id}", "trace"],
+    "list",
+    {
+      id: "list_attempt_spans",
+      path: "/api/v1/runs/{run_id}/attempts/{attempt_id}/trace",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["view", "status", "kind", "tool_name", "limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["runs", "{run_id}", "contents", "{content_id}"],
+    "get",
+    {
+      id: "get_run_content",
+      path: "/api/v1/runs/{run_id}/contents/{content_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["view", "offset", "limit", "version", "query"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["runs", "{run_id}"],
+    "fork",
+    {
+      id: "fork_run",
+      path: "/api/v1/runs/{run_id}/fork",
+      method: "POST",
+      statuses: [200, 201],
+      workspace: true,
+      retry: "idempotent_keyed_post",
+      headers: ["Idempotency-Key"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Submitted",
+      submitted: true,
+    },
+  ],
+  [
+    ["runs", "{run_id}", "images", "{image_id}"],
+    "get",
+    {
+      id: "run_image",
+      path: "/api/v1/runs/{run_id}/images/{image_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      binary: true,
       accept: "image/jpeg, image/png",
-    });
-  }
-}
-
-export class RunsRunIdItemsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/runs/{run_id}/items. Preserves response metadata; mutations are not replayed. */
-  get(
-    options?: Operation267DetailedOptions,
-  ): Promise<ResourceResult<components["schemas"]["RunItems"]>>;
-  get(
-    options: Operation267Options,
-  ): Promise<
-    ResourceResult<
-      Operation267["responses"][200]["content"]["application/json"]
-    >
-  >;
-  get(
-    options: Operation267Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation267["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  ref(
-    value: operations["read_run_item_content"]["parameters"]["path"]["item_id"],
-  ): RunsRunIdItemsItemIdResource {
-    return new RunsRunIdItemsItemIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class RunsRunIdItemsItemIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  get content(): RunsRunIdItemsItemIdContentResource {
-    return new RunsRunIdItemsItemIdContentResource(
-      this.transport,
-      this.path + "/content",
-    );
-  }
-}
-
-export class RunsRunIdItemsItemIdContentResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/runs/{run_id}/items/{item_id}/content. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation268Options,
-  ): Promise<
-    ResourceResult<
-      Operation268["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class RunsRunIdLineageResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/runs/{run_id}/lineage. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation269Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation269["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation269Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation269["responses"][200]["content"]["application/json"],
-      Operation269["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation269Options = {}) {
-    return flattenPages<
-      Operation269["responses"][200]["content"]["application/json"],
-      Operation269["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class RunsRunIdMcpInputsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/runs/{run_id}/mcp-inputs. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation270Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation270["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["respond_to_mcp_input"]["parameters"]["path"]["request_id"],
-  ): RunsRunIdMcpInputsRequestIdResource {
-    return new RunsRunIdMcpInputsRequestIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class RunsRunIdMcpInputsRequestIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/runs/{run_id}/mcp-inputs/{request_id}/response. Preserves response metadata; mutations are not replayed. */
-  response(
-    body: NonNullable<
-      Operation271["requestBody"]
-    >["content"]["application/json"],
-    options: Operation271Options = {},
-  ): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/response",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class SchedulesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/schedules. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation273Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation273["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      {
-        signal: options.signal,
-        query:
-          options.query?.app_id === null
-            ? { ...options.query, app_id: undefined }
-            : options.query,
-      },
-    );
-  }
-  pages(options: Operation273Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation273["responses"][200]["content"]["application/json"],
-      Operation273["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation273Options = {}) {
-    return flattenPages<
-      Operation273["responses"][200]["content"]["application/json"],
-      Operation273["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/schedules. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation274["requestBody"]
-    >["content"]["application/json"],
-    options: Operation274Options,
-  ): Promise<
-    ResourceResult<
-      Operation274["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "Idempotency-Key": options.idempotencyKey,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/schedules/preview. Preserves response metadata; mutations are not replayed. */
-  preview(
-    body: NonNullable<
-      Operation275["requestBody"]
-    >["content"]["application/json"],
-    options: Operation275Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation275["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/preview",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["archive_schedule"]["parameters"]["path"]["schedule_id"],
-  ): SchedulesScheduleIdResource {
-    return new SchedulesScheduleIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class SchedulesScheduleIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/schedules/{schedule_id}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation276Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/schedules/{schedule_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation277Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation277["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/schedules/{schedule_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation278["requestBody"]
-    >["content"]["application/json"],
-    options: Operation278Options,
-  ): Promise<
-    ResourceResult<
-      Operation278["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/schedules/{schedule_id}/dispatch. Preserves response metadata; mutations are not replayed. */
-  dispatch(
-    body: NonNullable<
-      Operation279["requestBody"]
-    >["content"]["application/json"],
-    options: Operation279Options,
-  ): Promise<
-    ResourceResult<
-      Operation279["responses"][202]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/dispatch",
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "Idempotency-Key": options.idempotencyKey,
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/schedules/{schedule_id}/duplicate. Preserves response metadata; mutations are not replayed. */
-  duplicate(
-    body: NonNullable<
-      Operation280["requestBody"]
-    >["content"]["application/json"],
-    options: Operation280Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation280["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/duplicate",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/schedules/{schedule_id}/enable. Preserves response metadata; mutations are not replayed. */
-  enable(
-    body: NonNullable<
-      Operation281["requestBody"]
-    >["content"]["application/json"],
-    options: Operation281Options,
-  ): Promise<
-    ResourceResult<
-      Operation281["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/enable",
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get occurrences(): SchedulesScheduleIdOccurrencesResource {
-    return new SchedulesScheduleIdOccurrencesResource(
-      this.transport,
-      this.path + "/occurrences",
-    );
-  }
-  /** POST /api/v1/schedules/{schedule_id}/pause. Preserves response metadata; mutations are not replayed. */
-  pause(
-    body: NonNullable<
-      Operation284["requestBody"]
-    >["content"]["application/json"],
-    options: Operation284Options,
-  ): Promise<
-    ResourceResult<
-      Operation284["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/pause",
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get status(): SchedulesScheduleIdStatusResource {
-    return new SchedulesScheduleIdStatusResource(
-      this.transport,
-      this.path + "/status",
-    );
-  }
-}
-
-export class SchedulesScheduleIdOccurrencesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/schedules/{schedule_id}/occurrences. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation282Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation282["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation282Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation282["responses"][200]["content"]["application/json"],
-      Operation282["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation282Options = {}) {
-    return flattenPages<
-      Operation282["responses"][200]["content"]["application/json"],
-      Operation282["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  ref(
-    value: operations["get_schedule_occurrence"]["parameters"]["path"]["occurrence_id"],
-  ): SchedulesScheduleIdOccurrencesOccurrenceIdResource {
-    return new SchedulesScheduleIdOccurrencesOccurrenceIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class SchedulesScheduleIdOccurrencesOccurrenceIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/schedules/{schedule_id}/occurrences/{occurrence_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation283Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation283["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class SchedulesScheduleIdStatusResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/schedules/{schedule_id}/status. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation285Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation285["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class SessionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/sessions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation286Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation286["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      {
-        signal: options.signal,
-        query:
-          options.query?.app_id === null
-            ? { ...options.query, app_id: undefined }
-            : options.query,
-      },
-    );
-  }
-  pages(options: Operation286Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation286["responses"][200]["content"]["application/json"],
-      Operation286["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation286Options = {}) {
-    return flattenPages<
-      Operation286["responses"][200]["content"]["application/json"],
-      Operation286["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/sessions. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation287["requestBody"]
-    >["content"]["application/json"],
-    options: Operation287Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation287["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_session"]["parameters"]["path"]["session_id"],
-  ): SessionsSessionIdResource {
-    return new SessionsSessionIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class SessionsSessionIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/sessions/{session_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation288Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation288["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/sessions/{session_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation289["requestBody"]
-    >["content"]["application/json"],
-    options: Operation289Options,
-  ): Promise<
-    ResourceResult<
-      Operation289["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get messageAuthors(): SessionsSessionIdMessageAuthorsResource {
-    return new SessionsSessionIdMessageAuthorsResource(
-      this.transport,
-      this.path + "/message-authors",
-    );
-  }
-  get stream(): SessionsSessionIdStreamResource {
-    return new SessionsSessionIdStreamResource(
-      this.transport,
-      this.path + "/stream",
-    );
-  }
-  get threads(): SessionsSessionIdThreadsResource {
-    return new SessionsSessionIdThreadsResource(
-      this.transport,
-      this.path + "/threads",
-    );
-  }
-}
-
-export class SessionsSessionIdMessageAuthorsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/sessions/{session_id}/message-authors. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation290Options,
-  ): Promise<
-    ResourceResult<
-      Operation290["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class SessionsSessionIdStreamResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/sessions/{session_id}/stream. Caller owns and closes the unbuffered body. */
-  get(options: Operation291Options = {}): Promise<BinaryResult> {
-    return binaryRequest(this.transport, this.path, {
-      ...{ signal: options.signal },
-      headers: Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
+    },
+  ],
+  [
+    ["runs", "{run_id}"],
+    "cancel",
+    {
+      id: "interrupt_run",
+      path: "/api/v1/runs/{run_id}/interrupt",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_repeat_post",
+      accept: "application/json",
+      model: "RunView",
+    },
+  ],
+  [
+    ["runs", "{run_id}", "items"],
+    "get",
+    {
+      id: "list_run_items",
+      path: "/api/v1/runs/{run_id}/items",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["before", "after", "limit", "view", "kind", "state", "tool_name"],
+      accept: "application/json",
+      model: { alternatives: ["RunItems", "ItemPage"] },
+    },
+  ],
+  [
+    ["runs", "{run_id}", "items", "{item_id}", "content"],
+    "get",
+    {
+      id: "read_run_item_content",
+      path: "/api/v1/runs/{run_id}/items/{item_id}/content",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["ordinal", "field", "offset", "limit", "version", "query"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["runs", "{run_id}", "lineage"],
+    "list",
+    {
+      id: "get_run_lineage",
+      path: "/api/v1/runs/{run_id}/lineage",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["cursor", "limit"],
+      accept: "application/json",
+      model: "RunPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["runs", "{run_id}", "mcpInputs"],
+    "list",
+    {
+      id: "list_mcp_inputs",
+      path: "/api/v1/runs/{run_id}/mcp-inputs",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["runs", "{run_id}", "mcpInputs", "{request_id}"],
+    "respond",
+    {
+      id: "respond_to_mcp_input",
+      path: "/api/v1/runs/{run_id}/mcp-inputs/{request_id}/response",
+      method: "POST",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+    },
+  ],
+  [
+    ["runs", "{run_id}"],
+    "resume",
+    {
+      id: "resume_run",
+      path: "/api/v1/runs/{run_id}/resume",
+      method: "POST",
+      statuses: [200, 201],
+      workspace: true,
+      retry: "idempotent_keyed_post",
+      headers: ["Idempotency-Key"],
+      media: "application/json",
+      accept: "application/json",
+      model: "RunView",
+    },
+  ],
+  [
+    ["schedules"],
+    "list",
+    {
+      id: "list_schedules",
+      path: "/api/v1/schedules",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: [
+        "limit",
+        "app_id",
+        "cursor",
+        "state",
+        "agent_id",
+        "principal_id",
+        "label",
+        "q",
+      ],
+      accept: "application/json",
+      model: "SchedulePage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["schedules"],
+    "create",
+    {
+      id: "create_schedule",
+      path: "/api/v1/schedules",
+      method: "POST",
+      statuses: [200, 201],
+      workspace: true,
+      retry: "idempotent_keyed_post",
+      headers: ["Idempotency-Key"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Schedule",
+    },
+  ],
+  [
+    ["schedules", "preview"],
+    "create",
+    {
+      id: "preview_schedule",
+      path: "/api/v1/schedules/preview",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_repeat_post",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["schedules", "{schedule_id}"],
+    "delete",
+    {
+      id: "archive_schedule",
+      path: "/api/v1/schedules/{schedule_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["schedules", "{schedule_id}"],
+    "get",
+    {
+      id: "get_schedule",
+      path: "/api/v1/schedules/{schedule_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Schedule",
+    },
+  ],
+  [
+    ["schedules", "{schedule_id}"],
+    "update",
+    {
+      id: "update_schedule",
+      path: "/api/v1/schedules/{schedule_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Schedule",
+    },
+  ],
+  [
+    ["schedules", "{schedule_id}"],
+    "dispatch",
+    {
+      id: "dispatch_schedule",
+      path: "/api/v1/schedules/{schedule_id}/dispatch",
+      method: "POST",
+      statuses: [200, 202],
+      workspace: true,
+      retry: "idempotent_keyed_post",
+      headers: ["Idempotency-Key", "If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Occurrence",
+    },
+  ],
+  [
+    ["schedules", "{schedule_id}"],
+    "duplicate",
+    {
+      id: "duplicate_schedule",
+      path: "/api/v1/schedules/{schedule_id}/duplicate",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Schedule",
+    },
+  ],
+  [
+    ["schedules", "{schedule_id}"],
+    "enable",
+    {
+      id: "enable_schedule",
+      path: "/api/v1/schedules/{schedule_id}/enable",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Schedule",
+    },
+  ],
+  [
+    ["schedules", "{schedule_id}", "occurrences"],
+    "list",
+    {
+      id: "list_schedule_occurrences",
+      path: "/api/v1/schedules/{schedule_id}/occurrences",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: [
+        "limit",
+        "cursor",
+        "status",
+        "trigger",
+        "created_after",
+        "created_before",
+        "unfinished",
+        "include",
+      ],
+      accept: "application/json",
+      model: "OccurrencePage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["schedules", "{schedule_id}", "occurrences", "{occurrence_id}"],
+    "get",
+    {
+      id: "get_schedule_occurrence",
+      path: "/api/v1/schedules/{schedule_id}/occurrences/{occurrence_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["include"],
+      accept: "application/json",
+      model: "Occurrence",
+    },
+  ],
+  [
+    ["schedules", "{schedule_id}"],
+    "pause",
+    {
+      id: "pause_schedule",
+      path: "/api/v1/schedules/{schedule_id}/pause",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Schedule",
+    },
+  ],
+  [
+    ["schedules", "{schedule_id}", "status"],
+    "get",
+    {
+      id: "get_schedule_status",
+      path: "/api/v1/schedules/{schedule_id}/status",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["sessions"],
+    "list",
+    {
+      id: "list_sessions",
+      path: "/api/v1/sessions",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: [
+        "text_query",
+        "q",
+        "application",
+        "app_id",
+        "agent_id",
+        "status",
+        "trigger",
+        "updated_after",
+        "updated_before",
+        "label",
+        "sort",
+        "direction",
+        "limit",
+        "cursor",
+      ],
+      accept: "application/json",
+      model: "SessionPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["sessions"],
+    "create",
+    {
+      id: "create_session",
+      path: "/api/v1/sessions",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "SessionView",
+    },
+  ],
+  [
+    ["sessions", "{session_id}"],
+    "get",
+    {
+      id: "get_session",
+      path: "/api/v1/sessions/{session_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "SessionView",
+    },
+  ],
+  [
+    ["sessions", "{session_id}"],
+    "update",
+    {
+      id: "update_session",
+      path: "/api/v1/sessions/{session_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "SessionView",
+    },
+  ],
+  [
+    ["sessions", "{session_id}", "messageAuthors"],
+    "get",
+    {
+      id: "get_message_authors",
+      path: "/api/v1/sessions/{session_id}/message-authors",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["entry_id"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["sessions", "{session_id}"],
+    "stream",
+    {
+      id: "session_stream",
+      path: "/api/v1/sessions/{session_id}/stream",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      binary: true,
       accept: "text/event-stream",
-    });
-  }
-}
-
-export class SessionsSessionIdThreadsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/sessions/{session_id}/threads. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation292Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation292["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation292Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation292["responses"][200]["content"]["application/json"],
-      Operation292["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation292Options = {}) {
-    return flattenPages<
-      Operation292["responses"][200]["content"]["application/json"],
-      Operation292["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class SkillsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/skills. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation293Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation293["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation293Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation293["responses"][200]["content"]["application/json"],
-      Operation293["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation293Options = {}) {
-    return flattenPages<
-      Operation293["responses"][200]["content"]["application/json"],
-      Operation293["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/skills. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation294["requestBody"]
-    >["content"]["application/json"],
-    options: Operation294Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation294["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/skills/validate. Preserves response metadata; mutations are not replayed. */
-  validate(
-    body: NonNullable<
-      Operation295["requestBody"]
-    >["content"]["application/json"],
-    options: Operation295Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation295["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/validate",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_skill"]["parameters"]["path"]["skill_id"],
-  ): SkillsSkillIdResource {
-    return new SkillsSkillIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class SkillsSkillIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/skills/{skill_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation296Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation296["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/skills/{skill_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation297["requestBody"]
-    >["content"]["application/json"],
-    options: Operation297Options,
-  ): Promise<
-    ResourceResult<
-      Operation297["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/skills/{skill_id}/archive. Preserves response metadata; mutations are not replayed. */
-  archive(
-    options: Operation298Options,
-  ): Promise<
-    ResourceResult<
-      Operation298["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/archive",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/skills/{skill_id}/duplicate. Preserves response metadata; mutations are not replayed. */
-  duplicate(
-    body: NonNullable<
-      Operation299["requestBody"]
-    >["content"]["application/json"],
-    options: Operation299Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation299["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/duplicate",
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get revisions(): SkillsSkillIdRevisionsResource {
-    return new SkillsSkillIdRevisionsResource(
-      this.transport,
-      this.path + "/revisions",
-    );
-  }
-  /** POST /api/v1/skills/{skill_id}/unarchive. Preserves response metadata; mutations are not replayed. */
-  unarchive(
-    options: Operation306Options,
-  ): Promise<
-    ResourceResult<
-      Operation306["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/unarchive",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class SkillsSkillIdRevisionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/skills/{skill_id}/revisions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation300Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation300["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation300Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation300["responses"][200]["content"]["application/json"],
-      Operation300["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation300Options = {}) {
-    return flattenPages<
-      Operation300["responses"][200]["content"]["application/json"],
-      Operation300["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/skills/{skill_id}/revisions. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation301["requestBody"]
-    >["content"]["application/json"],
-    options: Operation301Options,
-  ): Promise<
-    ResourceResult<
-      Operation301["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_skill_revision"]["parameters"]["path"]["revision_id"],
-  ): SkillsSkillIdRevisionsRevisionIdResource {
-    return new SkillsSkillIdRevisionsRevisionIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class SkillsSkillIdRevisionsRevisionIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/skills/{skill_id}/revisions/{revision_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation302Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation302["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get content(): SkillsSkillIdRevisionsRevisionIdContentResource {
-    return new SkillsSkillIdRevisionsRevisionIdContentResource(
-      this.transport,
-      this.path + "/content",
-    );
-  }
-  get files(): SkillsSkillIdRevisionsRevisionIdFilesResource {
-    return new SkillsSkillIdRevisionsRevisionIdFilesResource(
-      this.transport,
-      this.path + "/files",
-    );
-  }
-  /** POST /api/v1/skills/{skill_id}/revisions/{revision_id}/set-default. Preserves response metadata; mutations are not replayed. */
-  setDefault(
-    options: Operation305Options,
-  ): Promise<
-    ResourceResult<
-      Operation305["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/set-default",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class SkillsSkillIdRevisionsRevisionIdContentResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/skills/{skill_id}/revisions/{revision_id}/content. Caller owns and closes the unbuffered body. */
-  get(options: Operation303Options = {}): Promise<BinaryResult> {
-    return binaryRequest(this.transport, this.path, {
-      ...{ signal: options.signal },
-      headers: Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
+    },
+  ],
+  [
+    ["sessions", "{session_id}", "threads"],
+    "list",
+    {
+      id: "list_session_threads",
+      path: "/api/v1/sessions/{session_id}/threads",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["origin", "thread_id", "limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["skills"],
+    "list",
+    {
+      id: "list_skills",
+      path: "/api/v1/skills",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["label", "q", "source", "archived", "limit", "cursor"],
+      accept: "application/json",
+      model: "SkillPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["skills"],
+    "create",
+    {
+      id: "create_skill",
+      path: "/api/v1/skills",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Skill",
+    },
+  ],
+  [
+    ["skills"],
+    "validate",
+    {
+      id: "validate_skill",
+      path: "/api/v1/skills/validate",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["skills", "{skill_id}"],
+    "get",
+    {
+      id: "get_skill",
+      path: "/api/v1/skills/{skill_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Skill",
+    },
+  ],
+  [
+    ["skills", "{skill_id}"],
+    "update",
+    {
+      id: "update_skill",
+      path: "/api/v1/skills/{skill_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Skill",
+    },
+  ],
+  [
+    ["skills", "{skill_id}"],
+    "archive",
+    {
+      id: "archive_skill",
+      path: "/api/v1/skills/{skill_id}/archive",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Skill",
+    },
+  ],
+  [
+    ["skills", "{skill_id}"],
+    "duplicate",
+    {
+      id: "duplicate_skill",
+      path: "/api/v1/skills/{skill_id}/duplicate",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Skill",
+    },
+  ],
+  [
+    ["skills", "{skill_id}", "revisions"],
+    "list",
+    {
+      id: "list_skill_revisions",
+      path: "/api/v1/skills/{skill_id}/revisions",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["skills", "{skill_id}", "revisions"],
+    "create",
+    {
+      id: "create_skill_revision",
+      path: "/api/v1/skills/{skill_id}/revisions",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["skills", "{skill_id}", "revisions", "{revision_id}"],
+    "get",
+    {
+      id: "get_skill_revision",
+      path: "/api/v1/skills/{skill_id}/revisions/{revision_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["skills", "{skill_id}", "revisions", "{revision_id}", "content"],
+    "get",
+    {
+      id: "read_skill_archive",
+      path: "/api/v1/skills/{skill_id}/revisions/{revision_id}/content",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      binary: true,
       accept: "application/zip",
-    });
-  }
-}
-
-export class SkillsSkillIdRevisionsRevisionIdFilesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  ref(
-    value: operations["read_skill_file"]["parameters"]["path"]["path"],
-  ): SkillsSkillIdRevisionsRevisionIdFilesPathResource {
-    return new SkillsSkillIdRevisionsRevisionIdFilesPathResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class SkillsSkillIdRevisionsRevisionIdFilesPathResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/skills/{skill_id}/revisions/{revision_id}/files/{path}. Caller owns and closes the unbuffered body. */
-  get(options: Operation304Options = {}): Promise<BinaryResult> {
-    return binaryRequest(this.transport, this.path, {
-      ...{ signal: options.signal },
-      headers: Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
+    },
+  ],
+  [
+    ["skills", "{skill_id}", "revisions", "{revision_id}", "files", "{path}"],
+    "get",
+    {
+      id: "read_skill_file",
+      path: "/api/v1/skills/{skill_id}/revisions/{revision_id}/files/{path}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      binary: true,
       accept: "application/octet-stream",
-    });
-  }
-}
-
-export class StorageResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/storage. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation307Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation307["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class SubscriptionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/subscriptions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation308Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation308["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation308Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation308["responses"][200]["content"]["application/json"],
-      Operation308["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation308Options = {}) {
-    return flattenPages<
-      Operation308["responses"][200]["content"]["application/json"],
-      Operation308["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/subscriptions. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation309["requestBody"]
-    >["content"]["application/json"],
-    options: Operation309Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation309["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["delete_subscription"]["parameters"]["path"]["subscription_id"],
-  ): SubscriptionsSubscriptionIdResource {
-    return new SubscriptionsSubscriptionIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class SubscriptionsSubscriptionIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/subscriptions/{subscription_id}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation310Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/subscriptions/{subscription_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation311Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation311["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/subscriptions/{subscription_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation312["requestBody"]
-    >["content"]["application/json"],
-    options: Operation312Options,
-  ): Promise<
-    ResourceResult<
-      Operation312["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get deliveries(): SubscriptionsSubscriptionIdDeliveriesResource {
-    return new SubscriptionsSubscriptionIdDeliveriesResource(
-      this.transport,
-      this.path + "/deliveries",
-    );
-  }
-}
-
-export class SubscriptionsSubscriptionIdDeliveriesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/subscriptions/{subscription_id}/deliveries. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation313Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation313["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation313Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation313["responses"][200]["content"]["application/json"],
-      Operation313["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation313Options = {}) {
-    return flattenPages<
-      Operation313["responses"][200]["content"]["application/json"],
-      Operation313["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  ref(
-    value: operations["redeliver"]["parameters"]["path"]["delivery_id"],
-  ): SubscriptionsSubscriptionIdDeliveriesDeliveryIdResource {
-    return new SubscriptionsSubscriptionIdDeliveriesDeliveryIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class SubscriptionsSubscriptionIdDeliveriesDeliveryIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/subscriptions/{subscription_id}/deliveries/{delivery_id}/redeliver. Preserves response metadata; mutations are not replayed. */
-  redeliver(
-    options: Operation314Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation314["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/redeliver",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ThreadsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/threads. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation315Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation315["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation315Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation315["responses"][200]["content"]["application/json"],
-      Operation315["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation315Options = {}) {
-    return flattenPages<
-      Operation315["responses"][200]["content"]["application/json"],
-      Operation315["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/threads. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation316["requestBody"]
-    >["content"]["application/json"],
-    options: Operation316Options,
-  ): Promise<
-    ResourceResult<
-      | Operation316["responses"][200]["content"]["application/json"]
-      | Operation316["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "Idempotency-Key": options.idempotencyKey,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["get_thread"]["parameters"]["path"]["thread_id"],
-  ): ThreadsThreadIdResource {
-    return new ThreadsThreadIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ThreadsThreadIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/threads/{thread_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation317Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation317["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/threads/{thread_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation318["requestBody"]
-    >["content"]["application/json"],
-    options: Operation318Options,
-  ): Promise<
-    ResourceResult<
-      Operation318["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/threads/{thread_id}/archive. Preserves response metadata; mutations are not replayed. */
-  archive(
-    options: Operation319Options,
-  ): Promise<
-    ResourceResult<
-      Operation319["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/archive",
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get browser(): ThreadsThreadIdBrowserResource {
-    return new ThreadsThreadIdBrowserResource(
-      this.transport,
-      this.path + "/browser",
-    );
-  }
-  get environments(): ThreadsThreadIdEnvironmentsResource {
-    return new ThreadsThreadIdEnvironmentsResource(
-      this.transport,
-      this.path + "/environments",
-    );
-  }
-  get inbox(): ThreadsThreadIdInboxResource {
-    return new ThreadsThreadIdInboxResource(
-      this.transport,
-      this.path + "/inbox",
-    );
-  }
-  get memories(): ThreadsThreadIdMemoriesResource {
-    return new ThreadsThreadIdMemoriesResource(
-      this.transport,
-      this.path + "/memories",
-    );
-  }
-  get runs(): ThreadsThreadIdRunsResource {
-    return new ThreadsThreadIdRunsResource(this.transport, this.path + "/runs");
-  }
-  get sessionBindings(): ThreadsThreadIdSessionBindingsResource {
-    return new ThreadsThreadIdSessionBindingsResource(
-      this.transport,
-      this.path + "/session-bindings",
-    );
-  }
-  get stream(): ThreadsThreadIdStreamResource {
-    return new ThreadsThreadIdStreamResource(
-      this.transport,
-      this.path + "/stream",
-    );
-  }
-  get toolExecutions(): ThreadsThreadIdToolExecutionsResource {
-    return new ThreadsThreadIdToolExecutionsResource(
-      this.transport,
-      this.path + "/tool-executions",
-    );
-  }
-}
-
-export class ThreadsThreadIdBrowserResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/threads/{thread_id}/browser. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation320Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation320["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PUT /api/v1/threads/{thread_id}/browser. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body:
-      | NonNullable<Operation321["requestBody"]>["content"]["application/json"]
-      | undefined,
-    options: Operation321Options,
-  ): Promise<
-    ResourceResult<
-      Operation321["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ThreadsThreadIdEnvironmentsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/threads/{thread_id}/environments. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation322Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation322["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/threads/{thread_id}/environments. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation323["requestBody"]
-    >["content"]["application/json"],
-    options: Operation323Options,
-  ): Promise<
-    ResourceResult<
-      Operation323["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["remove_environment_mount"]["parameters"]["path"]["name"],
-  ): ThreadsThreadIdEnvironmentsNameResource {
-    return new ThreadsThreadIdEnvironmentsNameResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ThreadsThreadIdEnvironmentsNameResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/threads/{thread_id}/environments/{name}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation324Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/threads/{thread_id}/environments/{name}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation325["requestBody"]
-    >["content"]["application/json"],
-    options: Operation325Options,
-  ): Promise<
-    ResourceResult<
-      Operation325["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ThreadsThreadIdInboxResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/threads/{thread_id}/inbox. Preserves response metadata; mutations are not replayed. */
-  list(
-    options?: Operation326DetailedOptions,
-  ): Promise<ResourceResult<components["schemas"]["EntryPage"]>>;
-  list(
-    options: Operation326Options,
-  ): Promise<
-    ResourceResult<
-      Operation326["responses"][200]["content"]["application/json"]
-    >
-  >;
-  list(
-    options: Operation326Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation326["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation326Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation326["responses"][200]["content"]["application/json"],
-      Operation326["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation326Options = {}) {
-    return flattenPages<
-      Operation326["responses"][200]["content"]["application/json"],
-      Operation326["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/threads/{thread_id}/inbox. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation327["requestBody"]
-    >["content"]["application/json"],
-    options: Operation327Options,
-  ): Promise<
-    ResourceResult<
-      | Operation327["responses"][200]["content"]["application/json"]
-      | Operation327["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "Idempotency-Key": options.idempotencyKey,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get order(): ThreadsThreadIdInboxOrderResource {
-    return new ThreadsThreadIdInboxOrderResource(
-      this.transport,
-      this.path + "/order",
-    );
-  }
-  ref(
-    value: operations["withdraw_entry"]["parameters"]["path"]["entry_id"],
-  ): ThreadsThreadIdInboxEntryIdResource {
-    return new ThreadsThreadIdInboxEntryIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ThreadsThreadIdInboxOrderResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** PUT /api/v1/threads/{thread_id}/inbox/order. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body: NonNullable<
-      Operation328["requestBody"]
-    >["content"]["application/json"],
-    options: Operation328Options,
-  ): Promise<
-    ResourceResult<
-      Operation328["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ThreadsThreadIdInboxEntryIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/threads/{thread_id}/inbox/{entry_id}. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation329Options,
-  ): Promise<
-    ResourceResult<
-      Operation329["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/threads/{thread_id}/inbox/{entry_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options?: Operation330DetailedOptions,
-  ): Promise<ResourceResult<components["schemas"]["EntryView"]>>;
-  get(
-    options: Operation330Options,
-  ): Promise<
-    ResourceResult<
-      Operation330["responses"][200]["content"]["application/json"]
-    >
-  >;
-  get(
-    options: Operation330Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation330["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  /** PATCH /api/v1/threads/{thread_id}/inbox/{entry_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation331["requestBody"]
-    >["content"]["application/json"],
-    options: Operation331Options,
-  ): Promise<
-    ResourceResult<
-      Operation331["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ThreadsThreadIdMemoriesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/threads/{thread_id}/memories. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation332Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation332["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/threads/{thread_id}/memories. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation333["requestBody"]
-    >["content"]["application/json"],
-    options: Operation333Options,
-  ): Promise<
-    ResourceResult<
-      Operation333["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["remove_memory_mount"]["parameters"]["path"]["name"],
-  ): ThreadsThreadIdMemoriesNameResource {
-    return new ThreadsThreadIdMemoriesNameResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ThreadsThreadIdMemoriesNameResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/threads/{thread_id}/memories/{name}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation334Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/threads/{thread_id}/memories/{name}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation335["requestBody"]
-    >["content"]["application/json"],
-    options: Operation335Options,
-  ): Promise<
-    ResourceResult<
-      Operation335["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ThreadsThreadIdRunsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/threads/{thread_id}/runs. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation336Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation336["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation336Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation336["responses"][200]["content"]["application/json"],
-      Operation336["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation336Options = {}) {
-    return flattenPages<
-      Operation336["responses"][200]["content"]["application/json"],
-      Operation336["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class ThreadsThreadIdSessionBindingsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  ref(
-    value: operations["get_session_binding"]["parameters"]["path"]["environment_id"],
-  ): ThreadsThreadIdSessionBindingsEnvironmentIdResource {
-    return new ThreadsThreadIdSessionBindingsEnvironmentIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ThreadsThreadIdSessionBindingsEnvironmentIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  ref(
-    value: operations["get_session_binding"]["parameters"]["path"]["name"],
-  ): ThreadsThreadIdSessionBindingsEnvironmentIdNameResource {
-    return new ThreadsThreadIdSessionBindingsEnvironmentIdNameResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ThreadsThreadIdSessionBindingsEnvironmentIdNameResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/threads/{thread_id}/session-bindings/{environment_id}/{name}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation337Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation337["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PUT /api/v1/threads/{thread_id}/session-bindings/{environment_id}/{name}. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body: NonNullable<
-      Operation338["requestBody"]
-    >["content"]["application/json"],
-    options: Operation338Options,
-  ): Promise<
-    ResourceResult<
-      Operation338["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ThreadsThreadIdStreamResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/threads/{thread_id}/stream. Caller owns and closes the unbuffered body. */
-  get(options: Operation339Options = {}): Promise<BinaryResult> {
-    return binaryRequest(this.transport, this.path, {
-      ...{ signal: options.signal, query: options.query },
-      headers: Object.fromEntries(
-        Object.entries({
-          "Last-Event-ID": options.lastEventId,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
+    },
+  ],
+  [
+    ["skills", "{skill_id}", "revisions", "{revision_id}"],
+    "setDefault",
+    {
+      id: "set_default_skill_revision",
+      path: "/api/v1/skills/{skill_id}/revisions/{revision_id}/set-default",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Skill",
+    },
+  ],
+  [
+    ["skills", "{skill_id}"],
+    "unarchive",
+    {
+      id: "unarchive_skill",
+      path: "/api/v1/skills/{skill_id}/unarchive",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Skill",
+    },
+  ],
+  [
+    ["assets", "storage"],
+    "get",
+    {
+      id: "get_workspace_storage",
+      path: "/api/v1/storage",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["subscriptions"],
+    "list",
+    {
+      id: "list_subscriptions",
+      path: "/api/v1/subscriptions",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "SubscriptionPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["subscriptions"],
+    "create",
+    {
+      id: "create_subscription",
+      path: "/api/v1/subscriptions",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "CreatedSubscription",
+    },
+  ],
+  [
+    ["subscriptions", "{subscription_id}"],
+    "delete",
+    {
+      id: "delete_subscription",
+      path: "/api/v1/subscriptions/{subscription_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["subscriptions", "{subscription_id}"],
+    "get",
+    {
+      id: "get_subscription",
+      path: "/api/v1/subscriptions/{subscription_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Subscription",
+    },
+  ],
+  [
+    ["subscriptions", "{subscription_id}"],
+    "update",
+    {
+      id: "update_subscription",
+      path: "/api/v1/subscriptions/{subscription_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Subscription",
+    },
+  ],
+  [
+    ["subscriptions", "{subscription_id}", "deliveries"],
+    "list",
+    {
+      id: "list_deliveries",
+      path: "/api/v1/subscriptions/{subscription_id}/deliveries",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["subscriptions", "{subscription_id}", "deliveries", "{delivery_id}"],
+    "redeliver",
+    {
+      id: "redeliver",
+      path: "/api/v1/subscriptions/{subscription_id}/deliveries/{delivery_id}/redeliver",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads"],
+    "list",
+    {
+      id: "list_threads",
+      path: "/api/v1/threads",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: [
+        "session_id",
+        "occurrence_id",
+        "origin",
+        "origin_run_id",
+        "text_query",
+        "label",
+        "limit",
+        "cursor",
+      ],
+      accept: "application/json",
+      model: "ThreadPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["threads"],
+    "create",
+    {
+      id: "create_thread",
+      path: "/api/v1/threads",
+      method: "POST",
+      statuses: [200, 201],
+      workspace: true,
+      retry: "idempotent_keyed_post",
+      headers: ["Idempotency-Key"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Submitted",
+      submitted: true,
+    },
+  ],
+  [
+    ["threads", "{thread_id}"],
+    "get",
+    {
+      id: "get_thread",
+      path: "/api/v1/threads/{thread_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "ThreadDetail",
+    },
+  ],
+  [
+    ["threads", "{thread_id}"],
+    "update",
+    {
+      id: "update_thread",
+      path: "/api/v1/threads/{thread_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "ThreadView",
+    },
+  ],
+  [
+    ["threads", "{thread_id}"],
+    "archive",
+    {
+      id: "archive_thread",
+      path: "/api/v1/threads/{thread_id}/archive",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "ThreadView",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "browser"],
+    "get",
+    {
+      id: "get_binding",
+      path: "/api/v1/threads/{thread_id}/browser",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "browser"],
+    "replace",
+    {
+      id: "bind_browser",
+      path: "/api/v1/threads/{thread_id}/browser",
+      method: "PUT",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "environments"],
+    "list",
+    {
+      id: "list_environment_mounts",
+      path: "/api/v1/threads/{thread_id}/environments",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "environments"],
+    "create",
+    {
+      id: "add_environment_mount",
+      path: "/api/v1/threads/{thread_id}/environments",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "environments", "{name}"],
+    "delete",
+    {
+      id: "remove_environment_mount",
+      path: "/api/v1/threads/{thread_id}/environments/{name}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "environments", "{name}"],
+    "update",
+    {
+      id: "update_environment_mount",
+      path: "/api/v1/threads/{thread_id}/environments/{name}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "inbox"],
+    "list",
+    {
+      id: "list_inbox",
+      path: "/api/v1/threads/{thread_id}/inbox",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["status", "view", "kind", "limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "inbox"],
+    "create",
+    {
+      id: "submit_message",
+      path: "/api/v1/threads/{thread_id}/inbox",
+      method: "POST",
+      statuses: [200, 201],
+      workspace: true,
+      retry: "idempotent_keyed_post",
+      headers: ["Idempotency-Key"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Submitted",
+      submitted: true,
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "inbox"],
+    "reorder",
+    {
+      id: "reorder_inbox",
+      path: "/api/v1/threads/{thread_id}/inbox/order",
+      method: "PUT",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "ThreadView",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "inbox", "{entry_id}"],
+    "withdraw",
+    {
+      id: "withdraw_entry",
+      path: "/api/v1/threads/{thread_id}/inbox/{entry_id}",
+      method: "DELETE",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Submitted",
+      submitted: true,
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "inbox", "{entry_id}"],
+    "get",
+    {
+      id: "get_inbox_entry",
+      path: "/api/v1/threads/{thread_id}/inbox/{entry_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["view", "section", "offset", "limit", "version", "query"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "inbox", "{entry_id}"],
+    "edit",
+    {
+      id: "edit_entry",
+      path: "/api/v1/threads/{thread_id}/inbox/{entry_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Submitted",
+      submitted: true,
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "memories"],
+    "list",
+    {
+      id: "list_memory_mounts",
+      path: "/api/v1/threads/{thread_id}/memories",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "memories"],
+    "create",
+    {
+      id: "add_memory_mount",
+      path: "/api/v1/threads/{thread_id}/memories",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "memories", "{name}"],
+    "delete",
+    {
+      id: "remove_memory_mount",
+      path: "/api/v1/threads/{thread_id}/memories/{name}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "memories", "{name}"],
+    "update",
+    {
+      id: "update_memory_mount",
+      path: "/api/v1/threads/{thread_id}/memories/{name}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "runs"],
+    "list",
+    {
+      id: "list_thread_runs",
+      path: "/api/v1/threads/{thread_id}/runs",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor", "anchor", "sort", "direction"],
+      accept: "application/json",
+      model: "ThreadRunPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "sessionBindings", "{environment_id}", "{name}"],
+    "get",
+    {
+      id: "get_session_binding",
+      path: "/api/v1/threads/{thread_id}/session-bindings/{environment_id}/{name}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "sessionBindings", "{environment_id}", "{name}"],
+    "replace",
+    {
+      id: "update_session_binding",
+      path: "/api/v1/threads/{thread_id}/session-bindings/{environment_id}/{name}",
+      method: "PUT",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}"],
+    "stream",
+    {
+      id: "thread_stream",
+      path: "/api/v1/threads/{thread_id}/stream",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["run", "position"],
+      headers: ["Last-Event-ID"],
+      binary: true,
       accept: "text/event-stream",
-    });
-  }
-}
-
-export class ThreadsThreadIdToolExecutionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/threads/{thread_id}/tool-executions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation340Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation340["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation340Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation340["responses"][200]["content"]["application/json"],
-      Operation340["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation340Options = {}) {
-    return flattenPages<
-      Operation340["responses"][200]["content"]["application/json"],
-      Operation340["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  ref(
-    value: operations["get_tool_execution"]["parameters"]["path"]["execution_id"],
-  ): ThreadsThreadIdToolExecutionsExecutionIdResource {
-    return new ThreadsThreadIdToolExecutionsExecutionIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class ThreadsThreadIdToolExecutionsExecutionIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/threads/{thread_id}/tool-executions/{execution_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation341Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation341["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/threads/{thread_id}/tool-executions/{execution_id}/cancel. Preserves response metadata; mutations are not replayed. */
-  cancel(
-    options: Operation342Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation342["responses"][202]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/cancel",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get observation(): ThreadsThreadIdToolExecutionsExecutionIdObservationResource {
-    return new ThreadsThreadIdToolExecutionsExecutionIdObservationResource(
-      this.transport,
-      this.path + "/observation",
-    );
-  }
-  get result(): ThreadsThreadIdToolExecutionsExecutionIdResultResource {
-    return new ThreadsThreadIdToolExecutionsExecutionIdResultResource(
-      this.transport,
-      this.path + "/result",
-    );
-  }
-}
-
-export class ThreadsThreadIdToolExecutionsExecutionIdObservationResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/threads/{thread_id}/tool-executions/{execution_id}/observation. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation343Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation343["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class ThreadsThreadIdToolExecutionsExecutionIdResultResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/threads/{thread_id}/tool-executions/{execution_id}/result. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation344Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation344["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class ToolsetsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/toolsets. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation345Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation345["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  get definitions(): ToolsetsDefinitionsResource {
-    return new ToolsetsDefinitionsResource(
-      this.transport,
-      this.path + "/definitions",
-    );
-  }
-  get index(): ToolsetsIndexResource {
-    return new ToolsetsIndexResource(this.transport, this.path + "/index");
-  }
-}
-
-export class ToolsetsDefinitionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/toolsets/definitions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation346Options,
-  ): Promise<
-    ResourceResult<
-      Operation346["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class ToolsetsIndexResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/toolsets/index. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation347Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation347["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation347Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation347["responses"][200]["content"]["application/json"],
-      Operation347["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation347Options = {}) {
-    return flattenPages<
-      Operation347["responses"][200]["content"]["application/json"],
-      Operation347["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class TraceBackendResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/trace-backend. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation348Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation348["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class TracesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/traces. Preserves response metadata; mutations are not replayed. */
-  list(
-    options?: Operation349DetailedOptions,
-  ): Promise<ResourceResult<components["schemas"]["SpanPage"]>>;
-  list(
-    options: Operation349Options,
-  ): Promise<
-    ResourceResult<
-      Operation349["responses"][200]["content"]["application/json"]
-    >
-  >;
-  list(
-    options: Operation349Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation349["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation349Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation349["responses"][200]["content"]["application/json"],
-      Operation349["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation349Options = {}) {
-    return flattenPages<
-      Operation349["responses"][200]["content"]["application/json"],
-      Operation349["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  get search(): TracesSearchResource {
-    return new TracesSearchResource(this.transport, this.path + "/search");
-  }
-  ref(
-    value: operations["get_trace"]["parameters"]["path"]["trace_id"],
-  ): TracesTraceIdResource {
-    return new TracesTraceIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class TracesSearchResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/traces/search. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation350Options,
-  ): Promise<
-    ResourceResult<
-      Operation350["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation350Options) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation350["responses"][200]["content"]["application/json"],
-      Operation350["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation350Options) {
-    return flattenPages<
-      Operation350["responses"][200]["content"]["application/json"],
-      Operation350["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class TracesTraceIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/traces/{trace_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options?: Operation351DetailedOptions,
-  ): Promise<ResourceResult<components["schemas"]["Span"]>>;
-  get(
-    options: Operation351Options,
-  ): Promise<
-    ResourceResult<
-      Operation351["responses"][200]["content"]["application/json"]
-    >
-  >;
-  get(
-    options: Operation351Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation351["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  get spans(): TracesTraceIdSpansResource {
-    return new TracesTraceIdSpansResource(this.transport, this.path + "/spans");
-  }
-}
-
-export class TracesTraceIdSpansResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/traces/{trace_id}/spans. Preserves response metadata; mutations are not replayed. */
-  list(
-    options?: Operation352DetailedOptions,
-  ): Promise<ResourceResult<components["schemas"]["SpanPage"]>>;
-  list(
-    options: Operation352Options,
-  ): Promise<
-    ResourceResult<
-      Operation352["responses"][200]["content"]["application/json"]
-    >
-  >;
-  list(
-    options: Operation352Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation352["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation352Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation352["responses"][200]["content"]["application/json"],
-      Operation352["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation352Options = {}) {
-    return flattenPages<
-      Operation352["responses"][200]["content"]["application/json"],
-      Operation352["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  ref(
-    value: operations["get_trace_span"]["parameters"]["path"]["span_id"],
-  ): TracesTraceIdSpansSpanIdResource {
-    return new TracesTraceIdSpansSpanIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class TracesTraceIdSpansSpanIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/traces/{trace_id}/spans/{span_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation353Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation353["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get content(): TracesTraceIdSpansSpanIdContentResource {
-    return new TracesTraceIdSpansSpanIdContentResource(
-      this.transport,
-      this.path + "/content",
-    );
-  }
-}
-
-export class TracesTraceIdSpansSpanIdContentResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/traces/{trace_id}/spans/{span_id}/content. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation354Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation354["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class UploadsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/uploads. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation355["requestBody"]
-    >["content"]["multipart/form-data"],
-    options: Operation355Options,
-  ): Promise<
-    ResourceResult<
-      Operation355["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return uploadRequest(
-      this.transport,
-      "POST",
-      this.path,
-      multipartBody(body),
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "Idempotency-Key": options.idempotencyKey,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class UsageResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/usage. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation356Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation356["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  get agents(): UsageAgentsResource {
-    return new UsageAgentsResource(this.transport, this.path + "/agents");
-  }
-  get context(): UsageContextResource {
-    return new UsageContextResource(this.transport, this.path + "/context");
-  }
-  get members(): UsageMembersResource {
-    return new UsageMembersResource(this.transport, this.path + "/members");
-  }
-  get models(): UsageModelsResource {
-    return new UsageModelsResource(this.transport, this.path + "/models");
-  }
-  get overview(): UsageOverviewResource {
-    return new UsageOverviewResource(this.transport, this.path + "/overview");
-  }
-  get records(): UsageRecordsResource {
-    return new UsageRecordsResource(this.transport, this.path + "/records");
-  }
-  get runs(): UsageRunsResource {
-    return new UsageRunsResource(this.transport, this.path + "/runs");
-  }
-  get sessions(): UsageSessionsResource {
-    return new UsageSessionsResource(this.transport, this.path + "/sessions");
-  }
-}
-
-export class UsageAgentsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/usage/agents. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation357Options,
-  ): Promise<
-    ResourceResult<
-      Operation357["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation357Options) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation357["responses"][200]["content"]["application/json"],
-      Operation357["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation357Options) {
-    return flattenPages<
-      Operation357["responses"][200]["content"]["application/json"],
-      Operation357["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class UsageContextResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/usage/context. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation358Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation358["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class UsageMembersResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/usage/members. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation359Options,
-  ): Promise<
-    ResourceResult<
-      Operation359["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation359Options) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation359["responses"][200]["content"]["application/json"],
-      Operation359["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation359Options) {
-    return flattenPages<
-      Operation359["responses"][200]["content"]["application/json"],
-      Operation359["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class UsageModelsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/usage/models. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation360Options,
-  ): Promise<
-    ResourceResult<
-      Operation360["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation360Options) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation360["responses"][200]["content"]["application/json"],
-      Operation360["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation360Options) {
-    return flattenPages<
-      Operation360["responses"][200]["content"]["application/json"],
-      Operation360["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class UsageOverviewResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/usage/overview. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation361Options,
-  ): Promise<
-    ResourceResult<
-      Operation361["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-}
-
-export class UsageRecordsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  ref(
-    value: operations["model_request_metrics"]["parameters"]["path"]["record_id"],
-  ): UsageRecordsRecordIdResource {
-    return new UsageRecordsRecordIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class UsageRecordsRecordIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  get metrics(): UsageRecordsRecordIdMetricsResource {
-    return new UsageRecordsRecordIdMetricsResource(
-      this.transport,
-      this.path + "/metrics",
-    );
-  }
-}
-
-export class UsageRecordsRecordIdMetricsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/usage/records/{record_id}/metrics. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation362Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation362["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class UsageRunsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/usage/runs. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation363Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation363["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation363Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation363["responses"][200]["content"]["application/json"],
-      Operation363["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation363Options = {}) {
-    return flattenPages<
-      Operation363["responses"][200]["content"]["application/json"],
-      Operation363["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class UsageSessionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/usage/sessions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation364Options,
-  ): Promise<
-    ResourceResult<
-      Operation364["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation364Options) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation364["responses"][200]["content"]["application/json"],
-      Operation364["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation364Options) {
-    return flattenPages<
-      Operation364["responses"][200]["content"]["application/json"],
-      Operation364["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class UsersResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  get me(): UsersMeResource {
-    return new UsersMeResource(this.transport, this.path + "/me");
-  }
-  ref(
-    value: operations["get_user_avatar"]["parameters"]["path"]["user_id"],
-  ): UsersUserIdResource {
-    return new UsersUserIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class UsersMeResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/users/me. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation365Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation365["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-    });
-  }
-  /** PATCH /api/v1/users/me. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation366["requestBody"]
-    >["content"]["application/json"],
-    options: Operation366Options,
-  ): Promise<
-    ResourceResult<
-      Operation366["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get auditEvents(): UsersMeAuditEventsResource {
-    return new UsersMeAuditEventsResource(
-      this.transport,
-      this.path + "/audit-events",
-    );
-  }
-  get avatar(): UsersMeAvatarResource {
-    return new UsersMeAvatarResource(this.transport, this.path + "/avatar");
-  }
-  /** POST /api/v1/users/me/disable. Preserves response metadata; mutations are not replayed. */
-  disable(
-    body: NonNullable<
-      Operation370["requestBody"]
-    >["content"]["application/json"],
-    options: Operation370Options = {},
-  ): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/disable",
-      body,
-      undefined,
-      { signal: options.signal },
-    );
-  }
-  get keys(): UsersMeKeysResource {
-    return new UsersMeKeysResource(this.transport, this.path + "/keys");
-  }
-  get loginSessions(): UsersMeLoginSessionsResource {
-    return new UsersMeLoginSessionsResource(
-      this.transport,
-      this.path + "/login-sessions",
-    );
-  }
-  /** POST /api/v1/users/me/password. Preserves response metadata; mutations are not replayed. */
-  password(
-    body: NonNullable<
-      Operation376["requestBody"]
-    >["content"]["application/json"],
-    options: Operation376Options = {},
-  ): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/password",
-      body,
-      undefined,
-      { signal: options.signal },
-    );
-  }
-}
-
-export class UsersMeAuditEventsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/users/me/audit-events. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation367Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation367["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation367Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation367["responses"][200]["content"]["application/json"],
-      Operation367["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation367Options = {}) {
-    return flattenPages<
-      Operation367["responses"][200]["content"]["application/json"],
-      Operation367["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class UsersMeAvatarResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/users/me/avatar. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation368Options,
-  ): Promise<
-    ResourceResult<
-      Operation368["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PUT /api/v1/users/me/avatar. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body: Binary,
-    options: Operation369Options,
-  ): Promise<
-    ResourceResult<
-      Operation369["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return uploadRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      options.contentType,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class UsersMeKeysResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/users/me/keys. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation371Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation371["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation371Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation371["responses"][200]["content"]["application/json"],
-      Operation371["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation371Options = {}) {
-    return flattenPages<
-      Operation371["responses"][200]["content"]["application/json"],
-      Operation371["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/users/me/keys. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation372["requestBody"]
-    >["content"]["application/json"],
-    options: Operation372Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation372["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "POST", this.path, body, undefined, {
-      signal: options.signal,
-    });
-  }
-  ref(
-    value: operations["revoke_user_key"]["parameters"]["path"]["key_id"],
-  ): UsersMeKeysKeyIdResource {
-    return new UsersMeKeysKeyIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class UsersMeKeysKeyIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/users/me/keys/{key_id}. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation373Options,
-  ): Promise<
-    ResourceResult<
-      Operation373["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class UsersMeLoginSessionsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/users/me/login-sessions. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation374Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation374["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation374Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation374["responses"][200]["content"]["application/json"],
-      Operation374["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation374Options = {}) {
-    return flattenPages<
-      Operation374["responses"][200]["content"]["application/json"],
-      Operation374["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  ref(
-    value: operations["revoke_login_session"]["parameters"]["path"]["session_id"],
-  ): UsersMeLoginSessionsSessionIdResource {
-    return new UsersMeLoginSessionsSessionIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class UsersMeLoginSessionsSessionIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/users/me/login-sessions/{session_id}. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation375Options = {},
-  ): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      undefined,
-      { signal: options.signal },
-    );
-  }
-}
-
-export class UsersUserIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  get avatar(): UsersUserIdAvatarResource {
-    return new UsersUserIdAvatarResource(this.transport, this.path + "/avatar");
-  }
-}
-
-export class UsersUserIdAvatarResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/users/{user_id}/avatar. Caller owns and closes the unbuffered body. */
-  get(options: Operation377Options = {}): Promise<BinaryResult> {
-    return binaryRequest(this.transport, this.path, {
-      ...{ signal: options.signal },
-      headers: undefined,
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "toolExecutions"],
+    "list",
+    {
+      id: "list_tool_executions",
+      path: "/api/v1/threads/{thread_id}/tool-executions",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["run_id", "active", "limit", "cursor", "kind"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "toolExecutions", "{execution_id}"],
+    "get",
+    {
+      id: "get_tool_execution",
+      path: "/api/v1/threads/{thread_id}/tool-executions/{execution_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "toolExecutions", "{execution_id}"],
+    "cancel",
+    {
+      id: "cancel_tool_execution",
+      path: "/api/v1/threads/{thread_id}/tool-executions/{execution_id}/cancel",
+      method: "POST",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "toolExecutions", "{execution_id}"],
+    "observation",
+    {
+      id: "observe_tool_execution",
+      path: "/api/v1/threads/{thread_id}/tool-executions/{execution_id}/observation",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "toolExecutions", "{execution_id}"],
+    "respond",
+    {
+      id: "respond_to_tool_execution",
+      path: "/api/v1/threads/{thread_id}/tool-executions/{execution_id}/respond",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["threads", "{thread_id}", "toolExecutions", "{execution_id}"],
+    "result",
+    {
+      id: "get_tool_execution_result",
+      path: "/api/v1/threads/{thread_id}/tool-executions/{execution_id}/result",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["offset", "limit", "version"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["agents", "toolsets"],
+    "list",
+    {
+      id: "list_toolsets",
+      path: "/api/v1/toolsets",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["connection_ids"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["agents", "toolsets", "definitions"],
+    "get",
+    {
+      id: "define_toolsets",
+      path: "/api/v1/toolsets/definitions",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["name", "offset", "limit", "version", "query"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["agents", "toolsets", "index"],
+    "list",
+    {
+      id: "index_toolsets",
+      path: "/api/v1/toolsets/index",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["query", "limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["traces", "backend"],
+    "get",
+    {
+      id: "get_trace_backend",
+      path: "/api/v1/trace-backend",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["traces"],
+    "list",
+    {
+      id: "list_traces",
+      path: "/api/v1/traces",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: [
+        "session_id",
+        "thread_id",
+        "run_id",
+        "agent_id",
+        "attribute",
+        "started_after",
+        "started_before",
+        "view",
+        "status",
+        "kind",
+        "tool_name",
+        "limit",
+        "cursor",
+      ],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["traces", "search"],
+    "list",
+    {
+      id: "search_traces",
+      path: "/api/v1/traces/search",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: [
+        "session_id",
+        "thread_id",
+        "run_id",
+        "agent_id",
+        "attribute",
+        "started_after",
+        "started_before",
+        "order_by",
+        "direction",
+        "min_duration_seconds",
+        "max_duration_seconds",
+        "min_cost_usd",
+        "max_cost_usd",
+        "limit",
+        "cursor",
+      ],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["traces", "{trace_id}"],
+    "get",
+    {
+      id: "get_trace",
+      path: "/api/v1/traces/{trace_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["view", "section", "offset", "limit", "version", "query"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["traces", "{trace_id}", "spans"],
+    "list",
+    {
+      id: "list_trace_spans",
+      path: "/api/v1/traces/{trace_id}/spans",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["view", "status", "kind", "tool_name", "limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["traces", "{trace_id}", "spans", "{span_id}"],
+    "get",
+    {
+      id: "get_trace_span",
+      path: "/api/v1/traces/{trace_id}/spans/{span_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["traces", "{trace_id}", "spans", "{span_id}", "content"],
+    "get",
+    {
+      id: "read_span_content",
+      path: "/api/v1/traces/{trace_id}/spans/{span_id}/content",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["section", "offset", "limit", "version", "query"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["assets", "uploads"],
+    "create",
+    {
+      id: "create_upload",
+      path: "/api/v1/uploads",
+      method: "POST",
+      statuses: [200, 201],
+      workspace: true,
+      retry: "idempotent_keyed_post",
+      headers: ["Idempotency-Key"],
+      media: "multipart/form-data",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["usage"],
+    "get",
+    {
+      id: "summarize_usage",
+      path: "/api/v1/usage",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: [
+        "run_id",
+        "thread_id",
+        "session_id",
+        "ingested_after",
+        "ingested_before",
+      ],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["usage", "agents"],
+    "list",
+    {
+      id: "usage_agents",
+      path: "/api/v1/usage/agents",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["start", "end", "principal_id", "limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["usage", "context"],
+    "get",
+    {
+      id: "context_usage",
+      path: "/api/v1/usage/context",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["thread_id", "run_id", "record_id"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["usage", "members"],
+    "list",
+    {
+      id: "list_usage_members",
+      path: "/api/v1/usage/members",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["start", "end", "principal_id", "limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["usage", "models"],
+    "list",
+    {
+      id: "usage_models",
+      path: "/api/v1/usage/models",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["start", "end", "principal_id", "limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["usage", "overview"],
+    "get",
+    {
+      id: "usage_overview",
+      path: "/api/v1/usage/overview",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["start", "end", "principal_id", "group_by", "metric", "timezone"],
+      accept: "application/json",
+    },
+  ],
+  [
+    ["usage", "records", "{record_id}", "metrics"],
+    "get",
+    {
+      id: "model_request_metrics",
+      path: "/api/v1/usage/records/{record_id}/metrics",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["usage", "runs"],
+    "list",
+    {
+      id: "list_run_usage",
+      path: "/api/v1/usage/runs",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: [
+        "run_id",
+        "thread_id",
+        "session_id",
+        "ingested_after",
+        "ingested_before",
+        "limit",
+        "cursor",
+      ],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["usage", "sessions"],
+    "list",
+    {
+      id: "list_session_usage",
+      path: "/api/v1/usage/sessions",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["start", "end", "principal_id", "limit", "cursor", "agent_id"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["users", "me"],
+    "get",
+    {
+      id: "get_profile",
+      path: "/api/v1/users/me",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Profile",
+    },
+  ],
+  [
+    ["users", "me"],
+    "update",
+    {
+      id: "update_profile",
+      path: "/api/v1/users/me",
+      method: "PATCH",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Profile",
+    },
+  ],
+  [
+    ["users", "me", "auditEvents"],
+    "list",
+    {
+      id: "list_account_audit_events",
+      path: "/api/v1/users/me/audit-events",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["users", "me", "avatar"],
+    "delete",
+    {
+      id: "delete_user_avatar",
+      path: "/api/v1/users/me/avatar",
+      method: "DELETE",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Profile",
+    },
+  ],
+  [
+    ["users", "me", "avatar"],
+    "replace",
+    {
+      id: "put_user_avatar",
+      path: "/api/v1/users/me/avatar",
+      method: "PUT",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "binary",
+      accept: "application/json",
+      model: "Profile",
+    },
+  ],
+  [
+    ["users", "me"],
+    "disable",
+    {
+      id: "disable_account",
+      path: "/api/v1/users/me/disable",
+      method: "POST",
+      statuses: [204],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+    },
+  ],
+  [
+    ["users", "me", "keys"],
+    "list",
+    {
+      id: "list_user_keys",
+      path: "/api/v1/users/me/keys",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["workspace_id", "limit", "cursor"],
+      accept: "application/json",
+      model: "ApiKeyPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["users", "me", "keys"],
+    "create",
+    {
+      id: "create_user_key",
+      path: "/api/v1/users/me/keys",
+      method: "POST",
+      statuses: [201],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "IssuedKey",
+    },
+  ],
+  [
+    ["users", "me", "keys", "{key_id}"],
+    "delete",
+    {
+      id: "revoke_user_key",
+      path: "/api/v1/users/me/keys/{key_id}",
+      method: "DELETE",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "ApiKey",
+    },
+  ],
+  [
+    ["users", "me", "loginSessions"],
+    "list",
+    {
+      id: "list_login_sessions",
+      path: "/api/v1/users/me/login-sessions",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["users", "me", "loginSessions", "{session_id}"],
+    "delete",
+    {
+      id: "revoke_login_session",
+      path: "/api/v1/users/me/login-sessions/{session_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: false,
+      retry: "none",
+    },
+  ],
+  [
+    ["users", "me"],
+    "password",
+    {
+      id: "change_password",
+      path: "/api/v1/users/me/password",
+      method: "POST",
+      statuses: [204],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+    },
+  ],
+  [
+    ["users", "{user_id}", "avatar"],
+    "get",
+    {
+      id: "get_user_avatar",
+      path: "/api/v1/users/{user_id}/avatar",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      binary: true,
       accept: "image/jpeg, image/png, image/webp",
-    });
-  }
-}
-
-export class WebProvidersResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/web-providers. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation378Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation378["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal, query: options.query },
-    );
-  }
-  pages(options: Operation378Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation378["responses"][200]["content"]["application/json"],
-      Operation378["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation378Options = {}) {
-    return flattenPages<
-      Operation378["responses"][200]["content"]["application/json"],
-      Operation378["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/web-providers. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation379["requestBody"]
-    >["content"]["application/json"],
-    options: Operation379Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation379["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  ref(
-    value: operations["delete_web_provider"]["parameters"]["path"]["provider_id"],
-  ): WebProvidersProviderIdResource {
-    return new WebProvidersProviderIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class WebProvidersProviderIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/web-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  delete(options: Operation380Options): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/web-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation381Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation381["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "GET",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/web-providers/{provider_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation382["requestBody"]
-    >["content"]["application/json"],
-    options: Operation382Options,
-  ): Promise<
-    ResourceResult<
-      Operation382["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({
-          "If-Match": options.ifMatch,
-          "X-Workspace-ID": options.xWorkspaceId,
-        })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/web-providers/{provider_id}/test. Preserves response metadata; mutations are not replayed. */
-  test(
-    options: Operation383Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation383["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/test",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "X-Workspace-ID": options.xWorkspaceId })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class WorkspacesResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/workspaces. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation384Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation384["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation384Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation384["responses"][200]["content"]["application/json"],
-      Operation384["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation384Options = {}) {
-    return flattenPages<
-      Operation384["responses"][200]["content"]["application/json"],
-      Operation384["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  ref(
-    value: operations["get_workspace"]["parameters"]["path"]["workspace_id"],
-  ): WorkspacesWorkspaceIdResource {
-    return new WorkspacesWorkspaceIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class WorkspacesWorkspaceIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/workspaces/{workspace_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation385Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation385["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-    });
-  }
-  /** PATCH /api/v1/workspaces/{workspace_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation386["requestBody"]
-    >["content"]["application/json"],
-    options: Operation386Options,
-  ): Promise<
-    ResourceResult<
-      Operation386["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/workspaces/{workspace_id}/archive. Preserves response metadata; mutations are not replayed. */
-  archive(
-    options: Operation387Options,
-  ): Promise<
-    ResourceResult<
-      Operation387["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/archive",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get auditEvents(): WorkspacesWorkspaceIdAuditEventsResource {
-    return new WorkspacesWorkspaceIdAuditEventsResource(
-      this.transport,
-      this.path + "/audit-events",
-    );
-  }
-  get grants(): WorkspacesWorkspaceIdGrantsResource {
-    return new WorkspacesWorkspaceIdGrantsResource(
-      this.transport,
-      this.path + "/grants",
-    );
-  }
-  get icon(): WorkspacesWorkspaceIdIconResource {
-    return new WorkspacesWorkspaceIdIconResource(
-      this.transport,
-      this.path + "/icon",
-    );
-  }
-  get invitations(): WorkspacesWorkspaceIdInvitationsResource {
-    return new WorkspacesWorkspaceIdInvitationsResource(
-      this.transport,
-      this.path + "/invitations",
-    );
-  }
-  get keys(): WorkspacesWorkspaceIdKeysResource {
-    return new WorkspacesWorkspaceIdKeysResource(
-      this.transport,
-      this.path + "/keys",
-    );
-  }
-  get serviceAccounts(): WorkspacesWorkspaceIdServiceAccountsResource {
-    return new WorkspacesWorkspaceIdServiceAccountsResource(
-      this.transport,
-      this.path + "/service-accounts",
-    );
-  }
-}
-
-export class WorkspacesWorkspaceIdAuditEventsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/workspaces/{workspace_id}/audit-events. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation388Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation388["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation388Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation388["responses"][200]["content"]["application/json"],
-      Operation388["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation388Options = {}) {
-    return flattenPages<
-      Operation388["responses"][200]["content"]["application/json"],
-      Operation388["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-}
-
-export class WorkspacesWorkspaceIdGrantsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/workspaces/{workspace_id}/grants. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation389Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation389["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation389Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation389["responses"][200]["content"]["application/json"],
-      Operation389["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation389Options = {}) {
-    return flattenPages<
-      Operation389["responses"][200]["content"]["application/json"],
-      Operation389["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/workspaces/{workspace_id}/grants. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation390["requestBody"]
-    >["content"]["application/json"],
-    options: Operation390Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation390["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "POST", this.path, body, undefined, {
-      signal: options.signal,
-    });
-  }
-  ref(
-    value: operations["delete_workspace_grant"]["parameters"]["path"]["grant_id"],
-  ): WorkspacesWorkspaceIdGrantsGrantIdResource {
-    return new WorkspacesWorkspaceIdGrantsGrantIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class WorkspacesWorkspaceIdGrantsGrantIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/workspaces/{workspace_id}/grants/{grant_id}. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation391Options = {},
-  ): Promise<ResourceResult<undefined>> {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      undefined,
-      { signal: options.signal },
-    );
-  }
-  /** PATCH /api/v1/workspaces/{workspace_id}/grants/{grant_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation392["requestBody"]
-    >["content"]["application/json"],
-    options: Operation392Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation392["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "PATCH", this.path, body, undefined, {
-      signal: options.signal,
-    });
-  }
-}
-
-export class WorkspacesWorkspaceIdIconResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/workspaces/{workspace_id}/icon. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation393Options,
-  ): Promise<
-    ResourceResult<
-      Operation393["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/workspaces/{workspace_id}/icon. Caller owns and closes the unbuffered body. */
-  get(options: Operation394Options = {}): Promise<BinaryResult> {
-    return binaryRequest(this.transport, this.path, {
-      ...{ signal: options.signal },
-      headers: undefined,
+    },
+  ],
+  [
+    ["providers", "web"],
+    "list",
+    {
+      id: "list_web_providers",
+      path: "/api/v1/web-providers",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "ProviderPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["providers", "web"],
+    "create",
+    {
+      id: "create_web_provider",
+      path: "/api/v1/web-providers",
+      method: "POST",
+      statuses: [201],
+      workspace: true,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "web", "{provider_id}"],
+    "delete",
+    {
+      id: "delete_web_provider",
+      path: "/api/v1/web-providers/{provider_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+    },
+  ],
+  [
+    ["providers", "web", "{provider_id}"],
+    "get",
+    {
+      id: "get_web_provider",
+      path: "/api/v1/web-providers/{provider_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "web", "{provider_id}"],
+    "update",
+    {
+      id: "update_web_provider",
+      path: "/api/v1/web-providers/{provider_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Provider",
+    },
+  ],
+  [
+    ["providers", "web", "{provider_id}"],
+    "test",
+    {
+      id: "test_web_provider",
+      path: "/api/v1/web-providers/{provider_id}/test",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "none",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["workspaces"],
+    "list",
+    {
+      id: "list_workspaces",
+      path: "/api/v1/workspaces",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "WorkspacePage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}"],
+    "get",
+    {
+      id: "get_workspace",
+      path: "/api/v1/workspaces/{workspace_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "Workspace",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}"],
+    "update",
+    {
+      id: "update_workspace",
+      path: "/api/v1/workspaces/{workspace_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Workspace",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}"],
+    "archive",
+    {
+      id: "archive_workspace",
+      path: "/api/v1/workspaces/{workspace_id}/archive",
+      method: "POST",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Workspace",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "auditEvents"],
+    "list",
+    {
+      id: "list_workspace_audit_events",
+      path: "/api/v1/workspaces/{workspace_id}/audit-events",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "grants"],
+    "list",
+    {
+      id: "list_workspace_grants",
+      path: "/api/v1/workspaces/{workspace_id}/grants",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      page: "cursor",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "grants"],
+    "create",
+    {
+      id: "create_workspace_grant",
+      path: "/api/v1/workspaces/{workspace_id}/grants",
+      method: "POST",
+      statuses: [201],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "grants", "{grant_id}"],
+    "delete",
+    {
+      id: "delete_workspace_grant",
+      path: "/api/v1/workspaces/{workspace_id}/grants/{grant_id}",
+      method: "DELETE",
+      statuses: [204],
+      workspace: false,
+      retry: "none",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "grants", "{grant_id}"],
+    "update",
+    {
+      id: "change_workspace_grant",
+      path: "/api/v1/workspaces/{workspace_id}/grants/{grant_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "icon"],
+    "delete",
+    {
+      id: "delete_workspace_icon",
+      path: "/api/v1/workspaces/{workspace_id}/icon",
+      method: "DELETE",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Workspace",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "icon"],
+    "get",
+    {
+      id: "get_workspace_icon",
+      path: "/api/v1/workspaces/{workspace_id}/icon",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      binary: true,
       accept: "image/jpeg, image/png, image/webp",
-    });
-  }
-  /** PUT /api/v1/workspaces/{workspace_id}/icon. Preserves response metadata; mutations are not replayed. */
-  replace(
-    body: Binary,
-    options: Operation395Options,
-  ): Promise<
-    ResourceResult<
-      Operation395["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return uploadRequest(
-      this.transport,
-      "PUT",
-      this.path,
-      body,
-      options.contentType,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class WorkspacesWorkspaceIdInvitationsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/workspaces/{workspace_id}/invitations. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation396Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation396["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation396Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation396["responses"][200]["content"]["application/json"],
-      Operation396["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation396Options = {}) {
-    return flattenPages<
-      Operation396["responses"][200]["content"]["application/json"],
-      Operation396["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/workspaces/{workspace_id}/invitations. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation397["requestBody"]
-    >["content"]["application/json"],
-    options: Operation397Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation397["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "POST", this.path, body, undefined, {
-      signal: options.signal,
-    });
-  }
-  ref(
-    value: operations["resend_workspace_invitation"]["parameters"]["path"]["invitation_id"],
-  ): WorkspacesWorkspaceIdInvitationsInvitationIdResource {
-    return new WorkspacesWorkspaceIdInvitationsInvitationIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class WorkspacesWorkspaceIdInvitationsInvitationIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** POST /api/v1/workspaces/{workspace_id}/invitations/{invitation_id}/resend. Preserves response metadata; mutations are not replayed. */
-  resend(
-    options: Operation398Options,
-  ): Promise<
-    ResourceResult<
-      Operation398["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/resend",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** POST /api/v1/workspaces/{workspace_id}/invitations/{invitation_id}/revoke. Preserves response metadata; mutations are not replayed. */
-  revoke(
-    options: Operation399Options,
-  ): Promise<
-    ResourceResult<
-      Operation399["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "POST",
-      this.path + "/revoke",
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class WorkspacesWorkspaceIdKeysResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/workspaces/{workspace_id}/keys. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation400Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation400["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation400Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation400["responses"][200]["content"]["application/json"],
-      Operation400["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation400Options = {}) {
-    return flattenPages<
-      Operation400["responses"][200]["content"]["application/json"],
-      Operation400["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  ref(
-    value: operations["revoke_workspace_key"]["parameters"]["path"]["key_id"],
-  ): WorkspacesWorkspaceIdKeysKeyIdResource {
-    return new WorkspacesWorkspaceIdKeysKeyIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class WorkspacesWorkspaceIdKeysKeyIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/workspaces/{workspace_id}/keys/{key_id}. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation401Options,
-  ): Promise<
-    ResourceResult<
-      Operation401["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-}
-
-export class WorkspacesWorkspaceIdServiceAccountsResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/workspaces/{workspace_id}/service-accounts. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation402Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation402["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation402Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation402["responses"][200]["content"]["application/json"],
-      Operation402["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation402Options = {}) {
-    return flattenPages<
-      Operation402["responses"][200]["content"]["application/json"],
-      Operation402["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/workspaces/{workspace_id}/service-accounts. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation403["requestBody"]
-    >["content"]["application/json"],
-    options: Operation403Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation403["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "POST", this.path, body, undefined, {
-      signal: options.signal,
-    });
-  }
-  ref(
-    value: operations["delete_service_account"]["parameters"]["path"]["account_id"],
-  ): WorkspacesWorkspaceIdServiceAccountsAccountIdResource {
-    return new WorkspacesWorkspaceIdServiceAccountsAccountIdResource(
-      this.transport,
-      this.path + "/" + encodeURIComponent(selector(String(value))),
-    );
-  }
-}
-
-export class WorkspacesWorkspaceIdServiceAccountsAccountIdResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** DELETE /api/v1/workspaces/{workspace_id}/service-accounts/{account_id}. Preserves response metadata; mutations are not replayed. */
-  delete(
-    options: Operation404Options,
-  ): Promise<
-    ResourceResult<
-      Operation404["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "DELETE",
-      this.path,
-      undefined,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  /** GET /api/v1/workspaces/{workspace_id}/service-accounts/{account_id}. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation405Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation405["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-    });
-  }
-  /** PATCH /api/v1/workspaces/{workspace_id}/service-accounts/{account_id}. Preserves response metadata; mutations are not replayed. */
-  update(
-    body: NonNullable<
-      Operation406["requestBody"]
-    >["content"]["application/json"],
-    options: Operation406Options,
-  ): Promise<
-    ResourceResult<
-      Operation406["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(
-      this.transport,
-      "PATCH",
-      this.path,
-      body,
-      Object.fromEntries(
-        Object.entries({ "If-Match": options.ifMatch })
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)]),
-      ),
-      { signal: options.signal },
-    );
-  }
-  get keys(): WorkspacesWorkspaceIdServiceAccountsAccountIdKeysResource {
-    return new WorkspacesWorkspaceIdServiceAccountsAccountIdKeysResource(
-      this.transport,
-      this.path + "/keys",
-    );
-  }
-}
-
-export class WorkspacesWorkspaceIdServiceAccountsAccountIdKeysResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /api/v1/workspaces/{workspace_id}/service-accounts/{account_id}/keys. Preserves response metadata; mutations are not replayed. */
-  list(
-    options: Operation407Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation407["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-      query: options.query,
-    });
-  }
-  pages(options: Operation407Options = {}) {
-    const query = snapshot(options.query ?? {});
-    return new PageIterator<
-      Operation407["responses"][200]["content"]["application/json"],
-      Operation407["responses"][200]["content"]["application/json"]["items"][number]
-    >(
-      query.cursor,
-      (cursor) => this.list({ ...options, query: withCursor(query, cursor) }),
-      (value) => value,
-    );
-  }
-  items(options: Operation407Options = {}) {
-    return flattenPages<
-      Operation407["responses"][200]["content"]["application/json"],
-      Operation407["responses"][200]["content"]["application/json"]["items"][number]
-    >(this.pages(options), (value) => value);
-  }
-  /** POST /api/v1/workspaces/{workspace_id}/service-accounts/{account_id}/keys. Preserves response metadata; mutations are not replayed. */
-  create(
-    body: NonNullable<
-      Operation408["requestBody"]
-    >["content"]["application/json"],
-    options: Operation408Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation408["responses"][201]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "POST", this.path, body, undefined, {
-      signal: options.signal,
-    });
-  }
-}
-
-export class HealthzResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /healthz. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation409Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation409["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-    });
-  }
-}
-
-export class ReadyzResource {
-  constructor(
-    private readonly transport: Transport,
-    private readonly path: string,
-  ) {}
-  /** GET /readyz. Preserves response metadata; mutations are not replayed. */
-  get(
-    options: Operation410Options = {},
-  ): Promise<
-    ResourceResult<
-      Operation410["responses"][200]["content"]["application/json"]
-    >
-  > {
-    return jsonRequest(this.transport, "GET", this.path, undefined, undefined, {
-      signal: options.signal,
-    });
-  }
-}
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "icon"],
+    "replace",
+    {
+      id: "put_workspace_icon",
+      path: "/api/v1/workspaces/{workspace_id}/icon",
+      method: "PUT",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "binary",
+      accept: "application/json",
+      model: "Workspace",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "invitations"],
+    "list",
+    {
+      id: "list_workspace_invitations",
+      path: "/api/v1/workspaces/{workspace_id}/invitations",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "InvitationPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "invitations"],
+    "create",
+    {
+      id: "create_workspace_invitation",
+      path: "/api/v1/workspaces/{workspace_id}/invitations",
+      method: "POST",
+      statuses: [201],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "InvitationReceipt",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "invitations", "{invitation_id}"],
+    "resend",
+    {
+      id: "resend_workspace_invitation",
+      path: "/api/v1/workspaces/{workspace_id}/invitations/{invitation_id}/resend",
+      method: "POST",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "InvitationReceipt",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "invitations", "{invitation_id}"],
+    "revoke",
+    {
+      id: "revoke_workspace_invitation",
+      path: "/api/v1/workspaces/{workspace_id}/invitations/{invitation_id}/revoke",
+      method: "POST",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Invitation",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "keys"],
+    "list",
+    {
+      id: "list_workspace_keys",
+      path: "/api/v1/workspaces/{workspace_id}/keys",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["principal_id", "limit", "cursor"],
+      accept: "application/json",
+      model: "ApiKeyPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "keys", "{key_id}"],
+    "delete",
+    {
+      id: "revoke_workspace_key",
+      path: "/api/v1/workspaces/{workspace_id}/keys/{key_id}",
+      method: "DELETE",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "ApiKey",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "serviceAccounts"],
+    "list",
+    {
+      id: "list_service_accounts",
+      path: "/api/v1/workspaces/{workspace_id}/service-accounts",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "ServiceAccountPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "serviceAccounts"],
+    "create",
+    {
+      id: "create_service_account",
+      path: "/api/v1/workspaces/{workspace_id}/service-accounts",
+      method: "POST",
+      statuses: [201],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "ServiceAccount",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "serviceAccounts", "{account_id}"],
+    "delete",
+    {
+      id: "delete_service_account",
+      path: "/api/v1/workspaces/{workspace_id}/service-accounts/{account_id}",
+      method: "DELETE",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "ServiceAccount",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "serviceAccounts", "{account_id}"],
+    "get",
+    {
+      id: "get_service_account",
+      path: "/api/v1/workspaces/{workspace_id}/service-accounts/{account_id}",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      accept: "application/json",
+      model: "ServiceAccount",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "serviceAccounts", "{account_id}"],
+    "update",
+    {
+      id: "update_service_account",
+      path: "/api/v1/workspaces/{workspace_id}/service-accounts/{account_id}",
+      method: "PATCH",
+      statuses: [200],
+      workspace: false,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "ServiceAccount",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "serviceAccounts", "{account_id}", "keys"],
+    "list",
+    {
+      id: "list_service_account_keys",
+      path: "/api/v1/workspaces/{workspace_id}/service-accounts/{account_id}/keys",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      query: ["limit", "cursor"],
+      accept: "application/json",
+      model: "ApiKeyPage",
+      page: "cursor",
+    },
+  ],
+  [
+    ["workspaces", "{workspace_id}", "serviceAccounts", "{account_id}", "keys"],
+    "create",
+    {
+      id: "create_service_account_key",
+      path: "/api/v1/workspaces/{workspace_id}/service-accounts/{account_id}/keys",
+      method: "POST",
+      statuses: [201],
+      workspace: false,
+      retry: "none",
+      media: "application/json",
+      accept: "application/json",
+      model: "IssuedKey",
+    },
+  ],
+  [
+    [],
+    "health",
+    {
+      id: "health",
+      path: "/healthz",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+  [
+    [],
+    "ready",
+    {
+      id: "ready",
+      path: "/readyz",
+      method: "GET",
+      statuses: [200],
+      workspace: false,
+      retry: "safe_read",
+      accept: "application/json",
+    },
+  ],
+];
+export const projections: Readonly<Record<string, ModelProjection>> = {
+  Agent: { etag: "id" },
+  ApiKey: { etag: "id" },
+  AppPlugins: { etag: "id" },
+  Asset: { etag: "id" },
+  Browser: { etag: "id" },
+  Connection: { etag: "id" },
+  ConnectorEvent: { etag: "id" },
+  ConnectorTrigger: { etag: "id" },
+  Control: { etag: "id" },
+  CreatedSubscription: { etag: "id" },
+  Credential: { etag: "id" },
+  Dashboard: { etag: "id" },
+  DataSource: { etag: "id" },
+  Deployment: { etag: "id" },
+  Device: { etag: "id" },
+  EnvironmentView: { etag: "id" },
+  Finding: { etag: "id" },
+  Invitation: { etag: "id" },
+  ListedAsset: { etag: "id" },
+  MediaDefaults: { etag: "id" },
+  Memory: { etag: "id" },
+  MemoryAutomation: { etag: "id" },
+  MemoryFile: { etag: "id" },
+  MemoryFileEntry: { etag: "id" },
+  MemorySpace: { etag: "id" },
+  Model: { etag: "key" },
+  Occurrence: { etag: "id" },
+  OccurrenceSummary: { etag: "id" },
+  Organization: { etag: "id" },
+  Profile: { etag: "id" },
+  Provider: { etag: "id" },
+  RevokedConnection: { etag: "id" },
+  RunListItem: { etag: "id" },
+  RunSummary: { etag: "id" },
+  RunView: { etag: "id", run: true },
+  Schedule: { etag: "id" },
+  ServiceAccount: { etag: "id" },
+  SessionView: { etag: "id" },
+  Skill: { etag: "id" },
+  Subscription: { etag: "id" },
+  Template: { etag: "id" },
+  ThreadDetail: { etag: "id" },
+  ThreadRunItem: { etag: "id" },
+  ThreadView: { etag: "id" },
+  Workspace: { etag: "id" },
+  AgentPage: { plan: { fields: { items: { each: "Agent" } } } },
+  AssetPage: { plan: { fields: { items: { each: "ListedAsset" } } } },
+  SessionProfile: { plan: { fields: { user: "Profile" } } },
+  ProviderPage: { plan: { fields: { items: { each: "Provider" } } } },
+  BrowserPage: { plan: { fields: { items: { each: "Browser" } } } },
+  ClientEnvironment: { plan: { fields: { environment: "EnvironmentView" } } },
+  Registered: { plan: { fields: { client: "ClientEnvironment" } } },
+  DeploymentList: { plan: { fields: { items: { each: "Deployment" } } } },
+  ConnectionPage: { plan: { fields: { items: { each: "Connection" } } } },
+  EventPage: { plan: { fields: { items: { each: "ConnectorEvent" } } } },
+  TriggerPage: { plan: { fields: { items: { each: "ConnectorTrigger" } } } },
+  DevicePage: { plan: { fields: { items: { each: "Device" } } } },
+  DeviceCredential: { plan: { fields: { device: "Device" } } },
+  CredentialPage: { plan: { fields: { items: { each: "Credential" } } } },
+  TemplatePage: { plan: { fields: { items: { each: "Template" } } } },
+  EnvironmentPage: { plan: { fields: { items: { each: "EnvironmentView" } } } },
+  InstanceDiagnostics: { plan: { fields: { environment: "EnvironmentView" } } },
+  FindingPage: { plan: { fields: { items: { each: "Finding" } } } },
+  MemoryPage: { plan: { fields: { items: { each: "Memory" } } } },
+  MemoryFilePage: { plan: { fields: { items: { each: "MemoryFileEntry" } } } },
+  MemoryFileState: {
+    plan: { fields: { file: { alternatives: ["MemoryFile"] } } },
+  },
+  MemorySpacePage: { plan: { fields: { items: { each: "MemorySpace" } } } },
+  RunPage: { plan: { fields: { items: { each: "RunListItem" } } } },
+  SessionPage: { plan: { fields: { items: { each: "SessionView" } } } },
+  DashboardPage: { plan: { fields: { items: { each: "Dashboard" } } } },
+  DataSourcePage: { plan: { fields: { items: { each: "DataSource" } } } },
+  ModelPage: { plan: { fields: { items: { each: "Model" } } } },
+  OrganizationPage: { plan: { fields: { items: { each: "Organization" } } } },
+  InvitationPage: { plan: { fields: { items: { each: "Invitation" } } } },
+  InvitationReceipt: { plan: { fields: { invitation: "Invitation" } } },
+  WorkspacePage: { plan: { fields: { items: { each: "Workspace" } } } },
+  Submitted: {
+    plan: {
+      fields: { run: { alternatives: ["RunView"] }, thread: "ThreadView" },
+    },
+  },
+  RunItems: { plan: { fields: { run: "RunView" } } },
+  ItemPage: { plan: { fields: { run: "RunSummary" } } },
+  SchedulePage: { plan: { fields: { items: { each: "Schedule" } } } },
+  OccurrencePage: {
+    plan: { fields: { items: { each: "OccurrenceSummary" } } },
+  },
+  SkillPage: { plan: { fields: { items: { each: "Skill" } } } },
+  SubscriptionPage: { plan: { fields: { items: { each: "Subscription" } } } },
+  ThreadPage: { plan: { fields: { items: { each: "ThreadView" } } } },
+  ThreadRunPage: { plan: { fields: { items: { each: "ThreadRunItem" } } } },
+  ApiKeyPage: { plan: { fields: { items: { each: "ApiKey" } } } },
+  IssuedKey: { plan: { fields: { key: "ApiKey" } } },
+  ServiceAccountPage: {
+    plan: { fields: { items: { each: "ServiceAccount" } } },
+  },
+};

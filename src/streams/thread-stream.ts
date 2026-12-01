@@ -1,7 +1,7 @@
-import { ApiError, isRecord, ProtocolError } from "../errors.js";
+import { isA13nError, isRecord, UnexpectedResponseError } from "../errors.js";
 import type { SessionStreamSchemas } from "../session-stream-schema.js";
 import { delay } from "../transport.js";
-import type { BinaryResult } from "../resources/base.js";
+import type { BinaryBody } from "../resources/base.js";
 import { decodeSse, TruncatedStreamError, type SseFrame } from "./sse.js";
 
 export interface ThreadStreamOptions {
@@ -19,6 +19,7 @@ export interface ItemRef {
   ordinal?: number | null;
   response_group?: string | null;
   failure?: Record<string, unknown> | null;
+  citations?: SessionStreamSchemas["Citation"][] | null;
   /** Provisional automatic delivery evidence; committed Items retain the authoritative list. */
   memory_sources?: SessionStreamSchemas["MemorySource"][] | null;
 }
@@ -72,9 +73,10 @@ function parseFrame(frame: SseFrame): ThreadEvent {
   try {
     value = JSON.parse(frame.data);
   } catch {
-    throw new ProtocolError("Invalid Thread frame JSON.");
+    throw new UnexpectedResponseError("Invalid Thread frame JSON.");
   }
-  if (!isRecord(value)) throw new ProtocolError("Invalid Thread frame data.");
+  if (!isRecord(value))
+    throw new UnexpectedResponseError("Invalid Thread frame data.");
   if (frame.event === "delta" || frame.event === "boundary") {
     if (
       !cursorPattern.test(frame.id) ||
@@ -82,7 +84,7 @@ function parseFrame(frame: SseFrame): ThreadEvent {
       !natural(value.attempt) ||
       !natural(value.sequence)
     )
-      throw new ProtocolError("Invalid Thread output frame.");
+      throw new UnexpectedResponseError("Invalid Thread output frame.");
     if (frame.event === "delta") {
       const item = value.item;
       if (
@@ -95,7 +97,7 @@ function parseFrame(frame: SseFrame): ThreadEvent {
             states.has(item.state as string))
         )
       )
-        throw new ProtocolError("Invalid Thread delta.");
+        throw new UnexpectedResponseError("Invalid Thread delta.");
     }
     return {
       cursor: frame.id,
@@ -103,7 +105,9 @@ function parseFrame(frame: SseFrame): ThreadEvent {
     } as ThreadEvent;
   }
   if (frame.id)
-    throw new ProtocolError("A Thread signal must not advance the cursor.");
+    throw new UnexpectedResponseError(
+      "A Thread signal must not advance the cursor.",
+    );
   if (frame.event === "changed" && natural(value.version))
     return {
       cursor: null,
@@ -123,7 +127,7 @@ function parseFrame(frame: SseFrame): ThreadEvent {
         positionPattern.test(value.position)
       )
     )
-      throw new ProtocolError("Invalid Thread gap position.");
+      throw new UnexpectedResponseError("Invalid Thread gap position.");
     return {
       cursor: null,
       frame: {
@@ -137,7 +141,7 @@ function parseFrame(frame: SseFrame): ThreadEvent {
       },
     };
   }
-  throw new ProtocolError("Unsupported Thread frame.");
+  throw new UnexpectedResponseError("Unsupported Thread frame.");
 }
 
 /** Observe one thread. Signals require durable readback; neither stream delivery nor close changes execution. */
@@ -146,7 +150,7 @@ export async function* threadStream(
     signal: AbortSignal;
     lastEventId?: string;
     query?: { run: string; position: string };
-  }) => Promise<BinaryResult>,
+  }) => Promise<BinaryBody>,
   shutdown: AbortSignal,
   options: ThreadStreamOptions = {},
 ): AsyncGenerator<ThreadEvent> {
@@ -169,7 +173,7 @@ export async function* threadStream(
   let failures = 0;
   while (true) {
     signal.throwIfAborted();
-    let stream: BinaryResult | undefined;
+    let stream: BinaryBody | undefined;
     try {
       stream = await open({
         signal,
@@ -183,7 +187,7 @@ export async function* threadStream(
           ?.startsWith("text/event-stream") ||
         !response.body
       ) {
-        throw new ProtocolError("Expected a Thread event stream.");
+        throw new UnexpectedResponseError("Expected a Thread event stream.");
       }
       for await (const raw of decodeSse(stream.body, signal)) {
         signal.throwIfAborted();
@@ -200,9 +204,9 @@ export async function* threadStream(
     } catch (error) {
       if (
         signal.aborted ||
-        error instanceof ApiError ||
+        (isA13nError(error) && error.kind === "api_status") ||
         // A truncated stream is a transport loss, retried like a network error.
-        (error instanceof ProtocolError &&
+        (error instanceof UnexpectedResponseError &&
           !(error instanceof TruncatedStreamError)) ||
         failures >= 2
       )
@@ -211,7 +215,7 @@ export async function* threadStream(
       await stream?.close();
     }
     if (failures >= 2)
-      throw new ProtocolError(
+      throw new UnexpectedResponseError(
         "Thread stream closed without a stable connection.",
       );
     await delay(250 * 2 ** failures++, signal);

@@ -1,4 +1,4 @@
-import { ProtocolError } from "../errors.js";
+import { UnexpectedResponseError } from "../errors.js";
 
 export interface SseFrame {
   id: string;
@@ -11,7 +11,7 @@ export interface DetailedSseFrame extends SseFrame {
 const defaultMaxFrameCharacters = 1024 * 1024;
 
 /** The response ended cleanly inside an SSE frame; the incomplete frame was discarded, never dispatched. */
-export class TruncatedStreamError extends ProtocolError {}
+export class TruncatedStreamError extends UnexpectedResponseError {}
 
 /** Decode incremental UTF-8 and LF/CRLF/CR framing, including split delimiters. */
 export async function* decodeSse(
@@ -60,7 +60,9 @@ export async function* decodeSseDetailed(
           throw new TruncatedStreamError(
             "The stream ended inside a UTF-8 sequence.",
           );
-        throw new ProtocolError("The SSE stream contains invalid UTF-8.");
+        throw new UnexpectedResponseError(
+          "The SSE stream contains invalid UTF-8.",
+        );
       }
       let boundary: number;
       while ((boundary = buffer.search(/[\r\n]/)) >= 0) {
@@ -76,7 +78,9 @@ export async function* decodeSseDetailed(
         buffer = buffer.slice(boundary + width);
         size += line.length;
         if (size > maxFrameCharacters)
-          throw new ProtocolError("SSE frame exceeds the size limit.");
+          throw new UnexpectedResponseError(
+            "SSE frame exceeds the size limit.",
+          );
         if (!line) {
           if (values.length) {
             signal?.throwIfAborted();
@@ -106,7 +110,7 @@ export async function* decodeSseDetailed(
         }
       }
       if (buffer.length + size > maxFrameCharacters)
-        throw new ProtocolError("SSE frame exceeds the size limit.");
+        throw new UnexpectedResponseError("SSE frame exceeds the size limit.");
       if (chunk.done) {
         signal?.throwIfAborted();
         if (buffer || values.length)

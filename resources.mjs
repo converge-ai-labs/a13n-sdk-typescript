@@ -1,332 +1,411 @@
-/** Generate static resource navigation from the pinned OpenAPI document. */
-const verbs = {
-  get: "get",
-  post: "create",
-  put: "replace",
-  patch: "update",
-  delete: "delete",
-  head: "head",
-  options: "options",
-};
-const camel = (value) =>
+/** The overlay owns public navigation and policy. OpenAPI owns wire shape. */
+export const camel = (value) =>
   value.replace(/[-_]([a-z])/g, (_, letter) => letter.toUpperCase());
-const pascal = (value) => {
-  const name = camel(value);
-  return name[0].toUpperCase() + name.slice(1);
-};
 const quote = JSON.stringify;
-const runPath = "/api/v1/runs/{run_id}";
-// contract/semantics/api.md: Preconditions requires every declared If-Match,
-// except restoring a Memory file that may not currently exist (Memories).
-const optionalMatch = new Set([
-  "post /api/v1/memories/{memory_id}/revisions/{seq}/restore",
+const verbs = new Set([
+  "get",
+  "head",
+  "post",
+  "put",
+  "patch",
+  "delete",
+  "options",
+  "trace",
 ]);
+const excludedIngress = [
+  "finish_oidc_sign_in",
+  "oidc_backchannel_logout",
+  "receive_connector_webhook",
+  "start_oidc_sign_in",
+];
+const key = (segments) => segments.join(".");
 
-export function resourceModel(document) {
-  const root = {
-    segments: [],
-    children: new Map(),
-    operations: [],
-    name: "ServiceResources",
-  };
-  const nodes = [root];
+export function overlayOperations(document, overlay) {
   const operations = [];
-  const resolve = (schema) =>
-    schema?.$ref
-      ? document.components.schemas[schema.$ref.split("/").at(-1)]
-      : schema;
+  const names = new Set();
+  const selectors = new Map();
+  const children = new Set();
+  const seen = new Set();
+  const roots = new Set();
+  const methods = new Set();
+  const excluded = [];
   for (const [path, item] of Object.entries(document.paths)) {
-    const segments = path.startsWith("/api/v1/")
-      ? path.slice(8).split("/")
-      : [path.slice(1)];
-    if (!path.startsWith("/api/v1/") && !["/healthz", "/readyz"].includes(path))
-      throw new Error(`Unsupported resource path: ${path}`);
-    let node = root;
-    for (const segment of segments) {
-      const key = segment.startsWith("{") ? "{}" : segment;
-      if (!node.children.has(key)) {
-        const child = {
-          segments: [...node.segments, segment],
-          children: new Map(),
-          operations: [],
-          name:
-            [...node.segments, segment]
-              .map((s) => pascal(s.replace(/[{}]/g, "")))
-              .join("") + "Resource",
-        };
-        node.children.set(key, child);
-        nodes.push(child);
-      }
-      node = node.children.get(key);
-    }
-    node.path = path;
     for (const [verb, operation] of Object.entries(item)) {
-      if (!(verb in verbs)) continue;
+      if (!verbs.has(verb)) continue;
+      const id = operation.operationId;
+      const route = overlay.operations[id];
+      if (
+        !id ||
+        seen.has(id) ||
+        !route ||
+        route.path !== path ||
+        route.method !== verb.toUpperCase()
+      )
+        throw new Error(`Wrong overlay coverage: ${verb} ${path} (${id})`);
+      seen.add(id);
+      if (route.excluded) {
+        excluded.push(id);
+        continue;
+      }
       const parameters = [
         ...(item.parameters ?? []),
         ...(operation.parameters ?? []),
       ];
-      const success = Object.entries(operation.responses).filter(([code]) =>
-        /^2\d\d$/.test(code),
+      const selectorNames = route.node.filter((part) => part.startsWith("{"));
+      const headers = parameters
+        .filter((p) => p.in === "header")
+        .map((p) => p.name);
+      const statuses = Object.keys(operation.responses).filter((status) =>
+        /^2\d\d$/.test(status),
       );
-      if (!operation.operationId || !success.length)
-        throw new Error(
-          `Missing operation identity or success response: ${verb} ${path}`,
-        );
-      const schemas = success.flatMap(([, response]) =>
-        Object.values(response.content ?? {}).flatMap((content) =>
-          (content.schema?.anyOf ?? [content.schema]).map(resolve),
-        ),
+      if (
+        JSON.stringify(selectorNames) !==
+          JSON.stringify(path.match(/\{[^}]+\}/g) ?? []) ||
+        statuses.some(
+          (status) => !route.success_statuses.includes(Number(status)),
+        ) ||
+        route.workspace_scoped !== headers.includes("X-Workspace-ID") ||
+        route.idempotency_key !== headers.includes("Idempotency-Key") ||
+        (route.if_match !== "none") !== headers.includes("If-Match")
+      )
+        throw new Error(`Wrong overlay wire metadata: ${id}`);
+      const node = route.node.map((part) =>
+        part.startsWith("{") ? part : camel(part),
       );
-      const collection =
-        path !== `${runPath}/items` &&
-        schemas.some((schema) => schema?.properties?.items);
-      const paged =
-        parameters.some((p) => p.in === "query" && p.name === "cursor") &&
-        schemas.length > 0 &&
-        schemas.every(
-          (schema) =>
-            schema?.properties?.next_cursor && schema?.properties?.items,
-        );
-      const op = {
-        ...operation,
-        verb,
-        path,
+      const method = camel(route.sdk_method);
+      const full = key([...node, method]);
+      if (names.has(full)) throw new Error(`Duplicate SDK operation: ${full}`);
+      names.add(full);
+      if (node.length) roots.add(node[0]);
+      else methods.add(method);
+      node.forEach((part, index) => {
+        const parent = key(node.slice(0, index));
+        if (part.startsWith("{")) {
+          if (selectors.has(parent) && selectors.get(parent) !== part)
+            throw new Error(`Ambiguous SDK selector: ${parent}`);
+          selectors.set(parent, part);
+        } else children.add(key(node.slice(0, index + 1)));
+      });
+      operations.push({
+        ...route,
+        id,
+        operation,
         parameters,
-        success,
-        collection,
-        paged,
-        method: verb === "get" && collection ? "list" : verbs[verb],
+        statuses,
         node,
-      };
-      node.operations.push(op);
-      operations.push(op);
+        method,
+        httpMethod: route.method,
+      });
     }
   }
-  // Only a literal, POST-only leaf is an action. Collections and selectors stay navigable.
-  const flattened = (node) =>
-    node.segments.length &&
-    !node.segments.at(-1).startsWith("{") &&
-    !node.children.size &&
-    node.operations.length === 1 &&
-    node.operations[0].verb === "post" &&
-    !node.segments.at(-1).endsWith("s");
-  for (const node of nodes) node.flattened = flattened(node);
-  for (const node of nodes) {
-    for (const [key, child] of node.children) {
-      if (key === "{}") {
-        const index = child.segments.length - 1;
-        const descendant = operations.find(
-          (op) =>
-            op.node.segments.slice(0, index + 1).join("/") ===
-            child.segments.join("/"),
-        );
-        const parameter = descendant?.parameters.find(
-          (p) =>
-            p.in === "path" &&
-            p.name === descendant.node.segments[index].slice(1, -1),
-        );
-        if (!parameter)
-          throw new Error(`Missing selector declaration: ${child.name}`);
-        child.selector = {
-          operation: descendant.operationId,
-          parameter: parameter.name,
-        };
-      } else if (child.flattened) {
-        child.operations[0].owner = node;
-        child.operations[0].method = camel(key);
-      }
-    }
+  if (
+    seen.size !== 430 ||
+    seen.size !== Object.keys(overlay.operations).length ||
+    JSON.stringify(excluded.sort()) !== JSON.stringify(excludedIngress) ||
+    JSON.stringify([...roots].sort()) !==
+      JSON.stringify(overlay.top_level_resources.map(camel).sort()) ||
+    JSON.stringify([...methods].sort()) !==
+      JSON.stringify(overlay.top_level_methods.map(camel).sort()) ||
+    operations.filter((op) => op.pagination === "cursor").length !== 76
+  )
+    throw new Error("Unexpected 0.8.0 overlay totals");
+  for (const name of names)
+    if (children.has(name)) throw new Error(`Method/child collision: ${name}`);
+  for (const name of new Set([...names, ...children])) {
+    const segments = name.split(".");
+    const leaf = segments.pop();
+    // Own function fields (including their non-writable name/length) also collide.
+    if (
+      selectors.has(key(segments)) &&
+      (leaf in Function.prototype || Object.hasOwn(function () {}, leaf))
+    )
+      throw new Error(`Function member collision: ${name}`);
   }
-  return { root, nodes, operations };
+  return operations;
 }
 
-export function generateResources(document) {
-  const { nodes, operations } = resourceModel(document);
-  const aliases = [];
-  const classes = [];
-  const coverage = [];
-  const opType = (op) => `operations[${quote(op.operationId)}]`;
-  function emit(op) {
-    const index = operations.indexOf(op);
-    const type = `Operation${index}`;
-    if (
-      op.parameters.some((p) => p.in === "query" || p.in === "header") ||
-      op.requestBody ||
-      op.success.some(([, r]) => r.content?.["application/json"])
-    )
-      aliases.push(`type ${type} = ${opType(op)};`);
-    const query = op.parameters.filter((p) => p.in === "query");
-    const headers = op.parameters
-      .filter((p) => p.in === "header")
-      .map((p) => ({
-        ...p,
-        required:
-          p.required ||
-          (p.name === "If-Match" &&
-            !optionalMatch.has(`${op.verb} ${op.path}`)),
-      }));
-    const bodyContent = op.requestBody?.content ?? {};
-    const media = Object.keys(bodyContent);
-    const json = media.includes("application/json");
-    const multipart = media.includes("multipart/form-data");
-    const binary = media.length && !json && !multipart;
-    if (
-      binary &&
-      !media.every(
-        (m) => m.startsWith("image/") || m === "application/octet-stream",
-      )
-    )
-      throw new Error(`Unsupported request media: ${op.path}`);
-    const responseMedia = [
-      ...new Set(op.success.flatMap(([, r]) => Object.keys(r.content ?? {}))),
-    ];
-    const stream =
-      responseMedia.length > 0 && !responseMedia.includes("application/json");
-    if (stream && op.verb !== "get")
-      throw new Error(`Unsupported streaming method: ${op.path}`);
-    const detailed =
-      op.parameters.find((p) => p.in === "query" && p.name === "view")?.schema
-        .default === "detailed"
-        ? op.success[0]?.[1].content?.[
-            "application/json"
-          ]?.schema.anyOf?.[0]?.$ref
-            ?.split("/")
-            .at(-1)
-        : undefined;
-    const result = stream
-      ? "BinaryResult"
-      : `ResourceResult<${[...new Set(op.success.map(([code, r]) => (r.content?.["application/json"] ? `${type}["responses"][${code}]["content"]["application/json"]` : "undefined")))].join(" | ")}>`;
-    const optionFields = ["signal?: AbortSignal"];
-    if (query.length)
-      optionFields.push(
-        `query${query.some((p) => p.required) ? "" : "?"}: NonNullable<${type}["parameters"]["query"]>`,
-      );
-    for (const header of headers)
-      optionFields.push(
-        `${camel(header.name.toLowerCase())}${header.required ? "" : "?"}: ${header.required ? "NonNullable<" : ""}NonNullable<${type}["parameters"]["header"]>[${quote(header.name)}]${header.required ? ">" : ""}`,
-      );
-    if (binary)
-      optionFields.push(`contentType: ${media.map(quote).join(" | ")}`);
-    const requiredOptions =
-      binary || [...query, ...headers].some((p) => p.required);
-    aliases.push(`type ${type}Options = { ${optionFields.join("; ")} };`);
-    if (detailed)
-      aliases.push(
-        `type ${type}DetailedOptions = Omit<${type}Options, "query"> & { query?: Omit<NonNullable<${type}["parameters"]["query"]>, "view" | "section"> & { view?: "detailed"${query.some((p) => p.name === "section") ? "; section?: null" : ""} } };`,
-      );
-    let body = "undefined";
-    const args = [];
-    if (media.length) {
-      const content = json
-        ? "application/json"
-        : multipart
-          ? "multipart/form-data"
-          : media[0];
-      const bodyType = binary
-        ? "Binary"
-        : `NonNullable<${type}["requestBody"]>["content"][${quote(content)}]`;
-      args.push(
-        `body: ${bodyType}${op.requestBody.required ? "" : " | undefined"}`,
-      );
-      body = "body";
+export function generateResources(operations, schemas) {
+  const makeNode = () => ({
+    children: new Map(),
+    operations: [],
+    selector: undefined,
+  });
+  const root = makeNode();
+  const declarations = [];
+  const ids = [];
+  const schema = (name) => `Schemas[${quote(name)}]`;
+  const encounter = (segments) => {
+    let node = root;
+    for (const name of segments) {
+      if (!node.children.has(name)) node.children.set(name, makeNode());
+      node = node.children.get(name);
     }
-    args.push(`options: ${type}Options${requiredOptions ? "" : " = {}"}`);
-    const headerObject = headers.length
-      ? `Object.fromEntries(Object.entries({${headers.map((p) => `${quote(p.name)}: options.${camel(p.name.toLowerCase())}`).join(",")}}).filter(([, value]) => value !== undefined && value !== null).map(([key, value]) => [key, String(value)]))`
-      : "undefined";
-    const owner = op.owner ?? op.node;
-    const suffix = op.owner ? ` + ${quote("/" + op.node.segments.at(-1))}` : "";
-    const path = owner === nodes[0] ? quote(op.path) : `this.path${suffix}`;
-    const appIdFilter = query.some(
-      (p) =>
-        p.name === "app_id" &&
-        p.schema.anyOf?.some(
-          (v) => v.$ref === "#/components/schemas/AppIdFilter",
+    return node;
+  };
+  const responsePlans = {};
+  const modelNames = new Set();
+  // Response plans follow declared schema edges, never arbitrary JSON fields.
+  function plan(value) {
+    if (value?.$ref) {
+      const name = value.$ref.split("/").at(-1);
+      if (!modelNames.has(name)) {
+        modelNames.add(name);
+        responsePlans[name] = plan(schemas[name]);
+      }
+      return name;
+    }
+    if (value?.type === "array") return { each: plan(value.items) };
+    if (value?.anyOf || value?.oneOf || value?.allOf)
+      return {
+        alternatives: (value.anyOf ?? value.oneOf ?? value.allOf)
+          .map(plan)
+          .filter(Boolean),
+      };
+    if (value?.properties)
+      return {
+        fields: Object.fromEntries(
+          Object.entries(value.properties)
+            .map(([k, v]) => [k, plan(v)])
+            .filter(([, v]) => v),
         ),
-    );
-    const queryValue = appIdFilter
-      ? "options.query?.app_id === null ? { ...options.query, app_id: undefined } : options.query"
-      : "options.query";
-    const requestOptions = `{ signal: options.signal${query.length ? `, query: ${queryValue}` : ""} }`;
-    let request;
-    if (stream)
-      request = `binaryRequest(this.transport, ${path}, { ...${requestOptions}, headers: ${headerObject}, accept: ${quote(responseMedia.join(", "))} })`;
-    else if (multipart)
-      request = `uploadRequest(this.transport, ${quote(op.verb.toUpperCase())}, ${path}, multipartBody(body), undefined, ${headerObject}, ${requestOptions})`;
-    else if (binary)
-      request = `uploadRequest(this.transport, ${quote(op.verb.toUpperCase())}, ${path}, body, options.contentType, ${headerObject}, ${requestOptions})`;
-    else
-      request = `jsonRequest(this.transport, ${quote(op.verb.toUpperCase())}, ${path}, ${body}, ${headerObject}, ${requestOptions})`;
-    const lines = [
-      `/** ${op.verb.toUpperCase()} ${op.path}. ${stream ? "Caller owns and closes the unbuffered body." : "Preserves response metadata; mutations are not replayed."} */`,
-      ...(detailed
-        ? [
-            `${op.method}(options?: ${type}DetailedOptions): Promise<ResourceResult<components["schemas"][${quote(detailed)}]>>;`,
-            `${op.method}(options: ${type}Options): Promise<${result}>;`,
-          ]
-        : []),
-      `${op.method}(${args.join(", ")}): Promise<${result}> { return ${request}; }`,
-    ];
-    if (op.paged && op.method === "list") {
-      const pageType = result.slice("ResourceResult<".length, -1);
-      const pageArgs = `${pageType}, (${pageType})["items"][number]`;
-      lines.push(
-        `pages(options: ${type}Options${requiredOptions ? "" : " = {}"}) { const query = snapshot(options.query ?? {}); return new PageIterator<${pageArgs}>(query.cursor, cursor => this.list({ ...options, query: withCursor(query, cursor) }), value => value); }`,
-      );
-      lines.push(
-        `items(options: ${type}Options${requiredOptions ? "" : " = {}"}) { return flattenPages<${pageArgs}>(this.pages(options), value => value); }`,
-      );
-    }
-    coverage.push({
-      operationId: op.operationId,
-      path: op.path,
-      verb: op.verb,
-      owner: owner.name,
-      method: op.method,
-    });
-    return lines;
+      };
+    return undefined;
   }
-  for (const node of nodes.filter((n) => !n.flattened)) {
-    const members = new Set(["transport", "path"]);
-    const lines = [];
-    const add = (name, source) => {
-      if (members.has(name))
-        throw new Error(`Resource member collision: ${node.name}.${name}`);
-      members.add(name);
-      lines.push(...source);
-    };
-    for (const op of node.operations) {
-      add(op.method, emit(op));
-      if (op.paged && op.method === "list") {
-        members.add("pages");
-        members.add("items");
+  for (const op of operations) {
+    const wire = op.operation;
+    const node = encounter(op.node);
+    for (const [index, segment] of op.node.entries()) {
+      if (segment.startsWith("{")) {
+        const parameter = segment.slice(1, -1);
+        encounter(op.node.slice(0, index)).selector ??= {
+          name: segment,
+          type: `Operations[${quote(op.id)}]["parameters"]["path"][${quote(parameter)}]`,
+        };
       }
     }
-    for (const [key, child] of node.children) {
-      if (key === "{}") {
-        const type = `operations[${quote(child.selector.operation)}]["parameters"]["path"][${quote(child.selector.parameter)}]`;
-        add("ref", [
-          `ref(value: ${type}): ${child.name} { return new ${child.name}(this.transport, this.path + "/" + encodeURIComponent(selector(String(value)))); }`,
-        ]);
-      } else if (child.flattened) add(camel(key), emit(child.operations[0]));
-      else
-        add(camel(key), [
-          `get ${camel(key)}(): ${child.name} { return new ${child.name}(this.transport, ${node.segments.length ? `this.path + ${quote("/" + key)}` : quote(child.path?.startsWith("/api/v1/") || !["healthz", "readyz"].includes(key) ? "/api/v1/" + key : "/" + key)}); }`,
-        ]);
-    }
-    classes.push(
-      `export class ${node.name} { constructor(private readonly transport: Transport${node.segments.length ? ", private readonly path: string" : ""}) {}\n${lines.join("\n")}\n}`,
+    const alias = `Operations[${quote(op.id)}]`;
+    const responseExpressions = [];
+    const responseSpecs = op.statuses.flatMap((status) =>
+      Object.entries(wire.responses[status].content ?? {}).map(
+        ([media, entry]) => [status, media, entry.schema],
+      ),
     );
+    const accept = [...new Set(responseSpecs.map(([, media]) => media))];
+    const binaryResponse =
+      accept.length > 0 && !accept.includes("application/json");
+    for (const status of op.statuses) {
+      responseExpressions.push(
+        wire.responses[status].content?.["application/json"]
+          ? `${alias}["responses"][${status}]["content"]["application/json"]`
+          : "undefined",
+      );
+    }
+    const result = binaryResponse
+      ? "BinaryBody"
+      : [...new Set(responseExpressions)].join(" | ");
+    const responseSchema = responseSpecs.find(
+      ([, media]) => media === "application/json",
+    )?.[2];
+    const detailed =
+      op.parameters.some(
+        (p) =>
+          p.in === "query" &&
+          p.name === "view" &&
+          p.schema.default === "detailed",
+      ) && responseSchema?.anyOf?.[0]?.$ref?.split("/").at(-1);
+    const query = op.parameters.filter((p) => p.in === "query");
+    const headers = op.parameters.filter(
+      (p) => p.in === "header" && p.name !== "X-Workspace-ID",
+    );
+    const body = wire.requestBody;
+    const mediaTypes = Object.keys(body?.content ?? {});
+    const media =
+      [
+        "application/json",
+        "multipart/form-data",
+        "application/x-www-form-urlencoded",
+      ].find((type) => mediaTypes.includes(type)) ?? mediaTypes[0];
+    const binary = !!media && media.startsWith("image/");
+    if (
+      media &&
+      !binary &&
+      ![
+        "application/json",
+        "multipart/form-data",
+        "application/x-www-form-urlencoded",
+      ].includes(media)
+    )
+      throw new Error(`Unsupported media ${media}`);
+    const options = [`signal?: AbortSignal | undefined`];
+    for (const param of query)
+      options.push(
+        `${camel(param.name)}${param.required ? "" : "?"}: NonNullable<${alias}["parameters"]["query"]>[${quote(param.name)}]`,
+      );
+    for (const param of headers) {
+      const required =
+        param.name === "If-Match" ? op.if_match === "required" : param.required;
+      options.push(
+        `${camel(param.name.toLowerCase())}${required ? "" : "?"}: ${required ? "NonNullable<" : ""}NonNullable<${alias}["parameters"]["header"]>[${quote(param.name)}]${required ? ">" : ""}`,
+      );
+    }
+    if (binary)
+      options.push(`contentType: ${mediaTypes.map(quote).join(" | ")}`);
+    const requiredOptions =
+      binary ||
+      query.some((p) => p.required) ||
+      headers.some((p) =>
+        p.name === "If-Match" ? op.if_match === "required" : p.required,
+      );
+    const opt = `Options${ids.length}`;
+    declarations.push(`type ${opt} = { ${options.join("; ")} };`);
+    const bodyType = binary
+      ? "Binary"
+      : `NonNullable<${alias}["requestBody"]>["content"][${quote(media)}]`;
+    const args = `${media ? `body: ${bodyType}${body.required ? "" : " | undefined"}, ` : ""}options${requiredOptions ? "" : "?"}: ${opt}`;
+    const submitted = responseSchema?.$ref?.endsWith("/Submitted");
+    const decorate = plan(responseSchema);
+    let returns = `Decoded<A, ${result}>`;
+    if (op.pagination === "cursor")
+      returns = `A extends true ? Promise<RawResponse<${result}>> : PagePromise<${result}>`;
+    if (submitted)
+      returns = `A extends true ? Promise<RawResponse<${result}>> : Promise<InboxEntryHandle>`;
+    let signatures = `(${args}): ${returns}`;
+    if (detailed && !media && op.pagination === "none") {
+      const omitted = query.some((p) => p.name === "section")
+        ? '"view" | "section"'
+        : '"view"';
+      signatures = `(options${requiredOptions ? "" : "?"}: Omit<${opt}, ${omitted}> & {view?: "detailed"${omitted.includes("section") ? "; section?: null" : ""}}): Decoded<A, ${schema(detailed)}>; ${signatures}`;
+    }
+    if (op.id === "resume_run")
+      signatures = `A extends true ? { ${signatures} } : RunMethods["resume"]`;
+    else if (op.id === "session_stream")
+      signatures = `A extends true ? { ${signatures} } : SessionMethods["stream"]`;
+    else if (op.id === "thread_stream")
+      signatures = `A extends true ? { ${signatures} } : ThreadMethods["stream"]`;
+    else if (op.pagination === "hybrid")
+      signatures = `{(options?: ${opt} & { view?: "detailed"; query?: null | undefined; capability?: null | undefined; limit?: null | undefined; cursor?: null | undefined; section?: null | undefined }): Decoded<A, ${schema("ModelCatalog")}>; (options: ${opt} & ({ limit: number } | { cursor: string } | { view: "compact" } | { query: string } | { capability: string }) & { section?: null | undefined }): A extends true ? Promise<RawResponse<${schema("ModelCatalogPage")}>> : PagePromise<${schema("ModelCatalogPage")}>; ${signatures}}`;
+    else signatures = `{ ${signatures} }`;
+    node.operations.push(`${op.method}: ${signatures};`);
+    ids.push([
+      op.node,
+      op.method,
+      {
+        id: op.id,
+        path: op.path,
+        method: op.httpMethod,
+        statuses: op.success_statuses,
+        workspace: op.workspace_scoped,
+        retry: op.retry,
+        ...(query.length && { query: query.map((param) => param.name) }),
+        ...(headers.length && { headers: headers.map((param) => param.name) }),
+        ...(media && { media: binary ? "binary" : media }),
+        ...(binaryResponse && { binary: true }),
+        ...(accept.length && { accept: accept.join(", ") }),
+        ...(decorate && { model: decorate }),
+        ...(submitted && { submitted: true }),
+        ...(["cursor", "hybrid"].includes(op.pagination) && {
+          page: op.pagination,
+        }),
+      },
+    ]);
   }
-  return {
-    source: `/** Generated resource bindings. Do not edit; run npm run generate. */
-import type { operations, components, Binary } from '../schema.js';
-import type { Transport } from '../transport.js';
-import { jsonRequest, uploadRequest, binaryRequest, multipartBody, selector, snapshot, withCursor, PageIterator, flattenPages, type ResourceResult, type BinaryResult } from './base.js';
-${aliases.join("\n")}
-${classes.join("\n\n")}
-`,
-    coverage,
+  const feature = {
+    "agents.{agent_id}": "AgentMethods",
+    "runs.{run_id}": 'Omit<RunMethods, "resume">',
+    "runs.{run_id}.mcpInputs.{request_id}": "McpInputMethods",
+    "threads.{thread_id}.inbox.{entry_id}": "InboxEntryHandle",
+    "threads.{thread_id}.toolExecutions.{execution_id}": "ToolExecutionMethods",
+    assets: "AssetMethods",
+    realtime: "RealtimeMethods",
   };
+  function emit(node, segments) {
+    const name = segments.length
+      ? `Resource${nodeIndex++}`
+      : "ServiceResources";
+    const parts = [];
+    if (node.selector)
+      parts.push(
+        `(id: ${node.selector.type}): ${emit(node.children.get(node.selector.name), [...segments, node.selector.name])}<A>;`,
+      );
+    parts.push(...node.operations);
+    for (const [childName, child] of node.children)
+      if (childName !== node.selector?.name)
+        parts.push(
+          `readonly ${childName}: ${emit(child, [...segments, childName])}<A>;`,
+        );
+    const extra = feature[key(segments)];
+    declarations.push(
+      `${segments.length ? "" : "export "}type ${name}<A extends boolean = false> = { ${parts.join("\n")} }${extra ? ` & (A extends true ? unknown : ${extra})` : ""};`,
+    );
+    return name;
+  }
+  let nodeIndex = 0;
+  emit(root, []);
+  // Drop subtrees that cannot add ETags or Run conveniences.
+  const meaningful = new Set(
+    Object.keys(schemas).filter(
+      (name) => etagKey(name, schemas[name]) || name === "RunView",
+    ),
+  );
+  function keep(value) {
+    if (typeof value === "string")
+      return meaningful.has(value) ? value : undefined;
+    if (value?.each) {
+      const item = keep(value.each);
+      return item && { each: item };
+    }
+    if (value?.alternatives) {
+      const alternatives = value.alternatives.map(keep).filter(Boolean);
+      return alternatives.length ? { alternatives } : undefined;
+    }
+    if (value?.fields) {
+      const fields = Object.fromEntries(
+        Object.entries(value.fields)
+          .map(([k, v]) => [k, keep(v)])
+          .filter(([, v]) => v),
+      );
+      return Object.keys(fields).length ? { fields } : undefined;
+    }
+  }
+  for (let changed = true; changed;) {
+    changed = false;
+    for (const [name, value] of Object.entries(responsePlans))
+      if (!meaningful.has(name) && keep(value)) {
+        meaningful.add(name);
+        changed = true;
+      }
+  }
+  const models = Object.fromEntries(
+    [...meaningful].map((name) => [
+      name,
+      {
+        plan: keep(responsePlans[name]),
+        etag: etagKey(name, schemas[name]),
+        ...(name === "RunView" && { run: true }),
+      },
+    ]),
+  );
+  for (const [, , spec] of ids) spec.model = keep(spec.model);
+  return `/** Generated from the pinned OpenAPI and SDK overlay. */
+import type { Binary, components, operations as Operations } from "../schema.js";
+import type { Decoded, BinaryBody, PagePromise, RawResponse, OperationSpec } from "./base.js";
+import type { AgentMethods, RunMethods, SessionMethods, ThreadMethods, InboxEntryHandle, ToolExecutionMethods, McpInputMethods, AssetMethods } from "../conversations.js";
+import type { RealtimeMethods } from "../realtime/core.js";
+import type { ModelProjection } from "../models.js";
+type Schemas = components["schemas"];
+${declarations.join("\n")}
+export const operations: readonly (readonly [readonly string[], string, OperationSpec])[] = ${quote(ids)};
+export const projections: Readonly<Record<string, ModelProjection>> = ${quote(models)};
+`;
+}
+
+export function etagKey(name, schema) {
+  if (schema.properties?.version?.type !== "integer" || name === "Webhook")
+    return undefined;
+  // AppPlugins.id is the owning organization ID, not an AppPlugin ID.
+  return name === "Model"
+    ? "key"
+    : schema.properties.id?.type === "string"
+      ? "id"
+      : undefined;
 }

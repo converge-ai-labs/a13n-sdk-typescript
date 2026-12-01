@@ -4,9 +4,9 @@ type Schema = components["schemas"];
 /** Public structural values backed by the pinned Service contract. */
 export type ExecutionOverride = Schema["ExecutionOverride"];
 export type ToolExecutionOverride = Schema["ToolExecutionOverride"];
-export type RunOptions = Schema["RunOptions-Input"];
-export type RunConfiguration = Schema["RunConfiguration-Input"];
-export type AgentOverride = Schema["AgentOverride-Input"];
+export type RunOptions = Schema["RunOptions"];
+export type RunConfiguration = Schema["RunConfiguration"];
+export type AgentOverride = Schema["AgentOverride"];
 export type MemoryMount = Schema["MemoryMount"];
 export type EnvironmentMounts = Schema["InitialMounts"];
 export type McpHeaders = Schema["McpHeaders"];
@@ -17,7 +17,7 @@ export type Failure = Schema["Failure"];
 export type MessagePayload = Schema["MessagePayload"];
 export type InputPart = Schema["Part"];
 export type MessageInput =
-  string | readonly (string | InputPart)[] | MessagePayload;
+  string | readonly (string | InputPart | Schema["Asset"])[] | MessagePayload;
 
 export const text = (value: string): Schema["TextPart"] => ({
   type: "text",
@@ -41,7 +41,11 @@ export function messagePayload(input: MessageInput): MessagePayload {
   if (Array.isArray(input))
     return {
       content: input.map((part) =>
-        typeof part === "string" ? text(part) : part,
+        typeof part === "string"
+          ? text(part)
+          : "content_type" in part && "digest" in part && "id" in part
+            ? asset(part.id)
+            : part,
       ),
     };
   return input as MessagePayload;

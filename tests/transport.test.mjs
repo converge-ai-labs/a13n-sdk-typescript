@@ -1,376 +1,394 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ApiError, createClient, ProtocolError } from "../dist/index.js";
-import { decodeSse, TruncatedStreamError } from "../dist/streams/sse.js";
-import { threadStream } from "../dist/streams/thread-stream.js";
-import { Transport } from "../dist/transport.js";
+import {
+  A13nError,
+  Client,
+  NotFoundError,
+  PreconditionFailedError,
+  RateLimitError,
+  UnknownOutcomeError,
+  isA13nError,
+} from "../dist/index.js";
 
-const baseUrl = "https://service.example";
-const json = (value) => Response.json(value);
-function chunks(text) {
-  const bytes = new TextEncoder().encode(text);
-  return new ReadableStream({
-    start(controller) {
-      for (const byte of bytes) controller.enqueue(new Uint8Array([byte]));
-      controller.close();
+const ROOT = "https://service.invalid";
+function problem(status, code = "test", details = {}) {
+  return Response.json(
+    {
+      error: {
+        code,
+        message: "Service message",
+        request_id: "request-1",
+        details,
+      },
     },
-  });
+    { status },
+  );
 }
 
-test("session mutations use X-CSRF-Token; public flows need no CSRF; shutdown aborts", async () => {
-  const requests = [];
-  const client = createClient({
-    baseUrl,
-    auth: { type: "session" },
+test("env constructor fails closed and explicit URLs cannot pick up the env key", async (t) => {
+  const env = ["A13N_SERVICE_URL", "A13N_API_KEY"];
+  const old = env.map((name) => process.env[name]);
+  t.after(() =>
+    env.forEach((name, i) => {
+      if (old[i] === undefined) delete process.env[name];
+      else process.env[name] = old[i];
+    }),
+  );
+  env.forEach((name) => delete process.env[name]);
+  assert.throws(() => new Client(), /A13N_SERVICE_URL/);
+  process.env.A13N_SERVICE_URL = ROOT;
+  assert.throws(() => new Client(), /A13N_API_KEY/);
+  process.env.A13N_API_KEY = "env-key";
+  assert.throws(
+    () => new Client({ serviceUrl: "https://other.invalid" }),
+    /Pass apiKey/,
+  );
+  const keyed = new Client({
     fetch: async (request) => {
-      requests.push(request);
-      return json({});
+      assert.equal(request.headers.get("authorization"), "Bearer env-key");
+      assert.equal(request.redirect, "error");
+      return Response.json({ status: "ok" });
     },
   });
-  await assert.rejects(
-    client.api.users.me.update({ name: "A" }, { ifMatch: '"version"' }),
-    /CSRF/,
+  await keyed.health();
+  assert.doesNotMatch(JSON.stringify(keyed), /env-key/);
+  const anonymous = Client.public(ROOT, {
+    fetch: async (request) => {
+      assert.equal(request.headers.get("authorization"), null);
+      assert.equal(request.credentials, "omit");
+      return Response.json({ status: "ok" });
+    },
+  });
+  await anonymous.ready();
+  assert.throws(
+    () => anonymous.withOptions({ workspace: "w" }),
+    /only on login-session/,
   );
-  client.setCsrfToken("csrf-proof");
-  await client.api.users.me.update({ name: "A" }, { ifMatch: '"version"' });
-  assert.equal(requests[0].headers.get("X-CSRF-Token"), "csrf-proof");
-  assert.equal(requests[0].headers.get("If-Match"), '"version"');
-  assert.equal(requests[0].credentials, "same-origin");
-  assert.deepEqual(await requests[0].json(), { name: "A" });
-  client.setCsrfToken(undefined);
-  await client.api.auth.passwordReset.confirm({
-    token: "proof",
-    password: "updated",
-  });
-  await client.api.auth.emailChange.confirm({ token: "proof" });
-  await client.api.invitations.ref("inv_test").accept({ token: "proof" });
-  await client.api.auth.bootstrap({
-    email: "owner@example.test",
-    password: "test-only",
-  });
-  assert.equal(requests.length, 5);
-  for (const request of requests.slice(1))
-    assert.equal(request.headers.get("X-CSRF-Token"), null);
-  client.close();
-  await assert.rejects(client.api.users.me.get(), {
-    name: "AbortError",
-  });
 });
 
-test("credentials cannot escape through a per-call base URL", async () => {
+test("browser login uses browser credentials, never Cookie or synthetic Origin; derived workspaces stay independent", async (t) => {
+  Object.defineProperty(globalThis, "window", {
+    value: {},
+    configurable: true,
+  });
+  t.after(() => {
+    delete globalThis.window;
+  });
+  assert.throws(
+    () => new Client({ serviceUrl: ROOT, apiKey: "secret" }),
+    /disabled in browsers/,
+  );
+  assert.ok(
+    new Client({
+      serviceUrl: ROOT,
+      apiKey: "secret",
+      dangerouslyAllowBrowser: true,
+    }),
+  );
+  const calls = [];
+  const client = await Client.loginSession({
+    serviceUrl: ROOT,
+    email: "test@example.invalid",
+    password: "secret",
+    fetch: async (request) => {
+      calls.push(request);
+      assert.equal(request.credentials, "include");
+      assert.equal(request.headers.get("cookie"), null);
+      assert.equal(request.headers.get("origin"), null);
+      if (request.url.endsWith("/login"))
+        return Response.json({ principal_id: "principal", csrf_token: "csrf" });
+      return Response.json({ id: "a", version: 2 });
+    },
+  });
+  await assert.rejects(client.agents("a").get(), /Select a workspace/);
+  const first = client.withOptions({ workspace: "first" });
+  const second = client.withOptions({ workspace: "second" });
+  await first.agents("a").get();
+  await second.agents("a").update({ description: null }, { ifMatch: '"a:1"' });
+  assert.equal(calls[1].headers.get("X-CSRF-Token"), null);
+  assert.equal(calls[1].headers.get("X-Workspace-ID"), "first");
+  assert.equal(calls[2].headers.get("X-Workspace-ID"), "second");
+  assert.equal(calls[2].headers.get("X-CSRF-Token"), "csrf");
+  first.close();
+  await assert.rejects(second.agents("a").get(), { name: "AbortError" });
+});
+
+test("server login retains only the returned Service session cookie and scoped Origin", async () => {
+  const client = await Client.loginSession({
+    serviceUrl: ROOT + "/proxy",
+    email: "test@example.invalid",
+    password: "secret",
+    workspace: "w",
+    fetch: async (request) => {
+      assert.equal(request.headers.get("origin"), ROOT);
+      if (request.url.endsWith("/login"))
+        return Response.json(
+          { principal_id: "principal", csrf_token: "csrf" },
+          {
+            headers: [
+              ["Set-Cookie", "irrelevant=1; Path=/"],
+              [
+                "Set-Cookie",
+                "__Host-a13n_session=cookie; Path=/; HttpOnly; Secure",
+              ],
+            ],
+          },
+        );
+      assert.equal(request.headers.get("cookie"), "__Host-a13n_session=cookie");
+      assert.equal(request.headers.get("x-csrf-token"), "csrf");
+      assert.equal(request.headers.get("x-workspace-id"), "w");
+      return Response.json({ id: "a", version: 2 });
+    },
+  });
+  await client.agents("a").update({ name: "update" }, { ifMatch: '"a:1"' });
+});
+
+test("retry policy replays only safe reads and stable keyed bodies; hooks never expose credentials or dynamic data", async () => {
+  const seen = [];
+  const encoded = [];
   let calls = 0;
-  const transport = new Transport({
-    baseUrl,
-    auth: { type: "bearer", token: "private" },
+  const client = new Client({
+    serviceUrl: ROOT,
+    apiKey: "secret-api",
+    onEvent: (event) => {
+      seen.push(event);
+      throw new Error("ignored");
+    },
+    fetch: async (request) => {
+      calls++;
+      if (request.method === "POST")
+        encoded.push([
+          request.headers.get("idempotency-key"),
+          await request.text(),
+        ]);
+      if (calls === 1 || calls === 3)
+        return new Response(null, {
+          status: 503,
+          headers: { "Retry-After": "0" },
+        });
+      if (request.method === "PATCH")
+        return problem(412, "precondition_failed", {
+          current_etag: '"a:3"',
+          reason: "stale",
+        });
+      if (request.method === "POST")
+        return Response.json(
+          { thread: { id: "t" }, entry: { id: "e", thread_id: "t" } },
+          { status: 201 },
+        );
+      return Response.json(
+        { id: "secret-selector", version: 3 },
+        { headers: { "X-Request-ID": "request-2" } },
+      );
+    },
+  });
+  const get = await client.withRawResponse.agents("secret-selector").get();
+  assert.equal(get.requestId, "request-2");
+  assert.equal(get.data.etag, '"secret-selector:3"');
+  await client
+    .agents("secret-selector")
+    .submit("secret-payload", { idempotencyKey: "secret-key" });
+  assert.deepEqual(encoded[0], encoded[1]);
+  await assert.rejects(
+    client
+      .agents("secret-selector")
+      .update({ description: null }, { ifMatch: '"a:1"' }),
+    (error) => {
+      assert.ok(error instanceof PreconditionFailedError);
+      assert.equal(error.reason, "stale");
+      assert.match(error.message, /current ETag "a:3"/);
+      assert.equal(error.requestId, "request-1");
+      return true;
+    },
+  );
+  assert.equal(calls, 5);
+  assert.doesNotMatch(JSON.stringify(seen), /secret|Bearer|Cookie|CSRF/);
+  assert.ok(seen.some((event) => event.phase === "retry"));
+});
+
+test("network failures on writes preserve unknown outcomes, aborts never dispatch, and error brands work across modules", async () => {
+  let count = 0;
+  const client = Client.public(ROOT, {
+    maxRetries: 0,
     fetch: async () => {
-      calls++;
-      return json({});
+      count++;
+      throw new Error("disconnected");
     },
   });
   await assert.rejects(
-    transport.fetch(new Request("https://elsewhere.example/api/v1/users/me")),
-    /configured Service/,
-  );
-  assert.equal(calls, 0);
-  transport.close();
-});
-
-test("safe reads retry; mutations never replay even with idempotency keys", async () => {
-  let calls = 0;
-  const client = createClient({
-    baseUrl,
-    auth: { type: "bearer", token: "private" },
-    fetch: async () =>
-      ++calls === 1
-        ? new Response(null, { status: 503, headers: { "Retry-After": "0" } })
-        : json({}),
-  });
-  await client.api.users.me.get();
-  assert.equal(calls, 2);
-  calls = 0;
-  await assert.rejects(
-    client.api.threads.create(
-      {
-        agent_id: "agent_test",
-        payload: { content: [{ type: "text", text: "hi" }] },
-      },
-      { idempotencyKey: "one" },
-    ),
-    ApiError,
-  );
-  assert.equal(calls, 1);
-  client.close();
-});
-
-test("raw binary and multipart uploads retain their bytes and content type", async () => {
-  const bytes = new Uint8Array([0, 255, 17, 3]);
-  let calls = 0;
-  const client = createClient({
-    baseUrl,
-    auth: { type: "bearer", token: "key" },
-    fetch: async (request) => {
-      calls++;
-      if (calls === 1) {
-        assert.deepEqual(new Uint8Array(await request.arrayBuffer()), bytes);
-        assert.equal(request.headers.get("Content-Type"), "image/png");
-      } else {
-        assert.match(
-          request.headers.get("Content-Type"),
-          /^multipart\/form-data; boundary=/,
-        );
-        const form = await request.formData();
-        assert.deepEqual(
-          new Uint8Array(await form.get("file").arrayBuffer()),
-          bytes,
-        );
-      }
-      return json({});
-    },
-  });
-  await client.api.users.me.avatar.replace(new Blob([bytes]), {
-    contentType: "image/png",
-    ifMatch: '"v1"',
-  });
-  await client.api.uploads.create(
-    { file: new Blob([bytes]) },
-    { idempotencyKey: "file-1" },
-  );
-  assert.equal(calls, 2);
-  client.close();
-});
-
-test("SSE handles split UTF-8, CRLF, multiline data, non-ID frames and cancellation", async () => {
-  const frames = [];
-  for await (const frame of decodeSse(
-    chunks(
-      ": heartbeat\r\nid: 2-0\r\nevent: delta\r\ndata: 你好\r\ndata: world\r\n\r\nevent: changed\r\ndata: {}\r\n\r\n",
-    ),
-  ))
-    frames.push(frame);
-  assert.deepEqual(frames, [
-    { id: "2-0", event: "delta", data: "你好\nworld" },
-    { id: "", event: "changed", data: "{}" },
-  ]);
-  await assert.rejects(async () => {
-    for await (const frame of decodeSse(chunks("data: partial"))) {
-      assert.fail(`Unexpected incomplete frame: ${frame.data}`);
-    }
-  }, ProtocolError);
-  // A clean close mid-frame drops the partial frame and reports a retryable truncation.
-  const complete = [];
-  await assert.rejects(
-    async () => {
-      for await (const frame of decodeSse(
-        chunks("id: 1-0\ndata: one\n\nid: 2-0\nevent: delta\ndata: par"),
-      ))
-        complete.push(frame);
-    },
+    client.agents("a").submit("next", { idempotencyKey: "attempt" }),
     (error) =>
-      error instanceof TruncatedStreamError &&
-      error instanceof ProtocolError &&
-      error.message === "The stream ended inside an SSE frame.",
+      error instanceof UnknownOutcomeError &&
+      error.idempotencyKey === "attempt",
   );
-  assert.deepEqual(complete, [{ id: "1-0", event: "message", data: "one" }]);
-  let canceled = false;
-  const body = new ReadableStream({
-    start(controller) {
-      controller.enqueue(new TextEncoder().encode("data: one\n\n"));
-    },
-    cancel() {
-      canceled = true;
-    },
-  });
-  for await (const frame of decodeSse(body)) {
-    assert.equal(frame.data, "one");
-    break;
-  }
-  assert.equal(canceled, true);
+  const controller = new AbortController();
+  controller.abort();
+  await assert.rejects(
+    client.agents("a").submit("next", { signal: controller.signal }),
+    { name: "AbortError" },
+  );
+  assert.equal(count, 1);
+  const other = await import("../dist/errors.js?other-build");
+  const error = new other.NotFoundError(
+    404,
+    "not_found",
+    "Missing",
+    {},
+    null,
+    null,
+  );
+  assert.equal(error instanceof A13nError, false);
+  assert.equal(error instanceof NotFoundError, false);
+  assert.equal(isA13nError(error), true);
+  assert.equal(error.kind, "api_status");
 });
 
-test("Thread SSE cursor advances after consumption only for delta/boundary; gap requests readback", async () => {
-  const requests = [];
-  const responses = [
-    `id: 2-0\nevent: delta\ndata: ${JSON.stringify({ run_id: "run_one", attempt: 1, sequence: 1, event: { type: "TEXT_MESSAGE_CONTENT", messageId: "message_one", delta: "hi" }, item: { id: "itm_one", kind: "text_message", state: "in_progress" } })}\n\nevent: gap\ndata: {"run_id":"run_one"}\n\n`,
-    `id: 3-0\nevent: boundary\ndata: {"run_id":"run_one","attempt":1,"sequence":1}\n\n`,
-  ];
-  const client = createClient({
-    baseUrl: `${baseUrl}/prefix`,
-    auth: { type: "bearer", token: "key" },
+test("caller or client cancellation interrupts an injected fetch response whose JSON body never finishes", async () => {
+  for (const { status, method } of [
+    { status: 200, method: "read" },
+    { status: 400, method: "read" },
+    { status: 201, method: "write" },
+  ]) {
+    const started = Promise.withResolvers();
+    const client = Client.public(ROOT, {
+      fetch: async () =>
+        new Response(
+          new ReadableStream({
+            pull() {
+              started.resolve();
+              return new Promise(() => {});
+            },
+          }),
+          { status },
+        ),
+    });
+    const controller = new AbortController();
+    const result =
+      method === "write"
+        ? client.agents("a").submit("send", { idempotencyKey: "job" })
+        : client.agents("a").get({ signal: controller.signal });
+    await started.promise;
+    await new Promise((resolve) => setImmediate(resolve));
+    const expectation = assert.rejects(
+      result,
+      method === "write"
+        ? { kind: "unknown_outcome", idempotencyKey: "job" }
+        : { name: "AbortError" },
+    );
+    if (status === 200) controller.abort();
+    else client.close();
+    await expectation;
+  }
+});
+
+test("an unsuccessful keyed replay does not erase the first attempt's unknown outcome", async () => {
+  const bodies = [];
+  const client = Client.public(ROOT, {
+    maxRetries: 1,
     fetch: async (request) => {
-      requests.push(request);
-      return new Response(chunks(responses.shift() ?? ""), {
-        headers: { "Content-Type": "text/event-stream" },
+      bodies.push([
+        request.headers.get("Idempotency-Key"),
+        await request.text(),
+      ]);
+      if (bodies.length === 1) throw new Error("socket lost after dispatch");
+      return problem(403, "permission_denied", {
+        reason: "permission_revoked",
       });
     },
   });
-  const stream = threadStream(
-    (options) => client.api.threads.ref("th_one").stream.get(options),
-    new AbortController().signal,
-    { after: "1-0" },
-  );
-  assert.deepEqual((await stream.next()).value.frame.type, "delta");
-  assert.deepEqual((await stream.next()).value, {
-    cursor: null,
-    frame: { type: "gap", data: { run_id: "run_one" } },
-  });
-  assert.equal((await stream.next()).value.cursor, "3-0");
-  assert.equal(
-    requests[0].url,
-    `${baseUrl}/prefix/api/v1/threads/th_one/stream`,
-  );
-  assert.equal(requests[0].headers.get("Last-Event-ID"), "1-0");
-  assert.equal(requests[1].headers.get("Last-Event-ID"), "2-0");
-  await stream.return();
-  client.close();
-});
-
-test("Thread SSE rejects invalid ID on signals and malformed payload without guessing history", async () => {
-  const client = createClient({
-    baseUrl,
-    auth: { type: "session", workspaceId: "ws" },
-    fetch: async () =>
-      new Response(
-        chunks('id: 2-0\nevent: gap\ndata: {"run_id":"run_one"}\n\n'),
-        { headers: { "Content-Type": "text/event-stream" } },
-      ),
-  });
   await assert.rejects(
-    threadStream(
-      (options) => client.api.threads.ref("th").stream.get(options),
-      new AbortController().signal,
-    ).next(),
-    ProtocolError,
+    client.agents("a").submit("hello", { idempotencyKey: "job" }),
+    (error) => {
+      assert.ok(error instanceof UnknownOutcomeError);
+      assert.equal(error.idempotencyKey, "job");
+      assert.equal(error.status, 403);
+      assert.equal(error.cause.code, "permission_denied");
+      return true;
+    },
   );
-  client.close();
+  assert.equal(bodies.length, 2);
+  assert.deepEqual(bodies[0], bodies[1]);
 });
 
-test("typed health probes stay within the configured origin and exact prefix", async () => {
-  const requests = [];
-  const client = createClient({
-    baseUrl: `${baseUrl}/prefix`,
-    auth: { type: "session" },
-    fetch: async (request) => {
-      requests.push(request);
-      return json({ status: "ok" });
-    },
-  });
-  await client.api.healthz.get();
-  await client.api.readyz.get();
-  assert.deepEqual(
-    requests.map((request) => request.url),
-    [`${baseUrl}/prefix/healthz`, `${baseUrl}/prefix/readyz`],
-  );
-  const transport = new Transport({
-    baseUrl: `${baseUrl}/prefix`,
-    auth: { type: "session" },
-    fetch: async () => json({}),
-  });
-  for (const path of [
-    "/healthz/extra",
-    "/metrics",
-    "https://elsewhere.example/healthz",
-    `${baseUrl}/healthz`,
-  ])
+test("structured infrastructure errors leave write commit status unknown", async () => {
+  for (const status of [500, 503]) {
+    const client = Client.public(ROOT, {
+      maxRetries: 0,
+      fetch: async () => problem(status, "internal_error", {}),
+    });
     await assert.rejects(
-      transport.fetch(
-        new Request(path.startsWith("/") ? `${baseUrl}/prefix${path}` : path),
-      ),
-      /configured Service/,
+      client.agents("a").submit("hello", { idempotencyKey: "job" }),
+      (error) => {
+        assert.ok(error instanceof UnknownOutcomeError);
+        assert.equal(error.idempotencyKey, "job");
+        assert.equal(error.status, status);
+        assert.equal(error.cause.code, "internal_error");
+        return true;
+      },
     );
-  await assert.rejects(
-    transport.fetch(
-      new Request(`${baseUrl}/prefix/healthz`, { method: "POST" }),
-    ),
-    /configured Service/,
-  );
-  transport.close();
-  assert.equal(requests.length, 2);
-  client.close();
+  }
 });
 
-const encoder = new TextEncoder();
-function byteChunks(...parts) {
-  return new ReadableStream({
-    start(controller) {
-      for (const part of parts)
-        controller.enqueue(
-          typeof part === "string" ? encoder.encode(part) : part,
-        );
-      controller.close();
+test("safe retries use headers without waiting for the discarded response body", async () => {
+  let attempts = 0;
+  let cancelled = false;
+  const client = Client.public(ROOT, {
+    maxRetries: 1,
+    fetch: async () => {
+      if (++attempts > 1) return Response.json({ id: "a", version: 3 });
+      return new Response(
+        new ReadableStream({
+          pull() {
+            return new Promise(() => {});
+          },
+          cancel() {
+            cancelled = true;
+          },
+        }),
+        { status: 503, headers: { "Retry-After": "0" } },
+      );
     },
   });
-}
-async function collect(body) {
-  const frames = [];
+  const deadline = new AbortController();
+  const timer = setTimeout(() => deadline.abort(), 1000);
   try {
-    for await (const frame of decodeSse(body)) frames.push(frame);
-  } catch (error) {
-    return { frames, error };
-  }
-  return { frames };
-}
-
-test("SSE UTF-8: EOF inside a multi-byte character is a truncation that drops the partial frame", async () => {
-  const emoji = encoder.encode("😀");
-  for (let cut = 1; cut < emoji.length; cut++) {
-    const { frames, error } = await collect(
-      byteChunks(
-        "id: 1-0\ndata: one\n\n",
-        "id: 2-0\ndata: ",
-        emoji.slice(0, cut),
-      ),
+    assert.equal(
+      (await client.agents("a").get({ signal: deadline.signal })).id,
+      "a",
     );
-    assert.deepEqual(frames, [{ id: "1-0", event: "message", data: "one" }]);
-    assert.ok(error instanceof TruncatedStreamError, `cut ${cut}`);
-    assert.ok(error instanceof ProtocolError);
-    assert.equal(error.message, "The stream ended inside a UTF-8 sequence.");
+    assert.equal(attempts, 2);
+    assert.equal(cancelled, true);
+  } finally {
+    clearTimeout(timer);
   }
 });
 
-test("SSE UTF-8: genuinely invalid bytes stay fatal ProtocolError, not truncation", async () => {
-  const emoji = encoder.encode("😀");
-  const cases = {
-    "0xFF mid-stream": [
-      encoder.encode("data: a"),
-      Uint8Array.of(0xff),
-      "b\n\n",
-    ],
-    "lone continuation byte": [
-      encoder.encode("data: "),
-      Uint8Array.of(0x80),
-      "\n\n",
-    ],
-    "lone continuation byte as final chunk": [
-      "id: 1-0\ndata: one\n\ndata: ",
-      Uint8Array.of(0x80),
-    ],
-    "0xFF as final chunk": ["data: ", Uint8Array.of(0xff)],
-    "invalid continuation after lead byte": [
-      "data: ",
-      emoji.slice(0, 2),
-      Uint8Array.of(0x41),
-    ],
-    "overlong lead byte at EOF": ["data: ", Uint8Array.of(0xc0)],
-  };
-  for (const [name, parts] of Object.entries(cases)) {
-    const { error } = await collect(byteChunks(...parts));
-    assert.ok(error instanceof ProtocolError, name);
-    assert.ok(!(error instanceof TruncatedStreamError), name);
-    assert.equal(error.message, "The SSE stream contains invalid UTF-8.", name);
+test("long Retry-After returns the original rate limit error without an early retry", async () => {
+  const after = ["61", new Date(Date.now() + 120_000).toUTCString()];
+  for (const header of after) {
+    let attempts = 0;
+    const events = [];
+    const client = Client.public(ROOT, {
+      onEvent: (event) => events.push(event.phase),
+      fetch: async () => {
+        attempts++;
+        const response = problem(429, "rate_limited");
+        response.headers.set("Retry-After", header);
+        return response;
+      },
+    });
+    await assert.rejects(
+      client.agents("a").get({ signal: AbortSignal.timeout(1_000) }),
+      (error) => {
+        assert.ok(error instanceof RateLimitError);
+        assert.equal(error.status, 429);
+        assert.equal(error.code, "rate_limited");
+        assert.equal(error.requestId, "request-1");
+        assert.equal(error.retryAfter, header);
+        return true;
+      },
+    );
+    assert.equal(attempts, 1);
+    assert.deepEqual(events, ["start", "response"]);
   }
-});
-
-test("SSE UTF-8: a complete multi-byte character at EOF is not a UTF-8 truncation", async () => {
-  const emoji = encoder.encode("😀");
-  // Split mid-character across chunks, then complete frame: decoded normally.
-  const ok = await collect(
-    byteChunks("data: ", emoji.slice(0, 2), emoji.slice(2), "\n\n"),
-  );
-  assert.equal(ok.error, undefined);
-  assert.deepEqual(ok.frames, [{ id: "", event: "message", data: "😀" }]);
-  // Complete character but no frame terminator: still the frame-level truncation.
-  const open = await collect(byteChunks("data: ", emoji));
-  assert.deepEqual(open.frames, []);
-  assert.ok(open.error instanceof TruncatedStreamError);
-  assert.equal(open.error.message, "The stream ended inside an SSE frame.");
 });

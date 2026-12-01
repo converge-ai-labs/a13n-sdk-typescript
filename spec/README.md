@@ -1,14 +1,14 @@
 # TypeScript SDK Contract
 
-This repository owns `@converge.ai/a13n`: an authored Agent-first finite Interaction, generated typed resource bindings over Service `/api/v1` (excluding browser-navigation OIDC start and callback and the IdP-to-Service OIDC backchannel logout endpoint), one authenticated transport, tests and an independent npm lifecycle. Service owns identities, authorization, durable state, receipts and stream protocol. The pinned `contract/` is generated offline from one Service revision. The Console client is not an implementation dependency.
+This repository owns the `@converge.ai/a13n` TypeScript SDK: one Fetch transport, an overlay-projected resource surface, Agent workflows, realtime and streaming readers, and its npm packaging. Service owns authorization, durable execution, identities, versioning and wire schemas. [Pinned inputs](../contract/README.md) bind the SDK to Service 0.8.0.
 
-| Contract                                                       | Responsibility                                           |
-| -------------------------------------------------------------- | -------------------------------------------------------- |
-| [Overview](00-overview.md)                                     | Two layers, one transport and ordinary execution journey |
-| [Resources and lifetime](01-resources-and-client-lifetime.md)  | Authentication, scope, response and handle lifetimes     |
-| [Interaction and control](02-interaction-and-control.md)       | Agent start/send, exact Entry/Run result and commands    |
-| [Observation](03-observation-and-data-access.md)               | Finite stream, raw SSE, cursor and committed readback    |
-| [Resource management](04-resource-management.md)               | Generated collections, administration and Memory         |
-| [Protocol and compatibility](05-protocol-and-compatibility.md) | Pin, errors, validation and breaking cutover             |
+| Contract                                                       | Responsibility                                         |
+| -------------------------------------------------------------- | ------------------------------------------------------ |
+| [Overview](00-overview.md)                                     | Resource surface and ownership boundaries              |
+| [Resources and lifetime](01-resources-and-client-lifetime.md)  | Authentication, scope and transport lifetime           |
+| [Interaction and control](02-interaction-and-control.md)       | Conversation verbs, exact result and independent tools |
+| [Observation](03-observation-and-data-access.md)               | Run, Thread and Session streams, Realtime and readback |
+| [Resource management](04-resource-management.md)               | Model projection, pagination, ETags and administration |
+| [Protocol and compatibility](05-protocol-and-compatibility.md) | Overlay, errors, retries, webhooks and verification    |
 
-This is the current SDK contract. Service semantics remain upstream-owned; `contract/semantics/` contains pinned normative inputs. Contribution and release workflow lives in [CONTRIBUTING.md](../CONTRIBUTING.md).
+[Contributing](../CONTRIBUTING.md) owns development, acceptance and releases.
