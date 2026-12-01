@@ -1178,6 +1178,57 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/connector-events": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Connector Events */
+    get: operations["list_connector_events"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-events/{event_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Connector Event */
+    get: operations["get_connector_event"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-events/{event_id}/retry": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Retry Connector Event */
+    post: operations["retry_connector_event"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/connector-providers": {
     parameters: {
       query?: never;
@@ -1309,6 +1360,58 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/connector-providers/{provider_id}/apps/{app}/event-types": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Connector Event Types */
+    get: operations["list_connector_event_types"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-providers/{provider_id}/apps/{app}/event-types/{event_type}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Connector Event Type */
+    get: operations["get_connector_event_type"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-providers/{provider_id}/event-webhook": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Connector Event Webhook */
+    get: operations["get_connector_event_webhook"];
+    put?: never;
+    /** Configure Connector Event Webhook */
+    post: operations["configure_connector_event_webhook"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/connector-providers/{provider_id}/test": {
     parameters: {
       query?: never;
@@ -1320,6 +1423,79 @@ export interface paths {
     put?: never;
     /** Test connector provider */
     post: operations["test_connector_provider"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-triggers": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Connector Triggers */
+    get: operations["list_connector_triggers"];
+    put?: never;
+    /** Create Connector Trigger */
+    post: operations["create_connector_trigger"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-triggers/{trigger_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Connector Trigger */
+    get: operations["get_connector_trigger"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Update Connector Trigger */
+    patch: operations["update_connector_trigger"];
+    trace?: never;
+  };
+  "/api/v1/connector-triggers/{trigger_id}/{command}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Transition Connector Trigger */
+    post: operations["transition_connector_trigger"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-webhooks/{provider_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Receive Connector Webhook
+     * @description Authenticate the sender's signature; receipt confirms durable storage, not Agent completion.
+     */
+    post: operations["receive_connector_webhook"];
     delete?: never;
     options?: never;
     head?: never;
@@ -3304,6 +3480,46 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/realtime": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Check Realtime availability (Alpha)
+     * @description Report Alpha native live API capabilities for the selected Agent and Thread.
+     */
+    get: operations["realtime_availability"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/realtime/sessions": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Create a Realtime session ticket (Alpha)
+     * @description Issue a single-use ticket for the Alpha Realtime WebSocket at `/api/v1/workspaces/{workspace_id}/realtime`.
+     */
+    post: operations["create_realtime_session"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/runs": {
     parameters: {
       query?: never;
@@ -4600,6 +4816,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/threads/{thread_id}/tool-executions/{execution_id}/respond": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Respond To Tool Execution
+     * @description Settle an external tool execution and queue its result for the conversation.
+     */
+    post: operations["respond_to_tool_execution"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/threads/{thread_id}/tool-executions/{execution_id}/result": {
     parameters: {
       query?: never;
@@ -5601,6 +5837,11 @@ export interface components {
     };
     /** AgentConfig */
     "AgentConfig-Input": {
+      /**
+       * Async User Questions
+       * @default false
+       */
+      async_user_questions?: boolean;
       background_compaction?: components["schemas"]["BackgroundCompactionPolicy"];
       /**
        * Builtin Skills
@@ -5693,6 +5934,11 @@ export interface components {
     };
     /** AgentConfig */
     "AgentConfig-Output": {
+      /**
+       * Async User Questions
+       * @default false
+       */
+      async_user_questions?: boolean;
       background_compaction?: components["schemas"]["BackgroundCompactionPolicy"];
       /**
        * Builtin Skills
@@ -6122,6 +6368,11 @@ export interface components {
     AnalysisCreate: {
       /** Agent Id */
       agent_id?: string | null;
+      /**
+       * Attribute
+       * @description Root-span key:value selectors matching the trace listing rules, combined with AND. With agent_id, searches the Agent's newest 100 ended Runs in the window.
+       */
+      attribute?: string[];
       /**
        * Instructions
        * @default
@@ -6965,6 +7216,8 @@ export interface components {
       characteristics: components["schemas"]["HarnessModelCharacteristics-Output"];
       /** Identity */
       identity: string;
+      /** Model Api */
+      model_api?: string | null;
       /** Name */
       name: string;
       pricing: components["schemas"]["ModelPricingEntry-Output"] | null;
@@ -7148,6 +7401,12 @@ export interface components {
        * @enum {string}
        */
       kind: "client_tool";
+      /**
+       * Mode
+       * @default blocking
+       * @constant
+       */
+      mode?: "blocking";
       /** Name */
       name: string;
       /** Resources */
@@ -7174,6 +7433,12 @@ export interface components {
       metadata?: {
         [key: string]: components["schemas"]["JsonValue"];
       };
+      /**
+       * Mode
+       * @default blocking
+       * @enum {string}
+       */
+      mode?: "blocking" | "async";
       /** Name */
       name: string;
       /** Parameters Json Schema */
@@ -7260,6 +7525,7 @@ export interface components {
       | "builtin_skills"
       | "client_tools"
       | "user_questions"
+      | "async_user_questions"
       | "subagents"
       | "reviewer"
       | "media_understanding"
@@ -7549,9 +7815,22 @@ export interface components {
     /** ConnectorAppPage */
     ConnectorAppPage: {
       /** Items */
-      items: components["schemas"]["ConnectorApp"][];
+      items: components["schemas"]["ConnectorAppSummary"][];
       /** Next Cursor */
       next_cursor: string | null;
+    };
+    /** ConnectorAppSummary */
+    ConnectorAppSummary: {
+      /** Authentication Methods */
+      authentication_methods: string[];
+      /** Description */
+      description: string | null;
+      /** Key */
+      key: string;
+      /** Logo Url */
+      logo_url: string | null;
+      /** Name */
+      name: string;
     };
     /**
      * ConnectorConfig
@@ -7566,6 +7845,103 @@ export interface components {
       setup?: {
         [key: string]: components["schemas"]["JsonValue"];
       };
+    };
+    /** ConnectorEvent */
+    ConnectorEvent: {
+      /** Attempts */
+      attempts: number;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Event Type */
+      event_type: string;
+      /** Failure */
+      failure: string | null;
+      /** Id */
+      id: string;
+      /** Inbox Id */
+      inbox_id: string | null;
+      /**
+       * Occurred At
+       * Format: date-time
+       */
+      occurred_at: string;
+      /** Payload */
+      payload: {
+        [key: string]: components["schemas"]["JsonValue"];
+      } | null;
+      /** Provider Id */
+      provider_id: string;
+      /**
+       * Retryable
+       * @default false
+       */
+      retryable?: boolean;
+      /** Source Id */
+      source_id: string;
+      /**
+       * State
+       * @enum {string}
+       */
+      state:
+        "unmatched" | "pending" | "stored" | "ignored" | "submitted" | "failed";
+      /** Thread Id */
+      thread_id: string | null;
+      /** Trigger Id */
+      trigger_id: string | null;
+      /** Version */
+      version: number;
+    };
+    /** ConnectorTrigger */
+    ConnectorTrigger: {
+      /** Connection Id */
+      connection_id: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      definition: components["schemas"]["EventType"];
+      /** Event Type */
+      event_type: string;
+      /** Failure */
+      failure: string | null;
+      /** Id */
+      id: string;
+      /** Name */
+      name: string;
+      /** Operation Kind */
+      operation_kind: string | null;
+      /** Parameters */
+      parameters: {
+        [key: string]: components["schemas"]["JsonValue"];
+      };
+      /** Provider Id */
+      provider_id: string;
+      /** Remote Id */
+      remote_id: string | null;
+      /**
+       * Retryable
+       * @default false
+       */
+      retryable?: boolean;
+      /**
+       * State
+       * @enum {string}
+       */
+      state: "enabled" | "paused" | "retired";
+      target: components["schemas"]["SavedTarget"];
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      /** Version */
+      version: number;
+      /** Workspace Id */
+      workspace_id: string;
     };
     /**
      * ContentRef
@@ -9028,6 +9404,76 @@ export interface components {
       /** Type */
       type?: string | null;
     };
+    /** EventPage */
+    EventPage: {
+      /** Items */
+      items: components["schemas"]["ConnectorEvent"][];
+      /** Next Cursor */
+      next_cursor: string | null;
+    };
+    /** EventThreadTarget */
+    EventThreadTarget: {
+      /** Agent Id */
+      agent_id: string;
+      /** Agent Revision Id */
+      agent_revision_id?: string | null;
+      /**
+       * Instruction
+       * @default Process the following connector event.
+       */
+      instruction?: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "new_thread";
+      /** Principal Id */
+      principal_id: string;
+      /** Session Id */
+      session_id: string;
+      thread_id?: never;
+    };
+    /** EventType */
+    EventType: {
+      /** App */
+      app: string;
+      /** Config Schema */
+      config_schema: {
+        [key: string]: components["schemas"]["JsonValue"];
+      };
+      /**
+       * Description
+       * @default
+       */
+      description?: string;
+      /**
+       * Instructions
+       * @default
+       */
+      instructions?: string;
+      /** Key */
+      key: string;
+      /** Name */
+      name: string;
+      /** Payload Schema */
+      payload_schema?: {
+        [key: string]: components["schemas"]["JsonValue"];
+      } | null;
+      /**
+       * Requires Provider Setup
+       * @default false
+       */
+      requires_provider_setup?: boolean;
+      /** Version */
+      version?: string | null;
+    };
+    /** EventTypePage */
+    EventTypePage: {
+      /** Items */
+      items: components["schemas"]["EventType"][];
+      /** Next Cursor */
+      next_cursor?: null;
+    };
     /** Evidence */
     Evidence: {
       /** Run Id */
@@ -9037,6 +9483,8 @@ export interface components {
       /** Trace Id */
       trace_id: string;
     };
+    /** @enum {string} */
+    ExecutionKind: "shell" | "mcp_task" | "external";
     /** ExecutionObservation */
     ExecutionObservation: {
       execution: components["schemas"]["ExecutionView"];
@@ -9065,7 +9513,7 @@ export interface components {
     };
     /**
      * ExecutionView
-     * @description Run identity is the Service Run; attempt and worker identify the retained owner.
+     * @description Attempt identifies the origin. Worker identifies the owner of a worker-backed execution.
      */
     ExecutionView: {
       /** Attempt Id */
@@ -9095,6 +9543,8 @@ export interface components {
       execution_id: string;
       /** Expires At */
       expires_at: string | null;
+      external?: components["schemas"]["ExternalExecutionView"] | null;
+      external_kind?: components["schemas"]["ExternalExecutionKind"] | null;
       /** First Delivered At */
       first_delivered_at: string | null;
       /**
@@ -9123,7 +9573,7 @@ export interface components {
       /** Tool Name */
       tool_name: string;
       /** Worker Id */
-      worker_id: string;
+      worker_id?: string | null;
     };
     /**
      * ExistingRunEnvironment
@@ -9247,6 +9697,28 @@ export interface components {
       working_directory?: string | null;
       template_id?: never;
     };
+    /** ExistingThreadTarget */
+    ExistingThreadTarget: {
+      /** Agent Id */
+      agent_id: string;
+      /** Agent Revision Id */
+      agent_revision_id?: string | null;
+      /**
+       * Instruction
+       * @default Process the following connector event.
+       */
+      instruction?: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "thread";
+      /** Principal Id */
+      principal_id: string;
+      /** Thread Id */
+      thread_id: string;
+      session_id?: never;
+    };
     /** Export */
     Export: {
       /** Endpoint */
@@ -9288,6 +9760,18 @@ export interface components {
        */
       queued?: number;
     };
+    /** @enum {string} */
+    ExternalExecutionKind: "ask_user_question" | "client_tool";
+    /** ExternalExecutionView */
+    ExternalExecutionView: {
+      /** Arguments */
+      arguments: {
+        [key: string]: components["schemas"]["JsonValue"];
+      };
+      /** Awaiting Response */
+      awaiting_response: boolean;
+      kind: components["schemas"]["ExternalExecutionKind"];
+    };
     /**
      * ExternalTargetCreate
      * @description An envd daemon someone runs, registered by its endpoint and the token it accepts.
@@ -9322,6 +9806,16 @@ export interface components {
        */
       status: "failed";
       value?: never;
+    };
+    /** FailedResponse */
+    FailedResponse: {
+      /** Error */
+      error: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      status: "failed";
     };
     /** Failure */
     Failure: {
@@ -9842,6 +10336,15 @@ export interface components {
       purged: number;
     };
     Hosts: string[];
+    /** IceServer */
+    IceServer: {
+      /** Credential */
+      credential?: string | null;
+      /** Urls */
+      urls: string | string[];
+      /** Username */
+      username?: string | null;
+    };
     /**
      * ImageInputPolicy
      * @description Preparation limits for one model's image input, not native ModelSettings.
@@ -12409,8 +12912,10 @@ export interface components {
       | "connections"
       | "skills"
       | "environment_templates"
+      | "environments"
       | "providers"
       | "execution"
+      | "execution_control"
       | "schedules"
       | "usage"
       | "subscriptions"
@@ -12801,6 +13306,8 @@ export interface components {
       oauth_scheme?: string | null;
       /** Operations */
       operations?: components["schemas"]["WebOperation"][] | null;
+      /** Realtime Model Apis */
+      realtime_model_apis?: string[] | null;
       /** Settings Schemas */
       settings_schemas?: {
         [key: string]: {
@@ -12818,6 +13325,8 @@ export interface components {
        * @default false
        */
       supports_model_discovery?: boolean;
+      /** Supports Restricted Scrape */
+      supports_restricted_scrape?: boolean | null;
       /** Supports Stop */
       supports_stop?: boolean | null;
       /** Supports Test */
@@ -12912,6 +13421,155 @@ export interface components {
     };
     /** @enum {string} */
     ReadView: "detailed" | "compact";
+    /** RealtimeAvailability */
+    RealtimeAvailability: {
+      /**
+       * Accepts Images
+       * @default false
+       */
+      accepts_images?: boolean;
+      /**
+       * Accepts Text
+       * @default false
+       */
+      accepts_text?: boolean;
+      /** Audio Input Hz */
+      audio_input_hz?: number | null;
+      /** Audio Output Hz */
+      audio_output_hz?: number | null;
+      /**
+       * Can Start
+       * @default false
+       */
+      can_start?: boolean;
+      /**
+       * Maturity
+       * @default alpha
+       * @constant
+       */
+      maturity?: "alpha";
+      /** Max Duration Seconds */
+      max_duration_seconds?: number | null;
+      /**
+       * Max Images Per Input
+       * @default 0
+       */
+      max_images_per_input?: number;
+      /**
+       * Realtime
+       * @default false
+       */
+      realtime?: boolean;
+      /** Reason */
+      reason?: string | null;
+      /**
+       * Supported Image Types
+       * @default []
+       */
+      supported_image_types?: string[];
+      /**
+       * Supports Interruption
+       * @default false
+       */
+      supports_interruption?: boolean;
+      /**
+       * Transports
+       * @default []
+       */
+      transports?: components["schemas"]["Transport"][];
+    };
+    /** RealtimeSessionCreate */
+    RealtimeSessionCreate: {
+      /** Agent Id */
+      agent_id: string;
+      /** Agent Revision Id */
+      agent_revision_id?: string | null;
+      /**
+       * Audio
+       * @default true
+       */
+      audio?: boolean;
+      /**
+       * Draft
+       * @default
+       */
+      draft?: string;
+      /**
+       * Draft Asset Ids
+       * @default []
+       */
+      draft_asset_ids?: string[];
+      /** @default [] */
+      environments?: components["schemas"]["InitialMounts"];
+      /** Fork Run Id */
+      fork_run_id?: string | null;
+      /**
+       * Fresh Environments
+       * @default false
+       */
+      fresh_environments?: boolean;
+      /** Max Duration Seconds */
+      max_duration_seconds?: number | null;
+      max_usage?: components["schemas"]["UsageLimit"] | null;
+      /**
+       * Memories
+       * @default []
+       */
+      memories?: components["schemas"]["MemoryMount"][];
+      memory?: components["schemas"]["SessionMemorySettings"] | null;
+      options?: components["schemas"]["RunOptions-Input"];
+      /** Thread Id */
+      thread_id?: string | null;
+      /** @default websocket */
+      transport?: components["schemas"]["Transport"];
+    };
+    /** RealtimeSessionTicket */
+    RealtimeSessionTicket: {
+      /** Audio Input Hz */
+      audio_input_hz: number;
+      /** Audio Output Hz */
+      audio_output_hz: number;
+      /**
+       * Expires In
+       * @description Ticket lifetime in seconds.
+       */
+      expires_in: number;
+      /**
+       * Ice Servers
+       * @default []
+       */
+      ice_servers?: components["schemas"]["IceServer"][];
+      /**
+       * Maturity
+       * @default alpha
+       * @constant
+       */
+      maturity?: "alpha";
+      /** Max Duration Seconds */
+      max_duration_seconds: number;
+      /** Run Id */
+      run_id: string;
+      /** Session Id */
+      session_id: string;
+      /**
+       * Subprotocol
+       * @description Offer this protocol first and the ticket second.
+       * @constant
+       */
+      subprotocol: "a13n.realtime.v1";
+      /** Thread Id */
+      thread_id: string;
+      /**
+       * Ticket
+       * @description Single-use connection credential. Pass it as the second WebSocket subprotocol.
+       */
+      ticket: string;
+      /**
+       * Websocket Path
+       * @description WebSocket path relative to the Service origin.
+       */
+      websocket_path: string;
+    };
     /** RecipeOverrides */
     RecipeOverrides: {
       /** Volume Mounts */
@@ -13722,6 +14380,35 @@ export interface components {
     SandboxPolicy:
       | components["schemas"]["DisabledSandbox"]
       | components["schemas"]["RestrictedSandbox"];
+    /**
+     * SavedNewThreadTarget
+     * @description Old saved targets without a Session retain their original delivery behavior.
+     */
+    SavedNewThreadTarget: {
+      /** Agent Id */
+      agent_id: string;
+      /** Agent Revision Id */
+      agent_revision_id?: string | null;
+      /**
+       * Instruction
+       * @default Process the following connector event.
+       */
+      instruction?: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "new_thread";
+      /** Principal Id */
+      principal_id: string;
+      /** Session Id */
+      session_id?: string | null;
+      thread_id?: never;
+    };
+    SavedTarget:
+      | components["schemas"]["StoreOnly"]
+      | components["schemas"]["SavedNewThreadTarget"]
+      | components["schemas"]["ExistingThreadTarget"];
     /** Schedule */
     Schedule: {
       /** App Id */
@@ -14869,6 +15556,20 @@ export interface components {
     };
     /** @enum {string} */
     Steering: "boundary" | "immediate";
+    /** StoreOnly */
+    StoreOnly: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "store_only";
+      agent_id?: never;
+      agent_revision_id?: never;
+      instruction?: never;
+      principal_id?: never;
+      session_id?: never;
+      thread_id?: never;
+    };
     /** StructuredOutputAlternative */
     StructuredOutputAlternative: {
       /** Description */
@@ -14890,6 +15591,7 @@ export interface components {
       schema: {
         [key: string]: components["schemas"]["JsonValue"];
       };
+      mode?: never;
     };
     /** SubagentSelection */
     "SubagentSelection-Input": {
@@ -15042,6 +15744,15 @@ export interface components {
       /** Url */
       url?: string | null;
     };
+    /** SuccessfulResponse */
+    SuccessfulResponse: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      status: "succeeded";
+      value: components["schemas"]["JsonValue"];
+    };
     /** SystemInfo */
     SystemInfo: {
       /** Architecture */
@@ -15089,6 +15800,10 @@ export interface components {
     };
     /** @enum {string} */
     SystemPreset: "general" | "journal";
+    Target:
+      | components["schemas"]["StoreOnly"]
+      | components["schemas"]["EventThreadTarget"]
+      | components["schemas"]["ExistingThreadTarget"];
     /** Template */
     Template: {
       config: components["schemas"]["TemplateConfig"];
@@ -15249,6 +15964,69 @@ export interface components {
       total_chars: number;
       /** Version */
       version: string;
+    };
+    /** ThreadDetail */
+    ThreadDetail: {
+      /** App Id */
+      readonly app_id?: string | null;
+      /** Archived At */
+      archived_at: string | null;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Current Run Id */
+      current_run_id: string | null;
+      /** Environment Mounts */
+      environment_mounts: components["schemas"]["MountView"][];
+      execution?: components["schemas"]["ExecutionOverride"] | null;
+      /** Id */
+      id: string;
+      /** Labels */
+      labels: {
+        [key: string]: string;
+      };
+      /** Last Run Id */
+      last_run_id: string | null;
+      /** Mcp Headers */
+      mcp_headers: {
+        [key: string]: {
+          [key: string]: string;
+        };
+      };
+      /**
+       * Origin
+       * @enum {string}
+       */
+      origin: "new" | "fork" | "child";
+      /** Origin Run Id */
+      origin_run_id: string | null;
+      /** Origin Thread Id */
+      origin_thread_id: string | null;
+      /** Origin Tool Call Id */
+      origin_tool_call_id: string | null;
+      /**
+       * Purpose
+       * @default conversation
+       * @enum {string}
+       */
+      purpose?: "conversation" | "memory_organization";
+      /** Schedule Occurrence Id */
+      schedule_occurrence_id?: string | null;
+      /** Session Id */
+      session_id: string;
+      /** Subagent */
+      subagent: string | null;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      /** Version */
+      version: number;
+      /** Workspace Id */
+      workspace_id: string;
     };
     /**
      * ThreadNavigation
@@ -15736,7 +16514,10 @@ export interface components {
       total: number;
     };
     /** @enum {string} */
+    Transport: "websocket" | "webrtc";
+    /** @enum {string} */
     Trigger:
+      | "realtime"
       | "input"
       | "queued"
       | "resume"
@@ -15746,6 +16527,33 @@ export interface components {
       | "browser_handback"
       | "desktop_handback"
       | "spawned";
+    /** TriggerCreate */
+    TriggerCreate: {
+      /** Connection Id */
+      connection_id: string;
+      /** Event Type */
+      event_type: string;
+      /** Name */
+      name: string;
+      /** Parameters */
+      parameters?: {
+        [key: string]: components["schemas"]["JsonValue"];
+      };
+      target?: components["schemas"]["Target"];
+    };
+    /** TriggerPage */
+    TriggerPage: {
+      /** Items */
+      items: components["schemas"]["ConnectorTrigger"][];
+      /** Next Cursor */
+      next_cursor: string | null;
+    };
+    /** TriggerUpdate */
+    TriggerUpdate: {
+      /** Name */
+      name?: string | null;
+      target?: components["schemas"]["Target"] | null;
+    };
     /** TypedQuery */
     TypedQuery: {
       /**
@@ -16098,6 +16906,27 @@ export interface components {
     WaitReason: "approval" | "call" | "multiple" | "desktop_control";
     /** @enum {string} */
     WebOperation: "search" | "scrape";
+    /** Webhook */
+    Webhook: {
+      /** Configured */
+      configured: boolean;
+      /** Failure */
+      failure: string | null;
+      /** Operation */
+      operation: string | null;
+      /** Provider Id */
+      provider_id: string;
+      /** Remote Id */
+      remote_id: string | null;
+      /** Retryable */
+      retryable: boolean;
+      /** Secret Version */
+      secret_version: number;
+      /** Url */
+      url: string | null;
+      /** Version */
+      version: number;
+    };
     /**
      * WebhookDelivery
      * @description One webhook outbox row; its ID is the delivery ID receivers deduplicate by.
@@ -16738,6 +17567,7 @@ export interface operations {
           | "builtin_skills"
           | "client_tools"
           | "user_questions"
+          | "async_user_questions"
           | "subagents"
           | "reviewer"
           | "media_understanding"
@@ -18625,6 +19455,91 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
+  list_connector_events: {
+    parameters: {
+      query?: {
+        trigger_id?: string | null;
+        limit?: number;
+        cursor?: string | null;
+      };
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["EventPage"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  get_connector_event: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        event_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorEvent"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  retry_connector_event: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        event_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorEvent"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
   list_connector_providers: {
     parameters: {
       query?: {
@@ -18930,6 +19845,123 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
+  list_connector_event_types: {
+    parameters: {
+      query?: {
+        refresh?: boolean;
+      };
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        provider_id: string;
+        app: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["EventTypePage"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  get_connector_event_type: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        provider_id: string;
+        app: string;
+        event_type: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["EventType"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  get_connector_event_webhook: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        provider_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Webhook"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  configure_connector_event_webhook: {
+    parameters: {
+      query?: {
+        rotate?: boolean;
+      };
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        provider_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Webhook"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
   test_connector_provider: {
     parameters: {
       query?: never;
@@ -18952,6 +19984,177 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["ProviderTest"];
         };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  list_connector_triggers: {
+    parameters: {
+      query?: {
+        connection_id?: string | null;
+        limit?: number;
+        cursor?: string | null;
+      };
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TriggerPage"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  create_connector_trigger: {
+    parameters: {
+      query?: never;
+      header: {
+        "Idempotency-Key": string;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TriggerCreate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorTrigger"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  get_connector_trigger: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        trigger_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorTrigger"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  update_connector_trigger: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        trigger_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TriggerUpdate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorTrigger"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  transition_connector_trigger: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        trigger_id: string;
+        command: "enable" | "pause" | "retire" | "reconcile";
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorTrigger"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  receive_connector_webhook: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        provider_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       400: components["responses"]["Error"];
       default: components["responses"]["Error"];
@@ -23675,6 +24878,66 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
+  realtime_availability: {
+    parameters: {
+      query: {
+        agent_id: string;
+        agent_revision_id?: string | null;
+        thread_id?: string | null;
+        fork_run_id?: string | null;
+        model?: string | null;
+      };
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RealtimeAvailability"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  create_realtime_session: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RealtimeSessionCreate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RealtimeSessionTicket"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
   list_runs: {
     parameters: {
       query?: {
@@ -23830,6 +25093,7 @@ export interface operations {
           | "builtin_skills"
           | "client_tools"
           | "user_questions"
+          | "async_user_questions"
           | "subagents"
           | "reviewer"
           | "media_understanding"
@@ -25776,7 +27040,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["ThreadView"];
+          "application/json": components["schemas"]["ThreadDetail"];
         };
       };
       400: components["responses"]["Error"];
@@ -26501,6 +27765,7 @@ export interface operations {
         active?: boolean | null;
         limit?: number;
         cursor?: string | null;
+        kind?: components["schemas"]["ExecutionKind"] | null;
       };
       header?: {
         /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
@@ -26604,6 +27869,40 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["ExecutionObservation"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  respond_to_tool_execution: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        thread_id: string;
+        execution_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json":
+          | components["schemas"]["SuccessfulResponse"]
+          | components["schemas"]["FailedResponse"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ExecutionView"];
         };
       };
       400: components["responses"]["Error"];
@@ -26770,6 +28069,8 @@ export interface operations {
         session_id?: string | null;
         thread_id?: string | null;
         run_id?: string | null;
+        /** @description Match the owning Service Run's recorded Agent ID. Traces without Agent correlation are excluded; omit this filter to retain historical lookup behavior. */
+        agent_id?: string | null;
         /** @description key:value, an exact root span attribute */
         attribute?: string[] | null;
         started_after?: string | null;
@@ -26813,6 +28114,8 @@ export interface operations {
         session_id?: string | null;
         thread_id?: string | null;
         run_id?: string | null;
+        /** @description Match the owning Service Run's recorded Agent ID. Traces without Agent correlation are excluded; omit this filter to retain historical lookup behavior. */
+        agent_id?: string | null;
         attribute?: string[];
         started_after: string;
         started_before: string;
