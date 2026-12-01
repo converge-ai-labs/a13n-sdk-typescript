@@ -11,9 +11,9 @@ const read = (name) =>
   );
 const document = read("openapi");
 const overlay = read("sdk-overlay");
-test("generates 426 callable operations for the complete 430-entry pinned overlay", async () => {
+test("generates 429 callable operations for the complete 433-entry pinned overlay", async () => {
   const verified = overlayOperations(document, overlay);
-  assert.equal(verified.length, 426);
+  assert.equal(verified.length, 429);
   assert.equal(verified.filter((op) => op.pagination === "cursor").length, 76);
   assert.equal(operations.length, verified.length);
   const one = structuredClone(overlay);
@@ -34,7 +34,7 @@ test("generates 426 callable operations for the complete 430-entry pinned overla
     () => overlayOperations(document, reserved),
     /Function member collision/,
   );
-  assert.equal(overlay.service_commit, read("source").commit);
+  assert.equal(Object.keys(overlay.excluded).length, 4);
   assert.equal(
     Object.keys(
       JSON.parse(

@@ -1,6 +1,6 @@
 # Resource Management
 
-The pinned overlay maps 426 callable operations into 24 top-level domain resources plus `health()` and `ready()`. Use callable collections for resource selection by ID, key, path or revision. Workspace business requests keep implicit key scope or explicit login-session scope; organization and workspace selectors target administration paths. The four provider/browser protocol ingress operations remain outside the resource graph.
+The pinned overlay maps 429 callable operations into 24 top-level domain resources plus `health()` and `ready()`. Use callable collections for resource selection by ID, key, path or revision. Workspace business requests keep implicit key scope or explicit login-session scope; organization and workspace selectors target administration paths. The four provider/browser protocol ingress operations remain outside the resource graph.
 
 Normal JSON results are structural models. Named input/output schema pairs share one public type; evolving response vocabularies allow unknown string values. Known wire discriminators remain closed. Optional `undefined` values are omitted, and `null` is sent unchanged where admitted by the schema.
 

@@ -330,7 +330,7 @@ type Options65 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
-      Operations["retire_cloudflare_deployment"]["parameters"]["header"]
+      Operations["cancel_cloudflare_deployment_upgrade"]["parameters"]["header"]
     >["If-Match"]
   >;
 };
@@ -338,11 +338,27 @@ type Options66 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
-      Operations["retry_cloudflare_deployment"]["parameters"]["header"]
+      Operations["retire_cloudflare_deployment"]["parameters"]["header"]
     >["If-Match"]
   >;
 };
 type Options67 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["retry_cloudflare_deployment"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options68 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["upgrade_cloudflare_deployment"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options69 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_connections"]["parameters"]["query"]
@@ -351,8 +367,8 @@ type Options67 = {
     Operations["list_connections"]["parameters"]["query"]
   >["cursor"];
 };
-type Options68 = { signal?: AbortSignal | undefined };
-type Options69 = {
+type Options70 = { signal?: AbortSignal | undefined };
+type Options71 = {
   signal?: AbortSignal | undefined;
   state: NonNullable<
     Operations["complete_authorization"]["parameters"]["query"]
@@ -370,9 +386,9 @@ type Options69 = {
     Operations["complete_authorization"]["parameters"]["query"]
   >["session_uri"];
 };
-type Options70 = { signal?: AbortSignal | undefined };
-type Options71 = { signal?: AbortSignal | undefined };
-type Options72 = {
+type Options72 = { signal?: AbortSignal | undefined };
+type Options73 = { signal?: AbortSignal | undefined };
+type Options74 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -380,7 +396,7 @@ type Options72 = {
     >["If-Match"]
   >;
 };
-type Options73 = {
+type Options75 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -388,7 +404,7 @@ type Options73 = {
     >["If-Match"]
   >;
 };
-type Options74 = {
+type Options76 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -396,9 +412,9 @@ type Options74 = {
     >["If-Match"]
   >;
 };
-type Options75 = { signal?: AbortSignal | undefined };
-type Options76 = { signal?: AbortSignal | undefined };
-type Options77 = {
+type Options77 = { signal?: AbortSignal | undefined };
+type Options78 = { signal?: AbortSignal | undefined };
+type Options79 = {
   signal?: AbortSignal | undefined;
   name: NonNullable<
     Operations["define_connection_tools"]["parameters"]["query"]
@@ -416,7 +432,7 @@ type Options77 = {
     Operations["define_connection_tools"]["parameters"]["query"]
   >["query"];
 };
-type Options78 = {
+type Options80 = {
   signal?: AbortSignal | undefined;
   query?: NonNullable<
     Operations["index_connection_tools"]["parameters"]["query"]
@@ -428,7 +444,7 @@ type Options78 = {
     Operations["index_connection_tools"]["parameters"]["query"]
   >["cursor"];
 };
-type Options79 = {
+type Options81 = {
   signal?: AbortSignal | undefined;
   triggerId?: NonNullable<
     Operations["list_connector_events"]["parameters"]["query"]
@@ -440,8 +456,8 @@ type Options79 = {
     Operations["list_connector_events"]["parameters"]["query"]
   >["cursor"];
 };
-type Options80 = { signal?: AbortSignal | undefined };
-type Options81 = {
+type Options82 = { signal?: AbortSignal | undefined };
+type Options83 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -449,7 +465,7 @@ type Options81 = {
     >["If-Match"]
   >;
 };
-type Options82 = {
+type Options84 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_connector_providers"]["parameters"]["query"]
@@ -458,8 +474,8 @@ type Options82 = {
     Operations["list_connector_providers"]["parameters"]["query"]
   >["cursor"];
 };
-type Options83 = { signal?: AbortSignal | undefined };
-type Options84 = {
+type Options85 = { signal?: AbortSignal | undefined };
+type Options86 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -467,8 +483,8 @@ type Options84 = {
     >["If-Match"]
   >;
 };
-type Options85 = { signal?: AbortSignal | undefined };
-type Options86 = {
+type Options87 = { signal?: AbortSignal | undefined };
+type Options88 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -476,7 +492,7 @@ type Options86 = {
     >["If-Match"]
   >;
 };
-type Options87 = {
+type Options89 = {
   signal?: AbortSignal | undefined;
   query?: NonNullable<
     Operations["list_connector_apps"]["parameters"]["query"]
@@ -491,9 +507,9 @@ type Options87 = {
     Operations["list_connector_apps"]["parameters"]["query"]
   >["refresh"];
 };
-type Options88 = { signal?: AbortSignal | undefined };
-type Options89 = { signal?: AbortSignal | undefined };
-type Options90 = {
+type Options90 = { signal?: AbortSignal | undefined };
+type Options91 = { signal?: AbortSignal | undefined };
+type Options92 = {
   signal?: AbortSignal | undefined;
   name: NonNullable<
     Operations["define_connector_actions"]["parameters"]["query"]
@@ -511,7 +527,7 @@ type Options90 = {
     Operations["define_connector_actions"]["parameters"]["query"]
   >["query"];
 };
-type Options91 = {
+type Options93 = {
   signal?: AbortSignal | undefined;
   query?: NonNullable<
     Operations["index_connector_actions"]["parameters"]["query"]
@@ -523,15 +539,15 @@ type Options91 = {
     Operations["index_connector_actions"]["parameters"]["query"]
   >["cursor"];
 };
-type Options92 = {
+type Options94 = {
   signal?: AbortSignal | undefined;
   refresh?: NonNullable<
     Operations["list_connector_event_types"]["parameters"]["query"]
   >["refresh"];
 };
-type Options93 = { signal?: AbortSignal | undefined };
-type Options94 = { signal?: AbortSignal | undefined };
-type Options95 = {
+type Options95 = { signal?: AbortSignal | undefined };
+type Options96 = { signal?: AbortSignal | undefined };
+type Options97 = {
   signal?: AbortSignal | undefined;
   rotate?: NonNullable<
     Operations["configure_connector_event_webhook"]["parameters"]["query"]
@@ -542,8 +558,8 @@ type Options95 = {
     >["If-Match"]
   >;
 };
-type Options96 = { signal?: AbortSignal | undefined };
-type Options97 = {
+type Options98 = { signal?: AbortSignal | undefined };
+type Options99 = {
   signal?: AbortSignal | undefined;
   connectionId?: NonNullable<
     Operations["list_connector_triggers"]["parameters"]["query"]
@@ -555,7 +571,7 @@ type Options97 = {
     Operations["list_connector_triggers"]["parameters"]["query"]
   >["cursor"];
 };
-type Options98 = {
+type Options100 = {
   signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
     NonNullable<
@@ -563,8 +579,8 @@ type Options98 = {
     >["Idempotency-Key"]
   >;
 };
-type Options99 = { signal?: AbortSignal | undefined };
-type Options100 = {
+type Options101 = { signal?: AbortSignal | undefined };
+type Options102 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -572,7 +588,7 @@ type Options100 = {
     >["If-Match"]
   >;
 };
-type Options101 = {
+type Options103 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -580,7 +596,7 @@ type Options101 = {
     >["If-Match"]
   >;
 };
-type Options102 = {
+type Options104 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_devices"]["parameters"]["query"]
@@ -589,22 +605,22 @@ type Options102 = {
     Operations["list_devices"]["parameters"]["query"]
   >["cursor"];
 };
-type Options103 = { signal?: AbortSignal | undefined };
-type Options104 = {
+type Options105 = { signal?: AbortSignal | undefined };
+type Options106 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["delete_device"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options105 = { signal?: AbortSignal | undefined };
-type Options106 = {
+type Options107 = { signal?: AbortSignal | undefined };
+type Options108 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["update_device"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options107 = { signal?: AbortSignal | undefined };
-type Options108 = {
+type Options109 = { signal?: AbortSignal | undefined };
+type Options110 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -612,7 +628,7 @@ type Options108 = {
     >["If-Match"]
   >;
 };
-type Options109 = {
+type Options111 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_egress_credentials"]["parameters"]["query"]
@@ -624,9 +640,9 @@ type Options109 = {
     Operations["list_egress_credentials"]["parameters"]["query"]
   >["app_id"];
 };
-type Options110 = { signal?: AbortSignal | undefined };
-type Options111 = { signal?: AbortSignal | undefined };
-type Options112 = {
+type Options112 = { signal?: AbortSignal | undefined };
+type Options113 = { signal?: AbortSignal | undefined };
+type Options114 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -634,7 +650,7 @@ type Options112 = {
     >["If-Match"]
   >;
 };
-type Options113 = {
+type Options115 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -642,7 +658,7 @@ type Options113 = {
     >["If-Match"]
   >;
 };
-type Options114 = {
+type Options116 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_credential_sessions"]["parameters"]["query"]
@@ -651,8 +667,8 @@ type Options114 = {
     Operations["list_credential_sessions"]["parameters"]["query"]
   >["cursor"];
 };
-type Options115 = { signal?: AbortSignal | undefined };
-type Options116 = {
+type Options117 = { signal?: AbortSignal | undefined };
+type Options118 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -660,8 +676,8 @@ type Options116 = {
     >["If-Match"]
   >;
 };
-type Options117 = { signal?: AbortSignal | undefined };
-type Options118 = {
+type Options119 = { signal?: AbortSignal | undefined };
+type Options120 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_environment_providers"]["parameters"]["query"]
@@ -670,8 +686,8 @@ type Options118 = {
     Operations["list_environment_providers"]["parameters"]["query"]
   >["cursor"];
 };
-type Options119 = { signal?: AbortSignal | undefined };
-type Options120 = {
+type Options121 = { signal?: AbortSignal | undefined };
+type Options122 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -679,8 +695,8 @@ type Options120 = {
     >["If-Match"]
   >;
 };
-type Options121 = { signal?: AbortSignal | undefined };
-type Options122 = {
+type Options123 = { signal?: AbortSignal | undefined };
+type Options124 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -688,9 +704,9 @@ type Options122 = {
     >["If-Match"]
   >;
 };
-type Options123 = { signal?: AbortSignal | undefined };
-type Options124 = { signal?: AbortSignal | undefined };
-type Options125 = {
+type Options125 = { signal?: AbortSignal | undefined };
+type Options126 = { signal?: AbortSignal | undefined };
+type Options127 = {
   signal?: AbortSignal | undefined;
   label?: NonNullable<
     Operations["list_environment_templates"]["parameters"]["query"]
@@ -702,9 +718,9 @@ type Options125 = {
     Operations["list_environment_templates"]["parameters"]["query"]
   >["cursor"];
 };
-type Options126 = { signal?: AbortSignal | undefined };
-type Options127 = { signal?: AbortSignal | undefined };
-type Options128 = {
+type Options128 = { signal?: AbortSignal | undefined };
+type Options129 = { signal?: AbortSignal | undefined };
+type Options130 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -712,8 +728,8 @@ type Options128 = {
     >["If-Match"]
   >;
 };
-type Options129 = { signal?: AbortSignal | undefined };
-type Options130 = {
+type Options131 = { signal?: AbortSignal | undefined };
+type Options132 = {
   signal?: AbortSignal | undefined;
   status?: NonNullable<
     Operations["list_environments"]["parameters"]["query"]
@@ -728,8 +744,8 @@ type Options130 = {
     Operations["list_environments"]["parameters"]["query"]
   >["cursor"];
 };
-type Options131 = { signal?: AbortSignal | undefined };
-type Options132 = {
+type Options133 = { signal?: AbortSignal | undefined };
+type Options134 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -737,8 +753,8 @@ type Options132 = {
     >["If-Match"]
   >;
 };
-type Options133 = { signal?: AbortSignal | undefined };
-type Options134 = {
+type Options135 = { signal?: AbortSignal | undefined };
+type Options136 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -746,9 +762,9 @@ type Options134 = {
     >["If-Match"]
   >;
 };
-type Options135 = { signal?: AbortSignal | undefined };
-type Options136 = { signal?: AbortSignal | undefined };
-type Options137 = {
+type Options137 = { signal?: AbortSignal | undefined };
+type Options138 = { signal?: AbortSignal | undefined };
+type Options139 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_environment_credential_sessions"]["parameters"]["query"]
@@ -757,20 +773,11 @@ type Options137 = {
     Operations["list_environment_credential_sessions"]["parameters"]["query"]
   >["cursor"];
 };
-type Options138 = {
-  signal?: AbortSignal | undefined;
-  ifMatch: NonNullable<
-    NonNullable<
-      Operations["set_environment_debug_hold"]["parameters"]["header"]
-    >["If-Match"]
-  >;
-};
-type Options139 = { signal?: AbortSignal | undefined };
 type Options140 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
-      Operations["return_desktop_control"]["parameters"]["header"]
+      Operations["set_environment_debug_hold"]["parameters"]["header"]
     >["If-Match"]
   >;
 };
@@ -779,14 +786,23 @@ type Options142 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
-      Operations["take_over_desktop"]["parameters"]["header"]
+      Operations["return_desktop_control"]["parameters"]["header"]
     >["If-Match"]
   >;
 };
 type Options143 = { signal?: AbortSignal | undefined };
-type Options144 = { signal?: AbortSignal | undefined };
+type Options144 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["take_over_desktop"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
 type Options145 = { signal?: AbortSignal | undefined };
-type Options146 = {
+type Options146 = { signal?: AbortSignal | undefined };
+type Options147 = { signal?: AbortSignal | undefined };
+type Options148 = {
   signal?: AbortSignal | undefined;
   container?: NonNullable<
     Operations["get_kubernetes_environment_logs"]["parameters"]["query"]
@@ -798,7 +814,7 @@ type Options146 = {
     Operations["get_kubernetes_environment_logs"]["parameters"]["query"]
   >["tail_lines"];
 };
-type Options147 = {
+type Options149 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -806,9 +822,9 @@ type Options147 = {
     >["If-Match"]
   >;
 };
-type Options148 = { signal?: AbortSignal | undefined };
-type Options149 = { signal?: AbortSignal | undefined };
-type Options150 = {
+type Options150 = { signal?: AbortSignal | undefined };
+type Options151 = { signal?: AbortSignal | undefined };
+type Options152 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -816,7 +832,15 @@ type Options150 = {
     >["If-Match"]
   >;
 };
-type Options151 = {
+type Options153 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["start_environment"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options154 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -824,8 +848,8 @@ type Options151 = {
     >["If-Match"]
   >;
 };
-type Options152 = { signal?: AbortSignal | undefined };
-type Options153 = {
+type Options155 = { signal?: AbortSignal | undefined };
+type Options156 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_finding_analyses"]["parameters"]["query"]
@@ -834,7 +858,7 @@ type Options153 = {
     Operations["list_finding_analyses"]["parameters"]["query"]
   >["cursor"];
 };
-type Options154 = {
+type Options157 = {
   signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
     NonNullable<
@@ -842,7 +866,7 @@ type Options154 = {
     >["Idempotency-Key"]
   >;
 };
-type Options155 = {
+type Options158 = {
   signal?: AbortSignal | undefined;
   agentId?: NonNullable<
     Operations["list_findings"]["parameters"]["query"]
@@ -866,9 +890,9 @@ type Options155 = {
     Operations["list_findings"]["parameters"]["query"]
   >["cursor"];
 };
-type Options156 = { signal?: AbortSignal | undefined };
-type Options157 = { signal?: AbortSignal | undefined };
-type Options158 = {
+type Options159 = { signal?: AbortSignal | undefined };
+type Options160 = { signal?: AbortSignal | undefined };
+type Options161 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -876,8 +900,8 @@ type Options158 = {
     >["If-Match"]
   >;
 };
-type Options159 = { signal?: AbortSignal | undefined };
-type Options160 = {
+type Options162 = { signal?: AbortSignal | undefined };
+type Options163 = {
   signal?: AbortSignal | undefined;
   query?: NonNullable<
     Operations["list_mcp_servers"]["parameters"]["query"]
@@ -889,8 +913,8 @@ type Options160 = {
     Operations["list_mcp_servers"]["parameters"]["query"]
   >["cursor"];
 };
-type Options161 = { signal?: AbortSignal | undefined };
-type Options162 = {
+type Options164 = { signal?: AbortSignal | undefined };
+type Options165 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -898,7 +922,7 @@ type Options162 = {
     >["If-Match"]
   >;
 };
-type Options163 = {
+type Options166 = {
   signal?: AbortSignal | undefined;
   label?: NonNullable<
     Operations["list_memories"]["parameters"]["query"]
@@ -916,22 +940,22 @@ type Options163 = {
     Operations["list_memories"]["parameters"]["query"]
   >["cursor"];
 };
-type Options164 = { signal?: AbortSignal | undefined };
-type Options165 = { signal?: AbortSignal | undefined };
-type Options166 = {
+type Options167 = { signal?: AbortSignal | undefined };
+type Options168 = { signal?: AbortSignal | undefined };
+type Options169 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["delete_memory"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options167 = { signal?: AbortSignal | undefined };
-type Options168 = {
+type Options170 = { signal?: AbortSignal | undefined };
+type Options171 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["update_memory"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options169 = {
+type Options172 = {
   signal?: AbortSignal | undefined;
   prefix?: NonNullable<
     Operations["list_files"]["parameters"]["query"]
@@ -941,28 +965,28 @@ type Options169 = {
     Operations["list_files"]["parameters"]["query"]
   >["cursor"];
 };
-type Options170 = { signal?: AbortSignal | undefined };
-type Options171 = {
+type Options173 = { signal?: AbortSignal | undefined };
+type Options174 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["move_file"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options172 = {
+type Options175 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["delete_file"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options173 = { signal?: AbortSignal | undefined };
-type Options174 = {
+type Options176 = { signal?: AbortSignal | undefined };
+type Options177 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["replace_file"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options175 = { signal?: AbortSignal | undefined };
-type Options176 = {
+type Options178 = { signal?: AbortSignal | undefined };
+type Options179 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -970,7 +994,7 @@ type Options176 = {
     >["If-Match"]
   >;
 };
-type Options177 = {
+type Options180 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_records"]["parameters"]["query"]
@@ -979,15 +1003,15 @@ type Options177 = {
     Operations["list_records"]["parameters"]["query"]
   >["cursor"];
 };
-type Options178 = { signal?: AbortSignal | undefined };
-type Options179 = { signal?: AbortSignal | undefined };
-type Options180 = { signal?: AbortSignal | undefined };
 type Options181 = { signal?: AbortSignal | undefined };
-type Options182 = {
+type Options182 = { signal?: AbortSignal | undefined };
+type Options183 = { signal?: AbortSignal | undefined };
+type Options184 = { signal?: AbortSignal | undefined };
+type Options185 = {
   signal?: AbortSignal | undefined;
   path: NonNullable<Operations["purge_history"]["parameters"]["query"]>["path"];
 };
-type Options183 = {
+type Options186 = {
   signal?: AbortSignal | undefined;
   path?: NonNullable<
     Operations["list_memory_revisions"]["parameters"]["query"]
@@ -1002,14 +1026,14 @@ type Options183 = {
     Operations["list_memory_revisions"]["parameters"]["query"]
   >["cursor"];
 };
-type Options184 = { signal?: AbortSignal | undefined };
-type Options185 = {
+type Options187 = { signal?: AbortSignal | undefined };
+type Options188 = {
   signal?: AbortSignal | undefined;
   ifMatch?: NonNullable<
     Operations["restore_memory_revision"]["parameters"]["header"]
   >["If-Match"];
 };
-type Options186 = {
+type Options189 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_memory_organizations"]["parameters"]["query"]
@@ -1018,18 +1042,18 @@ type Options186 = {
     Operations["list_memory_organizations"]["parameters"]["query"]
   >["cursor"];
 };
-type Options187 = { signal?: AbortSignal | undefined };
-type Options188 = { signal?: AbortSignal | undefined };
-type Options189 = { signal?: AbortSignal | undefined };
 type Options190 = { signal?: AbortSignal | undefined };
-type Options191 = {
+type Options191 = { signal?: AbortSignal | undefined };
+type Options192 = { signal?: AbortSignal | undefined };
+type Options193 = { signal?: AbortSignal | undefined };
+type Options194 = {
   signal?: AbortSignal | undefined;
   path: NonNullable<
     Operations["get_organization_candidate_diff"]["parameters"]["query"]
   >["path"];
 };
-type Options192 = { signal?: AbortSignal | undefined };
-type Options193 = {
+type Options195 = { signal?: AbortSignal | undefined };
+type Options196 = {
   signal?: AbortSignal | undefined;
   path: NonNullable<
     Operations["get_organization_candidate_file"]["parameters"]["query"]
@@ -1038,7 +1062,7 @@ type Options193 = {
     Operations["get_organization_candidate_file"]["parameters"]["query"]
   >["candidate_seq"];
 };
-type Options194 = {
+type Options197 = {
   signal?: AbortSignal | undefined;
   candidateSeq: NonNullable<
     Operations["get_organization_candidate_replacement"]["parameters"]["query"]
@@ -1047,7 +1071,7 @@ type Options194 = {
     Operations["get_organization_candidate_replacement"]["parameters"]["query"]
   >["target_seq"];
 };
-type Options195 = {
+type Options198 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_memory_providers"]["parameters"]["query"]
@@ -1056,8 +1080,8 @@ type Options195 = {
     Operations["list_memory_providers"]["parameters"]["query"]
   >["cursor"];
 };
-type Options196 = { signal?: AbortSignal | undefined };
-type Options197 = {
+type Options199 = { signal?: AbortSignal | undefined };
+type Options200 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1065,8 +1089,8 @@ type Options197 = {
     >["If-Match"]
   >;
 };
-type Options198 = { signal?: AbortSignal | undefined };
-type Options199 = {
+type Options201 = { signal?: AbortSignal | undefined };
+type Options202 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1074,8 +1098,8 @@ type Options199 = {
     >["If-Match"]
   >;
 };
-type Options200 = { signal?: AbortSignal | undefined };
-type Options201 = {
+type Options203 = { signal?: AbortSignal | undefined };
+type Options204 = {
   signal?: AbortSignal | undefined;
   label?: NonNullable<
     Operations["list_spaces"]["parameters"]["query"]
@@ -1093,52 +1117,52 @@ type Options201 = {
     Operations["list_spaces"]["parameters"]["query"]
   >["cursor"];
 };
-type Options202 = { signal?: AbortSignal | undefined };
-type Options203 = {
+type Options205 = { signal?: AbortSignal | undefined };
+type Options206 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["delete_space"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options204 = { signal?: AbortSignal | undefined };
-type Options205 = {
+type Options207 = { signal?: AbortSignal | undefined };
+type Options208 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["update_space"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options206 = { signal?: AbortSignal | undefined };
-type Options207 = {
-  signal?: AbortSignal | undefined;
-  limit?: NonNullable<
-    Operations["list_space_organizations"]["parameters"]["query"]
-  >["limit"];
-  cursor?: NonNullable<
-    Operations["list_space_organizations"]["parameters"]["query"]
-  >["cursor"];
-};
-type Options208 = { signal?: AbortSignal | undefined };
-type Options209 = {
-  signal?: AbortSignal | undefined;
-  limit?: NonNullable<
-    Operations["list_space_sessions"]["parameters"]["query"]
-  >["limit"];
-  cursor?: NonNullable<
-    Operations["list_space_sessions"]["parameters"]["query"]
-  >["cursor"];
-};
+type Options209 = { signal?: AbortSignal | undefined };
 type Options210 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
+    Operations["list_space_organizations"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_space_organizations"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options211 = { signal?: AbortSignal | undefined };
+type Options212 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_space_sessions"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_space_sessions"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options213 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
     Operations["list_dashboards"]["parameters"]["query"]
   >["limit"];
   cursor?: NonNullable<
     Operations["list_dashboards"]["parameters"]["query"]
   >["cursor"];
 };
-type Options211 = { signal?: AbortSignal | undefined };
-type Options212 = { signal?: AbortSignal | undefined };
-type Options213 = {
+type Options214 = { signal?: AbortSignal | undefined };
+type Options215 = { signal?: AbortSignal | undefined };
+type Options216 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1146,8 +1170,8 @@ type Options213 = {
     >["If-Match"]
   >;
 };
-type Options214 = { signal?: AbortSignal | undefined };
-type Options215 = {
+type Options217 = { signal?: AbortSignal | undefined };
+type Options218 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1155,7 +1179,7 @@ type Options215 = {
     >["If-Match"]
   >;
 };
-type Options216 = {
+type Options219 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_metrics_data_sources"]["parameters"]["query"]
@@ -1164,10 +1188,10 @@ type Options216 = {
     Operations["list_metrics_data_sources"]["parameters"]["query"]
   >["cursor"];
 };
-type Options217 = { signal?: AbortSignal | undefined };
-type Options218 = { signal?: AbortSignal | undefined };
-type Options219 = { signal?: AbortSignal | undefined };
-type Options220 = {
+type Options220 = { signal?: AbortSignal | undefined };
+type Options221 = { signal?: AbortSignal | undefined };
+type Options222 = { signal?: AbortSignal | undefined };
+type Options223 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1175,8 +1199,8 @@ type Options220 = {
     >["If-Match"]
   >;
 };
-type Options221 = { signal?: AbortSignal | undefined };
-type Options222 = {
+type Options224 = { signal?: AbortSignal | undefined };
+type Options225 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1184,8 +1208,8 @@ type Options222 = {
     >["If-Match"]
   >;
 };
-type Options223 = { signal?: AbortSignal | undefined };
-type Options224 = {
+type Options226 = { signal?: AbortSignal | undefined };
+type Options227 = {
   signal?: AbortSignal | undefined;
   provider?: NonNullable<
     Operations["get_model_catalog"]["parameters"]["query"]
@@ -1221,7 +1245,7 @@ type Options224 = {
     Operations["get_model_catalog"]["parameters"]["query"]
   >["version"];
 };
-type Options225 = {
+type Options228 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_model_providers"]["parameters"]["query"]
@@ -1230,8 +1254,8 @@ type Options225 = {
     Operations["list_model_providers"]["parameters"]["query"]
   >["cursor"];
 };
-type Options226 = { signal?: AbortSignal | undefined };
-type Options227 = {
+type Options229 = { signal?: AbortSignal | undefined };
+type Options230 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1239,8 +1263,8 @@ type Options227 = {
     >["If-Match"]
   >;
 };
-type Options228 = { signal?: AbortSignal | undefined };
-type Options229 = {
+type Options231 = { signal?: AbortSignal | undefined };
+type Options232 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1248,13 +1272,13 @@ type Options229 = {
     >["If-Match"]
   >;
 };
-type Options230 = { signal?: AbortSignal | undefined };
-type Options231 = { signal?: AbortSignal | undefined };
-type Options232 = { signal?: AbortSignal | undefined };
 type Options233 = { signal?: AbortSignal | undefined };
 type Options234 = { signal?: AbortSignal | undefined };
 type Options235 = { signal?: AbortSignal | undefined };
-type Options236 = {
+type Options236 = { signal?: AbortSignal | undefined };
+type Options237 = { signal?: AbortSignal | undefined };
+type Options238 = { signal?: AbortSignal | undefined };
+type Options239 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_models"]["parameters"]["query"]
@@ -1263,16 +1287,16 @@ type Options236 = {
     Operations["list_models"]["parameters"]["query"]
   >["cursor"];
 };
-type Options237 = { signal?: AbortSignal | undefined };
-type Options238 = { signal?: AbortSignal | undefined };
-type Options239 = {
+type Options240 = { signal?: AbortSignal | undefined };
+type Options241 = { signal?: AbortSignal | undefined };
+type Options242 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["update_model"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options240 = { signal?: AbortSignal | undefined };
-type Options241 = {
+type Options243 = { signal?: AbortSignal | undefined };
+type Options244 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_organizations"]["parameters"]["query"]
@@ -1281,8 +1305,8 @@ type Options241 = {
     Operations["list_organizations"]["parameters"]["query"]
   >["cursor"];
 };
-type Options242 = { signal?: AbortSignal | undefined };
-type Options243 = {
+type Options245 = { signal?: AbortSignal | undefined };
+type Options246 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1290,8 +1314,8 @@ type Options243 = {
     >["If-Match"]
   >;
 };
-type Options244 = { signal?: AbortSignal | undefined };
-type Options245 = {
+type Options247 = { signal?: AbortSignal | undefined };
+type Options248 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1299,7 +1323,7 @@ type Options245 = {
     >["If-Match"]
   >;
 };
-type Options246 = {
+type Options249 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_organization_audit_events"]["parameters"]["query"]
@@ -1308,7 +1332,7 @@ type Options246 = {
     Operations["list_organization_audit_events"]["parameters"]["query"]
   >["cursor"];
 };
-type Options247 = {
+type Options250 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_organization_grants"]["parameters"]["query"]
@@ -1317,10 +1341,10 @@ type Options247 = {
     Operations["list_organization_grants"]["parameters"]["query"]
   >["cursor"];
 };
-type Options248 = { signal?: AbortSignal | undefined };
-type Options249 = { signal?: AbortSignal | undefined };
-type Options250 = { signal?: AbortSignal | undefined };
-type Options251 = {
+type Options251 = { signal?: AbortSignal | undefined };
+type Options252 = { signal?: AbortSignal | undefined };
+type Options253 = { signal?: AbortSignal | undefined };
+type Options254 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1328,8 +1352,8 @@ type Options251 = {
     >["If-Match"]
   >;
 };
-type Options252 = { signal?: AbortSignal | undefined };
-type Options253 = {
+type Options255 = { signal?: AbortSignal | undefined };
+type Options256 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1338,7 +1362,7 @@ type Options253 = {
   >;
   contentType: "image/jpeg" | "image/png" | "image/webp";
 };
-type Options254 = {
+type Options257 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_organization_invitations"]["parameters"]["query"]
@@ -1347,8 +1371,8 @@ type Options254 = {
     Operations["list_organization_invitations"]["parameters"]["query"]
   >["cursor"];
 };
-type Options255 = { signal?: AbortSignal | undefined };
-type Options256 = {
+type Options258 = { signal?: AbortSignal | undefined };
+type Options259 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1356,7 +1380,7 @@ type Options256 = {
     >["If-Match"]
   >;
 };
-type Options257 = {
+type Options260 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1364,7 +1388,7 @@ type Options257 = {
     >["If-Match"]
   >;
 };
-type Options258 = {
+type Options261 = {
   signal?: AbortSignal | undefined;
   kind?: NonNullable<Operations["list_members"]["parameters"]["query"]>["kind"];
   limit?: NonNullable<
@@ -1374,9 +1398,9 @@ type Options258 = {
     Operations["list_members"]["parameters"]["query"]
   >["cursor"];
 };
-type Options259 = { signal?: AbortSignal | undefined };
-type Options260 = { signal?: AbortSignal | undefined };
-type Options261 = {
+type Options262 = { signal?: AbortSignal | undefined };
+type Options263 = { signal?: AbortSignal | undefined };
+type Options264 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_organization_workspaces"]["parameters"]["query"]
@@ -1385,10 +1409,10 @@ type Options261 = {
     Operations["list_organization_workspaces"]["parameters"]["query"]
   >["cursor"];
 };
-type Options262 = { signal?: AbortSignal | undefined };
-type Options263 = { signal?: AbortSignal | undefined };
-type Options264 = { signal?: AbortSignal | undefined };
-type Options265 = {
+type Options265 = { signal?: AbortSignal | undefined };
+type Options266 = { signal?: AbortSignal | undefined };
+type Options267 = { signal?: AbortSignal | undefined };
+type Options268 = {
   signal?: AbortSignal | undefined;
   agentId: NonNullable<
     Operations["realtime_availability"]["parameters"]["query"]
@@ -1406,8 +1430,8 @@ type Options265 = {
     Operations["realtime_availability"]["parameters"]["query"]
   >["model"];
 };
-type Options266 = { signal?: AbortSignal | undefined };
-type Options267 = {
+type Options269 = { signal?: AbortSignal | undefined };
+type Options270 = {
   signal?: AbortSignal | undefined;
   textQuery?: NonNullable<
     Operations["list_runs"]["parameters"]["query"]
@@ -1438,7 +1462,7 @@ type Options267 = {
     Operations["list_runs"]["parameters"]["query"]
   >["cursor"];
 };
-type Options268 = {
+type Options271 = {
   signal?: AbortSignal | undefined;
   view?: NonNullable<Operations["get_run"]["parameters"]["query"]>["view"];
   section?: NonNullable<
@@ -1451,13 +1475,13 @@ type Options268 = {
   >["version"];
   query?: NonNullable<Operations["get_run"]["parameters"]["query"]>["query"];
 };
-type Options269 = {
+type Options272 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["update_run"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options270 = {
+type Options273 = {
   signal?: AbortSignal | undefined;
   view?: NonNullable<
     Operations["get_run_agent"]["parameters"]["query"]
@@ -1481,12 +1505,12 @@ type Options270 = {
     Operations["get_run_agent"]["parameters"]["query"]
   >["query"];
 };
-type Options271 = { signal?: AbortSignal | undefined };
-type Options272 = { signal?: AbortSignal | undefined };
-type Options273 = { signal?: AbortSignal | undefined };
 type Options274 = { signal?: AbortSignal | undefined };
 type Options275 = { signal?: AbortSignal | undefined };
-type Options276 = {
+type Options276 = { signal?: AbortSignal | undefined };
+type Options277 = { signal?: AbortSignal | undefined };
+type Options278 = { signal?: AbortSignal | undefined };
+type Options279 = {
   signal?: AbortSignal | undefined;
   view?: NonNullable<
     Operations["list_attempt_spans"]["parameters"]["query"]
@@ -1507,7 +1531,8 @@ type Options276 = {
     Operations["list_attempt_spans"]["parameters"]["query"]
   >["cursor"];
 };
-type Options277 = {
+type Options280 = { signal?: AbortSignal | undefined };
+type Options281 = {
   signal?: AbortSignal | undefined;
   view?: NonNullable<
     Operations["get_run_content"]["parameters"]["query"]
@@ -1525,7 +1550,7 @@ type Options277 = {
     Operations["get_run_content"]["parameters"]["query"]
   >["query"];
 };
-type Options278 = {
+type Options282 = {
   signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
     NonNullable<
@@ -1533,9 +1558,8 @@ type Options278 = {
     >["Idempotency-Key"]
   >;
 };
-type Options279 = { signal?: AbortSignal | undefined };
-type Options280 = { signal?: AbortSignal | undefined };
-type Options281 = {
+type Options283 = { signal?: AbortSignal | undefined };
+type Options284 = {
   signal?: AbortSignal | undefined;
   before?: NonNullable<
     Operations["list_run_items"]["parameters"]["query"]
@@ -1559,7 +1583,7 @@ type Options281 = {
     Operations["list_run_items"]["parameters"]["query"]
   >["tool_name"];
 };
-type Options282 = {
+type Options285 = {
   signal?: AbortSignal | undefined;
   ordinal: NonNullable<
     Operations["read_run_item_content"]["parameters"]["query"]
@@ -1580,7 +1604,7 @@ type Options282 = {
     Operations["read_run_item_content"]["parameters"]["query"]
   >["query"];
 };
-type Options283 = {
+type Options286 = {
   signal?: AbortSignal | undefined;
   cursor?: NonNullable<
     Operations["get_run_lineage"]["parameters"]["query"]
@@ -1589,9 +1613,9 @@ type Options283 = {
     Operations["get_run_lineage"]["parameters"]["query"]
   >["limit"];
 };
-type Options284 = { signal?: AbortSignal | undefined };
-type Options285 = { signal?: AbortSignal | undefined };
-type Options286 = {
+type Options287 = { signal?: AbortSignal | undefined };
+type Options288 = { signal?: AbortSignal | undefined };
+type Options289 = {
   signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
     NonNullable<
@@ -1599,7 +1623,7 @@ type Options286 = {
     >["Idempotency-Key"]
   >;
 };
-type Options287 = {
+type Options290 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_schedules"]["parameters"]["query"]
@@ -1624,7 +1648,7 @@ type Options287 = {
   >["label"];
   q?: NonNullable<Operations["list_schedules"]["parameters"]["query"]>["q"];
 };
-type Options288 = {
+type Options291 = {
   signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
     NonNullable<
@@ -1632,34 +1656,12 @@ type Options288 = {
     >["Idempotency-Key"]
   >;
 };
-type Options289 = { signal?: AbortSignal | undefined };
-type Options290 = {
+type Options292 = { signal?: AbortSignal | undefined };
+type Options293 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
       Operations["archive_schedule"]["parameters"]["header"]
-    >["If-Match"]
-  >;
-};
-type Options291 = { signal?: AbortSignal | undefined };
-type Options292 = {
-  signal?: AbortSignal | undefined;
-  ifMatch: NonNullable<
-    NonNullable<
-      Operations["update_schedule"]["parameters"]["header"]
-    >["If-Match"]
-  >;
-};
-type Options293 = {
-  signal?: AbortSignal | undefined;
-  idempotencyKey: NonNullable<
-    NonNullable<
-      Operations["dispatch_schedule"]["parameters"]["header"]
-    >["Idempotency-Key"]
-  >;
-  ifMatch: NonNullable<
-    NonNullable<
-      Operations["dispatch_schedule"]["parameters"]["header"]
     >["If-Match"]
   >;
 };
@@ -1668,11 +1670,33 @@ type Options295 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
-      Operations["enable_schedule"]["parameters"]["header"]
+      Operations["update_schedule"]["parameters"]["header"]
     >["If-Match"]
   >;
 };
 type Options296 = {
+  signal?: AbortSignal | undefined;
+  idempotencyKey: NonNullable<
+    NonNullable<
+      Operations["dispatch_schedule"]["parameters"]["header"]
+    >["Idempotency-Key"]
+  >;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["dispatch_schedule"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options297 = { signal?: AbortSignal | undefined };
+type Options298 = {
+  signal?: AbortSignal | undefined;
+  ifMatch: NonNullable<
+    NonNullable<
+      Operations["enable_schedule"]["parameters"]["header"]
+    >["If-Match"]
+  >;
+};
+type Options299 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_schedule_occurrences"]["parameters"]["query"]
@@ -1699,13 +1723,13 @@ type Options296 = {
     Operations["list_schedule_occurrences"]["parameters"]["query"]
   >["include"];
 };
-type Options297 = {
+type Options300 = {
   signal?: AbortSignal | undefined;
   include?: NonNullable<
     Operations["get_schedule_occurrence"]["parameters"]["query"]
   >["include"];
 };
-type Options298 = {
+type Options301 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1713,9 +1737,18 @@ type Options298 = {
     >["If-Match"]
   >;
 };
-type Options299 = { signal?: AbortSignal | undefined };
-type Options300 = {
+type Options302 = { signal?: AbortSignal | undefined };
+type Options303 = {
   signal?: AbortSignal | undefined;
+  view?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["view"];
+  title?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["title"];
+  eventTarget?: NonNullable<
+    Operations["list_sessions"]["parameters"]["query"]
+  >["event_target"];
   textQuery?: NonNullable<
     Operations["list_sessions"]["parameters"]["query"]
   >["text_query"];
@@ -1757,9 +1790,9 @@ type Options300 = {
     Operations["list_sessions"]["parameters"]["query"]
   >["cursor"];
 };
-type Options301 = { signal?: AbortSignal | undefined };
-type Options302 = { signal?: AbortSignal | undefined };
-type Options303 = {
+type Options304 = { signal?: AbortSignal | undefined };
+type Options305 = { signal?: AbortSignal | undefined };
+type Options306 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1767,14 +1800,14 @@ type Options303 = {
     >["If-Match"]
   >;
 };
-type Options304 = {
+type Options307 = {
   signal?: AbortSignal | undefined;
   entryId: NonNullable<
     Operations["get_message_authors"]["parameters"]["query"]
   >["entry_id"];
 };
-type Options305 = { signal?: AbortSignal | undefined };
-type Options306 = {
+type Options308 = { signal?: AbortSignal | undefined };
+type Options309 = {
   signal?: AbortSignal | undefined;
   origin?: NonNullable<
     Operations["list_session_threads"]["parameters"]["query"]
@@ -1789,7 +1822,7 @@ type Options306 = {
     Operations["list_session_threads"]["parameters"]["query"]
   >["cursor"];
 };
-type Options307 = {
+type Options310 = {
   signal?: AbortSignal | undefined;
   label?: NonNullable<
     Operations["list_skills"]["parameters"]["query"]
@@ -1808,23 +1841,23 @@ type Options307 = {
     Operations["list_skills"]["parameters"]["query"]
   >["cursor"];
 };
-type Options308 = { signal?: AbortSignal | undefined };
-type Options309 = { signal?: AbortSignal | undefined };
-type Options310 = { signal?: AbortSignal | undefined };
-type Options311 = {
+type Options311 = { signal?: AbortSignal | undefined };
+type Options312 = { signal?: AbortSignal | undefined };
+type Options313 = { signal?: AbortSignal | undefined };
+type Options314 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["update_skill"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options312 = {
+type Options315 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["archive_skill"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options313 = { signal?: AbortSignal | undefined };
-type Options314 = {
+type Options316 = { signal?: AbortSignal | undefined };
+type Options317 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_skill_revisions"]["parameters"]["query"]
@@ -1833,7 +1866,7 @@ type Options314 = {
     Operations["list_skill_revisions"]["parameters"]["query"]
   >["cursor"];
 };
-type Options315 = {
+type Options318 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1841,10 +1874,10 @@ type Options315 = {
     >["If-Match"]
   >;
 };
-type Options316 = { signal?: AbortSignal | undefined };
-type Options317 = { signal?: AbortSignal | undefined };
-type Options318 = { signal?: AbortSignal | undefined };
-type Options319 = {
+type Options319 = { signal?: AbortSignal | undefined };
+type Options320 = { signal?: AbortSignal | undefined };
+type Options321 = { signal?: AbortSignal | undefined };
+type Options322 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1852,7 +1885,7 @@ type Options319 = {
     >["If-Match"]
   >;
 };
-type Options320 = {
+type Options323 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1860,8 +1893,8 @@ type Options320 = {
     >["If-Match"]
   >;
 };
-type Options321 = { signal?: AbortSignal | undefined };
-type Options322 = {
+type Options324 = { signal?: AbortSignal | undefined };
+type Options325 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_subscriptions"]["parameters"]["query"]
@@ -1870,8 +1903,8 @@ type Options322 = {
     Operations["list_subscriptions"]["parameters"]["query"]
   >["cursor"];
 };
-type Options323 = { signal?: AbortSignal | undefined };
-type Options324 = {
+type Options326 = { signal?: AbortSignal | undefined };
+type Options327 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1879,8 +1912,8 @@ type Options324 = {
     >["If-Match"]
   >;
 };
-type Options325 = { signal?: AbortSignal | undefined };
-type Options326 = {
+type Options328 = { signal?: AbortSignal | undefined };
+type Options329 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1888,7 +1921,7 @@ type Options326 = {
     >["If-Match"]
   >;
 };
-type Options327 = {
+type Options330 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_deliveries"]["parameters"]["query"]
@@ -1897,9 +1930,14 @@ type Options327 = {
     Operations["list_deliveries"]["parameters"]["query"]
   >["cursor"];
 };
-type Options328 = { signal?: AbortSignal | undefined };
-type Options329 = {
+type Options331 = { signal?: AbortSignal | undefined };
+type Options332 = {
   signal?: AbortSignal | undefined;
+  view?: NonNullable<Operations["list_threads"]["parameters"]["query"]>["view"];
+  q?: NonNullable<Operations["list_threads"]["parameters"]["query"]>["q"];
+  eventTarget?: NonNullable<
+    Operations["list_threads"]["parameters"]["query"]
+  >["event_target"];
   sessionId?: NonNullable<
     Operations["list_threads"]["parameters"]["query"]
   >["session_id"];
@@ -1925,7 +1963,7 @@ type Options329 = {
     Operations["list_threads"]["parameters"]["query"]
   >["cursor"];
 };
-type Options330 = {
+type Options333 = {
   signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
     NonNullable<
@@ -1933,14 +1971,14 @@ type Options330 = {
     >["Idempotency-Key"]
   >;
 };
-type Options331 = { signal?: AbortSignal | undefined };
-type Options332 = {
+type Options334 = { signal?: AbortSignal | undefined };
+type Options335 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["update_thread"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options333 = {
+type Options336 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1948,15 +1986,15 @@ type Options333 = {
     >["If-Match"]
   >;
 };
-type Options334 = { signal?: AbortSignal | undefined };
-type Options335 = {
+type Options337 = { signal?: AbortSignal | undefined };
+type Options338 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["bind_browser"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options336 = { signal?: AbortSignal | undefined };
-type Options337 = {
+type Options339 = { signal?: AbortSignal | undefined };
+type Options340 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1964,7 +2002,7 @@ type Options337 = {
     >["If-Match"]
   >;
 };
-type Options338 = {
+type Options341 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1972,7 +2010,7 @@ type Options338 = {
     >["If-Match"]
   >;
 };
-type Options339 = {
+type Options342 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -1980,7 +2018,7 @@ type Options339 = {
     >["If-Match"]
   >;
 };
-type Options340 = {
+type Options343 = {
   signal?: AbortSignal | undefined;
   status?: NonNullable<
     Operations["list_inbox"]["parameters"]["query"]
@@ -1992,7 +2030,7 @@ type Options340 = {
     Operations["list_inbox"]["parameters"]["query"]
   >["cursor"];
 };
-type Options341 = {
+type Options344 = {
   signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
     NonNullable<
@@ -2000,13 +2038,13 @@ type Options341 = {
     >["Idempotency-Key"]
   >;
 };
-type Options342 = {
+type Options345 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["reorder_inbox"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options343 = {
+type Options346 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2014,7 +2052,7 @@ type Options343 = {
     >["If-Match"]
   >;
 };
-type Options344 = {
+type Options347 = {
   signal?: AbortSignal | undefined;
   view?: NonNullable<
     Operations["get_inbox_entry"]["parameters"]["query"]
@@ -2035,14 +2073,14 @@ type Options344 = {
     Operations["get_inbox_entry"]["parameters"]["query"]
   >["query"];
 };
-type Options345 = {
+type Options348 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<Operations["edit_entry"]["parameters"]["header"]>["If-Match"]
   >;
 };
-type Options346 = { signal?: AbortSignal | undefined };
-type Options347 = {
+type Options349 = { signal?: AbortSignal | undefined };
+type Options350 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2050,7 +2088,7 @@ type Options347 = {
     >["If-Match"]
   >;
 };
-type Options348 = {
+type Options351 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2058,7 +2096,7 @@ type Options348 = {
     >["If-Match"]
   >;
 };
-type Options349 = {
+type Options352 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2066,7 +2104,7 @@ type Options349 = {
     >["If-Match"]
   >;
 };
-type Options350 = {
+type Options353 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_thread_runs"]["parameters"]["query"]
@@ -2084,8 +2122,8 @@ type Options350 = {
     Operations["list_thread_runs"]["parameters"]["query"]
   >["direction"];
 };
-type Options351 = { signal?: AbortSignal | undefined };
-type Options352 = {
+type Options354 = { signal?: AbortSignal | undefined };
+type Options355 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2093,7 +2131,7 @@ type Options352 = {
     >["If-Match"]
   >;
 };
-type Options353 = {
+type Options356 = {
   signal?: AbortSignal | undefined;
   run?: NonNullable<Operations["thread_stream"]["parameters"]["query"]>["run"];
   position?: NonNullable<
@@ -2103,7 +2141,7 @@ type Options353 = {
     Operations["thread_stream"]["parameters"]["header"]
   >["Last-Event-ID"];
 };
-type Options354 = {
+type Options357 = {
   signal?: AbortSignal | undefined;
   runId?: NonNullable<
     Operations["list_tool_executions"]["parameters"]["query"]
@@ -2121,11 +2159,11 @@ type Options354 = {
     Operations["list_tool_executions"]["parameters"]["query"]
   >["kind"];
 };
-type Options355 = { signal?: AbortSignal | undefined };
-type Options356 = { signal?: AbortSignal | undefined };
-type Options357 = { signal?: AbortSignal | undefined };
 type Options358 = { signal?: AbortSignal | undefined };
-type Options359 = {
+type Options359 = { signal?: AbortSignal | undefined };
+type Options360 = { signal?: AbortSignal | undefined };
+type Options361 = { signal?: AbortSignal | undefined };
+type Options362 = {
   signal?: AbortSignal | undefined;
   offset?: NonNullable<
     Operations["get_tool_execution_result"]["parameters"]["query"]
@@ -2137,13 +2175,13 @@ type Options359 = {
     Operations["get_tool_execution_result"]["parameters"]["query"]
   >["version"];
 };
-type Options360 = {
+type Options363 = {
   signal?: AbortSignal | undefined;
   connectionIds?: NonNullable<
     Operations["list_toolsets"]["parameters"]["query"]
   >["connection_ids"];
 };
-type Options361 = {
+type Options364 = {
   signal?: AbortSignal | undefined;
   name: NonNullable<
     Operations["define_toolsets"]["parameters"]["query"]
@@ -2161,7 +2199,7 @@ type Options361 = {
     Operations["define_toolsets"]["parameters"]["query"]
   >["query"];
 };
-type Options362 = {
+type Options365 = {
   signal?: AbortSignal | undefined;
   query?: NonNullable<
     Operations["index_toolsets"]["parameters"]["query"]
@@ -2173,8 +2211,8 @@ type Options362 = {
     Operations["index_toolsets"]["parameters"]["query"]
   >["cursor"];
 };
-type Options363 = { signal?: AbortSignal | undefined };
-type Options364 = {
+type Options366 = { signal?: AbortSignal | undefined };
+type Options367 = {
   signal?: AbortSignal | undefined;
   sessionId?: NonNullable<
     Operations["list_traces"]["parameters"]["query"]
@@ -2212,7 +2250,7 @@ type Options364 = {
     Operations["list_traces"]["parameters"]["query"]
   >["cursor"];
 };
-type Options365 = {
+type Options368 = {
   signal?: AbortSignal | undefined;
   sessionId?: NonNullable<
     Operations["search_traces"]["parameters"]["query"]
@@ -2260,7 +2298,7 @@ type Options365 = {
     Operations["search_traces"]["parameters"]["query"]
   >["cursor"];
 };
-type Options366 = {
+type Options369 = {
   signal?: AbortSignal | undefined;
   view?: NonNullable<Operations["get_trace"]["parameters"]["query"]>["view"];
   section?: NonNullable<
@@ -2275,7 +2313,7 @@ type Options366 = {
   >["version"];
   query?: NonNullable<Operations["get_trace"]["parameters"]["query"]>["query"];
 };
-type Options367 = {
+type Options370 = {
   signal?: AbortSignal | undefined;
   view?: NonNullable<
     Operations["list_trace_spans"]["parameters"]["query"]
@@ -2296,8 +2334,8 @@ type Options367 = {
     Operations["list_trace_spans"]["parameters"]["query"]
   >["cursor"];
 };
-type Options368 = { signal?: AbortSignal | undefined };
-type Options369 = {
+type Options371 = { signal?: AbortSignal | undefined };
+type Options372 = {
   signal?: AbortSignal | undefined;
   section?: NonNullable<
     Operations["read_span_content"]["parameters"]["query"]
@@ -2315,7 +2353,7 @@ type Options369 = {
     Operations["read_span_content"]["parameters"]["query"]
   >["query"];
 };
-type Options370 = {
+type Options373 = {
   signal?: AbortSignal | undefined;
   idempotencyKey: NonNullable<
     NonNullable<
@@ -2323,7 +2361,7 @@ type Options370 = {
     >["Idempotency-Key"]
   >;
 };
-type Options371 = {
+type Options374 = {
   signal?: AbortSignal | undefined;
   runId?: NonNullable<
     Operations["summarize_usage"]["parameters"]["query"]
@@ -2341,7 +2379,7 @@ type Options371 = {
     Operations["summarize_usage"]["parameters"]["query"]
   >["ingested_before"];
 };
-type Options372 = {
+type Options375 = {
   signal?: AbortSignal | undefined;
   start: NonNullable<
     Operations["usage_agents"]["parameters"]["query"]
@@ -2357,7 +2395,7 @@ type Options372 = {
     Operations["usage_agents"]["parameters"]["query"]
   >["cursor"];
 };
-type Options373 = {
+type Options376 = {
   signal?: AbortSignal | undefined;
   threadId?: NonNullable<
     Operations["context_usage"]["parameters"]["query"]
@@ -2369,7 +2407,7 @@ type Options373 = {
     Operations["context_usage"]["parameters"]["query"]
   >["record_id"];
 };
-type Options374 = {
+type Options377 = {
   signal?: AbortSignal | undefined;
   start: NonNullable<
     Operations["list_usage_members"]["parameters"]["query"]
@@ -2387,7 +2425,7 @@ type Options374 = {
     Operations["list_usage_members"]["parameters"]["query"]
   >["cursor"];
 };
-type Options375 = {
+type Options378 = {
   signal?: AbortSignal | undefined;
   start: NonNullable<
     Operations["usage_models"]["parameters"]["query"]
@@ -2403,7 +2441,7 @@ type Options375 = {
     Operations["usage_models"]["parameters"]["query"]
   >["cursor"];
 };
-type Options376 = {
+type Options379 = {
   signal?: AbortSignal | undefined;
   start: NonNullable<
     Operations["usage_overview"]["parameters"]["query"]
@@ -2422,8 +2460,8 @@ type Options376 = {
     Operations["usage_overview"]["parameters"]["query"]
   >["timezone"];
 };
-type Options377 = { signal?: AbortSignal | undefined };
-type Options378 = {
+type Options380 = { signal?: AbortSignal | undefined };
+type Options381 = {
   signal?: AbortSignal | undefined;
   runId?: NonNullable<
     Operations["list_run_usage"]["parameters"]["query"]
@@ -2447,7 +2485,7 @@ type Options378 = {
     Operations["list_run_usage"]["parameters"]["query"]
   >["cursor"];
 };
-type Options379 = {
+type Options382 = {
   signal?: AbortSignal | undefined;
   start: NonNullable<
     Operations["list_session_usage"]["parameters"]["query"]
@@ -2468,8 +2506,8 @@ type Options379 = {
     Operations["list_session_usage"]["parameters"]["query"]
   >["agent_id"];
 };
-type Options380 = { signal?: AbortSignal | undefined };
-type Options381 = {
+type Options383 = { signal?: AbortSignal | undefined };
+type Options384 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2477,7 +2515,7 @@ type Options381 = {
     >["If-Match"]
   >;
 };
-type Options382 = {
+type Options385 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_account_audit_events"]["parameters"]["query"]
@@ -2486,7 +2524,7 @@ type Options382 = {
     Operations["list_account_audit_events"]["parameters"]["query"]
   >["cursor"];
 };
-type Options383 = {
+type Options386 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2494,7 +2532,7 @@ type Options383 = {
     >["If-Match"]
   >;
 };
-type Options384 = {
+type Options387 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2503,8 +2541,8 @@ type Options384 = {
   >;
   contentType: "image/jpeg" | "image/png" | "image/webp";
 };
-type Options385 = { signal?: AbortSignal | undefined };
-type Options386 = {
+type Options388 = { signal?: AbortSignal | undefined };
+type Options389 = {
   signal?: AbortSignal | undefined;
   workspaceId?: NonNullable<
     Operations["list_user_keys"]["parameters"]["query"]
@@ -2516,8 +2554,8 @@ type Options386 = {
     Operations["list_user_keys"]["parameters"]["query"]
   >["cursor"];
 };
-type Options387 = { signal?: AbortSignal | undefined };
-type Options388 = {
+type Options390 = { signal?: AbortSignal | undefined };
+type Options391 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2525,7 +2563,7 @@ type Options388 = {
     >["If-Match"]
   >;
 };
-type Options389 = {
+type Options392 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_login_sessions"]["parameters"]["query"]
@@ -2534,20 +2572,20 @@ type Options389 = {
     Operations["list_login_sessions"]["parameters"]["query"]
   >["cursor"];
 };
-type Options390 = { signal?: AbortSignal | undefined };
-type Options391 = { signal?: AbortSignal | undefined };
-type Options392 = { signal?: AbortSignal | undefined };
-type Options393 = {
-  signal?: AbortSignal | undefined;
-  limit?: NonNullable<
-    Operations["list_web_providers"]["parameters"]["query"]
-  >["limit"];
-  cursor?: NonNullable<
-    Operations["list_web_providers"]["parameters"]["query"]
-  >["cursor"];
-};
+type Options393 = { signal?: AbortSignal | undefined };
 type Options394 = { signal?: AbortSignal | undefined };
-type Options395 = {
+type Options395 = { signal?: AbortSignal | undefined };
+type Options396 = {
+  signal?: AbortSignal | undefined;
+  limit?: NonNullable<
+    Operations["list_web_providers"]["parameters"]["query"]
+  >["limit"];
+  cursor?: NonNullable<
+    Operations["list_web_providers"]["parameters"]["query"]
+  >["cursor"];
+};
+type Options397 = { signal?: AbortSignal | undefined };
+type Options398 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2555,8 +2593,8 @@ type Options395 = {
     >["If-Match"]
   >;
 };
-type Options396 = { signal?: AbortSignal | undefined };
-type Options397 = {
+type Options399 = { signal?: AbortSignal | undefined };
+type Options400 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2564,8 +2602,8 @@ type Options397 = {
     >["If-Match"]
   >;
 };
-type Options398 = { signal?: AbortSignal | undefined };
-type Options399 = {
+type Options401 = { signal?: AbortSignal | undefined };
+type Options402 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_workspaces"]["parameters"]["query"]
@@ -2574,8 +2612,8 @@ type Options399 = {
     Operations["list_workspaces"]["parameters"]["query"]
   >["cursor"];
 };
-type Options400 = { signal?: AbortSignal | undefined };
-type Options401 = {
+type Options403 = { signal?: AbortSignal | undefined };
+type Options404 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2583,7 +2621,7 @@ type Options401 = {
     >["If-Match"]
   >;
 };
-type Options402 = {
+type Options405 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2591,7 +2629,7 @@ type Options402 = {
     >["If-Match"]
   >;
 };
-type Options403 = {
+type Options406 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_workspace_audit_events"]["parameters"]["query"]
@@ -2600,7 +2638,7 @@ type Options403 = {
     Operations["list_workspace_audit_events"]["parameters"]["query"]
   >["cursor"];
 };
-type Options404 = {
+type Options407 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_workspace_grants"]["parameters"]["query"]
@@ -2609,10 +2647,10 @@ type Options404 = {
     Operations["list_workspace_grants"]["parameters"]["query"]
   >["cursor"];
 };
-type Options405 = { signal?: AbortSignal | undefined };
-type Options406 = { signal?: AbortSignal | undefined };
-type Options407 = { signal?: AbortSignal | undefined };
-type Options408 = {
+type Options408 = { signal?: AbortSignal | undefined };
+type Options409 = { signal?: AbortSignal | undefined };
+type Options410 = { signal?: AbortSignal | undefined };
+type Options411 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2620,8 +2658,8 @@ type Options408 = {
     >["If-Match"]
   >;
 };
-type Options409 = { signal?: AbortSignal | undefined };
-type Options410 = {
+type Options412 = { signal?: AbortSignal | undefined };
+type Options413 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2630,7 +2668,7 @@ type Options410 = {
   >;
   contentType: "image/jpeg" | "image/png" | "image/webp";
 };
-type Options411 = {
+type Options414 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_workspace_invitations"]["parameters"]["query"]
@@ -2639,8 +2677,8 @@ type Options411 = {
     Operations["list_workspace_invitations"]["parameters"]["query"]
   >["cursor"];
 };
-type Options412 = { signal?: AbortSignal | undefined };
-type Options413 = {
+type Options415 = { signal?: AbortSignal | undefined };
+type Options416 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2648,7 +2686,7 @@ type Options413 = {
     >["If-Match"]
   >;
 };
-type Options414 = {
+type Options417 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2656,7 +2694,7 @@ type Options414 = {
     >["If-Match"]
   >;
 };
-type Options415 = {
+type Options418 = {
   signal?: AbortSignal | undefined;
   principalId?: NonNullable<
     Operations["list_workspace_keys"]["parameters"]["query"]
@@ -2668,7 +2706,7 @@ type Options415 = {
     Operations["list_workspace_keys"]["parameters"]["query"]
   >["cursor"];
 };
-type Options416 = {
+type Options419 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2676,7 +2714,7 @@ type Options416 = {
     >["If-Match"]
   >;
 };
-type Options417 = {
+type Options420 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_service_accounts"]["parameters"]["query"]
@@ -2685,8 +2723,8 @@ type Options417 = {
     Operations["list_service_accounts"]["parameters"]["query"]
   >["cursor"];
 };
-type Options418 = { signal?: AbortSignal | undefined };
-type Options419 = {
+type Options421 = { signal?: AbortSignal | undefined };
+type Options422 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2694,8 +2732,8 @@ type Options419 = {
     >["If-Match"]
   >;
 };
-type Options420 = { signal?: AbortSignal | undefined };
-type Options421 = {
+type Options423 = { signal?: AbortSignal | undefined };
+type Options424 = {
   signal?: AbortSignal | undefined;
   ifMatch: NonNullable<
     NonNullable<
@@ -2703,7 +2741,7 @@ type Options421 = {
     >["If-Match"]
   >;
 };
-type Options422 = {
+type Options425 = {
   signal?: AbortSignal | undefined;
   limit?: NonNullable<
     Operations["list_service_account_keys"]["parameters"]["query"]
@@ -2712,9 +2750,9 @@ type Options422 = {
     Operations["list_service_account_keys"]["parameters"]["query"]
   >["cursor"];
 };
-type Options423 = { signal?: AbortSignal | undefined };
-type Options424 = { signal?: AbortSignal | undefined };
-type Options425 = { signal?: AbortSignal | undefined };
+type Options426 = { signal?: AbortSignal | undefined };
+type Options427 = { signal?: AbortSignal | undefined };
+type Options428 = { signal?: AbortSignal | undefined };
 type Resource2<A extends boolean = false> = {
   delete: {
     (
@@ -2852,7 +2890,7 @@ type Resource1<A extends boolean = false> = {
 type Resource6<A extends boolean = false> = {
   list: {
     (
-      options?: Options263,
+      options?: Options266,
     ): Decoded<
       A,
       Operations["list_plugins"]["responses"][200]["content"]["application/json"]
@@ -2862,7 +2900,7 @@ type Resource6<A extends boolean = false> = {
 type Resource8<A extends boolean = false> = {
   get: {
     (
-      options: Options361,
+      options: Options364,
     ): Decoded<
       A,
       Operations["define_toolsets"]["responses"][200]["content"]["application/json"]
@@ -2872,7 +2910,7 @@ type Resource8<A extends boolean = false> = {
 type Resource9<A extends boolean = false> = {
   list: {
     (
-      options?: Options362,
+      options?: Options365,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -2887,7 +2925,7 @@ type Resource9<A extends boolean = false> = {
 type Resource7<A extends boolean = false> = {
   list: {
     (
-      options?: Options360,
+      options?: Options363,
     ): Decoded<
       A,
       Operations["list_toolsets"]["responses"][200]["content"]["application/json"]
@@ -2966,7 +3004,7 @@ type Resource11<A extends boolean = false> = {
 type Resource13<A extends boolean = false> = {
   get: {
     (
-      options?: Options321,
+      options?: Options324,
     ): Decoded<
       A,
       Operations["get_workspace_storage"]["responses"][200]["content"]["application/json"]
@@ -2979,7 +3017,7 @@ type Resource14<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_upload"]["requestBody"]
       >["content"]["multipart/form-data"],
-      options: Options370,
+      options: Options373,
     ): Decoded<
       A,
       Operations["create_upload"]["responses"][200]["content"]["application/json"]
@@ -3072,7 +3110,7 @@ type Resource21<A extends boolean = false> = {
       body: NonNullable<
         Operations["accept"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options159,
+      options?: Options162,
     ): Decoded<
       A,
       Operations["accept"]["responses"][200]["content"]["application/json"]
@@ -3190,9 +3228,17 @@ type Resource26<A extends boolean = false> = {
       Operations["get_cloudflare_deployment"]["responses"][200]["content"]["application/json"]
     >;
   };
-  retire: {
+  cancelUpgrade: {
     (
       options: Options65,
+    ): Decoded<
+      A,
+      Operations["cancel_cloudflare_deployment_upgrade"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+  retire: {
+    (
+      options: Options66,
     ): Decoded<
       A,
       Operations["retire_cloudflare_deployment"]["responses"][202]["content"]["application/json"]
@@ -3203,10 +3249,21 @@ type Resource26<A extends boolean = false> = {
       body: NonNullable<
         Operations["retry_cloudflare_deployment"]["requestBody"]
       >["content"]["application/json"],
-      options: Options66,
+      options: Options67,
     ): Decoded<
       A,
       Operations["retry_cloudflare_deployment"]["responses"][202]["content"]["application/json"]
+    >;
+  };
+  upgrade: {
+    (
+      body: NonNullable<
+        Operations["upgrade_cloudflare_deployment"]["requestBody"]
+      >["content"]["application/json"],
+      options: Options68,
+    ): Decoded<
+      A,
+      Operations["upgrade_cloudflare_deployment"]["responses"][202]["content"]["application/json"]
     >;
   };
 };
@@ -3237,7 +3294,7 @@ type Resource25<A extends boolean = false> = {
 type Resource32<A extends boolean = false> = {
   get: {
     (
-      options: Options90,
+      options: Options92,
     ): Decoded<
       A,
       Operations["define_connector_actions"]["responses"][200]["content"]["application/json"]
@@ -3247,7 +3304,7 @@ type Resource32<A extends boolean = false> = {
 type Resource33<A extends boolean = false> = {
   list: {
     (
-      options?: Options91,
+      options?: Options93,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -3262,7 +3319,7 @@ type Resource33<A extends boolean = false> = {
 type Resource31<A extends boolean = false> = {
   list: {
     (
-      options?: Options89,
+      options?: Options91,
     ): Decoded<
       A,
       Operations["list_connector_actions"]["responses"][200]["content"]["application/json"]
@@ -3274,7 +3331,7 @@ type Resource31<A extends boolean = false> = {
 type Resource35<A extends boolean = false> = {
   get: {
     (
-      options?: Options93,
+      options?: Options95,
     ): Decoded<
       A,
       Operations["get_connector_event_type"]["responses"][200]["content"]["application/json"]
@@ -3287,7 +3344,7 @@ type Resource34<A extends boolean = false> = {
   ): Resource35<A>;
   list: {
     (
-      options?: Options92,
+      options?: Options94,
     ): Decoded<
       A,
       Operations["list_connector_event_types"]["responses"][200]["content"]["application/json"]
@@ -3297,7 +3354,7 @@ type Resource34<A extends boolean = false> = {
 type Resource30<A extends boolean = false> = {
   get: {
     (
-      options?: Options88,
+      options?: Options90,
     ): Decoded<
       A,
       Operations["get_connector_app"]["responses"][200]["content"]["application/json"]
@@ -3312,7 +3369,7 @@ type Resource29<A extends boolean = false> = {
   ): Resource30<A>;
   list: {
     (
-      options?: Options87,
+      options?: Options89,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -3327,7 +3384,7 @@ type Resource29<A extends boolean = false> = {
 type Resource36<A extends boolean = false> = {
   get: {
     (
-      options?: Options94,
+      options?: Options96,
     ): Decoded<
       A,
       Operations["get_connector_event_webhook"]["responses"][200]["content"]["application/json"]
@@ -3335,7 +3392,7 @@ type Resource36<A extends boolean = false> = {
   };
   create: {
     (
-      options: Options95,
+      options: Options97,
     ): Decoded<
       A,
       Operations["configure_connector_event_webhook"]["responses"][200]["content"]["application/json"]
@@ -3343,10 +3400,10 @@ type Resource36<A extends boolean = false> = {
   };
 };
 type Resource28<A extends boolean = false> = {
-  delete: { (options: Options84): Decoded<A, undefined> };
+  delete: { (options: Options86): Decoded<A, undefined> };
   get: {
     (
-      options?: Options85,
+      options?: Options87,
     ): Decoded<
       A,
       Operations["get_connector_provider"]["responses"][200]["content"]["application/json"]
@@ -3357,7 +3414,7 @@ type Resource28<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_connector_provider"]["requestBody"]
       >["content"]["application/json"],
-      options: Options86,
+      options: Options88,
     ): Decoded<
       A,
       Operations["update_connector_provider"]["responses"][200]["content"]["application/json"]
@@ -3365,7 +3422,7 @@ type Resource28<A extends boolean = false> = {
   };
   test: {
     (
-      options?: Options96,
+      options?: Options98,
     ): Decoded<
       A,
       Operations["test_connector_provider"]["responses"][200]["content"]["application/json"]
@@ -3380,7 +3437,7 @@ type Resource27<A extends boolean = false> = {
   ): Resource28<A>;
   list: {
     (
-      options?: Options82,
+      options?: Options84,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -3396,7 +3453,7 @@ type Resource27<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_connector_provider"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options83,
+      options?: Options85,
     ): Decoded<
       A,
       Operations["create_connector_provider"]["responses"][201]["content"]["application/json"]
@@ -3406,7 +3463,7 @@ type Resource27<A extends boolean = false> = {
 type Resource39<A extends boolean = false> = {
   get: {
     (
-      options?: Options123,
+      options?: Options125,
     ): Decoded<
       A,
       Operations["environment_provider_references"]["responses"][200]["content"]["application/json"]
@@ -3414,10 +3471,10 @@ type Resource39<A extends boolean = false> = {
   };
 };
 type Resource38<A extends boolean = false> = {
-  delete: { (options: Options120): Decoded<A, undefined> };
+  delete: { (options: Options122): Decoded<A, undefined> };
   get: {
     (
-      options?: Options121,
+      options?: Options123,
     ): Decoded<
       A,
       Operations["get_environment_provider"]["responses"][200]["content"]["application/json"]
@@ -3428,7 +3485,7 @@ type Resource38<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_environment_provider"]["requestBody"]
       >["content"]["application/json"],
-      options: Options122,
+      options: Options124,
     ): Decoded<
       A,
       Operations["update_environment_provider"]["responses"][200]["content"]["application/json"]
@@ -3436,7 +3493,7 @@ type Resource38<A extends boolean = false> = {
   };
   test: {
     (
-      options?: Options124,
+      options?: Options126,
     ): Decoded<
       A,
       Operations["test_environment_provider"]["responses"][200]["content"]["application/json"]
@@ -3453,7 +3510,7 @@ type Resource37<A extends boolean = false> = {
       body: NonNullable<
         Operations["vercel_provider_options"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options117,
+      options?: Options119,
     ): Decoded<
       A,
       Operations["vercel_provider_options"]["responses"][200]["content"]["application/json"]
@@ -3461,7 +3518,7 @@ type Resource37<A extends boolean = false> = {
   };
   list: {
     (
-      options?: Options118,
+      options?: Options120,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -3477,7 +3534,7 @@ type Resource37<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_environment_provider"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options119,
+      options?: Options121,
     ): Decoded<
       A,
       Operations["create_environment_provider"]["responses"][201]["content"]["application/json"]
@@ -3485,10 +3542,10 @@ type Resource37<A extends boolean = false> = {
   };
 };
 type Resource41<A extends boolean = false> = {
-  delete: { (options: Options197): Decoded<A, undefined> };
+  delete: { (options: Options200): Decoded<A, undefined> };
   get: {
     (
-      options?: Options198,
+      options?: Options201,
     ): Decoded<
       A,
       Operations["get_memory_provider"]["responses"][200]["content"]["application/json"]
@@ -3499,7 +3556,7 @@ type Resource41<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_memory_provider"]["requestBody"]
       >["content"]["application/json"],
-      options: Options199,
+      options: Options202,
     ): Decoded<
       A,
       Operations["update_memory_provider"]["responses"][200]["content"]["application/json"]
@@ -3507,7 +3564,7 @@ type Resource41<A extends boolean = false> = {
   };
   test: {
     (
-      options?: Options200,
+      options?: Options203,
     ): Decoded<
       A,
       Operations["test_memory_provider"]["responses"][200]["content"]["application/json"]
@@ -3520,7 +3577,7 @@ type Resource40<A extends boolean = false> = {
   ): Resource41<A>;
   list: {
     (
-      options?: Options195,
+      options?: Options198,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -3536,7 +3593,7 @@ type Resource40<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_memory_provider"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options196,
+      options?: Options199,
     ): Decoded<
       A,
       Operations["create_memory_provider"]["responses"][201]["content"]["application/json"]
@@ -3549,7 +3606,7 @@ type Resource45<A extends boolean = false> = {
       body: NonNullable<
         Operations["complete_model_authorization"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options232,
+      options?: Options235,
     ): Decoded<
       A,
       Operations["complete_model_authorization"]["responses"][200]["content"]["application/json"]
@@ -3559,7 +3616,7 @@ type Resource45<A extends boolean = false> = {
 type Resource44<A extends boolean = false> = {
   delete: {
     (
-      options?: Options230,
+      options?: Options233,
     ): Decoded<
       A,
       Operations["disconnect_model_authorization"]["responses"][200]["content"]["application/json"]
@@ -3567,7 +3624,7 @@ type Resource44<A extends boolean = false> = {
   };
   get: {
     (
-      options?: Options231,
+      options?: Options234,
     ): Decoded<
       A,
       Operations["model_authorization"]["responses"][200]["content"]["application/json"]
@@ -3578,7 +3635,7 @@ type Resource44<A extends boolean = false> = {
 type Resource46<A extends boolean = false> = {
   get: {
     (
-      options?: Options234,
+      options?: Options237,
     ): Decoded<
       A,
       Operations["discover_model_provider_models"]["responses"][200]["content"]["application/json"]
@@ -3586,10 +3643,10 @@ type Resource46<A extends boolean = false> = {
   };
 };
 type Resource43<A extends boolean = false> = {
-  delete: { (options: Options227): Decoded<A, undefined> };
+  delete: { (options: Options230): Decoded<A, undefined> };
   get: {
     (
-      options?: Options228,
+      options?: Options231,
     ): Decoded<
       A,
       Operations["get_model_provider"]["responses"][200]["content"]["application/json"]
@@ -3600,7 +3657,7 @@ type Resource43<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_model_provider"]["requestBody"]
       >["content"]["application/json"],
-      options: Options229,
+      options: Options232,
     ): Decoded<
       A,
       Operations["update_model_provider"]["responses"][200]["content"]["application/json"]
@@ -3611,7 +3668,7 @@ type Resource43<A extends boolean = false> = {
       body: NonNullable<
         Operations["authorize_model"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options233,
+      options?: Options236,
     ): Decoded<
       A,
       Operations["authorize_model"]["responses"][200]["content"]["application/json"]
@@ -3619,7 +3676,7 @@ type Resource43<A extends boolean = false> = {
   };
   test: {
     (
-      options?: Options235,
+      options?: Options238,
     ): Decoded<
       A,
       Operations["test_model_provider"]["responses"][200]["content"]["application/json"]
@@ -3634,7 +3691,7 @@ type Resource42<A extends boolean = false> = {
   ): Resource43<A>;
   list: {
     (
-      options?: Options225,
+      options?: Options228,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -3650,7 +3707,7 @@ type Resource42<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_model_provider"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options226,
+      options?: Options229,
     ): Decoded<
       A,
       Operations["create_model_provider"]["responses"][201]["content"]["application/json"]
@@ -3660,7 +3717,7 @@ type Resource42<A extends boolean = false> = {
 type Resource48<A extends boolean = false> = {
   list: {
     (
-      options?: Options264,
+      options?: Options267,
     ): Decoded<
       A,
       Operations["list_provider_types"]["responses"][200]["content"]["application/json"]
@@ -3673,10 +3730,10 @@ type Resource47<A extends boolean = false> = {
   ): Resource48<A>;
 };
 type Resource50<A extends boolean = false> = {
-  delete: { (options: Options395): Decoded<A, undefined> };
+  delete: { (options: Options398): Decoded<A, undefined> };
   get: {
     (
-      options?: Options396,
+      options?: Options399,
     ): Decoded<
       A,
       Operations["get_web_provider"]["responses"][200]["content"]["application/json"]
@@ -3687,7 +3744,7 @@ type Resource50<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_web_provider"]["requestBody"]
       >["content"]["application/json"],
-      options: Options397,
+      options: Options400,
     ): Decoded<
       A,
       Operations["update_web_provider"]["responses"][200]["content"]["application/json"]
@@ -3695,7 +3752,7 @@ type Resource50<A extends boolean = false> = {
   };
   test: {
     (
-      options?: Options398,
+      options?: Options401,
     ): Decoded<
       A,
       Operations["test_web_provider"]["responses"][200]["content"]["application/json"]
@@ -3708,7 +3765,7 @@ type Resource49<A extends boolean = false> = {
   ): Resource50<A>;
   list: {
     (
-      options?: Options393,
+      options?: Options396,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -3724,7 +3781,7 @@ type Resource49<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_web_provider"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options394,
+      options?: Options397,
     ): Decoded<
       A,
       Operations["create_web_provider"]["responses"][201]["content"]["application/json"]
@@ -3854,10 +3911,10 @@ type Resource51<A extends boolean = false> = {
   };
 };
 type Resource57<A extends boolean = false> = {
-  get: { (options?: Options317): Decoded<A, BinaryBody> };
+  get: { (options?: Options320): Decoded<A, BinaryBody> };
 };
 type Resource59<A extends boolean = false> = {
-  get: { (options?: Options318): Decoded<A, BinaryBody> };
+  get: { (options?: Options321): Decoded<A, BinaryBody> };
 };
 type Resource58<A extends boolean = false> = {
   (
@@ -3867,7 +3924,7 @@ type Resource58<A extends boolean = false> = {
 type Resource56<A extends boolean = false> = {
   get: {
     (
-      options?: Options316,
+      options?: Options319,
     ): Decoded<
       A,
       Operations["get_skill_revision"]["responses"][200]["content"]["application/json"]
@@ -3875,7 +3932,7 @@ type Resource56<A extends boolean = false> = {
   };
   setDefault: {
     (
-      options: Options319,
+      options: Options322,
     ): Decoded<
       A,
       Operations["set_default_skill_revision"]["responses"][200]["content"]["application/json"]
@@ -3890,7 +3947,7 @@ type Resource55<A extends boolean = false> = {
   ): Resource56<A>;
   list: {
     (
-      options?: Options314,
+      options?: Options317,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -3906,7 +3963,7 @@ type Resource55<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_skill_revision"]["requestBody"]
       >["content"]["application/json"],
-      options: Options315,
+      options: Options318,
     ): Decoded<
       A,
       Operations["create_skill_revision"]["responses"][201]["content"]["application/json"]
@@ -3916,7 +3973,7 @@ type Resource55<A extends boolean = false> = {
 type Resource54<A extends boolean = false> = {
   get: {
     (
-      options?: Options310,
+      options?: Options313,
     ): Decoded<
       A,
       Operations["get_skill"]["responses"][200]["content"]["application/json"]
@@ -3927,7 +3984,7 @@ type Resource54<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_skill"]["requestBody"]
       >["content"]["application/json"],
-      options: Options311,
+      options: Options314,
     ): Decoded<
       A,
       Operations["update_skill"]["responses"][200]["content"]["application/json"]
@@ -3935,7 +3992,7 @@ type Resource54<A extends boolean = false> = {
   };
   archive: {
     (
-      options: Options312,
+      options: Options315,
     ): Decoded<
       A,
       Operations["archive_skill"]["responses"][200]["content"]["application/json"]
@@ -3946,7 +4003,7 @@ type Resource54<A extends boolean = false> = {
       body: NonNullable<
         Operations["duplicate_skill"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options313,
+      options?: Options316,
     ): Decoded<
       A,
       Operations["duplicate_skill"]["responses"][201]["content"]["application/json"]
@@ -3954,7 +4011,7 @@ type Resource54<A extends boolean = false> = {
   };
   unarchive: {
     (
-      options: Options320,
+      options: Options323,
     ): Decoded<
       A,
       Operations["unarchive_skill"]["responses"][200]["content"]["application/json"]
@@ -3995,7 +4052,7 @@ type Resource53<A extends boolean = false> = {
   ): Resource54<A>;
   list: {
     (
-      options?: Options307,
+      options?: Options310,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -4011,7 +4068,7 @@ type Resource53<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_skill"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options308,
+      options?: Options311,
     ): Decoded<
       A,
       Operations["create_skill"]["responses"][201]["content"]["application/json"]
@@ -4022,7 +4079,7 @@ type Resource53<A extends boolean = false> = {
       body: NonNullable<
         Operations["validate_skill"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options309,
+      options?: Options312,
     ): Decoded<
       A,
       Operations["validate_skill"]["responses"][200]["content"]["application/json"]
@@ -4033,7 +4090,7 @@ type Resource53<A extends boolean = false> = {
 type Resource65<A extends boolean = false> = {
   check: {
     (
-      options?: Options135,
+      options?: Options137,
     ): Decoded<
       A,
       Operations["check_computer"]["responses"][200]["content"]["application/json"]
@@ -4043,7 +4100,7 @@ type Resource65<A extends boolean = false> = {
 type Resource66<A extends boolean = false> = {
   get: {
     (
-      options?: Options136,
+      options?: Options138,
     ): Decoded<
       A,
       Operations["get_environment_creation"]["responses"][200]["content"]["application/json"]
@@ -4053,7 +4110,7 @@ type Resource66<A extends boolean = false> = {
 type Resource67<A extends boolean = false> = {
   list: {
     (
-      options?: Options137,
+      options?: Options139,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -4071,7 +4128,7 @@ type Resource68<A extends boolean = false> = {
       body: NonNullable<
         Operations["set_environment_debug_hold"]["requestBody"]
       >["content"]["application/json"],
-      options: Options138,
+      options: Options140,
     ): Decoded<
       A,
       Operations["set_environment_debug_hold"]["responses"][200]["content"]["application/json"]
@@ -4081,7 +4138,7 @@ type Resource68<A extends boolean = false> = {
 type Resource69<A extends boolean = false> = {
   get: {
     (
-      options?: Options139,
+      options?: Options141,
     ): Decoded<
       A,
       Operations["get_desktop_control"]["responses"][200]["content"]["application/json"]
@@ -4089,7 +4146,7 @@ type Resource69<A extends boolean = false> = {
   };
   handback: {
     (
-      options: Options140,
+      options: Options142,
     ): Decoded<
       A,
       Operations["return_desktop_control"]["responses"][200]["content"]["application/json"]
@@ -4100,7 +4157,7 @@ type Resource69<A extends boolean = false> = {
       body: NonNullable<
         Operations["renew_desktop_control"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options141,
+      options?: Options143,
     ): Decoded<
       A,
       Operations["renew_desktop_control"]["responses"][200]["content"]["application/json"]
@@ -4111,7 +4168,7 @@ type Resource69<A extends boolean = false> = {
       body: NonNullable<
         Operations["take_over_desktop"]["requestBody"]
       >["content"]["application/json"],
-      options: Options142,
+      options: Options144,
     ): Decoded<
       A,
       Operations["take_over_desktop"]["responses"][200]["content"]["application/json"]
@@ -4119,12 +4176,12 @@ type Resource69<A extends boolean = false> = {
   };
 };
 type Resource70<A extends boolean = false> = {
-  get: { (options?: Options143): Decoded<A, BinaryBody> };
+  get: { (options?: Options145): Decoded<A, BinaryBody> };
 };
 type Resource72<A extends boolean = false> = {
   get: {
     (
-      options?: Options145,
+      options?: Options147,
     ): Decoded<
       A,
       Operations["get_kubernetes_environment_diagnostics"]["responses"][200]["content"]["application/json"]
@@ -4134,7 +4191,7 @@ type Resource72<A extends boolean = false> = {
 type Resource73<A extends boolean = false> = {
   get: {
     (
-      options?: Options146,
+      options?: Options148,
     ): Decoded<
       A,
       Operations["get_kubernetes_environment_logs"]["responses"][200]["content"]["application/json"]
@@ -4151,7 +4208,7 @@ type Resource74<A extends boolean = false> = {
       body: NonNullable<
         Operations["select_metrics_source"]["requestBody"]
       >["content"]["application/json"],
-      options: Options147,
+      options: Options149,
     ): Decoded<
       A,
       Operations["select_metrics_source"]["responses"][200]["content"]["application/json"]
@@ -4161,7 +4218,7 @@ type Resource74<A extends boolean = false> = {
 type Resource76<A extends boolean = false> = {
   get: {
     (
-      options?: Options148,
+      options?: Options150,
     ): Decoded<
       A,
       Operations["get_collector_status"]["responses"][200]["content"]["application/json"]
@@ -4174,7 +4231,7 @@ type Resource75<A extends boolean = false> = {
       body: NonNullable<
         Operations["query_environment_metrics"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options149,
+      options?: Options151,
     ): Decoded<
       A,
       Operations["query_environment_metrics"]["responses"][200]["content"]["application/json"]
@@ -4185,7 +4242,7 @@ type Resource75<A extends boolean = false> = {
 type Resource64<A extends boolean = false> = {
   delete: {
     (
-      options: Options132,
+      options: Options134,
     ): Decoded<
       A,
       Operations["delete_environment"]["responses"][202]["content"]["application/json"]
@@ -4193,7 +4250,7 @@ type Resource64<A extends boolean = false> = {
   };
   get: {
     (
-      options?: Options133,
+      options?: Options135,
     ): Decoded<
       A,
       Operations["get_environment"]["responses"][200]["content"]["application/json"]
@@ -4204,7 +4261,7 @@ type Resource64<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_environment"]["requestBody"]
       >["content"]["application/json"],
-      options: Options134,
+      options: Options136,
     ): Decoded<
       A,
       Operations["update_environment"]["responses"][200]["content"]["application/json"]
@@ -4215,7 +4272,7 @@ type Resource64<A extends boolean = false> = {
       body: NonNullable<
         Operations["open_desktop_viewer"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options144,
+      options?: Options146,
     ): Decoded<
       A,
       Operations["open_desktop_viewer"]["responses"][200]["content"]["application/json"]
@@ -4223,15 +4280,23 @@ type Resource64<A extends boolean = false> = {
   };
   retryCreation: {
     (
-      options: Options150,
+      options: Options152,
     ): Decoded<
       A,
       Operations["retry_environment_creation"]["responses"][202]["content"]["application/json"]
     >;
   };
+  start: {
+    (
+      options: Options153,
+    ): Decoded<
+      A,
+      Operations["start_environment"]["responses"][202]["content"]["application/json"]
+    >;
+  };
   stop: {
     (
-      options: Options151,
+      options: Options154,
     ): Decoded<
       A,
       Operations["stop_environment"]["responses"][202]["content"]["application/json"]
@@ -4384,7 +4449,7 @@ type Resource77<A extends boolean = false> = {
 type Resource84<A extends boolean = false> = {
   list: {
     (
-      options?: Options114,
+      options?: Options116,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -4402,7 +4467,7 @@ type Resource85<A extends boolean = false> = {
       body: NonNullable<
         Operations["rotate_egress_credential"]["requestBody"]
       >["content"]["application/json"],
-      options: Options116,
+      options: Options118,
     ): Decoded<
       A,
       Operations["rotate_egress_credential"]["responses"][202]["content"]["application/json"]
@@ -4412,7 +4477,7 @@ type Resource85<A extends boolean = false> = {
 type Resource83<A extends boolean = false> = {
   get: {
     (
-      options?: Options111,
+      options?: Options113,
     ): Decoded<
       A,
       Operations["get_egress_credential"]["responses"][200]["content"]["application/json"]
@@ -4423,7 +4488,7 @@ type Resource83<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_egress_credential"]["requestBody"]
       >["content"]["application/json"],
-      options: Options112,
+      options: Options114,
     ): Decoded<
       A,
       Operations["update_egress_credential"]["responses"][200]["content"]["application/json"]
@@ -4431,7 +4496,7 @@ type Resource83<A extends boolean = false> = {
   };
   revoke: {
     (
-      options: Options113,
+      options: Options115,
     ): Decoded<
       A,
       Operations["revoke_egress_credential"]["responses"][202]["content"]["application/json"]
@@ -4439,7 +4504,7 @@ type Resource83<A extends boolean = false> = {
   };
   sync: {
     (
-      options?: Options115,
+      options?: Options117,
     ): Decoded<
       A,
       Operations["sync_egress_credential"]["responses"][202]["content"]["application/json"]
@@ -4454,7 +4519,7 @@ type Resource82<A extends boolean = false> = {
   ): Resource83<A>;
   list: {
     (
-      options?: Options109,
+      options?: Options111,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -4470,7 +4535,7 @@ type Resource82<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_egress_credential"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options110,
+      options?: Options112,
     ): Decoded<
       A,
       Operations["create_egress_credential"]["responses"][201]["content"]["application/json"]
@@ -4480,7 +4545,7 @@ type Resource82<A extends boolean = false> = {
 type Resource87<A extends boolean = false> = {
   get: {
     (
-      options?: Options127,
+      options?: Options129,
     ): Decoded<
       A,
       Operations["get_environment_template"]["responses"][200]["content"]["application/json"]
@@ -4491,7 +4556,7 @@ type Resource87<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_environment_template"]["requestBody"]
       >["content"]["application/json"],
-      options: Options128,
+      options: Options130,
     ): Decoded<
       A,
       Operations["update_environment_template"]["responses"][200]["content"]["application/json"]
@@ -4502,7 +4567,7 @@ type Resource87<A extends boolean = false> = {
       body: NonNullable<
         Operations["duplicate_environment_template"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options129,
+      options?: Options131,
     ): Decoded<
       A,
       Operations["duplicate_environment_template"]["responses"][201]["content"]["application/json"]
@@ -4515,7 +4580,7 @@ type Resource86<A extends boolean = false> = {
   ): Resource87<A>;
   list: {
     (
-      options?: Options125,
+      options?: Options127,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -4531,7 +4596,7 @@ type Resource86<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_environment_template"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options126,
+      options?: Options128,
     ): Decoded<
       A,
       Operations["create_environment_template"]["responses"][201]["content"]["application/json"]
@@ -4544,7 +4609,7 @@ type Resource63<A extends boolean = false> = {
   ): Resource64<A>;
   list: {
     (
-      options?: Options130,
+      options?: Options132,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -4560,7 +4625,7 @@ type Resource63<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_environment"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options131,
+      options?: Options133,
     ): Decoded<
       A,
       Operations["create_environment"]["responses"][201]["content"]["application/json"]
@@ -4573,7 +4638,7 @@ type Resource63<A extends boolean = false> = {
 type Resource91<A extends boolean = false> = {
   get: {
     (
-      options: Options77,
+      options: Options79,
     ): Decoded<
       A,
       Operations["define_connection_tools"]["responses"][200]["content"]["application/json"]
@@ -4583,7 +4648,7 @@ type Resource91<A extends boolean = false> = {
 type Resource92<A extends boolean = false> = {
   list: {
     (
-      options?: Options78,
+      options?: Options80,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -4598,7 +4663,7 @@ type Resource92<A extends boolean = false> = {
 type Resource90<A extends boolean = false> = {
   list: {
     (
-      options?: Options76,
+      options?: Options78,
     ): Decoded<
       A,
       Operations["list_connection_tools"]["responses"][200]["content"]["application/json"]
@@ -4610,7 +4675,7 @@ type Resource90<A extends boolean = false> = {
 type Resource89<A extends boolean = false> = {
   get: {
     (
-      options?: Options71,
+      options?: Options73,
     ): Decoded<
       A,
       Operations["get_connection"]["responses"][200]["content"]["application/json"]
@@ -4621,7 +4686,7 @@ type Resource89<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_connection"]["requestBody"]
       >["content"]["application/json"],
-      options: Options72,
+      options: Options74,
     ): Decoded<
       A,
       Operations["update_connection"]["responses"][200]["content"]["application/json"]
@@ -4632,7 +4697,7 @@ type Resource89<A extends boolean = false> = {
       body: NonNullable<
         Operations["authorize_connection"]["requestBody"]
       >["content"]["application/json"],
-      options: Options73,
+      options: Options75,
     ): Decoded<
       A,
       Operations["authorize_connection"]["responses"][200]["content"]["application/json"]
@@ -4640,7 +4705,7 @@ type Resource89<A extends boolean = false> = {
   };
   revoke: {
     (
-      options: Options74,
+      options: Options76,
     ): Decoded<
       A,
       Operations["revoke_connection"]["responses"][200]["content"]["application/json"]
@@ -4648,7 +4713,7 @@ type Resource89<A extends boolean = false> = {
   };
   test: {
     (
-      options?: Options75,
+      options?: Options77,
     ): Decoded<
       A,
       Operations["test_connection"]["responses"][200]["content"]["application/json"]
@@ -4659,7 +4724,7 @@ type Resource89<A extends boolean = false> = {
 type Resource93<A extends boolean = false> = {
   get: {
     (
-      options: Options69,
+      options: Options71,
     ): Decoded<
       A,
       Operations["complete_authorization"]["responses"][200]["content"]["application/json"]
@@ -4669,7 +4734,7 @@ type Resource93<A extends boolean = false> = {
 type Resource94<A extends boolean = false> = {
   get: {
     (
-      options?: Options70,
+      options?: Options72,
     ): Decoded<
       A,
       Operations["get_redirect_uri"]["responses"][200]["content"]["application/json"]
@@ -4679,7 +4744,7 @@ type Resource94<A extends boolean = false> = {
 type Resource95<A extends boolean = false> = {
   list: {
     (
-      options?: Options160,
+      options?: Options163,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -4697,7 +4762,7 @@ type Resource88<A extends boolean = false> = {
   ): Resource89<A>;
   list: {
     (
-      options?: Options67,
+      options?: Options69,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -4713,7 +4778,7 @@ type Resource88<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_connection"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options68,
+      options?: Options70,
     ): Decoded<
       A,
       Operations["create_connection"]["responses"][201]["content"]["application/json"]
@@ -4726,7 +4791,7 @@ type Resource88<A extends boolean = false> = {
 type Resource98<A extends boolean = false> = {
   get: {
     (
-      options?: Options80,
+      options?: Options82,
     ): Decoded<
       A,
       Operations["get_connector_event"]["responses"][200]["content"]["application/json"]
@@ -4734,7 +4799,7 @@ type Resource98<A extends boolean = false> = {
   };
   retry: {
     (
-      options: Options81,
+      options: Options83,
     ): Decoded<
       A,
       Operations["retry_connector_event"]["responses"][200]["content"]["application/json"]
@@ -4747,7 +4812,7 @@ type Resource97<A extends boolean = false> = {
   ): Resource98<A>;
   list: {
     (
-      options?: Options79,
+      options?: Options81,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -4762,7 +4827,7 @@ type Resource97<A extends boolean = false> = {
 type Resource101<A extends boolean = false> = {
   create: {
     (
-      options: Options101,
+      options: Options103,
     ): Decoded<
       A,
       Operations["transition_connector_trigger"]["responses"][200]["content"]["application/json"]
@@ -4775,7 +4840,7 @@ type Resource100<A extends boolean = false> = {
   ): Resource101<A>;
   get: {
     (
-      options?: Options99,
+      options?: Options101,
     ): Decoded<
       A,
       Operations["get_connector_trigger"]["responses"][200]["content"]["application/json"]
@@ -4786,7 +4851,7 @@ type Resource100<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_connector_trigger"]["requestBody"]
       >["content"]["application/json"],
-      options: Options100,
+      options: Options102,
     ): Decoded<
       A,
       Operations["update_connector_trigger"]["responses"][200]["content"]["application/json"]
@@ -4799,7 +4864,7 @@ type Resource99<A extends boolean = false> = {
   ): Resource100<A>;
   list: {
     (
-      options?: Options97,
+      options?: Options99,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -4815,10 +4880,11 @@ type Resource99<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_connector_trigger"]["requestBody"]
       >["content"]["application/json"],
-      options: Options98,
+      options: Options100,
     ): Decoded<
       A,
-      Operations["create_connector_trigger"]["responses"][200]["content"]["application/json"]
+      | Operations["create_connector_trigger"]["responses"][200]["content"]["application/json"]
+      | Operations["create_connector_trigger"]["responses"][201]["content"]["application/json"]
     >;
   };
 };
@@ -4832,7 +4898,7 @@ type Resource105<A extends boolean = false> = {
       body: NonNullable<
         Operations["query_device_metrics"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options107,
+      options?: Options109,
     ): Decoded<
       A,
       Operations["query_device_metrics"]["responses"][200]["content"]["application/json"]
@@ -4840,10 +4906,10 @@ type Resource105<A extends boolean = false> = {
   };
 };
 type Resource104<A extends boolean = false> = {
-  delete: { (options: Options104): Decoded<A, undefined> };
+  delete: { (options: Options106): Decoded<A, undefined> };
   get: {
     (
-      options?: Options105,
+      options?: Options107,
     ): Decoded<
       A,
       Operations["get_device"]["responses"][200]["content"]["application/json"]
@@ -4854,7 +4920,7 @@ type Resource104<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_device"]["requestBody"]
       >["content"]["application/json"],
-      options: Options106,
+      options: Options108,
     ): Decoded<
       A,
       Operations["update_device"]["responses"][200]["content"]["application/json"]
@@ -4862,7 +4928,7 @@ type Resource104<A extends boolean = false> = {
   };
   rotateCredential: {
     (
-      options: Options108,
+      options: Options110,
     ): Decoded<
       A,
       Operations["rotate_device_credential"]["responses"][200]["content"]["application/json"]
@@ -4876,7 +4942,7 @@ type Resource103<A extends boolean = false> = {
   ): Resource104<A>;
   list: {
     (
-      options?: Options102,
+      options?: Options104,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -4892,7 +4958,7 @@ type Resource103<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_device"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options103,
+      options?: Options105,
     ): Decoded<
       A,
       Operations["create_device"]["responses"][201]["content"]["application/json"]
@@ -4900,10 +4966,10 @@ type Resource103<A extends boolean = false> = {
   };
 };
 type Resource107<A extends boolean = false> = {
-  delete: { (options: Options213): Decoded<A, undefined> };
+  delete: { (options: Options216): Decoded<A, undefined> };
   get: {
     (
-      options?: Options214,
+      options?: Options217,
     ): Decoded<
       A,
       Operations["get_dashboard"]["responses"][200]["content"]["application/json"]
@@ -4914,7 +4980,7 @@ type Resource107<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_dashboard"]["requestBody"]
       >["content"]["application/json"],
-      options: Options215,
+      options: Options218,
     ): Decoded<
       A,
       Operations["update_dashboard"]["responses"][200]["content"]["application/json"]
@@ -4924,7 +4990,7 @@ type Resource107<A extends boolean = false> = {
 type Resource108<A extends boolean = false> = {
   get: {
     (
-      options?: Options212,
+      options?: Options215,
     ): Decoded<
       A,
       Operations["get_dashboard_preset"]["responses"][200]["content"]["application/json"]
@@ -4937,7 +5003,7 @@ type Resource106<A extends boolean = false> = {
   ): Resource107<A>;
   list: {
     (
-      options?: Options210,
+      options?: Options213,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -4953,7 +5019,7 @@ type Resource106<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_dashboard"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options211,
+      options?: Options214,
     ): Decoded<
       A,
       Operations["create_dashboard"]["responses"][201]["content"]["application/json"]
@@ -4962,10 +5028,10 @@ type Resource106<A extends boolean = false> = {
   readonly preset: Resource108<A>;
 };
 type Resource110<A extends boolean = false> = {
-  delete: { (options: Options220): Decoded<A, undefined> };
+  delete: { (options: Options223): Decoded<A, undefined> };
   get: {
     (
-      options?: Options221,
+      options?: Options224,
     ): Decoded<
       A,
       Operations["get_metrics_data_source"]["responses"][200]["content"]["application/json"]
@@ -4976,7 +5042,7 @@ type Resource110<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_metrics_data_source"]["requestBody"]
       >["content"]["application/json"],
-      options: Options222,
+      options: Options225,
     ): Decoded<
       A,
       Operations["update_metrics_data_source"]["responses"][200]["content"]["application/json"]
@@ -4987,7 +5053,7 @@ type Resource110<A extends boolean = false> = {
       body: NonNullable<
         Operations["query_metrics_data_source"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options223,
+      options?: Options226,
     ): Decoded<
       A,
       Operations["query_metrics_data_source"]["responses"][200]["content"]["application/json"]
@@ -4997,7 +5063,7 @@ type Resource110<A extends boolean = false> = {
 type Resource111<A extends boolean = false> = {
   get: {
     (
-      options?: Options218,
+      options?: Options221,
     ): Decoded<
       A,
       Operations["get_metrics_capabilities"]["responses"][200]["content"]["application/json"]
@@ -5007,7 +5073,7 @@ type Resource111<A extends boolean = false> = {
 type Resource112<A extends boolean = false> = {
   get: {
     (
-      options?: Options219,
+      options?: Options222,
     ): Decoded<
       A,
       Operations["get_metrics_deployment_preset"]["responses"][200]["content"]["application/json"]
@@ -5020,7 +5086,7 @@ type Resource109<A extends boolean = false> = {
   ): Resource110<A>;
   list: {
     (
-      options?: Options216,
+      options?: Options219,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5036,7 +5102,7 @@ type Resource109<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_metrics_data_source"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options217,
+      options?: Options220,
     ): Decoded<
       A,
       Operations["create_metrics_data_source"]["responses"][201]["content"]["application/json"]
@@ -5053,7 +5119,7 @@ type Resource102<A extends boolean = false> = {
 type Resource114<A extends boolean = false> = {
   get: {
     (
-      options?: Options157,
+      options?: Options160,
     ): Decoded<
       A,
       Operations["get_finding"]["responses"][200]["content"]["application/json"]
@@ -5064,7 +5130,7 @@ type Resource114<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_finding"]["requestBody"]
       >["content"]["application/json"],
-      options: Options158,
+      options: Options161,
     ): Decoded<
       A,
       Operations["update_finding"]["responses"][200]["content"]["application/json"]
@@ -5074,7 +5140,7 @@ type Resource114<A extends boolean = false> = {
 type Resource115<A extends boolean = false> = {
   list: {
     (
-      options?: Options153,
+      options?: Options156,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5090,10 +5156,11 @@ type Resource115<A extends boolean = false> = {
       body: NonNullable<
         Operations["start_analysis"]["requestBody"]
       >["content"]["application/json"],
-      options: Options154,
+      options: Options157,
     ): Decoded<
       A,
-      Operations["start_analysis"]["responses"][201]["content"]["application/json"]
+      | Operations["start_analysis"]["responses"][200]["content"]["application/json"]
+      | Operations["start_analysis"]["responses"][201]["content"]["application/json"]
     >;
   };
 };
@@ -5103,7 +5170,7 @@ type Resource113<A extends boolean = false> = {
   ): Resource114<A>;
   prepareAgent: {
     (
-      options?: Options152,
+      options?: Options155,
     ): Decoded<
       A,
       Operations["prepare_finding_agent"]["responses"][200]["content"]["application/json"]
@@ -5111,7 +5178,7 @@ type Resource113<A extends boolean = false> = {
   };
   list: {
     (
-      options?: Options155,
+      options?: Options158,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5127,7 +5194,7 @@ type Resource113<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_finding"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options156,
+      options?: Options159,
     ): Decoded<
       A,
       Operations["create_finding"]["responses"][201]["content"]["application/json"]
@@ -5138,7 +5205,7 @@ type Resource113<A extends boolean = false> = {
 type Resource117<A extends boolean = false> = {
   get: {
     (
-      options?: Options238,
+      options?: Options241,
     ): Decoded<
       A,
       Operations["get_model"]["responses"][200]["content"]["application/json"]
@@ -5149,7 +5216,7 @@ type Resource117<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_model"]["requestBody"]
       >["content"]["application/json"],
-      options: Options239,
+      options: Options242,
     ): Decoded<
       A,
       Operations["update_model"]["responses"][200]["content"]["application/json"]
@@ -5160,7 +5227,7 @@ type Resource117<A extends boolean = false> = {
       body: NonNullable<
         Operations["duplicate_model"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options240,
+      options?: Options243,
     ): Decoded<
       A,
       Operations["duplicate_model"]["responses"][201]["content"]["application/json"]
@@ -5170,7 +5237,7 @@ type Resource117<A extends boolean = false> = {
 type Resource118<A extends boolean = false> = {
   get: {
     (
-      options?: Options161,
+      options?: Options164,
     ): Decoded<
       A,
       Operations["get_media_defaults"]["responses"][200]["content"]["application/json"]
@@ -5181,7 +5248,7 @@ type Resource118<A extends boolean = false> = {
       body: NonNullable<
         Operations["replace_media_defaults"]["requestBody"]
       >["content"]["application/json"],
-      options: Options162,
+      options: Options165,
     ): Decoded<
       A,
       Operations["replace_media_defaults"]["responses"][200]["content"]["application/json"]
@@ -5191,7 +5258,7 @@ type Resource118<A extends boolean = false> = {
 type Resource119<A extends boolean = false> = {
   list: {
     (
-      options?: Options224 & {
+      options?: Options227 & {
         view?: "detailed";
         query?: null | undefined;
         capability?: null | undefined;
@@ -5201,7 +5268,7 @@ type Resource119<A extends boolean = false> = {
       },
     ): Decoded<A, Schemas["ModelCatalog"]>;
     (
-      options: Options224 &
+      options: Options227 &
         (
           | { limit: number }
           | { cursor: string }
@@ -5213,7 +5280,7 @@ type Resource119<A extends boolean = false> = {
       ? Promise<RawResponse<Schemas["ModelCatalogPage"]>>
       : PagePromise<Schemas["ModelCatalogPage"]>;
     (
-      options?: Options224,
+      options?: Options227,
     ): Decoded<
       A,
       Operations["get_model_catalog"]["responses"][200]["content"]["application/json"]
@@ -5224,7 +5291,7 @@ type Resource116<A extends boolean = false> = {
   (id: Operations["get_model"]["parameters"]["path"]["key"]): Resource117<A>;
   list: {
     (
-      options?: Options236,
+      options?: Options239,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5240,7 +5307,7 @@ type Resource116<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_model"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options237,
+      options?: Options240,
     ): Decoded<
       A,
       Operations["create_model"]["responses"][201]["content"]["application/json"]
@@ -5250,10 +5317,10 @@ type Resource116<A extends boolean = false> = {
   readonly catalog: Resource119<A>;
 };
 type Resource123<A extends boolean = false> = {
-  delete: { (options: Options172): Decoded<A, undefined> };
+  delete: { (options: Options175): Decoded<A, undefined> };
   read: {
     (
-      options?: Options173,
+      options?: Options176,
     ): Decoded<
       A,
       Operations["read_file"]["responses"][200]["content"]["application/json"]
@@ -5264,7 +5331,7 @@ type Resource123<A extends boolean = false> = {
       body: NonNullable<
         Operations["replace_file"]["requestBody"]
       >["content"]["application/json"],
-      options: Options174,
+      options: Options177,
     ): Decoded<
       A,
       Operations["replace_file"]["responses"][200]["content"]["application/json"]
@@ -5275,7 +5342,7 @@ type Resource122<A extends boolean = false> = {
   (id: Operations["delete_file"]["parameters"]["path"]["path"]): Resource123<A>;
   list: {
     (
-      options?: Options169,
+      options?: Options172,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5291,7 +5358,7 @@ type Resource122<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_file"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options170,
+      options?: Options173,
     ): Decoded<
       A,
       Operations["create_file"]["responses"][201]["content"]["application/json"]
@@ -5302,7 +5369,7 @@ type Resource122<A extends boolean = false> = {
       body: NonNullable<
         Operations["move_file"]["requestBody"]
       >["content"]["application/json"],
-      options: Options171,
+      options: Options174,
     ): Decoded<
       A,
       Operations["move_file"]["responses"][200]["content"]["application/json"]
@@ -5312,7 +5379,7 @@ type Resource122<A extends boolean = false> = {
 type Resource124<A extends boolean = false> = {
   get: {
     (
-      options?: Options175,
+      options?: Options178,
     ): Decoded<
       A,
       Operations["get_memory_automation"]["responses"][200]["content"]["application/json"]
@@ -5323,7 +5390,7 @@ type Resource124<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_memory_automation"]["requestBody"]
       >["content"]["application/json"],
-      options: Options176,
+      options: Options179,
     ): Decoded<
       A,
       Operations["update_memory_automation"]["responses"][200]["content"]["application/json"]
@@ -5331,13 +5398,13 @@ type Resource124<A extends boolean = false> = {
   };
 };
 type Resource126<A extends boolean = false> = {
-  delete: { (options?: Options180): Decoded<A, undefined> };
+  delete: { (options?: Options183): Decoded<A, undefined> };
   replace: {
     (
       body: NonNullable<
         Operations["update_record"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options181,
+      options?: Options184,
     ): Decoded<
       A,
       Operations["update_record"]["responses"][200]["content"]["application/json"]
@@ -5350,7 +5417,7 @@ type Resource125<A extends boolean = false> = {
   ): Resource126<A>;
   list: {
     (
-      options?: Options177,
+      options?: Options180,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5366,7 +5433,7 @@ type Resource125<A extends boolean = false> = {
       body: NonNullable<
         Operations["add_record"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options178,
+      options?: Options181,
     ): Decoded<
       A,
       Operations["add_record"]["responses"][201]["content"]["application/json"]
@@ -5377,7 +5444,7 @@ type Resource125<A extends boolean = false> = {
       body: NonNullable<
         Operations["search_records"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options179,
+      options?: Options182,
     ): Decoded<
       A,
       Operations["search_records"]["responses"][200]["content"]["application/json"]
@@ -5387,7 +5454,7 @@ type Resource125<A extends boolean = false> = {
 type Resource128<A extends boolean = false> = {
   get: {
     (
-      options?: Options184,
+      options?: Options187,
     ): Decoded<
       A,
       Operations["get_memory_revision"]["responses"][200]["content"]["application/json"]
@@ -5395,7 +5462,7 @@ type Resource128<A extends boolean = false> = {
   };
   restore: {
     (
-      options?: Options185,
+      options?: Options188,
     ): Decoded<
       A,
       Operations["restore_memory_revision"]["responses"][200]["content"]["application/json"]
@@ -5408,7 +5475,7 @@ type Resource127<A extends boolean = false> = {
   ): Resource128<A>;
   delete: {
     (
-      options: Options182,
+      options: Options185,
     ): Decoded<
       A,
       Operations["purge_history"]["responses"][200]["content"]["application/json"]
@@ -5416,7 +5483,7 @@ type Resource127<A extends boolean = false> = {
   };
   list: {
     (
-      options?: Options183,
+      options?: Options186,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5429,10 +5496,10 @@ type Resource127<A extends boolean = false> = {
   };
 };
 type Resource121<A extends boolean = false> = {
-  delete: { (options: Options166): Decoded<A, undefined> };
+  delete: { (options: Options169): Decoded<A, undefined> };
   get: {
     (
-      options?: Options167,
+      options?: Options170,
     ): Decoded<
       A,
       Operations["get_memory"]["responses"][200]["content"]["application/json"]
@@ -5443,7 +5510,7 @@ type Resource121<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_memory"]["requestBody"]
       >["content"]["application/json"],
-      options: Options168,
+      options: Options171,
     ): Decoded<
       A,
       Operations["update_memory"]["responses"][200]["content"]["application/json"]
@@ -5457,7 +5524,7 @@ type Resource121<A extends boolean = false> = {
 type Resource129<A extends boolean = false> = {
   list: {
     (
-      options?: Options165,
+      options?: Options168,
     ): Decoded<
       A,
       Operations["list_memory_guidance_presets"]["responses"][200]["content"]["application/json"]
@@ -5467,7 +5534,7 @@ type Resource129<A extends boolean = false> = {
 type Resource133<A extends boolean = false> = {
   get: {
     (
-      options: Options191,
+      options: Options194,
     ): Decoded<
       A,
       Operations["get_organization_candidate_diff"]["responses"][200]["content"]["application/json"]
@@ -5477,7 +5544,7 @@ type Resource133<A extends boolean = false> = {
 type Resource134<A extends boolean = false> = {
   get: {
     (
-      options: Options193,
+      options: Options196,
     ): Decoded<
       A,
       Operations["get_organization_candidate_file"]["responses"][200]["content"]["application/json"]
@@ -5487,7 +5554,7 @@ type Resource134<A extends boolean = false> = {
 type Resource135<A extends boolean = false> = {
   get: {
     (
-      options: Options194,
+      options: Options197,
     ): Decoded<
       A,
       Operations["get_organization_candidate_replacement"]["responses"][200]["content"]["application/json"]
@@ -5497,7 +5564,7 @@ type Resource135<A extends boolean = false> = {
 type Resource132<A extends boolean = false> = {
   get: {
     (
-      options?: Options189,
+      options?: Options192,
     ): Decoded<
       A,
       Operations["get_organization_candidate"]["responses"][200]["content"]["application/json"]
@@ -5508,7 +5575,7 @@ type Resource132<A extends boolean = false> = {
       body: NonNullable<
         Operations["apply_organization_candidate"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options190,
+      options?: Options193,
     ): Decoded<
       A,
       Operations["apply_organization_candidate"]["responses"][200]["content"]["application/json"]
@@ -5516,7 +5583,7 @@ type Resource132<A extends boolean = false> = {
   };
   discard: {
     (
-      options?: Options192,
+      options?: Options195,
     ): Decoded<
       A,
       Operations["discard_organization_candidate"]["responses"][200]["content"]["application/json"]
@@ -5529,7 +5596,7 @@ type Resource132<A extends boolean = false> = {
 type Resource131<A extends boolean = false> = {
   get: {
     (
-      options?: Options188,
+      options?: Options191,
     ): Decoded<
       A,
       Operations["get_memory_organization"]["responses"][200]["content"]["application/json"]
@@ -5543,7 +5610,7 @@ type Resource130<A extends boolean = false> = {
   ): Resource131<A>;
   list: {
     (
-      options?: Options186,
+      options?: Options189,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5559,7 +5626,7 @@ type Resource130<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_memory_organization"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options187,
+      options?: Options190,
     ): Decoded<
       A,
       Operations["create_memory_organization"]["responses"][202]["content"]["application/json"]
@@ -5569,7 +5636,7 @@ type Resource130<A extends boolean = false> = {
 type Resource138<A extends boolean = false> = {
   get: {
     (
-      options?: Options206,
+      options?: Options209,
     ): Decoded<
       A,
       Operations["get_space_organization"]["responses"][200]["content"]["application/json"]
@@ -5579,7 +5646,7 @@ type Resource138<A extends boolean = false> = {
 type Resource139<A extends boolean = false> = {
   list: {
     (
-      options?: Options207,
+      options?: Options210,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5592,7 +5659,7 @@ type Resource139<A extends boolean = false> = {
   };
   create: {
     (
-      options?: Options208,
+      options?: Options211,
     ): Decoded<
       A,
       Operations["organize_space"]["responses"][202]["content"]["application/json"]
@@ -5602,7 +5669,7 @@ type Resource139<A extends boolean = false> = {
 type Resource140<A extends boolean = false> = {
   list: {
     (
-      options?: Options209,
+      options?: Options212,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5615,10 +5682,10 @@ type Resource140<A extends boolean = false> = {
   };
 };
 type Resource137<A extends boolean = false> = {
-  delete: { (options: Options203): Decoded<A, undefined> };
+  delete: { (options: Options206): Decoded<A, undefined> };
   get: {
     (
-      options?: Options204,
+      options?: Options207,
     ): Decoded<
       A,
       Operations["get_space"]["responses"][200]["content"]["application/json"]
@@ -5629,7 +5696,7 @@ type Resource137<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_space"]["requestBody"]
       >["content"]["application/json"],
-      options: Options205,
+      options: Options208,
     ): Decoded<
       A,
       Operations["update_space"]["responses"][200]["content"]["application/json"]
@@ -5645,7 +5712,7 @@ type Resource136<A extends boolean = false> = {
   ): Resource137<A>;
   list: {
     (
-      options?: Options201,
+      options?: Options204,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5661,7 +5728,7 @@ type Resource136<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_space"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options202,
+      options?: Options205,
     ): Decoded<
       A,
       Operations["create_space"]["responses"][201]["content"]["application/json"]
@@ -5674,7 +5741,7 @@ type Resource120<A extends boolean = false> = {
   ): Resource121<A>;
   list: {
     (
-      options?: Options163,
+      options?: Options166,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5690,7 +5757,7 @@ type Resource120<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_memory"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options164,
+      options?: Options167,
     ): Decoded<
       A,
       Operations["create_memory"]["responses"][201]["content"]["application/json"]
@@ -5706,7 +5773,7 @@ type Resource144<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_app_plugin"]["requestBody"]
       >["content"]["application/json"],
-      options: Options245,
+      options: Options248,
     ): Decoded<
       A,
       Operations["update_app_plugin"]["responses"][200]["content"]["application/json"]
@@ -5719,7 +5786,7 @@ type Resource143<A extends boolean = false> = {
   ): Resource144<A>;
   list: {
     (
-      options?: Options244,
+      options?: Options247,
     ): Decoded<
       A,
       Operations["list_app_plugins"]["responses"][200]["content"]["application/json"]
@@ -5729,7 +5796,7 @@ type Resource143<A extends boolean = false> = {
 type Resource145<A extends boolean = false> = {
   list: {
     (
-      options?: Options246,
+      options?: Options249,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5742,13 +5809,13 @@ type Resource145<A extends boolean = false> = {
   };
 };
 type Resource147<A extends boolean = false> = {
-  delete: { (options?: Options249): Decoded<A, undefined> };
+  delete: { (options?: Options252): Decoded<A, undefined> };
   update: {
     (
       body: NonNullable<
         Operations["change_organization_grant"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options250,
+      options?: Options253,
     ): Decoded<
       A,
       Operations["change_organization_grant"]["responses"][200]["content"]["application/json"]
@@ -5761,7 +5828,7 @@ type Resource146<A extends boolean = false> = {
   ): Resource147<A>;
   list: {
     (
-      options?: Options247,
+      options?: Options250,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5777,7 +5844,7 @@ type Resource146<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_organization_grant"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options248,
+      options?: Options251,
     ): Decoded<
       A,
       Operations["create_organization_grant"]["responses"][201]["content"]["application/json"]
@@ -5787,17 +5854,17 @@ type Resource146<A extends boolean = false> = {
 type Resource148<A extends boolean = false> = {
   delete: {
     (
-      options: Options251,
+      options: Options254,
     ): Decoded<
       A,
       Operations["delete_organization_icon"]["responses"][200]["content"]["application/json"]
     >;
   };
-  get: { (options?: Options252): Decoded<A, BinaryBody> };
+  get: { (options?: Options255): Decoded<A, BinaryBody> };
   replace: {
     (
       body: Binary,
-      options: Options253,
+      options: Options256,
     ): Decoded<
       A,
       Operations["put_organization_icon"]["responses"][200]["content"]["application/json"]
@@ -5807,7 +5874,7 @@ type Resource148<A extends boolean = false> = {
 type Resource150<A extends boolean = false> = {
   resend: {
     (
-      options: Options256,
+      options: Options259,
     ): Decoded<
       A,
       Operations["resend_organization_invitation"]["responses"][200]["content"]["application/json"]
@@ -5815,7 +5882,7 @@ type Resource150<A extends boolean = false> = {
   };
   revoke: {
     (
-      options: Options257,
+      options: Options260,
     ): Decoded<
       A,
       Operations["revoke_organization_invitation"]["responses"][200]["content"]["application/json"]
@@ -5828,7 +5895,7 @@ type Resource149<A extends boolean = false> = {
   ): Resource150<A>;
   list: {
     (
-      options?: Options254,
+      options?: Options257,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5844,7 +5911,7 @@ type Resource149<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_organization_invitation"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options255,
+      options?: Options258,
     ): Decoded<
       A,
       Operations["create_organization_invitation"]["responses"][201]["content"]["application/json"]
@@ -5854,7 +5921,7 @@ type Resource149<A extends boolean = false> = {
 type Resource153<A extends boolean = false> = {
   create: {
     (
-      options?: Options259,
+      options?: Options262,
     ): Decoded<
       A,
       Operations["reset_member_password"]["responses"][200]["content"]["application/json"]
@@ -5870,7 +5937,7 @@ type Resource151<A extends boolean = false> = {
   ): Resource152<A>;
   list: {
     (
-      options?: Options258,
+      options?: Options261,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5885,7 +5952,7 @@ type Resource151<A extends boolean = false> = {
 type Resource154<A extends boolean = false> = {
   get: {
     (
-      options?: Options260,
+      options?: Options263,
     ): Decoded<
       A,
       Operations["get_update_notices"]["responses"][200]["content"]["application/json"]
@@ -5895,7 +5962,7 @@ type Resource154<A extends boolean = false> = {
 type Resource155<A extends boolean = false> = {
   list: {
     (
-      options?: Options261,
+      options?: Options264,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5911,7 +5978,7 @@ type Resource155<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_workspace"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options262,
+      options?: Options265,
     ): Decoded<
       A,
       Operations["create_workspace"]["responses"][201]["content"]["application/json"]
@@ -5921,7 +5988,7 @@ type Resource155<A extends boolean = false> = {
 type Resource142<A extends boolean = false> = {
   get: {
     (
-      options?: Options242,
+      options?: Options245,
     ): Decoded<
       A,
       Operations["get_organization"]["responses"][200]["content"]["application/json"]
@@ -5932,7 +5999,7 @@ type Resource142<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_organization"]["requestBody"]
       >["content"]["application/json"],
-      options: Options243,
+      options: Options246,
     ): Decoded<
       A,
       Operations["update_organization"]["responses"][200]["content"]["application/json"]
@@ -5953,7 +6020,7 @@ type Resource141<A extends boolean = false> = {
   ): Resource142<A>;
   list: {
     (
-      options?: Options241,
+      options?: Options244,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -5968,7 +6035,7 @@ type Resource141<A extends boolean = false> = {
 type Resource156<A extends boolean = false> = {
   availability: {
     (
-      options: Options265,
+      options: Options268,
     ): Decoded<
       A,
       Operations["realtime_availability"]["responses"][200]["content"]["application/json"]
@@ -5979,7 +6046,7 @@ type Resource156<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_realtime_session"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options266,
+      options?: Options269,
     ): Decoded<
       A,
       Operations["create_realtime_session"]["responses"][201]["content"]["application/json"]
@@ -5989,13 +6056,13 @@ type Resource156<A extends boolean = false> = {
 type Resource159<A extends boolean = false> = {
   get: {
     (
-      options?: Omit<Options270, "view" | "section"> & {
+      options?: Omit<Options273, "view" | "section"> & {
         view?: "detailed";
         section?: null;
       },
     ): Decoded<A, Schemas["RunAgent"]>;
     (
-      options?: Options270,
+      options?: Options273,
     ): Decoded<
       A,
       Operations["get_run_agent"]["responses"][200]["content"]["application/json"]
@@ -6005,7 +6072,7 @@ type Resource159<A extends boolean = false> = {
 type Resource162<A extends boolean = false> = {
   create: {
     (
-      options?: Options271,
+      options?: Options274,
     ): Decoded<
       A,
       Operations["open_run_app"]["responses"][200]["content"]["application/json"]
@@ -6018,7 +6085,7 @@ type Resource164<A extends boolean = false> = {
       body: NonNullable<
         Operations["read_run_app_resource"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options272,
+      options?: Options275,
     ): Decoded<
       A,
       Operations["read_run_app_resource"]["responses"][200]["content"]["application/json"]
@@ -6032,7 +6099,7 @@ type Resource165<A extends boolean = false> = {
       body: NonNullable<
         Operations["call_run_app_tool"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options273,
+      options?: Options276,
     ): Decoded<
       A,
       Operations["call_run_app_tool"]["responses"][200]["content"]["application/json"]
@@ -6052,7 +6119,7 @@ type Resource160<A extends boolean = false> = {
 type Resource168<A extends boolean = false> = {
   list: {
     (
-      options?: Options276,
+      options?: Options279,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6067,7 +6134,7 @@ type Resource168<A extends boolean = false> = {
 type Resource167<A extends boolean = false> = {
   get: {
     (
-      options?: Options275,
+      options?: Options278,
     ): Decoded<
       A,
       Operations["get_run_attempt"]["responses"][200]["content"]["application/json"]
@@ -6081,7 +6148,7 @@ type Resource166<A extends boolean = false> = {
   ): Resource167<A>;
   list: {
     (
-      options?: Options274,
+      options?: Options277,
     ): Decoded<
       A,
       Operations["list_run_attempts"]["responses"][200]["content"]["application/json"]
@@ -6091,10 +6158,10 @@ type Resource166<A extends boolean = false> = {
 type Resource170<A extends boolean = false> = {
   get: {
     (
-      options?: Omit<Options277, "view"> & { view?: "detailed" },
+      options?: Omit<Options281, "view"> & { view?: "detailed" },
     ): Decoded<A, Schemas["RunContent"]>;
     (
-      options?: Options277,
+      options?: Options281,
     ): Decoded<
       A,
       Operations["get_run_content"]["responses"][200]["content"]["application/json"]
@@ -6107,7 +6174,7 @@ type Resource169<A extends boolean = false> = {
   ): Resource170<A>;
 };
 type Resource172<A extends boolean = false> = {
-  get: { (options?: Options279): Decoded<A, BinaryBody> };
+  get: { (options?: Options283): Decoded<A, BinaryBody> };
 };
 type Resource171<A extends boolean = false> = {
   (
@@ -6117,7 +6184,7 @@ type Resource171<A extends boolean = false> = {
 type Resource175<A extends boolean = false> = {
   get: {
     (
-      options: Options282,
+      options: Options285,
     ): Decoded<
       A,
       Operations["read_run_item_content"]["responses"][200]["content"]["application/json"]
@@ -6133,7 +6200,7 @@ type Resource173<A extends boolean = false> = {
   ): Resource174<A>;
   get: {
     (
-      options?: Options281,
+      options?: Options284,
     ): Decoded<
       A,
       Operations["list_run_items"]["responses"][200]["content"]["application/json"]
@@ -6143,7 +6210,7 @@ type Resource173<A extends boolean = false> = {
 type Resource176<A extends boolean = false> = {
   list: {
     (
-      options?: Options283,
+      options?: Options286,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6161,7 +6228,7 @@ type Resource178<A extends boolean = false> = {
       body: NonNullable<
         Operations["respond_to_mcp_input"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options285,
+      options?: Options288,
     ): Decoded<A, undefined>;
   };
 } & (A extends true ? unknown : McpInputMethods);
@@ -6171,7 +6238,7 @@ type Resource177<A extends boolean = false> = {
   ): Resource178<A>;
   list: {
     (
-      options?: Options284,
+      options?: Options287,
     ): Decoded<
       A,
       Operations["list_mcp_inputs"]["responses"][200]["content"]["application/json"]
@@ -6181,13 +6248,13 @@ type Resource177<A extends boolean = false> = {
 type Resource158<A extends boolean = false> = {
   get: {
     (
-      options?: Omit<Options268, "view" | "section"> & {
+      options?: Omit<Options271, "view" | "section"> & {
         view?: "detailed";
         section?: null;
       },
     ): Decoded<A, Schemas["RunView"]>;
     (
-      options?: Options268,
+      options?: Options271,
     ): Decoded<
       A,
       Operations["get_run"]["responses"][200]["content"]["application/json"]
@@ -6198,10 +6265,18 @@ type Resource158<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_run"]["requestBody"]
       >["content"]["application/json"],
-      options: Options269,
+      options: Options272,
     ): Decoded<
       A,
       Operations["update_run"]["responses"][200]["content"]["application/json"]
+    >;
+  };
+  cancel: {
+    (
+      options?: Options280,
+    ): Decoded<
+      A,
+      Operations["cancel_run"]["responses"][200]["content"]["application/json"]
     >;
   };
   fork: {
@@ -6209,7 +6284,7 @@ type Resource158<A extends boolean = false> = {
       body: NonNullable<
         Operations["fork_run"]["requestBody"]
       >["content"]["application/json"],
-      options: Options278,
+      options: Options282,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6219,21 +6294,13 @@ type Resource158<A extends boolean = false> = {
         >
       : Promise<InboxEntryHandle>;
   };
-  cancel: {
-    (
-      options?: Options280,
-    ): Decoded<
-      A,
-      Operations["interrupt_run"]["responses"][200]["content"]["application/json"]
-    >;
-  };
   resume: A extends true
     ? {
         (
           body: NonNullable<
             Operations["resume_run"]["requestBody"]
           >["content"]["application/json"],
-          options: Options286,
+          options: Options289,
         ): Decoded<
           A,
           | Operations["resume_run"]["responses"][200]["content"]["application/json"]
@@ -6254,7 +6321,7 @@ type Resource157<A extends boolean = false> = {
   (id: Operations["get_run"]["parameters"]["path"]["run_id"]): Resource158<A>;
   list: {
     (
-      options?: Options267,
+      options?: Options270,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6269,7 +6336,7 @@ type Resource157<A extends boolean = false> = {
 type Resource182<A extends boolean = false> = {
   get: {
     (
-      options?: Options297,
+      options?: Options300,
     ): Decoded<
       A,
       Operations["get_schedule_occurrence"]["responses"][200]["content"]["application/json"]
@@ -6282,7 +6349,7 @@ type Resource181<A extends boolean = false> = {
   ): Resource182<A>;
   list: {
     (
-      options?: Options296,
+      options?: Options299,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6297,7 +6364,7 @@ type Resource181<A extends boolean = false> = {
 type Resource183<A extends boolean = false> = {
   get: {
     (
-      options?: Options299,
+      options?: Options302,
     ): Decoded<
       A,
       Operations["get_schedule_status"]["responses"][200]["content"]["application/json"]
@@ -6305,10 +6372,10 @@ type Resource183<A extends boolean = false> = {
   };
 };
 type Resource180<A extends boolean = false> = {
-  delete: { (options: Options290): Decoded<A, undefined> };
+  delete: { (options: Options293): Decoded<A, undefined> };
   get: {
     (
-      options?: Options291,
+      options?: Options294,
     ): Decoded<
       A,
       Operations["get_schedule"]["responses"][200]["content"]["application/json"]
@@ -6319,7 +6386,7 @@ type Resource180<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_schedule"]["requestBody"]
       >["content"]["application/json"],
-      options: Options292,
+      options: Options295,
     ): Decoded<
       A,
       Operations["update_schedule"]["responses"][200]["content"]["application/json"]
@@ -6330,10 +6397,11 @@ type Resource180<A extends boolean = false> = {
       body: NonNullable<
         Operations["dispatch_schedule"]["requestBody"]
       >["content"]["application/json"],
-      options: Options293,
+      options: Options296,
     ): Decoded<
       A,
-      Operations["dispatch_schedule"]["responses"][202]["content"]["application/json"]
+      | Operations["dispatch_schedule"]["responses"][200]["content"]["application/json"]
+      | Operations["dispatch_schedule"]["responses"][202]["content"]["application/json"]
     >;
   };
   duplicate: {
@@ -6341,7 +6409,7 @@ type Resource180<A extends boolean = false> = {
       body: NonNullable<
         Operations["duplicate_schedule"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options294,
+      options?: Options297,
     ): Decoded<
       A,
       Operations["duplicate_schedule"]["responses"][201]["content"]["application/json"]
@@ -6352,7 +6420,7 @@ type Resource180<A extends boolean = false> = {
       body: NonNullable<
         Operations["enable_schedule"]["requestBody"]
       >["content"]["application/json"],
-      options: Options295,
+      options: Options298,
     ): Decoded<
       A,
       Operations["enable_schedule"]["responses"][200]["content"]["application/json"]
@@ -6363,7 +6431,7 @@ type Resource180<A extends boolean = false> = {
       body: NonNullable<
         Operations["pause_schedule"]["requestBody"]
       >["content"]["application/json"],
-      options: Options298,
+      options: Options301,
     ): Decoded<
       A,
       Operations["pause_schedule"]["responses"][200]["content"]["application/json"]
@@ -6378,7 +6446,7 @@ type Resource184<A extends boolean = false> = {
       body: NonNullable<
         Operations["preview_schedule"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options289,
+      options?: Options292,
     ): Decoded<
       A,
       Operations["preview_schedule"]["responses"][200]["content"]["application/json"]
@@ -6391,7 +6459,7 @@ type Resource179<A extends boolean = false> = {
   ): Resource180<A>;
   list: {
     (
-      options?: Options287,
+      options?: Options290,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6407,10 +6475,11 @@ type Resource179<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_schedule"]["requestBody"]
       >["content"]["application/json"],
-      options: Options288,
+      options: Options291,
     ): Decoded<
       A,
-      Operations["create_schedule"]["responses"][201]["content"]["application/json"]
+      | Operations["create_schedule"]["responses"][200]["content"]["application/json"]
+      | Operations["create_schedule"]["responses"][201]["content"]["application/json"]
     >;
   };
   readonly preview: Resource184<A>;
@@ -6418,7 +6487,7 @@ type Resource179<A extends boolean = false> = {
 type Resource187<A extends boolean = false> = {
   get: {
     (
-      options: Options304,
+      options: Options307,
     ): Decoded<
       A,
       Operations["get_message_authors"]["responses"][200]["content"]["application/json"]
@@ -6428,7 +6497,7 @@ type Resource187<A extends boolean = false> = {
 type Resource188<A extends boolean = false> = {
   list: {
     (
-      options?: Options306,
+      options?: Options309,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6443,7 +6512,7 @@ type Resource188<A extends boolean = false> = {
 type Resource186<A extends boolean = false> = {
   get: {
     (
-      options?: Options302,
+      options?: Options305,
     ): Decoded<
       A,
       Operations["get_session"]["responses"][200]["content"]["application/json"]
@@ -6454,14 +6523,14 @@ type Resource186<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_session"]["requestBody"]
       >["content"]["application/json"],
-      options: Options303,
+      options: Options306,
     ): Decoded<
       A,
       Operations["update_session"]["responses"][200]["content"]["application/json"]
     >;
   };
   stream: A extends true
-    ? { (options?: Options305): Decoded<A, BinaryBody> }
+    ? { (options?: Options308): Decoded<A, BinaryBody> }
     : SessionMethods["stream"];
   readonly messageAuthors: Resource187<A>;
   readonly threads: Resource188<A>;
@@ -6472,7 +6541,7 @@ type Resource185<A extends boolean = false> = {
   ): Resource186<A>;
   list: {
     (
-      options?: Options300,
+      options?: Options303,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6488,7 +6557,7 @@ type Resource185<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_session"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options301,
+      options?: Options304,
     ): Decoded<
       A,
       Operations["create_session"]["responses"][201]["content"]["application/json"]
@@ -6498,7 +6567,7 @@ type Resource185<A extends boolean = false> = {
 type Resource192<A extends boolean = false> = {
   redeliver: {
     (
-      options?: Options328,
+      options?: Options331,
     ): Decoded<
       A,
       Operations["redeliver"]["responses"][200]["content"]["application/json"]
@@ -6511,7 +6580,7 @@ type Resource191<A extends boolean = false> = {
   ): Resource192<A>;
   list: {
     (
-      options?: Options327,
+      options?: Options330,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6524,10 +6593,10 @@ type Resource191<A extends boolean = false> = {
   };
 };
 type Resource190<A extends boolean = false> = {
-  delete: { (options: Options324): Decoded<A, undefined> };
+  delete: { (options: Options327): Decoded<A, undefined> };
   get: {
     (
-      options?: Options325,
+      options?: Options328,
     ): Decoded<
       A,
       Operations["get_subscription"]["responses"][200]["content"]["application/json"]
@@ -6538,7 +6607,7 @@ type Resource190<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_subscription"]["requestBody"]
       >["content"]["application/json"],
-      options: Options326,
+      options: Options329,
     ): Decoded<
       A,
       Operations["update_subscription"]["responses"][200]["content"]["application/json"]
@@ -6552,7 +6621,7 @@ type Resource189<A extends boolean = false> = {
   ): Resource190<A>;
   list: {
     (
-      options?: Options322,
+      options?: Options325,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6568,7 +6637,7 @@ type Resource189<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_subscription"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options323,
+      options?: Options326,
     ): Decoded<
       A,
       Operations["create_subscription"]["responses"][201]["content"]["application/json"]
@@ -6578,7 +6647,7 @@ type Resource189<A extends boolean = false> = {
 type Resource195<A extends boolean = false> = {
   get: {
     (
-      options?: Options334,
+      options?: Options337,
     ): Decoded<
       A,
       Operations["get_binding"]["responses"][200]["content"]["application/json"]
@@ -6591,7 +6660,7 @@ type Resource195<A extends boolean = false> = {
             Operations["bind_browser"]["requestBody"]
           >["content"]["application/json"]
         | undefined,
-      options: Options335,
+      options: Options338,
     ): Decoded<
       A,
       Operations["bind_browser"]["responses"][200]["content"]["application/json"]
@@ -6599,13 +6668,13 @@ type Resource195<A extends boolean = false> = {
   };
 };
 type Resource197<A extends boolean = false> = {
-  delete: { (options: Options338): Decoded<A, undefined> };
+  delete: { (options: Options341): Decoded<A, undefined> };
   update: {
     (
       body: NonNullable<
         Operations["update_environment_mount"]["requestBody"]
       >["content"]["application/json"],
-      options: Options339,
+      options: Options342,
     ): Decoded<
       A,
       Operations["update_environment_mount"]["responses"][200]["content"]["application/json"]
@@ -6618,7 +6687,7 @@ type Resource196<A extends boolean = false> = {
   ): Resource197<A>;
   list: {
     (
-      options?: Options336,
+      options?: Options339,
     ): Decoded<
       A,
       Operations["list_environment_mounts"]["responses"][200]["content"]["application/json"]
@@ -6629,7 +6698,7 @@ type Resource196<A extends boolean = false> = {
       body: NonNullable<
         Operations["add_environment_mount"]["requestBody"]
       >["content"]["application/json"],
-      options: Options337,
+      options: Options340,
     ): Decoded<
       A,
       Operations["add_environment_mount"]["responses"][201]["content"]["application/json"]
@@ -6639,7 +6708,7 @@ type Resource196<A extends boolean = false> = {
 type Resource199<A extends boolean = false> = {
   withdraw: {
     (
-      options: Options343,
+      options: Options346,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6650,13 +6719,13 @@ type Resource199<A extends boolean = false> = {
   };
   get: {
     (
-      options?: Omit<Options344, "view" | "section"> & {
+      options?: Omit<Options347, "view" | "section"> & {
         view?: "detailed";
         section?: null;
       },
     ): Decoded<A, Schemas["EntryView"]>;
     (
-      options?: Options344,
+      options?: Options347,
     ): Decoded<
       A,
       Operations["get_inbox_entry"]["responses"][200]["content"]["application/json"]
@@ -6667,7 +6736,7 @@ type Resource199<A extends boolean = false> = {
       body: NonNullable<
         Operations["edit_entry"]["requestBody"]
       >["content"]["application/json"],
-      options: Options345,
+      options: Options348,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6683,7 +6752,7 @@ type Resource198<A extends boolean = false> = {
   ): Resource199<A>;
   list: {
     (
-      options?: Options340,
+      options?: Options343,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6699,7 +6768,7 @@ type Resource198<A extends boolean = false> = {
       body: NonNullable<
         Operations["submit_message"]["requestBody"]
       >["content"]["application/json"],
-      options: Options341,
+      options: Options344,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6714,7 +6783,7 @@ type Resource198<A extends boolean = false> = {
       body: NonNullable<
         Operations["reorder_inbox"]["requestBody"]
       >["content"]["application/json"],
-      options: Options342,
+      options: Options345,
     ): Decoded<
       A,
       Operations["reorder_inbox"]["responses"][200]["content"]["application/json"]
@@ -6722,13 +6791,13 @@ type Resource198<A extends boolean = false> = {
   };
 };
 type Resource201<A extends boolean = false> = {
-  delete: { (options: Options348): Decoded<A, undefined> };
+  delete: { (options: Options351): Decoded<A, undefined> };
   update: {
     (
       body: NonNullable<
         Operations["update_memory_mount"]["requestBody"]
       >["content"]["application/json"],
-      options: Options349,
+      options: Options352,
     ): Decoded<
       A,
       Operations["update_memory_mount"]["responses"][200]["content"]["application/json"]
@@ -6741,7 +6810,7 @@ type Resource200<A extends boolean = false> = {
   ): Resource201<A>;
   list: {
     (
-      options?: Options346,
+      options?: Options349,
     ): Decoded<
       A,
       Operations["list_memory_mounts"]["responses"][200]["content"]["application/json"]
@@ -6752,7 +6821,7 @@ type Resource200<A extends boolean = false> = {
       body: NonNullable<
         Operations["add_memory_mount"]["requestBody"]
       >["content"]["application/json"],
-      options: Options347,
+      options: Options350,
     ): Decoded<
       A,
       Operations["add_memory_mount"]["responses"][201]["content"]["application/json"]
@@ -6762,7 +6831,7 @@ type Resource200<A extends boolean = false> = {
 type Resource202<A extends boolean = false> = {
   list: {
     (
-      options?: Options350,
+      options?: Options353,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6777,7 +6846,7 @@ type Resource202<A extends boolean = false> = {
 type Resource205<A extends boolean = false> = {
   get: {
     (
-      options?: Options351,
+      options?: Options354,
     ): Decoded<
       A,
       Operations["get_session_binding"]["responses"][200]["content"]["application/json"]
@@ -6788,7 +6857,7 @@ type Resource205<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_session_binding"]["requestBody"]
       >["content"]["application/json"],
-      options: Options352,
+      options: Options355,
     ): Decoded<
       A,
       Operations["update_session_binding"]["responses"][200]["content"]["application/json"]
@@ -6808,7 +6877,7 @@ type Resource203<A extends boolean = false> = {
 type Resource207<A extends boolean = false> = {
   get: {
     (
-      options?: Options355,
+      options?: Options358,
     ): Decoded<
       A,
       Operations["get_tool_execution"]["responses"][200]["content"]["application/json"]
@@ -6816,7 +6885,7 @@ type Resource207<A extends boolean = false> = {
   };
   cancel: {
     (
-      options?: Options356,
+      options?: Options359,
     ): Decoded<
       A,
       Operations["cancel_tool_execution"]["responses"][202]["content"]["application/json"]
@@ -6824,7 +6893,7 @@ type Resource207<A extends boolean = false> = {
   };
   observation: {
     (
-      options?: Options357,
+      options?: Options360,
     ): Decoded<
       A,
       Operations["observe_tool_execution"]["responses"][200]["content"]["application/json"]
@@ -6835,7 +6904,7 @@ type Resource207<A extends boolean = false> = {
       body: NonNullable<
         Operations["respond_to_tool_execution"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options358,
+      options?: Options361,
     ): Decoded<
       A,
       Operations["respond_to_tool_execution"]["responses"][200]["content"]["application/json"]
@@ -6843,7 +6912,7 @@ type Resource207<A extends boolean = false> = {
   };
   result: {
     (
-      options?: Options359,
+      options?: Options362,
     ): Decoded<
       A,
       Operations["get_tool_execution_result"]["responses"][200]["content"]["application/json"]
@@ -6856,7 +6925,7 @@ type Resource206<A extends boolean = false> = {
   ): Resource207<A>;
   list: {
     (
-      options?: Options354,
+      options?: Options357,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6871,7 +6940,7 @@ type Resource206<A extends boolean = false> = {
 type Resource194<A extends boolean = false> = {
   get: {
     (
-      options?: Options331,
+      options?: Options334,
     ): Decoded<
       A,
       Operations["get_thread"]["responses"][200]["content"]["application/json"]
@@ -6882,7 +6951,7 @@ type Resource194<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_thread"]["requestBody"]
       >["content"]["application/json"],
-      options: Options332,
+      options: Options335,
     ): Decoded<
       A,
       Operations["update_thread"]["responses"][200]["content"]["application/json"]
@@ -6890,14 +6959,14 @@ type Resource194<A extends boolean = false> = {
   };
   archive: {
     (
-      options: Options333,
+      options: Options336,
     ): Decoded<
       A,
       Operations["archive_thread"]["responses"][200]["content"]["application/json"]
     >;
   };
   stream: A extends true
-    ? { (options?: Options353): Decoded<A, BinaryBody> }
+    ? { (options?: Options356): Decoded<A, BinaryBody> }
     : ThreadMethods["stream"];
   readonly browser: Resource195<A>;
   readonly environments: Resource196<A>;
@@ -6913,7 +6982,7 @@ type Resource193<A extends boolean = false> = {
   ): Resource194<A>;
   list: {
     (
-      options?: Options329,
+      options?: Options332,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6929,7 +6998,7 @@ type Resource193<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_thread"]["requestBody"]
       >["content"]["application/json"],
-      options: Options330,
+      options: Options333,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6943,7 +7012,7 @@ type Resource193<A extends boolean = false> = {
 type Resource212<A extends boolean = false> = {
   get: {
     (
-      options?: Options369,
+      options?: Options372,
     ): Decoded<
       A,
       Operations["read_span_content"]["responses"][200]["content"]["application/json"]
@@ -6953,7 +7022,7 @@ type Resource212<A extends boolean = false> = {
 type Resource211<A extends boolean = false> = {
   get: {
     (
-      options?: Options368,
+      options?: Options371,
     ): Decoded<
       A,
       Operations["get_trace_span"]["responses"][200]["content"]["application/json"]
@@ -6967,7 +7036,7 @@ type Resource210<A extends boolean = false> = {
   ): Resource211<A>;
   list: {
     (
-      options?: Options367,
+      options?: Options370,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -6982,13 +7051,13 @@ type Resource210<A extends boolean = false> = {
 type Resource209<A extends boolean = false> = {
   get: {
     (
-      options?: Omit<Options366, "view" | "section"> & {
+      options?: Omit<Options369, "view" | "section"> & {
         view?: "detailed";
         section?: null;
       },
     ): Decoded<A, Schemas["Span"]>;
     (
-      options?: Options366,
+      options?: Options369,
     ): Decoded<
       A,
       Operations["get_trace"]["responses"][200]["content"]["application/json"]
@@ -6999,7 +7068,7 @@ type Resource209<A extends boolean = false> = {
 type Resource213<A extends boolean = false> = {
   get: {
     (
-      options?: Options363,
+      options?: Options366,
     ): Decoded<
       A,
       Operations["get_trace_backend"]["responses"][200]["content"]["application/json"]
@@ -7009,7 +7078,7 @@ type Resource213<A extends boolean = false> = {
 type Resource214<A extends boolean = false> = {
   list: {
     (
-      options: Options365,
+      options: Options368,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7027,7 +7096,7 @@ type Resource208<A extends boolean = false> = {
   ): Resource209<A>;
   list: {
     (
-      options?: Options364,
+      options?: Options367,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7044,7 +7113,7 @@ type Resource208<A extends boolean = false> = {
 type Resource216<A extends boolean = false> = {
   list: {
     (
-      options: Options372,
+      options: Options375,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7059,7 +7128,7 @@ type Resource216<A extends boolean = false> = {
 type Resource217<A extends boolean = false> = {
   get: {
     (
-      options?: Options373,
+      options?: Options376,
     ): Decoded<
       A,
       Operations["context_usage"]["responses"][200]["content"]["application/json"]
@@ -7069,7 +7138,7 @@ type Resource217<A extends boolean = false> = {
 type Resource218<A extends boolean = false> = {
   list: {
     (
-      options: Options374,
+      options: Options377,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7084,7 +7153,7 @@ type Resource218<A extends boolean = false> = {
 type Resource219<A extends boolean = false> = {
   list: {
     (
-      options: Options375,
+      options: Options378,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7099,7 +7168,7 @@ type Resource219<A extends boolean = false> = {
 type Resource220<A extends boolean = false> = {
   get: {
     (
-      options: Options376,
+      options: Options379,
     ): Decoded<
       A,
       Operations["usage_overview"]["responses"][200]["content"]["application/json"]
@@ -7109,7 +7178,7 @@ type Resource220<A extends boolean = false> = {
 type Resource223<A extends boolean = false> = {
   get: {
     (
-      options?: Options377,
+      options?: Options380,
     ): Decoded<
       A,
       Operations["model_request_metrics"]["responses"][200]["content"]["application/json"]
@@ -7127,7 +7196,7 @@ type Resource221<A extends boolean = false> = {
 type Resource224<A extends boolean = false> = {
   list: {
     (
-      options?: Options378,
+      options?: Options381,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7142,7 +7211,7 @@ type Resource224<A extends boolean = false> = {
 type Resource225<A extends boolean = false> = {
   list: {
     (
-      options: Options379,
+      options: Options382,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7157,7 +7226,7 @@ type Resource225<A extends boolean = false> = {
 type Resource215<A extends boolean = false> = {
   get: {
     (
-      options?: Options371,
+      options?: Options374,
     ): Decoded<
       A,
       Operations["summarize_usage"]["responses"][200]["content"]["application/json"]
@@ -7173,7 +7242,7 @@ type Resource215<A extends boolean = false> = {
   readonly sessions: Resource225<A>;
 };
 type Resource228<A extends boolean = false> = {
-  get: { (options?: Options392): Decoded<A, BinaryBody> };
+  get: { (options?: Options395): Decoded<A, BinaryBody> };
 };
 type Resource227<A extends boolean = false> = {
   readonly avatar: Resource228<A>;
@@ -7181,7 +7250,7 @@ type Resource227<A extends boolean = false> = {
 type Resource230<A extends boolean = false> = {
   list: {
     (
-      options?: Options382,
+      options?: Options385,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7196,7 +7265,7 @@ type Resource230<A extends boolean = false> = {
 type Resource231<A extends boolean = false> = {
   delete: {
     (
-      options: Options383,
+      options: Options386,
     ): Decoded<
       A,
       Operations["delete_user_avatar"]["responses"][200]["content"]["application/json"]
@@ -7205,7 +7274,7 @@ type Resource231<A extends boolean = false> = {
   replace: {
     (
       body: Binary,
-      options: Options384,
+      options: Options387,
     ): Decoded<
       A,
       Operations["put_user_avatar"]["responses"][200]["content"]["application/json"]
@@ -7215,7 +7284,7 @@ type Resource231<A extends boolean = false> = {
 type Resource233<A extends boolean = false> = {
   delete: {
     (
-      options: Options388,
+      options: Options391,
     ): Decoded<
       A,
       Operations["revoke_user_key"]["responses"][200]["content"]["application/json"]
@@ -7228,7 +7297,7 @@ type Resource232<A extends boolean = false> = {
   ): Resource233<A>;
   list: {
     (
-      options?: Options386,
+      options?: Options389,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7244,7 +7313,7 @@ type Resource232<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_user_key"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options387,
+      options?: Options390,
     ): Decoded<
       A,
       Operations["create_user_key"]["responses"][201]["content"]["application/json"]
@@ -7252,7 +7321,7 @@ type Resource232<A extends boolean = false> = {
   };
 };
 type Resource235<A extends boolean = false> = {
-  delete: { (options?: Options390): Decoded<A, undefined> };
+  delete: { (options?: Options393): Decoded<A, undefined> };
 };
 type Resource234<A extends boolean = false> = {
   (
@@ -7260,7 +7329,7 @@ type Resource234<A extends boolean = false> = {
   ): Resource235<A>;
   list: {
     (
-      options?: Options389,
+      options?: Options392,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7275,7 +7344,7 @@ type Resource234<A extends boolean = false> = {
 type Resource229<A extends boolean = false> = {
   get: {
     (
-      options?: Options380,
+      options?: Options383,
     ): Decoded<
       A,
       Operations["get_profile"]["responses"][200]["content"]["application/json"]
@@ -7286,7 +7355,7 @@ type Resource229<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_profile"]["requestBody"]
       >["content"]["application/json"],
-      options: Options381,
+      options: Options384,
     ): Decoded<
       A,
       Operations["update_profile"]["responses"][200]["content"]["application/json"]
@@ -7297,7 +7366,7 @@ type Resource229<A extends boolean = false> = {
       body: NonNullable<
         Operations["disable_account"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options385,
+      options?: Options388,
     ): Decoded<A, undefined>;
   };
   password: {
@@ -7305,7 +7374,7 @@ type Resource229<A extends boolean = false> = {
       body: NonNullable<
         Operations["change_password"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options391,
+      options?: Options394,
     ): Decoded<A, undefined>;
   };
   readonly auditEvents: Resource230<A>;
@@ -7322,7 +7391,7 @@ type Resource226<A extends boolean = false> = {
 type Resource238<A extends boolean = false> = {
   list: {
     (
-      options?: Options403,
+      options?: Options406,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7335,13 +7404,13 @@ type Resource238<A extends boolean = false> = {
   };
 };
 type Resource240<A extends boolean = false> = {
-  delete: { (options?: Options406): Decoded<A, undefined> };
+  delete: { (options?: Options409): Decoded<A, undefined> };
   update: {
     (
       body: NonNullable<
         Operations["change_workspace_grant"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options407,
+      options?: Options410,
     ): Decoded<
       A,
       Operations["change_workspace_grant"]["responses"][200]["content"]["application/json"]
@@ -7354,7 +7423,7 @@ type Resource239<A extends boolean = false> = {
   ): Resource240<A>;
   list: {
     (
-      options?: Options404,
+      options?: Options407,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7370,7 +7439,7 @@ type Resource239<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_workspace_grant"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options405,
+      options?: Options408,
     ): Decoded<
       A,
       Operations["create_workspace_grant"]["responses"][201]["content"]["application/json"]
@@ -7380,17 +7449,17 @@ type Resource239<A extends boolean = false> = {
 type Resource241<A extends boolean = false> = {
   delete: {
     (
-      options: Options408,
+      options: Options411,
     ): Decoded<
       A,
       Operations["delete_workspace_icon"]["responses"][200]["content"]["application/json"]
     >;
   };
-  get: { (options?: Options409): Decoded<A, BinaryBody> };
+  get: { (options?: Options412): Decoded<A, BinaryBody> };
   replace: {
     (
       body: Binary,
-      options: Options410,
+      options: Options413,
     ): Decoded<
       A,
       Operations["put_workspace_icon"]["responses"][200]["content"]["application/json"]
@@ -7400,7 +7469,7 @@ type Resource241<A extends boolean = false> = {
 type Resource243<A extends boolean = false> = {
   resend: {
     (
-      options: Options413,
+      options: Options416,
     ): Decoded<
       A,
       Operations["resend_workspace_invitation"]["responses"][200]["content"]["application/json"]
@@ -7408,7 +7477,7 @@ type Resource243<A extends boolean = false> = {
   };
   revoke: {
     (
-      options: Options414,
+      options: Options417,
     ): Decoded<
       A,
       Operations["revoke_workspace_invitation"]["responses"][200]["content"]["application/json"]
@@ -7421,7 +7490,7 @@ type Resource242<A extends boolean = false> = {
   ): Resource243<A>;
   list: {
     (
-      options?: Options411,
+      options?: Options414,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7437,7 +7506,7 @@ type Resource242<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_workspace_invitation"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options412,
+      options?: Options415,
     ): Decoded<
       A,
       Operations["create_workspace_invitation"]["responses"][201]["content"]["application/json"]
@@ -7447,7 +7516,7 @@ type Resource242<A extends boolean = false> = {
 type Resource245<A extends boolean = false> = {
   delete: {
     (
-      options: Options416,
+      options: Options419,
     ): Decoded<
       A,
       Operations["revoke_workspace_key"]["responses"][200]["content"]["application/json"]
@@ -7460,7 +7529,7 @@ type Resource244<A extends boolean = false> = {
   ): Resource245<A>;
   list: {
     (
-      options?: Options415,
+      options?: Options418,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7475,7 +7544,7 @@ type Resource244<A extends boolean = false> = {
 type Resource248<A extends boolean = false> = {
   list: {
     (
-      options?: Options422,
+      options?: Options425,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7491,7 +7560,7 @@ type Resource248<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_service_account_key"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options423,
+      options?: Options426,
     ): Decoded<
       A,
       Operations["create_service_account_key"]["responses"][201]["content"]["application/json"]
@@ -7501,7 +7570,7 @@ type Resource248<A extends boolean = false> = {
 type Resource247<A extends boolean = false> = {
   delete: {
     (
-      options: Options419,
+      options: Options422,
     ): Decoded<
       A,
       Operations["delete_service_account"]["responses"][200]["content"]["application/json"]
@@ -7509,7 +7578,7 @@ type Resource247<A extends boolean = false> = {
   };
   get: {
     (
-      options?: Options420,
+      options?: Options423,
     ): Decoded<
       A,
       Operations["get_service_account"]["responses"][200]["content"]["application/json"]
@@ -7520,7 +7589,7 @@ type Resource247<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_service_account"]["requestBody"]
       >["content"]["application/json"],
-      options: Options421,
+      options: Options424,
     ): Decoded<
       A,
       Operations["update_service_account"]["responses"][200]["content"]["application/json"]
@@ -7534,7 +7603,7 @@ type Resource246<A extends boolean = false> = {
   ): Resource247<A>;
   list: {
     (
-      options?: Options417,
+      options?: Options420,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7550,7 +7619,7 @@ type Resource246<A extends boolean = false> = {
       body: NonNullable<
         Operations["create_service_account"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options418,
+      options?: Options421,
     ): Decoded<
       A,
       Operations["create_service_account"]["responses"][201]["content"]["application/json"]
@@ -7560,7 +7629,7 @@ type Resource246<A extends boolean = false> = {
 type Resource237<A extends boolean = false> = {
   get: {
     (
-      options?: Options400,
+      options?: Options403,
     ): Decoded<
       A,
       Operations["get_workspace"]["responses"][200]["content"]["application/json"]
@@ -7571,7 +7640,7 @@ type Resource237<A extends boolean = false> = {
       body: NonNullable<
         Operations["update_workspace"]["requestBody"]
       >["content"]["application/json"],
-      options: Options401,
+      options: Options404,
     ): Decoded<
       A,
       Operations["update_workspace"]["responses"][200]["content"]["application/json"]
@@ -7579,7 +7648,7 @@ type Resource237<A extends boolean = false> = {
   };
   archive: {
     (
-      options: Options402,
+      options: Options405,
     ): Decoded<
       A,
       Operations["archive_workspace"]["responses"][200]["content"]["application/json"]
@@ -7598,7 +7667,7 @@ type Resource236<A extends boolean = false> = {
   ): Resource237<A>;
   list: {
     (
-      options?: Options399,
+      options?: Options402,
     ): A extends true
       ? Promise<
           RawResponse<
@@ -7613,7 +7682,7 @@ type Resource236<A extends boolean = false> = {
 export type ServiceResources<A extends boolean = false> = {
   health: {
     (
-      options?: Options424,
+      options?: Options427,
     ): Decoded<
       A,
       Operations["health"]["responses"][200]["content"]["application/json"]
@@ -7621,7 +7690,7 @@ export type ServiceResources<A extends boolean = false> = {
   };
   ready: {
     (
-      options?: Options425,
+      options?: Options428,
     ): Decoded<
       A,
       Operations["ready"]["responses"][200]["content"]["application/json"]
@@ -7721,7 +7790,7 @@ export const operations: readonly (readonly [
       method: "POST",
       statuses: [204],
       workspace: true,
-      retry: "none",
+      retry: "safe_repeat_post",
       media: "application/json",
     },
   ],
@@ -8621,6 +8690,21 @@ export const operations: readonly (readonly [
   ],
   [
     ["providers", "cloudflareDeployments", "{deployment_id}"],
+    "cancelUpgrade",
+    {
+      id: "cancel_cloudflare_deployment_upgrade",
+      path: "/api/v1/cloudflare-deployments/{deployment_id}/cancel-upgrade",
+      method: "POST",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "Deployment",
+    },
+  ],
+  [
+    ["providers", "cloudflareDeployments", "{deployment_id}"],
     "retire",
     {
       id: "retire_cloudflare_deployment",
@@ -8640,6 +8724,22 @@ export const operations: readonly (readonly [
     {
       id: "retry_cloudflare_deployment",
       path: "/api/v1/cloudflare-deployments/{deployment_id}/retry",
+      method: "POST",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      media: "application/json",
+      accept: "application/json",
+      model: "Deployment",
+    },
+  ],
+  [
+    ["providers", "cloudflareDeployments", "{deployment_id}"],
+    "upgrade",
+    {
+      id: "upgrade_cloudflare_deployment",
+      path: "/api/v1/cloudflare-deployments/{deployment_id}/upgrade",
       method: "POST",
       statuses: [202],
       workspace: true,
@@ -9893,6 +9993,21 @@ export const operations: readonly (readonly [
     {
       id: "retry_environment_creation",
       path: "/api/v1/environments/{environment_id}/retry-creation",
+      method: "POST",
+      statuses: [202],
+      workspace: true,
+      retry: "none",
+      headers: ["If-Match"],
+      accept: "application/json",
+      model: "EnvironmentView",
+    },
+  ],
+  [
+    ["environments", "{environment_id}"],
+    "start",
+    {
+      id: "start_environment",
+      path: "/api/v1/environments/{environment_id}/start",
       method: "POST",
       statuses: [202],
       workspace: true,
@@ -11774,6 +11889,20 @@ export const operations: readonly (readonly [
     },
   ],
   [
+    ["runs", "{run_id}"],
+    "cancel",
+    {
+      id: "cancel_run",
+      path: "/api/v1/runs/{run_id}/cancel",
+      method: "POST",
+      statuses: [200],
+      workspace: true,
+      retry: "safe_repeat_post",
+      accept: "application/json",
+      model: "RunView",
+    },
+  ],
+  [
     ["runs", "{run_id}", "contents", "{content_id}"],
     "get",
     {
@@ -11816,20 +11945,6 @@ export const operations: readonly (readonly [
       retry: "safe_read",
       binary: true,
       accept: "image/jpeg, image/png",
-    },
-  ],
-  [
-    ["runs", "{run_id}"],
-    "cancel",
-    {
-      id: "interrupt_run",
-      path: "/api/v1/runs/{run_id}/interrupt",
-      method: "POST",
-      statuses: [200],
-      workspace: true,
-      retry: "safe_repeat_post",
-      accept: "application/json",
-      model: "RunView",
     },
   ],
   [
@@ -12144,6 +12259,9 @@ export const operations: readonly (readonly [
       workspace: true,
       retry: "safe_read",
       query: [
+        "view",
+        "title",
+        "event_target",
         "text_query",
         "q",
         "application",
@@ -12160,7 +12278,7 @@ export const operations: readonly (readonly [
         "cursor",
       ],
       accept: "application/json",
-      model: "SessionPage",
+      model: { alternatives: ["SessionPage"] },
       page: "cursor",
     },
   ],
@@ -12292,7 +12410,7 @@ export const operations: readonly (readonly [
       method: "POST",
       statuses: [200],
       workspace: true,
-      retry: "none",
+      retry: "safe_repeat_post",
       media: "application/json",
       accept: "application/json",
     },
@@ -12584,6 +12702,9 @@ export const operations: readonly (readonly [
       workspace: true,
       retry: "safe_read",
       query: [
+        "view",
+        "q",
+        "event_target",
         "session_id",
         "occurrence_id",
         "origin",
@@ -12594,7 +12715,7 @@ export const operations: readonly (readonly [
         "cursor",
       ],
       accept: "application/json",
-      model: "ThreadPage",
+      model: { alternatives: ["ThreadPage"] },
       page: "cursor",
     },
   ],
@@ -13216,7 +13337,7 @@ export const operations: readonly (readonly [
       id: "create_upload",
       path: "/api/v1/uploads",
       method: "POST",
-      statuses: [200, 201],
+      statuses: [200],
       workspace: true,
       retry: "idempotent_keyed_post",
       headers: ["Idempotency-Key"],

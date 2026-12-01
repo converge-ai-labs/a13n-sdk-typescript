@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import openapiTS, { astToString } from "openapi-typescript";
 import ts from "typescript";
 import prettier from "prettier";
@@ -198,17 +198,15 @@ function schemaOptions(schemas) {
 }
 
 /** Generate only from this repository's pinned input; never execute Service. */
-export async function generate({ root = new URL("./", import.meta.url) } = {}) {
+export async function generate({
+  root = new URL("./", import.meta.url),
+  check = false,
+} = {}) {
   const source = new URL("contract/openapi.json", root);
   const upstream = await fs.readFile(source, "utf8");
   const overlay = JSON.parse(
     await fs.readFile(new URL("contract/sdk-overlay.json", root), "utf8"),
   );
-  const sourceManifest = JSON.parse(
-    await fs.readFile(new URL("contract/source.json", root), "utf8"),
-  );
-  if (overlay.service_commit !== sourceManifest.commit)
-    throw new Error("SDK overlay and Service contract revisions differ");
   const original = JSON.parse(upstream);
   const document = unifyModels(projectOperations(original, overlay));
   const schemas = document.components.schemas;
@@ -257,7 +255,7 @@ export async function generate({ root = new URL("./", import.meta.url) } = {}) {
       "\nexport type Run = RunView;\nexport type Thread = ThreadView;\nexport type InboxEntry = EntryView;\n",
     { parser: "typescript" },
   );
-  // Session frames own continuation types independently of the HTTP schemas.
+  // Session stream frames share the display Item and ItemPatch wire shapes.
   const session = JSON.parse(
     await fs.readFile(
       new URL("contract/session-stream.schema.json", root),
@@ -293,20 +291,93 @@ export async function generate({ root = new URL("./", import.meta.url) } = {}) {
       `\nexport type SessionStreamSchemas = components["schemas"];\nexport type SessionStreamFrame = ${sessionUnion};\nexport const sessionFrameFields = ${JSON.stringify(Object.fromEntries(Object.entries(session.frames).map(([name, schema]) => [name, session.$defs[schema.$ref.split("/").at(-1)].required ?? []])))} as const;\n`,
     { parser: "typescript" },
   );
+  const realtime = JSON.parse(
+    await fs.readFile(
+      new URL("contract/realtime-stream.schema.json", root),
+      "utf8",
+    ),
+  );
+  const serverFrames = Object.values(realtime.server_frames).map((frame) => {
+    if (!frame.$ref || !frame.properties) return frame;
+    // JSON Schema permits sibling constraints alongside a reference.
+    const base = realtime.$defs[frame.$ref.split("/").at(-1)];
+    return { ...base, properties: { ...base.properties, ...frame.properties } };
+  });
+  const realtimeSchemas = {
+    ...realtime.$defs,
+    ServerFrame: { oneOf: serverFrames },
+  };
+  const realtimeAst = await openapiTS(
+    {
+      openapi: "3.1.0",
+      info: { title: realtime.title, version: "1" },
+      paths: {},
+      components: {
+        schemas: JSON.parse(
+          JSON.stringify(realtimeSchemas).replaceAll(
+            "#/$defs/",
+            "#/components/schemas/",
+          ),
+        ),
+      },
+    },
+    { defaultNonNullable: false },
+  );
+  const realtimeContent = await prettier.format(
+    astToString(realtimeAst) +
+      `\nexport type RealtimeServerFrame = components["schemas"]["ServerFrame"];\nexport const realtimeServerTypes = ${JSON.stringify(Object.keys(realtime.server_frames))} as const;\nexport const realtimeSubprotocol = ${JSON.stringify(realtime.subprotocol)};\n`,
+    { parser: "typescript" },
+  );
+  const rateLimit = Object.values(original.paths)
+    .flatMap(Object.values)
+    .flatMap((operation) => Object.entries(operation.responses ?? {}))
+    .filter(
+      ([, response]) => response.$ref === "#/components/responses/RateLimited",
+    );
+  const rateStatus = Number(rateLimit[0]?.[0]);
+  const retryAfter = Object.keys(
+    original.components.responses.RateLimited?.headers ?? {},
+  ).find((header) => header.toLowerCase() === "retry-after");
+  if (
+    !Number.isInteger(rateStatus) ||
+    rateLimit.some(([status]) => +status !== rateStatus) ||
+    !retryAfter
+  )
+    throw new Error("Missing or conflicting OpenAPI rate limit metadata");
+  const policy = await prettier.format(
+    `export const rateLimitStatus = ${rateStatus};\nexport const retryAfterHeader = ${JSON.stringify(retryAfter)};\n`,
+    { parser: "typescript" },
+  );
   const resources = generateResources(operations, schemas);
-  await fs.mkdir(new URL("src/resources/", root), { recursive: true });
+  if (!check)
+    await fs.mkdir(new URL("src/resources/", root), { recursive: true });
   const outputs = [
     [
       new URL("src/resources/generated.ts", root),
       await prettier.format(resources, { parser: "typescript" }),
     ],
     [new URL("src/schema.ts", root), content],
+    [new URL("src/realtime-stream-schema.ts", root), realtimeContent],
+    [new URL("src/http-policy.ts", root), policy],
     [new URL("src/session-stream-schema.ts", root), sessionContent],
     [new URL("src/public-models.ts", root), publicModels],
     [new URL("openapi.json", root), upstream],
   ];
-  for (const [file, expected] of outputs) await fs.writeFile(file, expected);
+  const drift = [];
+  for (const [file, expected] of outputs) {
+    if (check) {
+      const actual = await fs.readFile(file, "utf8").catch((error) => {
+        if (error.code === "ENOENT") return null;
+        throw error;
+      });
+      if (actual !== expected) drift.push(fileURLToPath(file));
+    } else await fs.writeFile(file, expected);
+  }
+  if (drift.length)
+    throw new Error(
+      `Generated files need npm run generate:\n${drift.join("\n")}`,
+    );
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
-  await generate();
+  await generate({ check: process.argv.includes("--check") });

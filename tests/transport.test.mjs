@@ -392,3 +392,48 @@ test("long Retry-After returns the original rate limit error without an early re
     assert.deepEqual(events, ["start", "response"]);
   }
 });
+
+test("409 steer_incompatible surfaces the Service reason and requires no retry", async () => {
+  let calls = 0;
+  const client = Client.public(ROOT, {
+    fetch: async () => {
+      calls++;
+      return problem(409, "conflict", { reason: "steer_incompatible" });
+    },
+  });
+  await assert.rejects(
+    client
+      .agents("different-agent")
+      .submit("steer", { thread: "t", delivery: "steer" }),
+    (error) => {
+      assert.ok(isA13nError(error));
+      assert.equal(error.name, "ConflictError");
+      assert.equal(error.status, 409);
+      assert.equal(error.reason, "steer_incompatible");
+      assert.equal(error.requestId, "request-1");
+      return true;
+    },
+  );
+  assert.equal(calls, 1);
+});
+
+test("generated start uses required If-Match and cannot retry a stale write", async () => {
+  let calls = 0;
+  const client = Client.public(ROOT, {
+    fetch: async (request) => {
+      calls++;
+      assert.equal(request.method, "POST");
+      assert.equal(
+        new URL(request.url).pathname,
+        "/api/v1/environments/e/start",
+      );
+      assert.equal(request.headers.get("If-Match"), '"e:7"');
+      return problem(412, "precondition_failed");
+    },
+  });
+  await assert.rejects(
+    client.environments("e").start({ ifMatch: '"e:7"' }),
+    PreconditionFailedError,
+  );
+  assert.equal(calls, 1);
+});

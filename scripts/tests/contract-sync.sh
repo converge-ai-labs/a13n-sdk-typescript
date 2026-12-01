@@ -26,6 +26,8 @@ reject() {
 sync() { bash "$sdk/scripts/sync-contract.sh" "$upstream" "$1"; }
 
 mkdir -p "$upstream/proto/a13n-service/fixtures" "$upstream/spec/a13n-service" "$sdk/contract/semantics"
+printf '{"frames":{}}\n' > "$upstream/proto/a13n-service/realtime-stream.schema.json"
+printf '{"operations":{},"excluded":{}}\n' > "$upstream/proto/a13n-service/sdk-overlay.json"
 printf '{"openapi":"3.1.0","paths":{}}\n' > "$upstream/proto/a13n-service/openapi.json"
 printf '{"examples":[]}\n' > "$upstream/proto/a13n-service/fixtures/wire.json"
 for name in notification-client run-stream-event thread-stream session-stream; do
@@ -73,7 +75,7 @@ complete=$(commit_source 'Complete authority')
 # The working tree is deliberately dirty: only committed bytes may be imported.
 printf 'uncommitted and invalid JSON' > "$upstream/proto/a13n-service/openapi.json"
 sync "$complete"
-[[ $(jq '.files | length' "$sdk/contract/source.json") == 7 ]]
+[[ $(jq '.files | length' "$sdk/contract/source.json") == 9 ]]
 for retired in notification-client.schema.json run-stream-event.schema.json fixtures/wire.json \
   semantics/native-streaming-and-notifications.md semantics/queued-submissions.md; do
   [[ ! -e "$sdk/contract/$retired" ]]
@@ -111,7 +113,7 @@ cp "$work/six.json" "$sdk/contract/source.json"
 rm "$sdk/contract/session-stream.schema.json"
 sync "$unchanged"
 [[ $(jq -r .commit "$sdk/contract/source.json") == "$unchanged" ]]
-[[ $(jq '.files | length' "$sdk/contract/source.json") == 7 ]]
+[[ $(jq '.files | length' "$sdk/contract/source.json") == 9 ]]
 cmp "$sdk/contract/session-stream.schema.json" "$upstream/proto/a13n-service/session-stream.schema.json"
 cp "$work/complete/source.json" "$sdk/contract/source.json"
 
@@ -176,6 +178,8 @@ if [[ ${TEST_NEEDS_INSTALL:-false} == true ]]; then
   cmp generator-dependency.txt "$TEST_INSTALLED"
 fi
 echo generate >> "$TEST_GENERATE_LOG"
+cp contract/realtime-stream.schema.json src/realtime-stream-schema.ts
+cp contract/openapi.json src/http-policy.ts
 if [[ ${TEST_CONCURRENT:-false} == true ]]; then
   git clone -q --branch sync/service-contract "$TEST_REMOTE" "$TEST_RACE_DIR"
   git -C "$TEST_RACE_DIR" config user.name Reviewer
@@ -308,7 +312,7 @@ cmp "$work/actual" "$work/complete/session-stream.schema.json"
 ! git -C "$sdk" cat-file -e HEAD:unexpected.txt 2>/dev/null
 first_head=$(head)
 
-# A pending six-input proposal at the same SHA consumes, generates and stages
+# A pending eight-input proposal at the same SHA consumes, generates and stages
 # the new schema even when every upstream blob is byte-identical.
 fresh
 git -C "$sdk" switch --detach -q "$first_head"
@@ -316,13 +320,13 @@ jq 'del(.files["session-stream.schema.json"])' "$sdk/contract/source.json" > "$w
 cp "$work/six-pending.json" "$sdk/contract/source.json"
 git -C "$sdk" rm -q -- contract/session-stream.schema.json "$TEST_SESSION"
 git -C "$sdk" add contract/source.json
-git -C "$sdk" commit -qm 'Six-input pending proposal'
+git -C "$sdk" commit -qm 'Eight-input pending proposal'
 git -C "$sdk" push -q origin "HEAD:refs/heads/$branch"
 selection_head=$(head)
 fresh
 propose "$runtime"
 [[ $(head) != "$selection_head" ]]
-[[ $(git -C "$sdk" show HEAD:contract/source.json | jq '.files | length') == 7 ]]
+[[ $(git -C "$sdk" show HEAD:contract/source.json | jq '.files | length') == 9 ]]
 git -C "$sdk" show "HEAD:$TEST_SESSION" > "$work/actual"
 cmp "$work/actual" "$work/complete/session-stream.schema.json"
 first_head=$(head)

@@ -4,6 +4,7 @@ dist/
 /openapi.json
 contract/**/*.json
 contract/semantics/
+/tests/fixtures/item-patches.json
 
 .npm-cache/
 .tmp/

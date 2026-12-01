@@ -1,6 +1,6 @@
 # a13n Service SDK for TypeScript
 
-Call a13n Service Agents and manage their resources from Node.js, a Fetch-compatible Edge runtime, or a browser session. The package is ESM, includes TypeScript declarations, and has no runtime dependencies. This SDK targets the [Service 0.8.0 contract](contract/source.json).
+Call a13n Service Agents and manage their resources from Node.js, a Fetch-compatible Edge runtime, or a browser session. The package is ESM, includes TypeScript declarations, and has no runtime dependencies. This SDK targets the [Service 0.9.0 contract](contract/source.json).
 
 ```bash
 npm install @converge.ai/a13n
@@ -34,7 +34,8 @@ client.close();
 | Iterate cursor pages        | `for await (const agent of client.agents.list())`                         |
 | Inspect HTTP metadata       | `client.withRawResponse.agents(id).get()`                                 |
 | Respond to an external tool | `client.threads(threadId).toolExecutions(executionId).succeed(value)`     |
+| Apply display changes       | `applyItemPatch(items, delta.item)`                                       |
 | Verify a lifecycle webhook  | `webhooks.unwrap(rawBody, headers, secret)`                               |
 | Stream a voice call         | `client.realtime.connect(ticket)` or `@converge.ai/a13n/realtime/browser` |
 
-Start with the [TypeScript guides](docs/README.md), or see [the 0.8.0 migration](docs/execution-and-migration.md) if you are replacing the previous SDK. The [SDK contract](spec/README.md) and [published OpenAPI](openapi.json) describe the resource and wire surfaces. See [Contributing](CONTRIBUTING.md) for generation, checks, and installed-package acceptance.
+Start with the [TypeScript guides](docs/README.md), or see [the 0.9.0 migration](docs/execution-and-migration.md) if you are replacing the previous SDK. The [SDK contract](spec/README.md) and [published OpenAPI](openapi.json) describe the resource and wire surfaces. See [Contributing](CONTRIBUTING.md) for generation, checks, and installed-package acceptance.

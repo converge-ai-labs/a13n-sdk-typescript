@@ -5,6 +5,7 @@ import {
   UnexpectedResponseError,
   UnknownOutcomeError,
 } from "./errors.js";
+import { rateLimitStatus, retryAfterHeader } from "./http-policy.js";
 import type { OperationSpec, RequestOptions } from "./resources/base.js";
 
 export interface RequestEvent {
@@ -31,7 +32,7 @@ export type Credentials =
       origin: string;
       browser: boolean;
     };
-const retryable = new Set([408, 429, 500, 502, 503, 504]);
+const retryable = new Set([408, rateLimitStatus, 500, 502, 503, 504]);
 const uncertain = new Set([408, 500, 502, 503, 504]);
 const retryWaitLimitMs = 60_000;
 
@@ -254,7 +255,7 @@ export class Transport {
       }
       // Infrastructure failures do not identify whether the write reached commit.
       const unknownWrite = write && uncertain.has(response.status);
-      const wait = retryDelay(response.headers.get("Retry-After"), attempt);
+      const wait = retryDelay(response.headers.get(retryAfterHeader), attempt);
       if (
         canRetry &&
         retryable.has(response.status) &&

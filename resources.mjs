@@ -1,4 +1,4 @@
-/** The overlay owns public navigation and policy. OpenAPI owns wire shape. */
+/** The overlay owns public navigation. OpenAPI owns wire shape and transport policy. */
 export const camel = (value) =>
   value.replace(/[-_]([a-z])/g, (_, letter) => letter.toUpperCase());
 const quote = JSON.stringify;
@@ -33,7 +33,7 @@ export function overlayOperations(document, overlay) {
     for (const [verb, operation] of Object.entries(item)) {
       if (!verbs.has(verb)) continue;
       const id = operation.operationId;
-      const route = overlay.operations[id];
+      const route = overlay.operations[id] ?? overlay.excluded[id];
       if (
         !id ||
         seen.has(id) ||
@@ -43,7 +43,7 @@ export function overlayOperations(document, overlay) {
       )
         throw new Error(`Wrong overlay coverage: ${verb} ${path} (${id})`);
       seen.add(id);
-      if (route.excluded) {
+      if (Object.hasOwn(overlay.excluded, id)) {
         excluded.push(id);
         continue;
       }
@@ -55,18 +55,34 @@ export function overlayOperations(document, overlay) {
       const headers = parameters
         .filter((p) => p.in === "header")
         .map((p) => p.name);
-      const statuses = Object.keys(operation.responses).filter((status) =>
-        /^2\d\d$/.test(status),
-      );
+      const statuses = Object.keys(operation.responses)
+        .filter((status) => /^2\d\d$/.test(status))
+        .map(Number);
+      const precondition = operation["x-a13n-if-match"];
+      const if_match = precondition
+        ? precondition.required
+          ? "required"
+          : "conditional"
+        : "none";
+      const keyed = headers.includes("Idempotency-Key");
+      const replay = keyed && statuses.includes(200);
+      const retry =
+        verb === "get" || verb === "head"
+          ? "safe_read"
+          : verb === "post" && operation["x-a13n-safe-repeat"] === true
+            ? replay
+              ? "idempotent_keyed_post"
+              : "safe_repeat_post"
+            : "none";
       if (
         JSON.stringify(selectorNames) !==
           JSON.stringify(path.match(/\{[^}]+\}/g) ?? []) ||
-        statuses.some(
-          (status) => !route.success_statuses.includes(Number(status)),
-        ) ||
+        JSON.stringify(statuses) !== JSON.stringify(route.success_statuses) ||
         route.workspace_scoped !== headers.includes("X-Workspace-ID") ||
-        route.idempotency_key !== headers.includes("Idempotency-Key") ||
-        (route.if_match !== "none") !== headers.includes("If-Match")
+        route.idempotency_key !== keyed ||
+        (if_match !== "none") !== headers.includes("If-Match") ||
+        route.if_match !== if_match ||
+        route.retry !== retry
       )
         throw new Error(`Wrong overlay wire metadata: ${id}`);
       const node = route.node.map((part) =>
@@ -88,6 +104,8 @@ export function overlayOperations(document, overlay) {
       });
       operations.push({
         ...route,
+        if_match,
+        retry,
         id,
         operation,
         parameters,
@@ -99,16 +117,19 @@ export function overlayOperations(document, overlay) {
     }
   }
   if (
-    seen.size !== 430 ||
-    seen.size !== Object.keys(overlay.operations).length ||
+    seen.size !==
+      Object.keys(overlay.operations).length +
+        Object.keys(overlay.excluded).length ||
+    Object.keys(overlay.excluded).some((id) =>
+      Object.hasOwn(overlay.operations, id),
+    ) ||
     JSON.stringify(excluded.sort()) !== JSON.stringify(excludedIngress) ||
     JSON.stringify([...roots].sort()) !==
       JSON.stringify(overlay.top_level_resources.map(camel).sort()) ||
     JSON.stringify([...methods].sort()) !==
-      JSON.stringify(overlay.top_level_methods.map(camel).sort()) ||
-    operations.filter((op) => op.pagination === "cursor").length !== 76
+      JSON.stringify(overlay.top_level_methods.map(camel).sort())
   )
-    throw new Error("Unexpected 0.8.0 overlay totals");
+    throw new Error("Unexpected overlay coverage or resource roots");
   for (const name of names)
     if (children.has(name)) throw new Error(`Method/child collision: ${name}`);
   for (const name of new Set([...names, ...children])) {
@@ -293,7 +314,7 @@ export function generateResources(operations, schemas) {
         id: op.id,
         path: op.path,
         method: op.httpMethod,
-        statuses: op.success_statuses,
+        statuses: op.statuses,
         workspace: op.workspace_scoped,
         retry: op.retry,
         ...(query.length && { query: query.map((param) => param.name) }),

@@ -83,7 +83,7 @@ export interface InboxEntryHandle {
   readonly threadId: string;
   readonly idempotencyKey: string | undefined;
   get(options?: { signal?: AbortSignal | undefined }): Promise<InboxEntry>;
-  result(options?: WaitOptions): Promise<Run>;
+  wait(options?: WaitOptions): Promise<Run>;
 }
 export type AgentMethods = {
   run(input: MessageInput, options?: InvocationOptions): Promise<Run>;
@@ -252,7 +252,7 @@ export class RunStream implements AsyncIterable<RunEvent> {
     };
     try {
       const entry = await abortable(this.entry, wait.signal);
-      // Open early: Service only sends live output for the current Run.
+      // Open early to capture live output before preview retention matters.
       events = this.context.thread(entry.threadId, { signal: wait.signal });
       const first = events.next();
       void first.catch(() => {});
@@ -279,11 +279,10 @@ export class RunStream implements AsyncIterable<RunEvent> {
         clearTimeout(drain);
         if (frame.frame.type === "delta") {
           const event = assembly.accept(frame.frame.data.event);
-          if (event)
-            yield {
-              cursor: frame.cursor!,
-              frame: { type: "delta", data: { ...frame.frame.data, event } },
-            };
+          yield {
+            cursor: frame.cursor!,
+            frame: { type: "delta", data: { ...frame.frame.data, event } },
+          };
         } else {
           yield frame as RunEvent;
         }
@@ -341,7 +340,7 @@ export class Conversations {
       threadId,
       idempotencyKey,
       get,
-      result: (options = {}) =>
+      wait: (options = {}) =>
         this.waitEntryRun(Promise.resolve(handle), options),
     };
     return handle;
@@ -372,7 +371,11 @@ export class Conversations {
         throw new UnexpectedResponseError(
           "Service returned a different inbox entry.",
         );
-      if (latest.status === "withdrawn" || latest.status === "failed")
+      if (
+        latest.blocked_by_run_id ||
+        latest.status === "withdrawn" ||
+        latest.status === "failed"
+      )
         throw new InboxEntryError(latest);
       if (latest.status === "consumed") {
         if (!latest.assigned_run_id)
@@ -432,7 +435,7 @@ export class Conversations {
     const fields = {
       ...sendFields(options),
       agent_id: agent,
-      payload: messagePayload(input),
+      input: messagePayload(input),
     };
     const result = await (async () => {
       if (options.fork !== undefined) {
@@ -469,7 +472,7 @@ export class Conversations {
     const submit = (input: MessageInput, options?: InvocationOptions) =>
       this.submit(id, input, options);
     const run: AgentMethods["run"] = async (input, options) =>
-      (await submit(input, options)).result(options);
+      (await submit(input, options)).wait(options);
     const stream: AgentMethods["stream"] = (input, options) =>
       new RunStream(submit(input, options), this, options);
     return {
@@ -505,7 +508,7 @@ export class Conversations {
           },
           submit: send,
           async run(input, options) {
-            return (await send(input, options)).result(options);
+            return (await send(input, options)).wait(options);
           },
           stream: (input, options) =>
             new RunStream(send(input, options), this, options),

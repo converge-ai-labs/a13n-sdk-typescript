@@ -1,6 +1,6 @@
 # Protocol and Compatibility
 
-`contract/source.json` pins the seven byte-preserved Service inputs. `contract/sdk-overlay.json` specifies their SDK projection: callable status, resource shape, success statuses, pagination, preconditions and retry policy. The generator verifies every OpenAPI operation against the overlay, including excluded ingress, and rejects duplicate SDK method names and function member collisions. It uses OpenAPI-generated structural types; no runtime model classes or schema compiler are required. The [migration guide](../docs/execution-and-migration.md) describes the clean break with the preceding SDK.
+`contract/source.json` pins the nine byte-preserved Service inputs. `contract/sdk-overlay.json` specifies operation exposure, resource navigation and pagination. OpenAPI supplies success and replay statuses, `If-Match`, safe repeat and rate-limit metadata. The generator verifies every OpenAPI operation against the overlay, including excluded ingress, and rejects duplicate SDK method names and function member collisions. It uses OpenAPI-generated structural types; no runtime model classes or schema compiler are required. The [migration guide](../docs/execution-and-migration.md) describes the clean break with the preceding SDK.
 
 ## HTTP evidence and retry policy
 

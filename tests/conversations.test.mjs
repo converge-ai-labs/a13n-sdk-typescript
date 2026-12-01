@@ -44,7 +44,7 @@ test("submit returns durable identity; result waits for consumed and never follo
         assert.equal(request.headers.get("Idempotency-Key"), "job");
         assert.deepEqual(await request.json(), {
           agent_id: "a",
-          payload: { content: [{ type: "text", text: "hello" }] },
+          input: { content: [{ type: "text", text: "hello" }] },
           delivery: "next_run",
         });
         return json(receipt("t", "e", run("wrong")), { status: 201 });
@@ -64,13 +64,13 @@ test("submit returns durable identity; result waits for consumed and never follo
   assert.equal(reads, 0);
   assert.equal(handle.id, "e");
   assert.equal(handle.threadId, "t");
-  const result = await handle.result(wait);
+  const result = await handle.wait(wait);
   assert.equal(result.status, "failed");
   assert.equal(result.text, null);
   assert.equal(result.etag, '"run:4"');
   assert.equal(Object.getPrototypeOf(result), Object.prototype);
   await assert.rejects(
-    client.threads("t").inbox("withdrawn").result(wait),
+    client.threads("t").inbox("withdrawn").wait(wait),
     (error) =>
       error instanceof InboxEntryError &&
       error.entry.assigned_run_id === "wrong",
@@ -85,7 +85,7 @@ test("chat binds the first submitted Thread; standard schema and parse accept st
     if (request.method === "POST") {
       dispatches.push(path);
       const body = await request.json();
-      assert.ok(body.payload);
+      assert.ok(body.input);
       return json(receipt("t", `e${++current}`), { status: 201 });
     }
     if (path.includes("/inbox/")) return json(entry(path.split("/").at(-1)));
@@ -338,7 +338,7 @@ test("assets infer MIME, use native upload replay identity, and become parts wit
         { status: 201 },
       );
     }
-    assert.deepEqual((await request.json()).payload.content, [
+    assert.deepEqual((await request.json()).input.content, [
       { type: "text", text: "read" },
       { type: "asset", asset_id: "asset" },
     ]);
@@ -350,4 +350,60 @@ test("assets infer MIME, use native upload replay identity, and become parts wit
   );
   assert.equal(uploaded.etag, '"asset:1"');
   await client.agents("a").submit(["read", uploaded]);
+});
+
+test("run, stream preview, stream result and entry.wait read a blocked EntryView once without requesting its Run", async () => {
+  const blocked = {
+    ...entry("e", "pending", null),
+    blocked_by_run_id: "waiting-run",
+  };
+  for (const action of [
+    (client) => client.agents("a").run("continue", wait),
+    (client) => {
+      const stream = client.agents("a").stream("continue", wait);
+      return stream[Symbol.asyncIterator]().next();
+    },
+    (client) => client.agents("a").stream("continue", wait).result(),
+    (client) => client.threads("t").inbox("e").wait(wait),
+  ]) {
+    let reads = 0;
+    const client = clientWith(async (request) => {
+      const { pathname } = new URL(request.url);
+      if (request.method === "POST") return json(receipt(), { status: 201 });
+      if (pathname.endsWith("/stream"))
+        return new Response(new ReadableStream(), {
+          headers: { "Content-Type": "text/event-stream" },
+        });
+      assert.equal(pathname, "/api/v1/threads/t/inbox/e");
+      reads++;
+      return json(blocked);
+    });
+    await assert.rejects(action(client), (error) => {
+      assert.ok(error instanceof InboxEntryError);
+      assert.deepEqual(error.entry, blocked);
+      assert.equal(error.reason, "blocked");
+      assert.match(error.message, /blocked by Run waiting-run/);
+      return true;
+    });
+    assert.equal(reads, 1);
+    client.close();
+  }
+});
+
+test("cancel uses the sole 0.9 Run route and does not request If-Match", async () => {
+  const requests = [];
+  const client = clientWith(async (request) => {
+    requests.push(request);
+    return json({
+      ...run("run", "cancelled", null),
+      cancel_requested_at: "2026-01-01T00:00:00Z",
+    });
+  });
+  const handle = client.runs("run");
+  assert.equal((await handle.cancel()).status, "cancelled");
+  assert.equal(handle.interrupt, undefined);
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].method, "POST");
+  assert.equal(new URL(requests[0].url).pathname, "/api/v1/runs/run/cancel");
+  assert.equal(requests[0].headers.get("If-Match"), null);
 });

@@ -314,31 +314,6 @@ export interface components {
        */
       template_id?: string | null;
     };
-    /** Citation */
-    Citation: {
-      /** @default null */
-      anchor?: components["schemas"]["CitationAnchor"] | null;
-      /** Sources */
-      sources: components["schemas"]["CitationSource"][];
-    };
-    /**
-     * CitationAnchor
-     * @description Half-open Unicode code-point range in the item's text.
-     */
-    CitationAnchor: {
-      /** End */
-      end: number;
-      /**
-       * Kind
-       * @enum {string}
-       */
-      kind: "content" | "marker";
-      /** Start */
-      start: number;
-    };
-    CitationSource:
-      | components["schemas"]["WebCitationSource"]
-      | components["schemas"]["DocumentCitationSource"];
     /** ClientOutputAlternative */
     ClientOutputAlternative: {
       /**
@@ -502,7 +477,7 @@ export interface components {
     Delivery: "steer" | "next_run";
     /**
      * Delta
-     * @description One raw AG-UI event, sequenced by the producer and correlated to its display item.
+     * @description One sequenced AG-UI event and its ordered display changes.
      */
     Delta: {
       /** Attempt */
@@ -511,7 +486,7 @@ export interface components {
       event: {
         [key: string]: unknown;
       };
-      item: components["schemas"]["ItemRef"] | null;
+      item: components["schemas"]["ItemPatch"] | null;
       /** Run Id */
       run_id: string;
       /** Sequence */
@@ -541,62 +516,6 @@ export interface components {
       mode: "disabled";
       full_disk_read?: never;
       grants?: never;
-    };
-    /**
-     * DisplayContinuation
-     * @description Parsing state at a semantic cut; Host paging may retire only immutable items.
-     */
-    DisplayContinuation: {
-      /** @default null */
-      arguments?: components["schemas"]["_Arguments"] | null;
-      fragments?: components["schemas"]["FragmentState"];
-      /**
-       * Full Content
-       * @default false
-       */
-      full_content?: boolean;
-      /** Memory Sources */
-      memory_sources?: {
-        [key: string]: components["schemas"]["MemorySource"][];
-      };
-      /** Next Ordinal */
-      next_ordinal: number;
-      observer?: components["schemas"]["ObserverContinuation"];
-      /** Open Request Items */
-      open_request_items?: {
-        [key: string]: string[];
-      };
-      position: components["schemas"]["StreamPosition"];
-      /** Response Groups */
-      response_groups?: {
-        [key: string]: string;
-      };
-      /** Run Id */
-      run_id: string;
-    };
-    /** DocumentCitationSource */
-    DocumentCitationSource: {
-      /**
-       * Document Id
-       * @default null
-       */
-      document_id?: string | null;
-      /**
-       * Excerpts
-       * @default []
-       */
-      excerpts?: string[];
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      kind: "document";
-      /**
-       * Title
-       * @default null
-       */
-      title?: string | null;
-      url?: never;
     };
     /**
      * DynamicSubagents
@@ -653,6 +572,11 @@ export interface components {
       readonly app_id?: string | null;
       /** Assigned Run Id */
       assigned_run_id: string | null;
+      /**
+       * Blocked By Run Id
+       * @default null
+       */
+      blocked_by_run_id?: string | null;
       /** Child Run Id */
       child_run_id: string | null;
       /**
@@ -668,6 +592,10 @@ export interface components {
       id: string;
       /** Incorporated Checkpoint Seq */
       incorporated_checkpoint_seq: number | null;
+      /** Input */
+      input: {
+        [key: string]: components["schemas"]["JsonValue"];
+      };
       /**
        * Kind
        * @enum {string}
@@ -682,10 +610,6 @@ export interface components {
       options: components["schemas"]["RunOptions"];
       /** Origin Run Id */
       origin_run_id: string | null;
-      /** Payload */
-      payload: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
       /** Position */
       position: number;
       /** Principal Id */
@@ -998,45 +922,6 @@ export interface components {
       /** Message */
       message: string;
     };
-    /** FileSource */
-    FileSource: {
-      /** Bytes */
-      bytes: number;
-      /** Path */
-      path: string;
-      /** Sha256 */
-      sha256: string;
-      /**
-       * Truncated
-       * @default false
-       */
-      truncated?: boolean;
-    };
-    /**
-     * FragmentState
-     * @description Incomplete custom payloads, not a journal of completed events.
-     */
-    FragmentState: {
-      /**
-       * Gap
-       * @default false
-       */
-      gap?: boolean;
-      /**
-       * Max Bytes
-       * @default 67108864
-       */
-      max_bytes?: number;
-      /**
-       * Max Pending
-       * @default 8
-       */
-      max_pending?: number;
-      /** Pending */
-      pending?: {
-        [key: string]: components["schemas"]["_Assembly"];
-      };
-    };
     /**
      * FreshRunEnvironment
      * @description Reserve a primary instance for this accepted Run without changing Thread mounts.
@@ -1183,48 +1068,73 @@ export interface components {
       started_at: string;
       state: components["schemas"]["ItemState"];
     };
+    /** ItemAppend */
+    ItemAppend: {
+      /** Path */
+      path: string[];
+      /** Text */
+      text: string;
+    };
+    ItemChange:
+      | components["schemas"]["ItemCreation"]
+      | components["schemas"]["ItemUpdate"];
+    /** ItemCreation */
+    ItemCreation: {
+      item: components["schemas"]["Item"];
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      op: "create";
+    };
+    /** ItemFields */
+    ItemFields: {
+      /** Ended At */
+      ended_at?: string | null;
+      kind?: components["schemas"]["ItemKind"];
+      /** Last Stream Id */
+      last_stream_id?: string;
+      state?: components["schemas"]["ItemState"];
+    };
     /** @enum {string} */
     ItemKind:
       "text_message" | "reasoning_message" | "tool_call" | "observation";
     /**
-     * ItemRef
-     * @description The item a live event changed, and its state after the event.
+     * ItemPatch
+     * @description The ordered display changes produced by one event.
      */
-    ItemRef: {
-      /**
-       * Citations
-       * @default null
-       */
-      citations?: components["schemas"]["Citation"][] | null;
-      /**
-       * Failure
-       * @default null
-       */
-      failure?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
-      /** Id */
-      id: string;
-      kind: components["schemas"]["ItemKind"];
-      /**
-       * Memory Sources
-       * @default null
-       */
-      memory_sources?: components["schemas"]["MemorySource"][] | null;
-      /**
-       * Ordinal
-       * @default null
-       */
-      ordinal?: number | null;
-      /**
-       * Response Group
-       * @default null
-       */
-      response_group?: string | null;
-      state: components["schemas"]["ItemState"];
+    ItemPatch: {
+      /** Changes */
+      changes: components["schemas"]["ItemChange"][];
     };
     /** @enum {string} */
-    ItemState: "in_progress" | "completed" | "interrupted" | "failed";
+    ItemState:
+      "in_progress" | "waiting" | "completed" | "interrupted" | "failed";
+    /** ItemUpdate */
+    ItemUpdate: {
+      /**
+       * Append
+       * @default []
+       */
+      append?: components["schemas"]["ItemAppend"][];
+      fields?: components["schemas"]["ItemFields"];
+      /** Id */
+      id: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      op: "update";
+      /** Set */
+      set?: {
+        [key: string]: components["schemas"]["JsonValue"];
+      };
+      /**
+       * Unset
+       * @default []
+       */
+      unset?: string[];
+    };
     /** JsonPart */
     JsonPart: {
       /**
@@ -1339,57 +1249,6 @@ export interface components {
        */
       recall?: boolean;
     };
-    /**
-     * MemorySource
-     * @description One automatic delivery in this Run; content remains in the memory or execution archive.
-     */
-    MemorySource: {
-      /**
-       * Cursor
-       * @default null
-       */
-      cursor?: string | null;
-      /**
-       * Files
-       * @default []
-       */
-      files?: components["schemas"]["FileSource"][];
-      /**
-       * Kind
-       * @enum {string}
-       */
-      kind: "record" | "file";
-      /** Memory */
-      memory: string;
-      /**
-       * Memory Id
-       * @default null
-       */
-      memory_id?: string | null;
-      /**
-       * Records
-       * @default []
-       */
-      records?: components["schemas"]["RecordSource"][];
-      /**
-       * Sources Truncated
-       * @default false
-       */
-      sources_truncated?: boolean;
-      /**
-       * Status
-       * @enum {string}
-       */
-      status:
-        | "recalled"
-        | "failed"
-        | "timeout"
-        | "full"
-        | "changes"
-        | "unchanged"
-        | "omitted"
-        | "unavailable";
-    };
     /** MessagePayload */
     MessagePayload: {
       /** Content */
@@ -1436,23 +1295,6 @@ export interface components {
       template_id?: never;
       working_directory?: never;
       environment_id?: never;
-    };
-    /**
-     * ObserverContinuation
-     * @description Native conversion cursors required to resume mid-part, without raw history.
-     */
-    ObserverContinuation: {
-      /**
-       * Run Id
-       * @default null
-       */
-      run_id?: string | null;
-      state?: components["schemas"]["_ObserverState"];
-      /**
-       * Thread Id
-       * @default null
-       */
-      thread_id?: string | null;
     };
     /** OccurrenceEvent */
     OccurrenceEvent: {
@@ -1730,13 +1572,6 @@ export interface components {
       mode: "public";
       hosts?: never;
     };
-    /** RecordSource */
-    RecordSource: {
-      /** Id */
-      id: string;
-      /** Sha256 */
-      sha256: string;
-    };
     /**
      * RequestContext
      * @description Explicit business headers, frozen in accepted Run options and kept out of model projections.
@@ -1885,7 +1720,6 @@ export interface components {
     RunSnapshot: {
       /** Complete */
       complete: boolean;
-      continuation: components["schemas"]["DisplayContinuation"] | null;
       /** First */
       first: number;
       /** Items */
@@ -2119,13 +1953,6 @@ export interface components {
     };
     /** @enum {string} */
     Steering: "boundary" | "immediate";
-    /** StreamPosition */
-    StreamPosition: {
-      /** Attempt */
-      attempt: number;
-      /** Sequence */
-      sequence: number;
-    };
     /** StructuredOutputAlternative */
     StructuredOutputAlternative: {
       /**
@@ -2571,120 +2398,6 @@ export interface components {
     };
     /** @enum {string} */
     WaitReason: "approval" | "call" | "multiple" | "desktop_control";
-    /** WebCitationSource */
-    WebCitationSource: {
-      /**
-       * Excerpts
-       * @default []
-       */
-      excerpts?: string[];
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      kind: "web";
-      /**
-       * Title
-       * @default null
-       */
-      title?: string | null;
-      /** Url */
-      url: string;
-      document_id?: never;
-    };
-    /**
-     * _Arguments
-     * @description A tool-call part's streamed arguments so far and the one observation item that holds them.
-     */
-    _Arguments: {
-      /**
-       * At
-       * Format: date-time
-       */
-      at: string;
-      /** Event */
-      event: {
-        [key: string]: unknown;
-      } | null;
-      /** Key */
-      key: string;
-      /** Sequence */
-      sequence: number;
-      /** Size */
-      size: number;
-      stream: components["schemas"]["JsonValue"];
-    };
-    /** _Assembly */
-    _Assembly: {
-      /** Count */
-      count: number;
-      /** Parts */
-      parts?: string[];
-      /**
-       * Size
-       * @default 0
-       */
-      size?: number;
-    };
-    /** _ObserverState */
-    _ObserverState: {
-      /** Children */
-      children?: {
-        [key: string]: components["schemas"]["_ObserverState"];
-      };
-      /** Parts */
-      parts?: {
-        [key: string]: components["schemas"]["_PartCursor"];
-      };
-      /**
-       * Parts Request Index
-       * @default null
-       */
-      parts_request_index?: number | null;
-      /**
-       * Request Index
-       * @default 0
-       */
-      request_index?: number;
-      /** Text Message Ids */
-      text_message_ids?: {
-        [key: string]: string;
-      };
-      /** Threads */
-      threads?: {
-        [key: string]: string;
-      };
-    };
-    /** _PartCursor */
-    _PartCursor: {
-      /**
-       * Citations
-       * @default []
-       */
-      citations?: components["schemas"]["Citation"][];
-      /**
-       * Emitted Content
-       * @default false
-       */
-      emitted_content?: boolean;
-      /**
-       * Emitted Signature
-       * @default false
-       */
-      emitted_signature?: boolean;
-      /**
-       * Kind
-       * @enum {string}
-       */
-      kind: "text" | "reasoning" | "tool_call";
-      /** Part Id */
-      part_id: string;
-      /**
-       * Tool Name
-       * @default null
-       */
-      tool_name?: string | null;
-    };
   };
   responses: never;
   parameters: never;
@@ -2710,7 +2423,7 @@ export const sessionFrameFields = {
   delta: ["thread_id", "run_id", "attempt", "sequence", "event", "item"],
   gap: ["thread_id", "run_id"],
   interactions: ["thread_id", "requests"],
-  items: ["thread_id", "run_id", "first", "items", "continuation", "complete"],
+  items: ["thread_id", "run_id", "first", "items", "complete"],
   occurrence: ["session_id", "schedule_id", "occurrence"],
   schedule: ["session_id", "schedule_id", "configuration", "progress"],
   thread: ["thread", "current_run", "last_run", "entries"],

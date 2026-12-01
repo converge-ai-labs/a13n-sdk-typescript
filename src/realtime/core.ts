@@ -2,6 +2,11 @@ import { A13nError, isRecord, UnexpectedResponseError } from "../errors.js";
 import type { RealtimeSessionTicket, Run } from "../public-models.js";
 import type { WaitOptions } from "../resources/interaction.js";
 import { abortable } from "../transport.js";
+import {
+  realtimeServerTypes,
+  realtimeSubprotocol,
+  type RealtimeServerFrame,
+} from "../realtime-stream-schema.js";
 
 export function deferred<T>() {
   let resolve!: (value: T) => void;
@@ -14,43 +19,7 @@ export function deferred<T>() {
 }
 
 export type RealtimeEvent =
-  | { type: "accepted"; run_id: string; thread_id: string; session_id: string }
-  | {
-      type: "ready";
-      accepts_text: boolean;
-      supports_interruption: boolean;
-      audio_input_hz?: number;
-      audio_output_hz?: number;
-    }
-  | { type: "sealed"; run_id: string; status: string; reason?: string }
-  | { type: "answer"; sdp: string }
-  | {
-      type: "approval_required";
-      call_id: string;
-      name: string;
-      arguments: string;
-    }
-  | { type: "approval_expired"; call_id: string }
-  | { type: "limit_warning"; remaining_seconds: number }
-  | {
-      type: "transcript";
-      message_id: string;
-      role: string;
-      text: string;
-      final: boolean;
-    }
-  | { type: "playback_position"; offset: number }
-  | {
-      type:
-        | "barge_in"
-        | "interrupted"
-        | "playback_start"
-        | "playback_end"
-        | "input_discontinuity";
-    }
-  | { type: "draining"; code: string }
-  | { type: "ending"; reason: string }
-  | { type: "error"; message: string; code?: string; recoverable?: boolean }
+  | RealtimeServerFrame
   | { type: "pcm"; pcm: ArrayBuffer }
   | { type: "unknown"; eventType: string; raw: Record<string, unknown> };
 type Ready = Extract<RealtimeEvent, { type: "ready" }>;
@@ -85,25 +54,7 @@ export interface RealtimeConnection extends AsyncIterable<RealtimeEvent> {
   close(): void;
   result(options?: WaitOptions): Promise<Run>;
 }
-const eventTypes = new Set([
-  "accepted",
-  "ready",
-  "sealed",
-  "answer",
-  "approval_required",
-  "approval_expired",
-  "limit_warning",
-  "transcript",
-  "playback_position",
-  "barge_in",
-  "interrupted",
-  "playback_start",
-  "playback_end",
-  "input_discontinuity",
-  "draining",
-  "ending",
-  "error",
-]);
+const eventTypes = new Set<string>(realtimeServerTypes);
 function eventOf(data: unknown): RealtimeEvent {
   if (data instanceof ArrayBuffer) return { type: "pcm", pcm: data };
   if (typeof data !== "string")
@@ -143,7 +94,7 @@ export async function connectTransport(
     url.password ||
     url.search ||
     url.hash ||
-    ticket.subprotocol !== "a13n.realtime.v1"
+    ticket.subprotocol !== realtimeSubprotocol
   )
     throw new UnexpectedResponseError(
       "Realtime ticket has an invalid Service WebSocket path or protocol.",
