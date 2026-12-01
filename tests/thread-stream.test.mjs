@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createClient, ProtocolError } from "../dist/index.js";
+import { Client, UnexpectedResponseError } from "../dist/index.js";
 import { threadStream } from "../dist/streams/thread-stream.js";
 
 const gap = 'event: gap\ndata: {"run_id":"run_one"}\n\n';
 test("gap-only connections exhaust reconnect budget without a cursor advance", async () => {
   let calls = 0;
-  const client = createClient({
-    baseUrl: "https://service.example",
-    auth: { type: "bearer", token: "key" },
+  const client = new Client({
+    serviceUrl: "https://service.example",
+    apiKey: "key",
     fetch: async (request) => {
       calls++;
       assert.equal(request.headers.get("Last-Event-ID"), "1-0");
@@ -19,7 +19,12 @@ test("gap-only connections exhaust reconnect budget without a cursor advance", a
   });
   try {
     const stream = threadStream(
-      (options) => client.api.threads.ref("thread_one").stream.get(options),
+      async ({ query, ...options }) =>
+        (
+          await client.withRawResponse
+            .threads("thread_one")
+            .stream({ ...options, ...query })
+        ).data,
       new AbortController().signal,
       { after: "1-0" },
     );
@@ -30,7 +35,7 @@ test("gap-only connections exhaust reconnect budget without a cursor advance", a
         frame: { type: "gap", data: { run_id: "run_one" } },
       });
     }
-    await assert.rejects(stream.next(), ProtocolError);
+    await assert.rejects(stream.next(), UnexpectedResponseError);
     assert.equal(calls, 3);
   } finally {
     client.close();
@@ -56,14 +61,19 @@ const output = (type, id, sequence) =>
       : {}),
   });
 function fixture(fetch) {
-  const client = createClient({
-    baseUrl: "https://service.example",
-    auth: { type: "bearer", token: "key" },
+  const client = new Client({
+    serviceUrl: "https://service.example",
+    apiKey: "key",
     fetch,
   });
   return {
     client,
-    open: (options) => client.api.threads.ref("thread_one").stream.get(options),
+    open: async ({ query, ...options }) =>
+      (
+        await client.withRawResponse
+          .threads("thread_one")
+          .stream({ ...options, ...query })
+      ).data,
   };
 }
 const response = (text) =>
@@ -115,7 +125,7 @@ test("malformed gap position and signal cursor are protocol errors", async () =>
     try {
       await assert.rejects(
         threadStream(open, new AbortController().signal).next(),
-        ProtocolError,
+        UnexpectedResponseError,
       );
     } finally {
       client.close();
@@ -127,7 +137,7 @@ test("malformed gap position and signal cursor are protocol errors", async () =>
   try {
     await assert.rejects(
       threadStream(open, new AbortController().signal).next(),
-      ProtocolError,
+      UnexpectedResponseError,
     );
   } finally {
     client.close();
@@ -294,7 +304,7 @@ test("delta requires nullable item and preserves native item metadata with unkno
   try {
     await assert.rejects(
       threadStream(missing.open, new AbortController().signal).next(),
-      ProtocolError,
+      UnexpectedResponseError,
     );
   } finally {
     missing.client.close();
@@ -335,7 +345,7 @@ test("persistent mid-frame truncation exhausts the reconnect budget", async () =
     await assert.rejects(
       threadStream(open, new AbortController().signal, { after: "1-0" }).next(),
       (error) =>
-        error instanceof ProtocolError &&
+        error instanceof UnexpectedResponseError &&
         error.message === "The stream ended inside an SSE frame.",
     );
     assert.deepEqual(calls, ["1-0", "1-0", "1-0"]);
@@ -384,7 +394,7 @@ test("a stream closed inside a multi-byte character reconnects with the last cur
   }
 });
 
-test("genuinely invalid UTF-8 is a fatal ProtocolError and is not retried", async () => {
+test("genuinely invalid UTF-8 is a fatal UnexpectedResponseError and is not retried", async () => {
   for (const bad of [0xff, 0x80]) {
     let calls = 0;
     const { client, open } = fixture(async () => {
@@ -397,7 +407,7 @@ test("genuinely invalid UTF-8 is a fatal ProtocolError and is not retried", asyn
       await assert.rejects(
         stream.next(),
         (error) =>
-          error instanceof ProtocolError &&
+          error instanceof UnexpectedResponseError &&
           error.message === "The SSE stream contains invalid UTF-8.",
       );
       assert.equal(calls, 1);

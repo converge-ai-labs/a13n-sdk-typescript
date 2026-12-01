@@ -1,20 +1,18 @@
 # TypeScript SDK Overview
 
-`@converge.ai/a13n` has two layers and one wire implementation. The authored Agent-oriented layer supplies finite `Interaction` with iteration, authoritative result and Thread/receipt together. The complete generated `client.api` layer maps each pinned schema operation to one typed HTTP call. Both use the same transport, authentication, error handling and generated route bindings; no parallel HTTP facade, workspace-scoped business tree, or client-side Agent executor exists.
+`@converge.ai/a13n` gives applications a single resource graph on `Client`. Generated methods bind Service HTTP operations. Authored methods compose those bindings into durable conversation and interaction workflows. Both use the same Fetch transport, errors and cancellation semantics.
 
 ```mermaid
 flowchart LR
-  App[Application] --> Agent[Agent interaction and exact Run handles]
-  App --> Resources[Generated complete resources]
-  Agent --> Resources
-  Agent --> Parser[Typed Thread SSE parser]
-  Parser --> Resources
-  Resources --> Transport[One authenticated transport]
-  Transport --> Service[Service]
-  Pin[Pinned Service OpenAPI] --> Types[Generated types and bindings]
-  Types --> Resources
+  App[Application] --> Client[Client domain resources]
+  Client --> Workflow[Conversation helpers]
+  Client --> Native[Generated HTTP operations]
+  Workflow --> Native
+  Native --> Fetch[Shared Fetch transport]
+  Fetch --> Service[Service]
+  Overlay[OpenAPI and SDK overlay] --> Native
 ```
 
-The ordinary journey binds an Agent by **ID**, calls `start(input,options?)`, optionally previews `textStream()` or iterates raw output, reads `interaction.result()`, then calls `send(threadId,input,options?)` to continue. A Thread is not owned by any single Agent. Submitted interactions retain the original receipt with Thread, Entry and explicitly provisional `receiptRun`. Resume and exact-ID recovery use the same core without fabricated receipts or Entries. Its result waits for Entry **consumption**, then observes only the incorporating Run; assignment alone is not incorporation. It stops at completed, failed, cancelled or waiting without following a successor. `RunOutcome.output` and its HTTP `snapshot` are authoritative; optional string-only `text` needs no Items request. Advanced Run Items remain native display evidence; transient stream frames are not authoritative.
+Ordinary callers select an Agent by ID and call `run`, `stream`, or `submit`. A conversation submission creates or selects a Thread and records an inbox entry. Only consumption binds it to the incorporating Run. The SDK reads the Run's authoritative result and presents live updates as a preview. Resource models are structural JSON data.
 
-Business requests with API-key auth use the key's implicit workspace. Same-origin session callers select a workspace explicitly for declared workspace-scoped operations and use CSRF for protected mutations. Administration retains its explicit organization/workspace paths. Service alone owns identities, authorization, durable state, versioning and retention. Wire fields remain snake_case and preserve omission versus explicit null; authored options use camelCase. The package imports neither Service runtime nor another SDK.
+The generated graph has 24 domain resources and `health()` and `ready()`; callable collections preserve methods on the collection and selectors on the call signature. `withRawResponse` exposes the HTTP boundary for advanced use without changing the ordinary model-first return value. The package has no runtime npm dependencies. WebRTC is isolated in the browser entrypoint.

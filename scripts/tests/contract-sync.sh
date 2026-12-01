@@ -140,8 +140,8 @@ diff -r "$sdk/contract" "$work/current"
 
 # PR operations use only local bare Git and fake gh/make; never a real API/token.
 # Language-specific generated ownership; the remainder of this suite is shared.
-export TEST_GENERATED=src/schema.ts TEST_ADDED=openapi.json TEST_RESOURCES=src/resources/generated.ts TEST_SCOPE=src/workspace-scope.ts TEST_REMOVED=
-export TEST_NEEDS_INSTALL=true TEST_SESSION=src/session-stream-schema.ts TEST_VALIDATION=src/session-stream-validation.ts
+export TEST_GENERATED=src/schema.ts TEST_ADDED=openapi.json TEST_RESOURCES=src/resources/generated.ts TEST_SCOPE=src/public-models.ts TEST_REMOVED=
+export TEST_NEEDS_INSTALL=true TEST_SESSION=src/session-stream-schema.ts
 mkdir -p "$sdk/$(dirname "$TEST_GENERATED")" "$sdk/$(dirname "$TEST_ADDED")"
 cp "$sdk/contract/openapi.json" "$sdk/$TEST_GENERATED"
 mkdir -p "$sdk/$(dirname "$TEST_RESOURCES")"
@@ -204,7 +204,6 @@ cp contract/openapi.json "$TEST_GENERATED"
 cp contract/openapi.json "$TEST_RESOURCES"
 cp contract/openapi.json "$TEST_SCOPE"
 cp contract/session-stream.schema.json "$TEST_SESSION"
-cp contract/session-stream.schema.json "$TEST_VALIDATION"
 if [[ $(jq '.paths | length' contract/openapi.json) != 0 ]]; then
   cp contract/openapi.json "$TEST_ADDED"
   if [[ -n "$TEST_REMOVED" ]]; then rm -f "$TEST_REMOVED"; fi
@@ -299,12 +298,10 @@ rm "$sdk/dirty.txt"
 export TEST_GENERATE_FAIL=false
 propose "$runtime"
 [[ -z $(git -C "$sdk" diff main HEAD -- "$TEST_GENERATED" "$TEST_ADDED" "$TEST_RESOURCES") ]]
-# A newly generated scope table must be staged by the rolling proposal.
+# A newly generated model aliases must be staged by the rolling proposal.
 git -C "$sdk" show "HEAD:$TEST_SCOPE" > "$work/actual"
 cmp "$work/actual" "$work/initial/openapi.json"
 git -C "$sdk" show "HEAD:$TEST_SESSION" > "$work/actual"
-cmp "$work/actual" "$work/complete/session-stream.schema.json"
-git -C "$sdk" show "HEAD:$TEST_VALIDATION" > "$work/actual"
 cmp "$work/actual" "$work/complete/session-stream.schema.json"
 [[ $(git -C "$sdk" show HEAD:contract/source.json | jq -r .commit) == "$runtime" ]]
 [[ $(git -C "$sdk" show HEAD:handwritten.txt) == handwritten ]]
@@ -317,7 +314,7 @@ fresh
 git -C "$sdk" switch --detach -q "$first_head"
 jq 'del(.files["session-stream.schema.json"])' "$sdk/contract/source.json" > "$work/six-pending.json"
 cp "$work/six-pending.json" "$sdk/contract/source.json"
-git -C "$sdk" rm -q -- contract/session-stream.schema.json "$TEST_SESSION" "$TEST_VALIDATION"
+git -C "$sdk" rm -q -- contract/session-stream.schema.json "$TEST_SESSION"
 git -C "$sdk" add contract/source.json
 git -C "$sdk" commit -qm 'Six-input pending proposal'
 git -C "$sdk" push -q origin "HEAD:refs/heads/$branch"
@@ -327,8 +324,6 @@ propose "$runtime"
 [[ $(head) != "$selection_head" ]]
 [[ $(git -C "$sdk" show HEAD:contract/source.json | jq '.files | length') == 7 ]]
 git -C "$sdk" show "HEAD:$TEST_SESSION" > "$work/actual"
-cmp "$work/actual" "$work/complete/session-stream.schema.json"
-git -C "$sdk" show "HEAD:$TEST_VALIDATION" > "$work/actual"
 cmp "$work/actual" "$work/complete/session-stream.schema.json"
 first_head=$(head)
 

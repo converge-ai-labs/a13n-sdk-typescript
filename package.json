@@ -13,17 +13,20 @@
       "import": "./dist/index.js"
     },
     "./package.json": "./package.json",
-    "./openapi.json": "./openapi.json"
+    "./openapi.json": "./openapi.json",
+    "./realtime/browser": {
+      "types": "./dist/realtime/browser.d.ts",
+      "import": "./dist/realtime/browser.js"
+    }
   },
   "files": [
     "dist",
     "README.md",
     "LICENSE",
-    "THIRD_PARTY_NOTICES.txt",
     "openapi.json"
   ],
   "engines": {
-    "node": ">=22.14"
+    "node": ">=20.3.0"
   },
   "packageManager": "npm@11.9.0",
   "publishConfig": {
@@ -45,13 +48,11 @@
     "pack:check": "npm pack --dry-run",
     "package:acceptance": "node scripts/package-acceptance.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "accept:service": "node scripts/package-acceptance.mjs --live"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "ajv": "^8.20.0",
-    "ajv-formats": "^3.0.1",
-    "esbuild": "^0.27.7",
     "eslint": "^10.10.0",
     "globals": "^16.5.0",
     "openapi-typescript": "^7.13.0",

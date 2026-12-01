@@ -1,86 +1,170 @@
-/** Errors preserve safe Service evidence without retaining requests or credentials. */
-export class ApiError extends Error {
-  override readonly name: string = "ApiError";
+/** Stable across bundles, workers and realms. Narrow on `kind` or `status`. */
+export class A13nError extends Error {
+  readonly a13nError = true;
   constructor(
-    readonly status: number,
-    readonly code: string,
     message: string,
-    readonly details: Record<string, unknown>,
-    readonly requestId: string | null,
-    readonly retryAfter: string | null = null,
-    cause?: unknown,
+    readonly kind: ErrorKind,
+    readonly status: number | null = null,
+    readonly code: string | null = null,
+    readonly reason: string | null = null,
+    readonly requestId: string | null = null,
+    options?: ErrorOptions,
   ) {
-    super(message, cause === undefined ? undefined : { cause });
+    super(message, options);
+    this.name = new.target.name;
   }
 }
-
-export class ProtocolError extends Error {
-  override readonly name = "ProtocolError";
+export type ErrorKind =
+  | "api_status"
+  | "connection"
+  | "timeout"
+  | "unknown_outcome"
+  | "inbox_entry"
+  | "unexpected_response"
+  | "webhook"
+  | "output_validation";
+export function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
-
-/** An attempted mutation has no reliable acknowledgement. Never automatically replay it. */
-export class SubmissionUnknownError extends Error {
-  override readonly name = "SubmissionUnknownError";
+export function isA13nError(error: unknown): error is A13nError {
+  return (
+    isRecord(error) &&
+    error.a13nError === true &&
+    typeof error.kind === "string" &&
+    typeof error.message === "string"
+  );
+}
+export class APIError extends A13nError {}
+export class APIStatusError extends APIError {
   constructor(
-    readonly idempotencyKey: string,
-    readonly operation: "start" | "send" | "resume",
-    readonly identities: Readonly<{
-      agentId?: string;
-      threadId?: string;
-      runId?: string;
-    }>,
-    cause: unknown,
+    status: number,
+    code: string,
+    message: string,
+    readonly details: Record<string, unknown>,
+    requestId: string | null,
+    readonly retryAfter: string | null,
   ) {
+    const current =
+      status === 412 && typeof details.current_etag === "string"
+        ? ` Refresh the representation (current ETag ${details.current_etag}).`
+        : "";
+    const hint =
+      status === 428
+        ? " Pass the current resource ETag as ifMatch."
+        : status === 401
+          ? " Verify the API key or sign in again."
+          : "";
     super(
-      `The ${operation} submission outcome is unknown; retain its idempotency key for recovery.`,
+      `${message}${hint}${current}${requestId ? ` [request ${requestId}]` : ""}`,
+      "api_status",
+      status,
+      code,
+      typeof details.reason === "string" ? details.reason : null,
+      requestId,
+    );
+  }
+}
+export class BadRequestError extends APIStatusError {}
+export class AuthenticationError extends APIStatusError {}
+export class PermissionDeniedError extends APIStatusError {}
+export class NotFoundError extends APIStatusError {}
+export class ConflictError extends APIStatusError {}
+export class PreconditionFailedError extends APIStatusError {}
+export class UnprocessableEntityError extends APIStatusError {}
+export class PreconditionRequiredError extends APIStatusError {}
+export class RateLimitError extends APIStatusError {}
+export class InternalServerError extends APIStatusError {}
+
+export class APIConnectionError extends APIError {
+  constructor(cause: unknown) {
+    super(
+      "Could not reach a13n Service. Verify the Service URL and network connection.",
+      "connection",
+      null,
+      null,
+      null,
+      null,
       { cause },
     );
   }
 }
-
-/** Preview stopped because faithful root assistant text can no longer be projected. */
-export class PreviewInterruptedError extends Error {
-  override readonly name = "PreviewInterruptedError";
-  constructor(message: string, cause?: unknown) {
-    super(message, { cause });
-  }
-}
-
-export class WaitTimeoutError extends Error {
-  override readonly name = "WaitTimeoutError";
-  constructor(readonly timeoutMs: number) {
+export class APITimeoutError extends APIError {
+  constructor(
+    readonly timeoutMs?: number,
+    cause?: unknown,
+  ) {
     super(
-      `The Run did not reach a terminal or waiting state within ${timeoutMs} ms.`,
+      timeoutMs === undefined
+        ? "The request timed out."
+        : `Observation timed out after ${timeoutMs} ms. Recover using the durable resource ID.`,
+      "timeout",
+      null,
+      null,
+      null,
+      null,
+      { cause },
     );
   }
 }
-
-export function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-// A bare gateway status is not evidence that Service rejected a mutation.
-const serviceRejections = new WeakSet<ApiError>();
-export function isServiceRejection(error: unknown): error is ApiError {
-  return error instanceof ApiError && serviceRejections.has(error);
-}
-
-export async function requireSuccess(response: Response): Promise<void> {
-  if (response.ok) return;
-  let payload: unknown;
-  let failure: unknown;
-  try {
-    payload = await response.json();
-  } catch (cause) {
-    failure = cause;
-    payload = null;
+export class UnexpectedResponseError extends A13nError {
+  constructor(message: string, options?: ErrorOptions) {
+    super(message, "unexpected_response", null, null, null, null, options);
   }
+}
+export class UnknownOutcomeError extends A13nError {
+  constructor(
+    readonly idempotencyKey: string | null,
+    cause: unknown,
+    response?: Response,
+  ) {
+    super(
+      `The write outcome is unknown. Check the resource before retrying.${idempotencyKey ? ` Retain idempotency key ${idempotencyKey}.` : ""}${response?.headers.get("X-Request-ID") ? ` [request ${response.headers.get("X-Request-ID")}]` : ""}`,
+      "unknown_outcome",
+      response?.status ?? null,
+      null,
+      null,
+      response?.headers.get("X-Request-ID") ?? null,
+      { cause },
+    );
+  }
+}
+export class InboxEntryError extends A13nError {
+  constructor(
+    readonly entry: import("./public-models.js").InboxEntry,
+    readonly run?: import("./public-models.js").Run,
+  ) {
+    super(
+      `Inbox entry ${entry.id} was ${entry.status} without being consumed. Inspect the entry before submitting again.`,
+      "inbox_entry",
+      null,
+      null,
+      entry.status,
+    );
+  }
+}
+const statusTypes: Record<number, typeof APIStatusError> = {
+  400: BadRequestError,
+  401: AuthenticationError,
+  403: PermissionDeniedError,
+  404: NotFoundError,
+  409: ConflictError,
+  412: PreconditionFailedError,
+  422: UnprocessableEntityError,
+  428: PreconditionRequiredError,
+  429: RateLimitError,
+};
+export function statusError(
+  response: Response,
+  payload: unknown,
+): APIStatusError {
   const error =
     isRecord(payload) && isRecord(payload.error) ? payload.error : {};
-  const code = typeof error.code === "string" ? error.code : "http_error";
-  const result = new ApiError(
+  const Constructor =
+    statusTypes[response.status] ??
+    (response.status >= 500 ? InternalServerError : APIStatusError);
+  return new Constructor(
     response.status,
-    code,
+    typeof error.code === "string" ? error.code : "http_error",
     typeof error.message === "string"
       ? error.message
       : `Service request failed (${response.status}).`,
@@ -89,21 +173,5 @@ export async function requireSuccess(response: Response): Promise<void> {
       ? error.request_id
       : response.headers.get("X-Request-ID"),
     response.headers.get("Retry-After"),
-    failure,
   );
-  if (
-    typeof error.code === "string" &&
-    typeof error.message === "string" &&
-    isRecord(error.details) &&
-    (typeof error.request_id === "string" || error.request_id === null)
-  )
-    serviceRejections.add(result);
-  throw result;
-}
-
-/** Extract a required representation; 204 operations should await their response directly. */
-export function data<T>(result: { data?: T; response: Response }): T {
-  if (result.data === undefined)
-    throw new ProtocolError("The Service returned no representation.");
-  return result.data;
 }

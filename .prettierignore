@@ -1,5 +1,9 @@
 dist/
 *.tgz
 # Exact upstream bytes; do not invalidate provenance hashes by reformatting.
+/openapi.json
 contract/**/*.json
 contract/semantics/
+
+.npm-cache/
+.tmp/

@@ -1,4 +1,4 @@
-import { WaitTimeoutError } from "../errors.js";
+import { APITimeoutError } from "../errors.js";
 import type { components } from "../schema.js";
 
 /** Construct a text message without hiding submission fields or dispatching I/O. */
@@ -29,7 +29,7 @@ export function observation(shutdown: AbortSignal, options: WaitOptions = {}) {
     ...(options.signal ? [options.signal] : []),
     deadline.signal,
   ]);
-  const expire = () => deadline.abort(new WaitTimeoutError(timeoutMs));
+  const expire = () => deadline.abort(new APITimeoutError(timeoutMs));
   if (timeoutMs === 0) expire();
   const timer = timeoutMs === 0 ? undefined : setTimeout(expire, timeoutMs);
   return { signal, pollIntervalMs, close: () => clearTimeout(timer) };

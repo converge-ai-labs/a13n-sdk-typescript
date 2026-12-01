@@ -1,3 +1,4 @@
+import type { OutputSchema } from "./models.js";
 export interface paths {
   "/api/v1/agent-composer": {
     parameters: {
@@ -1178,6 +1179,57 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/connector-events": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Connector Events */
+    get: operations["list_connector_events"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-events/{event_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Connector Event */
+    get: operations["get_connector_event"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-events/{event_id}/retry": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Retry Connector Event */
+    post: operations["retry_connector_event"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/connector-providers": {
     parameters: {
       query?: never;
@@ -1309,6 +1361,58 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/connector-providers/{provider_id}/apps/{app}/event-types": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Connector Event Types */
+    get: operations["list_connector_event_types"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-providers/{provider_id}/apps/{app}/event-types/{event_type}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Connector Event Type */
+    get: operations["get_connector_event_type"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-providers/{provider_id}/event-webhook": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Connector Event Webhook */
+    get: operations["get_connector_event_webhook"];
+    put?: never;
+    /** Configure Connector Event Webhook */
+    post: operations["configure_connector_event_webhook"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/connector-providers/{provider_id}/test": {
     parameters: {
       query?: never;
@@ -1320,6 +1424,59 @@ export interface paths {
     put?: never;
     /** Test connector provider */
     post: operations["test_connector_provider"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-triggers": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Connector Triggers */
+    get: operations["list_connector_triggers"];
+    put?: never;
+    /** Create Connector Trigger */
+    post: operations["create_connector_trigger"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-triggers/{trigger_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Connector Trigger */
+    get: operations["get_connector_trigger"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Update Connector Trigger */
+    patch: operations["update_connector_trigger"];
+    trace?: never;
+  };
+  "/api/v1/connector-triggers/{trigger_id}/{command}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Transition Connector Trigger */
+    post: operations["transition_connector_trigger"];
     delete?: never;
     options?: never;
     head?: never;
@@ -3304,6 +3461,46 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/realtime": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Check Realtime availability (Alpha)
+     * @description Report Alpha native live API capabilities for the selected Agent and Thread.
+     */
+    get: operations["realtime_availability"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/realtime/sessions": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Create a Realtime session ticket (Alpha)
+     * @description Issue a single-use ticket for the Alpha Realtime WebSocket at `/api/v1/workspaces/{workspace_id}/realtime`.
+     */
+    post: operations["create_realtime_session"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/runs": {
     parameters: {
       query?: never;
@@ -4600,6 +4797,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/threads/{thread_id}/tool-executions/{execution_id}/respond": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Respond To Tool Execution
+     * @description Settle an external tool execution and queue its result for the conversation.
+     */
+    post: operations["respond_to_tool_execution"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/threads/{thread_id}/tool-executions/{execution_id}/result": {
     parameters: {
       query?: never;
@@ -5585,7 +5802,7 @@ export interface components {
       name: string;
       /** Organization Id */
       organization_id: string;
-      preset_kind?: components["schemas"]["PresetKind"] | null;
+      preset_kind?: (components["schemas"]["PresetKind"] | null) | undefined;
       source: components["schemas"]["AgentSource"];
       /**
        * Updated At
@@ -5598,203 +5815,22 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
-    };
-    /** AgentConfig */
-    "AgentConfig-Input": {
-      background_compaction?: components["schemas"]["BackgroundCompactionPolicy"];
-      /**
-       * Builtin Skills
-       * @default []
-       */
-      builtin_skills?: components["schemas"]["BuiltinSkillName"][];
-      /**
-       * Client Tools
-       * @default []
-       */
-      client_tools?: components["schemas"]["ClientToolDefinition"][];
-      /**
-       * Connection Tools
-       * @default []
-       */
-      connection_tools?: components["schemas"]["ConnectionSelection"][];
-      /** Default Environment Id */
-      default_environment_id?: string | null;
-      /** Default Environment Template Id */
-      default_environment_template_id?: string | null;
-      default_session_configuration?:
-        components["schemas"]["SessionConfiguration"] | null;
-      execution?: components["schemas"]["ExecutionOverride"] | null;
-      /**
-       * Instructions
-       * @default
-       */
-      instructions?: string;
-      /**
-       * Lazy Environment
-       * @default true
-       */
-      lazy_environment?: ("on_demand" | "warmup" | "eager") | boolean;
-      media_understanding?: components["schemas"]["MediaUnderstandingSelection"];
-      memory?: components["schemas"]["SessionMemorySettings"];
-      /**
-       * Memory Mounts
-       * @default []
-       */
-      memory_mounts?: components["schemas"]["MemoryMount"][];
-      /** Model */
-      model: string;
-      model_characteristics?: components["schemas"]["AgentModelCharacteristics"];
-      /** Model Settings */
-      model_settings?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
-      output_spec?: components["schemas"]["OutputSpec"] | null;
-      /**
-       * Plugins
-       * @default []
-       */
-      plugins?: components["schemas"]["PluginSelection"][];
-      /**
-       * Respect Mcp Annotations
-       * @default false
-       */
-      respect_mcp_annotations?: boolean;
-      retries?: components["schemas"]["RetryConfig"] | null;
-      reviewer?: components["schemas"]["AgentReviewer"] | null;
-      /** Skill Sync */
-      skill_sync?:
-        | components["schemas"]["SharedSkillSync"]
-        | components["schemas"]["IsolatedSkillSync"];
-      /**
-       * Skills
-       * @default []
-       */
-      skills?: components["schemas"]["SkillSelection"][];
-      subagents?: components["schemas"]["Subagents-Input"];
-      /**
-       * Summarize
-       * @default false
-       */
-      summarize?: boolean;
-      /** Tool Search */
-      tool_search?:
-        | components["schemas"]["ToolSearch"]
-        | components["schemas"]["NativeToolSearch"]
-        | null;
-      /** Toolsets */
-      toolsets?: {
-        [key: string]: components["schemas"]["ToolsetSelection"];
-      };
-      /**
-       * User Questions
-       * @default false
-       */
-      user_questions?: boolean;
-    };
-    /** AgentConfig */
-    "AgentConfig-Output": {
-      background_compaction?: components["schemas"]["BackgroundCompactionPolicy"];
-      /**
-       * Builtin Skills
-       * @default []
-       */
-      builtin_skills?: components["schemas"]["BuiltinSkillName"][];
-      /**
-       * Client Tools
-       * @default []
-       */
-      client_tools?: components["schemas"]["ClientToolDefinition"][];
-      /**
-       * Connection Tools
-       * @default []
-       */
-      connection_tools?: components["schemas"]["ConnectionSelection"][];
-      /** Default Environment Id */
-      default_environment_id?: string | null;
-      /** Default Environment Template Id */
-      default_environment_template_id?: string | null;
-      default_session_configuration?:
-        components["schemas"]["SessionConfiguration"] | null;
-      execution?: components["schemas"]["ExecutionOverride"] | null;
-      /**
-       * Instructions
-       * @default
-       */
-      instructions?: string;
-      /**
-       * Lazy Environment
-       * @default true
-       */
-      lazy_environment?: ("on_demand" | "warmup" | "eager") | boolean;
-      media_understanding?: components["schemas"]["MediaUnderstandingSelection"];
-      memory?: components["schemas"]["SessionMemorySettings"];
-      /**
-       * Memory Mounts
-       * @default []
-       */
-      memory_mounts?: components["schemas"]["MemoryMount"][];
-      /** Model */
-      model: string;
-      model_characteristics?: components["schemas"]["AgentModelCharacteristics"];
-      /** Model Settings */
-      model_settings?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
-      output_spec?: components["schemas"]["OutputSpec"] | null;
-      /**
-       * Plugins
-       * @default []
-       */
-      plugins?: components["schemas"]["PluginSelection"][];
-      /**
-       * Respect Mcp Annotations
-       * @default false
-       */
-      respect_mcp_annotations?: boolean;
-      retries?: components["schemas"]["RetryConfig"] | null;
-      reviewer?: components["schemas"]["AgentReviewer"] | null;
-      /** Skill Sync */
-      skill_sync?:
-        | components["schemas"]["SharedSkillSync"]
-        | components["schemas"]["IsolatedSkillSync"];
-      /**
-       * Skills
-       * @default []
-       */
-      skills?: components["schemas"]["SkillSelection"][];
-      subagents?: components["schemas"]["Subagents-Output"];
-      /**
-       * Summarize
-       * @default false
-       */
-      summarize?: boolean;
-      /** Tool Search */
-      tool_search?:
-        | components["schemas"]["ToolSearch"]
-        | components["schemas"]["NativeToolSearch"]
-        | null;
-      /** Toolsets */
-      toolsets?: {
-        [key: string]: components["schemas"]["ToolsetSelection"];
-      };
-      /**
-       * User Questions
-       * @default false
-       */
-      user_questions?: boolean;
+      readonly etag: string;
     };
     /** AgentCreate */
     AgentCreate: {
-      config: components["schemas"]["AgentConfig-Input"];
+      config: components["schemas"]["AgentConfig"];
       /**
        * Description
        * @default
        */
-      description?: string;
+      description?: string | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      };
+      labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /** Name */
       name: string;
     };
@@ -5807,15 +5843,17 @@ export interface components {
        * Description
        * @default
        */
-      description?: string;
+      description?: string | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      };
+      labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /** Name */
       name: string;
       /** Revision Id */
-      revision_id?: string | null;
+      revision_id?: (string | null) | undefined;
     };
     /**
      * AgentModelCharacteristics
@@ -5826,120 +5864,14 @@ export interface components {
        * Compact Threshold
        * @default 0.9
        */
-      compact_threshold?: number;
+      compact_threshold?: number | undefined;
       /** Context Window Tokens */
-      context_window_tokens?: number | null;
+      context_window_tokens?: (number | null) | undefined;
       /**
        * Proactive Context Management Threshold
        * @default 0.65
        */
-      proactive_context_management_threshold?: number | null;
-    };
-    /**
-     * AgentOverride
-     * @description What one run changes of its revision's configuration; an omitted or null field keeps the revision's.
-     *
-     *     `toolsets` replaces whole toolsets; `retries` replaces supplied members.
-     *     Every other field, including `subagents`, replaces the whole value.
-     */
-    "AgentOverride-Input": {
-      /** Builtin Skills */
-      builtin_skills?: components["schemas"]["BuiltinSkillName"][] | null;
-      /** Client Tools */
-      client_tools?: components["schemas"]["ClientToolDefinition"][] | null;
-      /** Connection Tools */
-      connection_tools?: components["schemas"]["ConnectionSelection"][] | null;
-      /** Instructions */
-      instructions?: string | null;
-      /** Lazy Environment */
-      lazy_environment?: ("on_demand" | "warmup" | "eager") | boolean | null;
-      media_understanding?:
-        components["schemas"]["MediaUnderstandingSelection"] | null;
-      /** Model */
-      model?: string | null;
-      model_characteristics?:
-        components["schemas"]["AgentModelCharacteristics"] | null;
-      /** Model Settings */
-      model_settings?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
-      output_spec?: components["schemas"]["OutputSpec"] | null;
-      /** Plugins */
-      plugins?: components["schemas"]["PluginSelection"][] | null;
-      retries?: components["schemas"]["RetryOverride"] | null;
-      reviewer?: components["schemas"]["AgentReviewer"] | null;
-      /** Skill Sync */
-      skill_sync?:
-        | (
-            | components["schemas"]["SharedSkillSync"]
-            | components["schemas"]["IsolatedSkillSync"]
-          )
-        | null;
-      /** Skills */
-      skills?: components["schemas"]["SkillSelection"][] | null;
-      subagents?: components["schemas"]["Subagents-Input"] | null;
-      /** Tool Search */
-      tool_search?:
-        | components["schemas"]["ToolSearch"]
-        | components["schemas"]["NativeToolSearch"]
-        | null;
-      /** Toolsets */
-      toolsets?: {
-        [key: string]: components["schemas"]["ToolsetSelection"];
-      } | null;
-    };
-    /**
-     * AgentOverride
-     * @description What one run changes of its revision's configuration; an omitted or null field keeps the revision's.
-     *
-     *     `toolsets` replaces whole toolsets; `retries` replaces supplied members.
-     *     Every other field, including `subagents`, replaces the whole value.
-     */
-    "AgentOverride-Output": {
-      /** Builtin Skills */
-      builtin_skills?: components["schemas"]["BuiltinSkillName"][] | null;
-      /** Client Tools */
-      client_tools?: components["schemas"]["ClientToolDefinition"][] | null;
-      /** Connection Tools */
-      connection_tools?: components["schemas"]["ConnectionSelection"][] | null;
-      /** Instructions */
-      instructions?: string | null;
-      /** Lazy Environment */
-      lazy_environment?: ("on_demand" | "warmup" | "eager") | boolean | null;
-      media_understanding?:
-        components["schemas"]["MediaUnderstandingSelection"] | null;
-      /** Model */
-      model?: string | null;
-      model_characteristics?:
-        components["schemas"]["AgentModelCharacteristics"] | null;
-      /** Model Settings */
-      model_settings?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
-      output_spec?: components["schemas"]["OutputSpec"] | null;
-      /** Plugins */
-      plugins?: components["schemas"]["PluginSelection"][] | null;
-      retries?: components["schemas"]["RetryOverride"] | null;
-      reviewer?: components["schemas"]["AgentReviewer"] | null;
-      /** Skill Sync */
-      skill_sync?:
-        | (
-            | components["schemas"]["SharedSkillSync"]
-            | components["schemas"]["IsolatedSkillSync"]
-          )
-        | null;
-      /** Skills */
-      skills?: components["schemas"]["SkillSelection"][] | null;
-      subagents?: components["schemas"]["Subagents-Output"] | null;
-      /** Tool Search */
-      tool_search?:
-        | components["schemas"]["ToolSearch"]
-        | components["schemas"]["NativeToolSearch"]
-        | null;
-      /** Toolsets */
-      toolsets?: {
-        [key: string]: components["schemas"]["ToolsetSelection"];
-      } | null;
+      proactive_context_management_threshold?: (number | null) | undefined;
     };
     /** AgentPage */
     AgentPage: {
@@ -5954,38 +5886,42 @@ export interface components {
      */
     AgentReviewer: {
       /** Instruction */
-      instruction?: string | null;
+      instruction?: (string | null) | undefined;
       /** Model */
       model: string;
       /** Model Settings */
-      model_settings?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
+      model_settings?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
       /**
        * On Error
        * @default approval_required
        * @enum {string}
        */
-      on_error?: "deny" | "approval_required" | "allow";
+      on_error?: ("deny" | "approval_required" | "allow") | undefined;
       /**
        * On Flagged
        * @default deny
        * @enum {string}
        */
-      on_flagged?: "deny" | "approval_required";
+      on_flagged?: ("deny" | "approval_required") | undefined;
       /** @default extra_high */
-      risk_threshold?: components["schemas"]["ToolRiskLevel"];
+      risk_threshold?: components["schemas"]["ToolRiskLevel"] | undefined;
       /** Rules */
-      rules?: {
-        [key: string]: components["schemas"]["ToolReviewRule"];
-      };
+      rules?:
+        | {
+            [key: string]: components["schemas"]["ToolReviewRule"];
+          }
+        | undefined;
       /** Shell Instruction */
-      shell_instruction?: string | null;
+      shell_instruction?: (string | null) | undefined;
       /**
        * Timeout Seconds
        * @default 120
        */
-      timeout_seconds?: number;
+      timeout_seconds?: number | undefined;
     };
     /** AgentRevision */
     AgentRevision: {
@@ -5995,8 +5931,8 @@ export interface components {
        * Builtin Instructions
        * @description Current deployment guidance for this builtin Agent, not a revision or Run snapshot.
        */
-      builtin_instructions?: string | null;
-      config: components["schemas"]["AgentConfig-Output"];
+      builtin_instructions?: (string | null) | undefined;
+      config: components["schemas"]["AgentConfig"];
       /**
        * Created At
        * Format: date-time
@@ -6015,14 +5951,14 @@ export interface components {
     };
     /** AgentRevisionCreate */
     AgentRevisionCreate: {
-      config: components["schemas"]["AgentConfig-Input"];
+      config: components["schemas"]["AgentConfig"];
       /**
        * Make Default
        * @default true
        */
-      make_default?: boolean;
+      make_default?: boolean | undefined;
       /** Note */
-      note?: string | null;
+      note?: (string | null) | undefined;
     };
     /** AgentRevisionPage */
     AgentRevisionPage: {
@@ -6031,20 +5967,23 @@ export interface components {
       /** Next Cursor */
       next_cursor: string | null;
       /** Unavailable */
-      unavailable?: components["schemas"]["UnavailableConfiguration"][];
+      unavailable?:
+        components["schemas"]["UnavailableConfiguration"][] | undefined;
     };
     /** @enum {string} */
-    AgentSource: "custom" | "builtin";
+    AgentSource: "custom" | "builtin" | OpenString;
     /** AgentUpdate */
     AgentUpdate: {
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      } | null;
+      labels?:
+        | ({
+            [key: string]: string;
+          } | null)
+        | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
     };
     /** AgentUsage */
     AgentUsage: {
@@ -6071,8 +6010,8 @@ export interface components {
      */
     AgentValidate: {
       /** Agent Id */
-      agent_id?: string | null;
-      config: components["schemas"]["AgentConfig-Input"];
+      agent_id?: (string | null) | undefined;
+      config: components["schemas"]["AgentConfig"];
     };
     /** AllowlistDestinations */
     AllowlistDestinations: {
@@ -6080,7 +6019,7 @@ export interface components {
        * Hosts
        * @default []
        */
-      hosts?: string[];
+      hosts?: string[] | undefined;
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
@@ -6121,27 +6060,32 @@ export interface components {
     /** AnalysisCreate */
     AnalysisCreate: {
       /** Agent Id */
-      agent_id?: string | null;
+      agent_id?: (string | null) | undefined;
+      /**
+       * Attribute
+       * @description Root-span key:value selectors matching the trace listing rules, combined with AND. With agent_id, searches the Agent's newest 100 ended Runs in the window.
+       */
+      attribute?: string[] | undefined;
       /**
        * Instructions
        * @default
        */
-      instructions?: string;
+      instructions?: string | undefined;
       /**
        * Max Traces
        * @default 10
        */
-      max_traces?: number;
+      max_traces?: number | undefined;
       /** Presets */
-      presets?: components["schemas"]["Preset"][];
+      presets?: components["schemas"]["Preset"][] | undefined;
       /** Session Ids */
-      session_ids?: string[];
+      session_ids?: string[] | undefined;
       /** Started After */
-      started_after?: string | null;
+      started_after?: (string | null) | undefined;
       /** Started Before */
-      started_before?: string | null;
+      started_before?: (string | null) | undefined;
       /** Trace Id */
-      trace_id?: string | null;
+      trace_id?: (string | null) | undefined;
     };
     /** AnalysisPage */
     AnalysisPage: {
@@ -6184,6 +6128,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** ApiKeyPage */
     ApiKeyPage: {
@@ -6203,6 +6148,7 @@ export interface components {
       permissions: string[];
       /** Version */
       version: number;
+      readonly etag: string;
     };
     /** AppReference */
     AppReference: {
@@ -6224,7 +6170,7 @@ export interface components {
        * Unavailable
        * @default false
        */
-      unavailable?: boolean;
+      unavailable?: boolean | undefined;
     };
     /** AppResource */
     AppResource: {
@@ -6247,9 +6193,11 @@ export interface components {
     /** AppToolCall */
     AppToolCall: {
       /** Arguments */
-      arguments?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
+      arguments?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
       /** Name */
       name: string;
     };
@@ -6283,7 +6231,13 @@ export interface components {
     };
     /** @enum {string} */
     ApplicationStatus:
-      "applied" | "pending" | "retry" | "on_next_use" | "on_create" | "unknown";
+      | "applied"
+      | "pending"
+      | "retry"
+      | "on_next_use"
+      | "on_create"
+      | "unknown"
+      | OpenString;
     ApprovalDecision:
       components["schemas"]["Approve"] | components["schemas"]["Deny"];
     /** Approve */
@@ -6293,7 +6247,7 @@ export interface components {
        * @enum {string}
        */
       action: "approve";
-      reason?: never;
+      reason?: never | undefined;
     };
     /** @enum {string} */
     Assessment:
@@ -6301,7 +6255,8 @@ export interface components {
       | "confirmed"
       | "expected"
       | "insufficient"
-      | "false_positive";
+      | "false_positive"
+      | OpenString;
     /** Asset */
     Asset: {
       /** Content Type */
@@ -6336,6 +6291,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** AssetCreate */
     AssetCreate: {
@@ -6362,9 +6318,9 @@ export interface components {
        * @enum {string}
        */
       type: "asset";
-      text?: never;
-      url?: never;
-      value?: never;
+      text?: never | undefined;
+      url?: never | undefined;
+      value?: never | undefined;
     };
     /** AttemptView */
     AttemptView: {
@@ -6464,9 +6420,9 @@ export interface components {
        * Cases
        * @default []
        */
-      cases?: components["schemas"]["AuthenticationCase"][];
+      cases?: components["schemas"]["AuthenticationCase"][] | undefined;
       /** @default required */
-      mode?: components["schemas"]["CredentialMode"];
+      mode?: components["schemas"]["CredentialMode"] | undefined;
     };
     /**
      * AuthenticationCase
@@ -6495,14 +6451,14 @@ export interface components {
        * Local Tokens Cleared
        * @default true
        */
-      local_tokens_cleared?: boolean;
+      local_tokens_cleared?: boolean | undefined;
       /** Revocation Confirmed */
-      revocation_confirmed?: boolean | null;
+      revocation_confirmed?: (boolean | null) | undefined;
     };
     /** AuthorizationRequest */
     AuthorizationRequest: {
       /** Return Url */
-      return_url?: string | null;
+      return_url?: (string | null) | undefined;
     };
     /**
      * AuthorizationResult
@@ -6530,23 +6486,23 @@ export interface components {
        * @default manual_callback
        * @constant
        */
-      method?: "manual_callback";
+      method?: "manual_callback" | undefined;
     };
     /** AuthorizationStatus */
     AuthorizationStatus: {
       /** Client Id */
-      client_id?: string | null;
+      client_id?: (string | null) | undefined;
       /** Email */
-      email?: string | null;
+      email?: (string | null) | undefined;
       /** Expires At */
-      expires_at?: string | null;
+      expires_at?: (string | null) | undefined;
       /** Message */
-      message?: string | null;
+      message?: (string | null) | undefined;
       /**
        * Pending
        * @default false
        */
-      pending?: boolean;
+      pending?: boolean | undefined;
       /** Provider Id */
       provider_id: string;
       /**
@@ -6555,7 +6511,7 @@ export interface components {
        */
       state: "disconnected" | "connected" | "reauthentication_required";
       /** Subject */
-      subject?: string | null;
+      subject?: (string | null) | undefined;
     };
     /**
      * AutomaticOrganizationHistory
@@ -6563,14 +6519,14 @@ export interface components {
      */
     AutomaticOrganizationHistory: {
       /** After */
-      after?: string | null;
+      after?: (string | null) | undefined;
       /** Before */
-      before?: string | null;
+      before?: (string | null) | undefined;
       /**
        * Max Runs
        * @default 100
        */
-      max_runs?: number;
+      max_runs?: number | undefined;
       /** Session Ids */
       session_ids: string[];
     };
@@ -6586,22 +6542,22 @@ export interface components {
        *       "computer"
        *     ]
        */
-      capabilities?: components["schemas"]["BuiltinToolsetKey"][];
+      capabilities?: components["schemas"]["BuiltinToolsetKey"][] | undefined;
       /**
        * Connections
        * @default true
        */
-      connections?: boolean;
+      connections?: boolean | undefined;
       /**
        * Exclude Connections
        * @default []
        */
-      exclude_connections?: string[];
+      exclude_connections?: string[] | undefined;
       /**
        * Exclude Platform
        * @default false
        */
-      exclude_platform?: boolean;
+      exclude_platform?: boolean | undefined;
     };
     /**
      * BackgroundCompactionPolicy
@@ -6612,12 +6568,12 @@ export interface components {
        * Blocking Threshold
        * @default 0.95
        */
-      blocking_threshold?: number;
+      blocking_threshold?: number | undefined;
       /**
        * Enabled
        * @default false
        */
-      enabled?: boolean;
+      enabled?: boolean | undefined;
     };
     /** BearerCredential */
     BearerCredential: {
@@ -6650,12 +6606,12 @@ export interface components {
        * Read only
        * @default false
        */
-      read_only?: boolean;
+      read_only?: boolean | undefined;
     };
     /** Browser */
     Browser: {
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       control: components["schemas"]["ControlStatus"];
       /** Control Expires At */
       control_expires_at: string | null;
@@ -6701,6 +6657,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** BrowserAttach */
     BrowserAttach: {
@@ -6710,18 +6667,20 @@ export interface components {
        */
       cdp_url: string;
       /** Headers */
-      headers?: {
-        [key: string]: string;
-      };
+      headers?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /** Idle Seconds */
-      idle_seconds?: number | null;
+      idle_seconds?: (number | null) | undefined;
       /** Name */
       name: string;
       /**
        * Prepare
        * @default false
        */
-      prepare?: boolean;
+      prepare?: boolean | undefined;
     };
     /** BrowserBinding */
     BrowserBinding: {
@@ -6732,45 +6691,47 @@ export interface components {
        * @default first_use
        * @enum {string}
        */
-      preparation?: "first_use" | "run_start";
+      preparation?: ("first_use" | "run_start") | undefined;
       /**
        * Tab Access
        * @default thread
        * @enum {string}
        */
-      tab_access?: "global" | "thread";
+      tab_access?: ("global" | "thread") | undefined;
     };
     /** BrowserCreate */
     BrowserCreate: {
       /** Delete After Seconds */
-      delete_after_seconds?: number | null;
+      delete_after_seconds?: (number | null) | undefined;
       /** Idle Seconds */
-      idle_seconds?: number | null;
+      idle_seconds?: (number | null) | undefined;
       /** Name */
       name: string;
       /**
        * Prepare
        * @default false
        */
-      prepare?: boolean;
+      prepare?: boolean | undefined;
       /** Provider Id */
       provider_id: string;
       /** Recipe */
-      recipe?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
+      recipe?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
       /**
        * Stop After Seconds
        * @default 1800
        */
-      stop_after_seconds?: number | null;
+      stop_after_seconds?: (number | null) | undefined;
     };
     /** BrowserPage */
     BrowserPage: {
       /** Items */
       items: components["schemas"]["Browser"][];
       /** Next Cursor */
-      next_cursor?: string | null;
+      next_cursor?: (string | null) | undefined;
     };
     /** @enum {string} */
     BrowserStatus:
@@ -6782,7 +6743,8 @@ export interface components {
       | "starting"
       | "deleting"
       | "deleted"
-      | "lost";
+      | "lost"
+      | OpenString;
     /** BuiltinSkill */
     BuiltinSkill: {
       /** Description */
@@ -6822,7 +6784,8 @@ export interface components {
       | "web"
       | "memory"
       | "assets"
-      | "object_store";
+      | "object_store"
+      | OpenString;
     /** BusyOccurrence */
     BusyOccurrence: {
       /** Entry Id */
@@ -6837,7 +6800,7 @@ export interface components {
       /** Items */
       items: components["schemas"]["BusyOccurrence"][];
       /** Next Cursor */
-      next_cursor?: string | null;
+      next_cursor?: (string | null) | undefined;
     };
     CallResult:
       components["schemas"]["Returned"] | components["schemas"]["Failed"];
@@ -6871,7 +6834,7 @@ export interface components {
        * @default checked
        * @enum {string}
        */
-      mode?: "checked" | "replace_all";
+      mode?: ("checked" | "replace_all") | undefined;
       /** Target Seq */
       target_seq: number;
     };
@@ -6937,7 +6900,7 @@ export interface components {
        *       "definitions"
        *     ]
        */
-      omitted_sections?: string[];
+      omitted_sections?: string[] | undefined;
     };
     /** CatalogIndexItem */
     CatalogIndexItem: {
@@ -6947,27 +6910,29 @@ export interface components {
        * Description Truncated
        * @default false
        */
-      description_truncated?: boolean;
+      description_truncated?: boolean | undefined;
       /** Name */
       name: string;
       /** Provider Version */
-      provider_version?: string | null;
+      provider_version?: (string | null) | undefined;
       /** Supported Tool Count */
-      supported_tool_count?: number | null;
+      supported_tool_count?: (number | null) | undefined;
       /** Tool Count */
-      tool_count?: number | null;
+      tool_count?: (number | null) | undefined;
     };
     /**
      * CatalogModel
      * @description A catalog model, with the characteristics and pricing a model created from it starts with.
      */
     CatalogModel: {
-      characteristics: components["schemas"]["HarnessModelCharacteristics-Output"];
+      characteristics: components["schemas"]["HarnessModelCharacteristics"];
       /** Identity */
       identity: string;
+      /** Model Api */
+      model_api?: (string | null) | undefined;
       /** Name */
       name: string;
-      pricing: components["schemas"]["ModelPricingEntry-Output"] | null;
+      pricing: components["schemas"]["ModelPricingEntry"] | null;
       /** Pricing Warning */
       pricing_warning: string | null;
       /** Provider Name */
@@ -6999,35 +6964,36 @@ export interface components {
       | "answer_quality"
       | "context_gap"
       | "workflow_issue"
-      | "boundary_violation";
+      | "boundary_violation"
+      | OpenString;
     /** @enum {string} */
-    Certainty: "not_dispatched" | "known" | "unknown";
+    Certainty: "not_dispatched" | "known" | "unknown" | OpenString;
     /** CgroupMetrics */
     CgroupMetrics: {
-      cpu_max?: components["schemas"]["CpuLimit"] | null;
+      cpu_max?: (components["schemas"]["CpuLimit"] | null) | undefined;
       /** Cpu Periods Total */
-      cpu_periods_total?: number | null;
+      cpu_periods_total?: (number | null) | undefined;
       /** Cpu System Usec */
-      cpu_system_usec?: number | null;
+      cpu_system_usec?: (number | null) | undefined;
       /** Cpu Throttled Periods Total */
-      cpu_throttled_periods_total?: number | null;
+      cpu_throttled_periods_total?: (number | null) | undefined;
       /** Cpu Throttled Usec */
-      cpu_throttled_usec?: number | null;
+      cpu_throttled_usec?: (number | null) | undefined;
       /** Cpu Usage Usec */
-      cpu_usage_usec?: number | null;
+      cpu_usage_usec?: (number | null) | undefined;
       /** Cpu User Usec */
-      cpu_user_usec?: number | null;
-      io?: components["schemas"]["DiskMetrics"] | null;
+      cpu_user_usec?: (number | null) | undefined;
+      io?: (components["schemas"]["DiskMetrics"] | null) | undefined;
       /** Memory Current Bytes */
-      memory_current_bytes?: number | null;
+      memory_current_bytes?: (number | null) | undefined;
       memory_events: components["schemas"]["MemoryEvents"];
-      memory_max?: components["schemas"]["MemoryLimit"] | null;
+      memory_max?: (components["schemas"]["MemoryLimit"] | null) | undefined;
       /** Pids Current */
-      pids_current?: number | null;
+      pids_current?: (number | null) | undefined;
       /** Pids Limit */
-      pids_limit?: number | null;
+      pids_limit?: (number | null) | undefined;
       /** Pids Unlimited */
-      pids_unlimited?: boolean | null;
+      pids_unlimited?: (boolean | null) | undefined;
       pressure: components["schemas"]["Pressures"];
     };
     /** ChangeCountTrigger */
@@ -7050,16 +7016,16 @@ export interface components {
        * @default shared
        * @enum {string}
        */
-      mode?: "none" | "shared" | "dedicated";
+      mode?: ("none" | "shared" | "dedicated") | undefined;
       /** Template Id */
-      template_id?: string | null;
+      template_id?: (string | null) | undefined;
     };
     /** ClaimResult */
     ClaimResult: {
       /** Connection Path */
-      connection_path?: string | null;
+      connection_path?: (string | null) | undefined;
       /** Environment Id */
-      environment_id?: string | null;
+      environment_id?: (string | null) | undefined;
       /**
        * State
        * @enum {string}
@@ -7069,7 +7035,8 @@ export interface components {
       verification_code: string;
     };
     /** @enum {string} */
-    ClientAuthentication: "none" | "client_secret_post" | "client_secret_basic";
+    ClientAuthentication:
+      "none" | "client_secret_post" | "client_secret_basic" | OpenString;
     /** ClientConnectionObservation */
     ClientConnectionObservation: {
       /**
@@ -7095,11 +7062,11 @@ export interface components {
     /** ClientEnvironmentConfiguration */
     ClientEnvironmentConfiguration: {
       declared_capabilities?:
-        components["schemas"]["EnvironmentPermissionSet-Output"] | null;
+        (components["schemas"]["EnvironmentPermissionSet"] | null) | undefined;
       /** Default Working Directory */
       default_working_directory: string;
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /**
        * @default {
        *       "operations": [
@@ -7137,25 +7104,34 @@ export interface components {
        *       ]
        *     }
        */
-      permission_ceiling?: components["schemas"]["EnvironmentPermissionSet-Output"];
+      permission_ceiling?:
+        components["schemas"]["EnvironmentPermissionSet"] | undefined;
     };
     /** ClientOutputAlternative */
     ClientOutputAlternative: {
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
        */
       kind: "client_tool";
+      /**
+       * Mode
+       * @default blocking
+       * @constant
+       */
+      mode?: "blocking" | undefined;
       /** Name */
       name: string;
       /** Resources */
-      resources?: {
-        [key: string]: {
-          [key: string]: components["schemas"]["JsonValue"];
-        };
-      };
+      resources?:
+        | {
+            [key: string]: {
+              [key: string]: components["schemas"]["JsonValue"];
+            };
+          }
+        | undefined;
       /** Schema */
       schema: {
         [key: string]: components["schemas"]["JsonValue"];
@@ -7169,11 +7145,19 @@ export interface components {
       /** Description */
       description: string;
       /** Instruction */
-      instruction?: string | null;
+      instruction?: (string | null) | undefined;
       /** Metadata */
-      metadata?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
+      metadata?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      /**
+       * Mode
+       * @default blocking
+       * @enum {string}
+       */
+      mode?: ("blocking" | "async") | undefined;
       /** Name */
       name: string;
       /** Parameters Json Schema */
@@ -7185,25 +7169,25 @@ export interface components {
        * @default inherit
        * @enum {string}
        */
-      permission?: "inherit" | "allow" | "deny";
+      permission?: ("inherit" | "allow" | "deny") | undefined;
     };
     /** @enum {string} */
-    Collection: "native" | "pull" | "proxy" | "external";
+    Collection: "native" | "pull" | "proxy" | "external" | OpenString;
     /** @enum {string} */
-    Collector: "vmagent" | "alloy";
+    Collector: "vmagent" | "alloy" | OpenString;
     /** CollectorCapability */
     CollectorCapability: {
       /** Available */
       available: boolean;
       kind: components["schemas"]["Collector"];
       /** Reason */
-      reason?: ("not_configured" | "monitoring_disabled") | null;
+      reason?: (("not_configured" | "monitoring_disabled") | null) | undefined;
     };
     /** CollectorStatus */
     CollectorStatus: {
       /** Checked At */
-      checked_at?: number | null;
-      collector?: components["schemas"]["Collector"] | null;
+      checked_at?: (number | null) | undefined;
+      collector?: (components["schemas"]["Collector"] | null) | undefined;
       /** State */
       state:
         | components["schemas"]["State"]
@@ -7225,19 +7209,19 @@ export interface components {
        * Display Count
        * @default 0
        */
-      display_count?: number;
+      display_count?: number | undefined;
       /**
        * Input Ready
        * @default false
        */
-      input_ready?: boolean;
+      input_ready?: boolean | undefined;
       /**
        * Observe Ready
        * @default false
        */
-      observe_ready?: boolean;
+      observe_ready?: boolean | undefined;
       /** Operations */
-      operations?: components["schemas"]["EnvironmentAction"][];
+      operations?: components["schemas"]["EnvironmentAction"][] | undefined;
       /**
        * Status
        * @enum {string}
@@ -7260,6 +7244,7 @@ export interface components {
       | "builtin_skills"
       | "client_tools"
       | "user_questions"
+      | "async_user_questions"
       | "subagents"
       | "reviewer"
       | "media_understanding"
@@ -7270,7 +7255,8 @@ export interface components {
       | "default_environment_id"
       | "lazy_environment"
       | "memory_mounts"
-      | "memory";
+      | "memory"
+      | OpenString;
     /** ConfigSummary */
     ConfigSummary: {
       /** Connection Count */
@@ -7283,7 +7269,7 @@ export interface components {
        *       "configuration"
        *     ]
        */
-      omitted_sections?: string[];
+      omitted_sections?: string[] | undefined;
       /** Skill Count */
       skill_count: number;
       /** Subagent Count */
@@ -7294,9 +7280,9 @@ export interface components {
     /** Configuration */
     Configuration: {
       collection: components["schemas"]["Collection"];
-      collector?: components["schemas"]["Collector"] | null;
-      export?: components["schemas"]["Export"] | null;
-      query?: components["schemas"]["Query"] | null;
+      collector?: (components["schemas"]["Collector"] | null) | undefined;
+      export?: (components["schemas"]["Export"] | null) | undefined;
+      query?: (components["schemas"]["Query"] | null) | undefined;
     };
     /** Connection */
     Connection: {
@@ -7341,22 +7327,25 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** @enum {string} */
-    ConnectionAuth: "none" | "bearer" | "headers" | "oauth" | "account";
+    ConnectionAuth:
+      "none" | "bearer" | "headers" | "oauth" | "account" | OpenString;
     ConnectionConfig:
       | components["schemas"]["McpConfig"]
       | components["schemas"]["ConnectorConfig"];
     /** ConnectionCreate */
     ConnectionCreate: {
       /** @default none */
-      auth?: components["schemas"]["ConnectionAuth"];
+      auth?: components["schemas"]["ConnectionAuth"] | undefined;
       /** Client Secret */
-      client_secret?: string | null;
+      client_secret?: (string | null) | undefined;
       config: components["schemas"]["ConnectionConfig"];
       /** Connector Provider Id */
-      connector_provider_id?: string | null;
-      credential?: components["schemas"]["EnteredCredential"] | null;
+      connector_provider_id?: (string | null) | undefined;
+      credential?:
+        (components["schemas"]["EnteredCredential"] | null) | undefined;
       /** Name */
       name: string;
       /** Type */
@@ -7381,13 +7370,15 @@ export interface components {
     /** ConnectionMetrics */
     ConnectionMetrics: {
       /** Tcp States */
-      tcp_states?: {
-        [key: string]: number;
-      };
+      tcp_states?:
+        | {
+            [key: string]: number;
+          }
+        | undefined;
       /** Tcp Total */
-      tcp_total?: number | null;
+      tcp_total?: (number | null) | undefined;
       /** Udp Sockets */
-      udp_sockets?: number | null;
+      udp_sockets?: (number | null) | undefined;
     };
     /** ConnectionPage */
     ConnectionPage: {
@@ -7399,15 +7390,15 @@ export interface components {
     /** ConnectionRequest */
     ConnectionRequest: {
       declared_capabilities?:
-        components["schemas"]["EnvironmentPermissionSet-Input"] | null;
+        (components["schemas"]["EnvironmentPermissionSet"] | null) | undefined;
       /** Default Working Directory */
       default_working_directory: string;
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Device Id */
       device_id: string;
       /** Environment Id */
-      environment_id?: string | null;
+      environment_id?: (string | null) | undefined;
       /** Name */
       name: string;
       /**
@@ -7447,7 +7438,8 @@ export interface components {
        *       ]
        *     }
        */
-      permission_ceiling?: components["schemas"]["EnvironmentPermissionSet-Input"];
+      permission_ceiling?:
+        components["schemas"]["EnvironmentPermissionSet"] | undefined;
     };
     /**
      * ConnectionSelection
@@ -7457,16 +7449,19 @@ export interface components {
       /** Connection Id */
       connection_id: string;
       /** @default inherit */
-      permission?: components["schemas"]["ToolPermissionSetting"];
+      permission?: components["schemas"]["ToolPermissionSetting"] | undefined;
       /** Permissions */
-      permissions?: {
-        [key: string]: components["schemas"]["ToolPermissionSetting"];
-      };
+      permissions?:
+        | {
+            [key: string]: components["schemas"]["ToolPermissionSetting"];
+          }
+        | undefined;
       /** Tools */
-      tools?: string[] | null;
+      tools?: (string[] | null) | undefined;
     };
     /** @enum {string} */
-    ConnectionStatus: "pending" | "ready" | "reauthorization_required";
+    ConnectionStatus:
+      "pending" | "ready" | "reauthorization_required" | OpenString;
     /** ConnectionTest */
     ConnectionTest: {
       /** Connection Id */
@@ -7510,15 +7505,16 @@ export interface components {
     };
     /** ConnectionUpdate */
     ConnectionUpdate: {
-      auth?: components["schemas"]["ConnectionAuth"] | null;
+      auth?: (components["schemas"]["ConnectionAuth"] | null) | undefined;
       /** Client Secret */
-      client_secret?: string | null;
-      config?: components["schemas"]["ConnectionConfig"] | null;
-      credential?: components["schemas"]["EnteredCredential"] | null;
+      client_secret?: (string | null) | undefined;
+      config?: (components["schemas"]["ConnectionConfig"] | null) | undefined;
+      credential?:
+        (components["schemas"]["EnteredCredential"] | null) | undefined;
       /** Enabled */
-      enabled?: boolean | null;
+      enabled?: (boolean | null) | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
     };
     /** ConnectorActionPage */
     ConnectorActionPage: {
@@ -7549,9 +7545,22 @@ export interface components {
     /** ConnectorAppPage */
     ConnectorAppPage: {
       /** Items */
-      items: components["schemas"]["ConnectorApp"][];
+      items: components["schemas"]["ConnectorAppSummary"][];
       /** Next Cursor */
       next_cursor: string | null;
+    };
+    /** ConnectorAppSummary */
+    ConnectorAppSummary: {
+      /** Authentication Methods */
+      authentication_methods: string[];
+      /** Description */
+      description: string | null;
+      /** Key */
+      key: string;
+      /** Logo Url */
+      logo_url: string | null;
+      /** Name */
+      name: string;
     };
     /**
      * ConnectorConfig
@@ -7563,9 +7572,110 @@ export interface components {
       /** App */
       app: string;
       /** Setup */
-      setup?: {
+      setup?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+    };
+    /** ConnectorEvent */
+    ConnectorEvent: {
+      /** Attempts */
+      attempts: number;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Event Type */
+      event_type: string;
+      /** Failure */
+      failure: string | null;
+      /** Id */
+      id: string;
+      /** Inbox Id */
+      inbox_id: string | null;
+      /**
+       * Occurred At
+       * Format: date-time
+       */
+      occurred_at: string;
+      /** Payload */
+      payload: {
+        [key: string]: components["schemas"]["JsonValue"];
+      } | null;
+      /** Provider Id */
+      provider_id: string;
+      /**
+       * Retryable
+       * @default false
+       */
+      retryable?: boolean | undefined;
+      /** Source Id */
+      source_id: string;
+      /**
+       * State
+       * @enum {string}
+       */
+      state:
+        "unmatched" | "pending" | "stored" | "ignored" | "submitted" | "failed";
+      /** Thread Id */
+      thread_id: string | null;
+      /** Trigger Id */
+      trigger_id: string | null;
+      /** Version */
+      version: number;
+      readonly etag: string;
+    };
+    /** ConnectorTrigger */
+    ConnectorTrigger: {
+      /** Connection Id */
+      connection_id: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      definition: components["schemas"]["EventType"];
+      /** Event Type */
+      event_type: string;
+      /** Failure */
+      failure: string | null;
+      /** Id */
+      id: string;
+      /** Name */
+      name: string;
+      /** Operation Kind */
+      operation_kind: string | null;
+      /** Parameters */
+      parameters: {
         [key: string]: components["schemas"]["JsonValue"];
       };
+      /** Provider Id */
+      provider_id: string;
+      /** Remote Id */
+      remote_id: string | null;
+      /**
+       * Retryable
+       * @default false
+       */
+      retryable?: boolean | undefined;
+      /**
+       * State
+       * @enum {string}
+       */
+      state: "enabled" | "paused" | "retired";
+      target: components["schemas"]["SavedTarget"];
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      /** Version */
+      version: number;
+      /** Workspace Id */
+      workspace_id: string;
+      readonly etag: string;
     };
     /**
      * ContentRef
@@ -7587,7 +7697,7 @@ export interface components {
        * Truncated
        * @default false
        */
-      truncated?: boolean;
+      truncated?: boolean | undefined;
     };
     /** ContentSummary */
     ContentSummary: {
@@ -7601,7 +7711,7 @@ export interface components {
        *       "value"
        *     ]
        */
-      omitted_sections?: string[];
+      omitted_sections?: string[] | undefined;
       /** Size Chars */
       size_chars: number;
       /** Source Truncated */
@@ -7612,7 +7722,7 @@ export interface components {
        * @default compact
        * @constant
        */
-      view?: "compact";
+      view?: "compact" | undefined;
     };
     /**
      * ContextUsage
@@ -7653,30 +7763,32 @@ export interface components {
       id: string;
       /** Version */
       version: number;
+      readonly etag: string;
     };
     /** @enum {string} */
-    ControlStatus: "automation" | "draining" | "human" | "returning";
+    ControlStatus:
+      "automation" | "draining" | "human" | "returning" | OpenString;
     CpuLimit:
       | components["schemas"]["UnlimitedCpuLimit"]
       | components["schemas"]["LimitedCpuLimit"];
     /** CpuTimeSeconds */
     CpuTimeSeconds: {
       /** Idle */
-      idle?: number | null;
+      idle?: (number | null) | undefined;
       /** Iowait */
-      iowait?: number | null;
+      iowait?: (number | null) | undefined;
       /** Irq */
-      irq?: number | null;
+      irq?: (number | null) | undefined;
       /** Nice */
-      nice?: number | null;
+      nice?: (number | null) | undefined;
       /** Softirq */
-      softirq?: number | null;
+      softirq?: (number | null) | undefined;
       /** Steal */
-      steal?: number | null;
+      steal?: (number | null) | undefined;
       /** System */
-      system?: number | null;
+      system?: (number | null) | undefined;
       /** User */
-      user?: number | null;
+      user?: (number | null) | undefined;
     };
     /** CreatedSubscription */
     CreatedSubscription: {
@@ -7711,11 +7823,12 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** CreationProgress */
     CreationProgress: {
       /** Ended At */
-      ended_at?: string | null;
+      ended_at?: (string | null) | undefined;
       /**
        * Observed At
        * Format: date-time
@@ -7730,7 +7843,7 @@ export interface components {
        * Retryable
        * @default false
        */
-      retryable?: boolean;
+      retryable?: boolean | undefined;
       /**
        * Stage
        * @enum {string}
@@ -7763,7 +7876,7 @@ export interface components {
       /** Allowed Hosts */
       allowed_hosts: string[];
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       /**
        * Created At
        * Format: date-time
@@ -7799,12 +7912,13 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** CredentialCreate */
     CredentialCreate: {
       allowed_hosts: components["schemas"]["Hosts"];
       /** @default  */
-      description?: components["schemas"]["Description"];
+      description?: components["schemas"]["Description"] | undefined;
       name: components["schemas"]["Name"];
       value: components["schemas"]["CredentialValue"];
     };
@@ -7812,7 +7926,7 @@ export interface components {
      * CredentialMode
      * @enum {string}
      */
-    CredentialMode: "required" | "optional" | "forbidden";
+    CredentialMode: "required" | "optional" | "forbidden" | OpenString;
     /** CredentialPage */
     CredentialPage: {
       /** Items */
@@ -7826,17 +7940,19 @@ export interface components {
     };
     /** CredentialUpdate */
     CredentialUpdate: {
-      description?: components["schemas"]["Description"] | null;
-      name?: components["schemas"]["Name"] | null;
+      description?: (components["schemas"]["Description"] | null) | undefined;
+      name?: (components["schemas"]["Name"] | null) | undefined;
     };
     /** Format: password */
     CredentialValue: string;
     /** Credentials */
     Credentials: {
       /** Headers */
-      headers?: {
-        [key: string]: string;
-      };
+      headers?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
     };
     /** CronSchedule */
     CronSchedule: {
@@ -7849,20 +7965,20 @@ export interface components {
        * @default cron
        * @constant
        */
-      type?: "cron";
+      type?: "cron" | undefined;
     };
     /** DaemonMetrics */
     DaemonMetrics: {
       /** Connections */
       connections: number;
       /** Processes */
-      processes?: number | null;
+      processes?: (number | null) | undefined;
       /** Retained Output Bytes */
-      retained_output_bytes?: number | null;
+      retained_output_bytes?: (number | null) | undefined;
       /** Sessions */
       sessions: number;
       /** Transfers */
-      transfers?: number | null;
+      transfers?: (number | null) | undefined;
     };
     /** DailyUsage */
     DailyUsage: {
@@ -7902,28 +8018,29 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** DashboardConfig */
     DashboardConfig: {
       /** Panels */
-      panels?: components["schemas"]["Panel"][];
+      panels?: components["schemas"]["Panel"][] | undefined;
       /**
        * Range Seconds
        * @default 3600
        */
-      range_seconds?: number;
+      range_seconds?: number | undefined;
       /**
        * Refresh Seconds
        * @default 30
        * @enum {integer}
        */
-      refresh_seconds?: 0 | 10 | 30 | 60 | 300;
+      refresh_seconds?: (0 | 10 | 30 | 60 | 300) | undefined;
       /**
        * Schema Version
        * @default 1
        * @constant
        */
-      schema_version?: 1;
+      schema_version?: 1 | undefined;
     };
     /** DashboardCreate */
     DashboardCreate: {
@@ -7940,9 +8057,9 @@ export interface components {
     };
     /** DashboardUpdate */
     DashboardUpdate: {
-      config?: components["schemas"]["DashboardConfig"] | null;
+      config?: (components["schemas"]["DashboardConfig"] | null) | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
     };
     /** DataSource */
     DataSource: {
@@ -7979,26 +8096,29 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** DataSourceCreate */
     DataSourceCreate: {
       config: components["schemas"]["Configuration"];
       /** Deployment Preset Revision */
-      deployment_preset_revision?: string | null;
+      deployment_preset_revision?: (string | null) | undefined;
       /**
        * Enabled
        * @default true
        */
-      enabled?: boolean;
-      export_credentials?: components["schemas"]["Credentials"] | null;
+      enabled?: boolean | undefined;
+      export_credentials?:
+        (components["schemas"]["Credentials"] | null) | undefined;
       /** Name */
       name: string;
-      query_credentials?: components["schemas"]["Credentials"] | null;
+      query_credentials?:
+        (components["schemas"]["Credentials"] | null) | undefined;
       /**
        * Use Deployment Query Credentials
        * @default false
        */
-      use_deployment_query_credentials?: boolean;
+      use_deployment_query_credentials?: boolean | undefined;
     };
     /** DataSourcePage */
     DataSourcePage: {
@@ -8009,20 +8129,22 @@ export interface components {
     };
     /** DataSourceUpdate */
     DataSourceUpdate: {
-      config?: components["schemas"]["Configuration"] | null;
+      config?: (components["schemas"]["Configuration"] | null) | undefined;
       /** Enabled */
-      enabled?: boolean | null;
-      export_credentials?: components["schemas"]["Credentials"] | null;
+      enabled?: (boolean | null) | undefined;
+      export_credentials?:
+        (components["schemas"]["Credentials"] | null) | undefined;
       /** Name */
-      name?: string | null;
-      query_credentials?: components["schemas"]["Credentials"] | null;
+      name?: (string | null) | undefined;
+      query_credentials?:
+        (components["schemas"]["Credentials"] | null) | undefined;
     };
     /** DaytonaVolumeMount */
     DaytonaVolumeMount: {
       /** Mount path */
       mount_path: string;
       /** Volume subpath */
-      subpath?: string | null;
+      subpath?: (string | null) | undefined;
       /** Volume ID */
       volume_id: string;
     };
@@ -8049,7 +8171,7 @@ export interface components {
        * Instruction
        * @default Read this endpoint with one name, offset=0 and limit=4000, then continue with version and next_offset.
        */
-      instruction?: string;
+      instruction?: string | undefined;
       /** Name */
       name: string;
       /** Size Chars */
@@ -8060,11 +8182,11 @@ export interface components {
     /** Definitions */
     Definitions: {
       /** Items */
-      items?: components["schemas"]["Definition"][];
+      items?: components["schemas"]["Definition"][] | undefined;
       /** Missing */
-      missing?: string[];
+      missing?: string[] | undefined;
       /** Oversized */
-      oversized?: components["schemas"]["DefinitionReference"][];
+      oversized?: components["schemas"]["DefinitionReference"][] | undefined;
     };
     /** DelegationContextPolicy */
     DelegationContextPolicy: {
@@ -8073,21 +8195,21 @@ export interface components {
        * @default none
        * @enum {string}
        */
-      history?: "none" | "summary" | "selected";
+      history?: ("none" | "summary" | "selected") | undefined;
       /**
        * Include Task
        * @default true
        */
-      include_task?: boolean;
+      include_task?: boolean | undefined;
       /**
        * Task State
        * @default shared
        * @enum {string}
        */
-      task_state?: "shared" | "isolated";
+      task_state?: ("shared" | "isolated") | undefined;
     };
     /** @enum {string} */
-    Delivery: "steer" | "next_run";
+    Delivery: "steer" | "next_run" | OpenString;
     /** DeliveryPage */
     DeliveryPage: {
       /** Items */
@@ -8103,7 +8225,7 @@ export interface components {
        */
       action: "deny";
       /** Reason */
-      reason?: string | null;
+      reason?: (string | null) | undefined;
     };
     /** Deployment */
     Deployment: {
@@ -8142,6 +8264,7 @@ export interface components {
       version: number;
       /** Worker Name */
       worker_name: string;
+      readonly etag: string;
     };
     /** DeploymentCreate */
     DeploymentCreate: {
@@ -8180,7 +8303,7 @@ export interface components {
     /** DeploymentRetry */
     DeploymentRetry: {
       /** Api Token */
-      api_token?: string | null;
+      api_token?: (string | null) | undefined;
     };
     Description: string;
     /** Device */
@@ -8211,6 +8334,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** DeviceClaim */
     DeviceClaim: {
@@ -8218,18 +8342,18 @@ export interface components {
        * Computer Use
        * @default false
        */
-      computer_use?: boolean;
+      computer_use?: boolean | undefined;
       /** Default Working Directory */
       default_working_directory: string;
       /** Device Id */
       device_id: string;
       /** Environment Id */
-      environment_id?: string | null;
+      environment_id?: (string | null) | undefined;
       /**
        * Full Control
        * @default false
        */
-      full_control?: boolean;
+      full_control?: boolean | undefined;
       /** Name */
       name: string;
     };
@@ -8238,7 +8362,7 @@ export interface components {
       /** Device Id */
       device_id: string;
       /** Metrics Data Source Id */
-      metrics_data_source_id?: string | null;
+      metrics_data_source_id?: (string | null) | undefined;
       /** Name */
       name: string;
     };
@@ -8258,11 +8382,11 @@ export interface components {
     /** DeviceUpdate */
     DeviceUpdate: {
       /** Enabled */
-      enabled?: boolean | null;
+      enabled?: (boolean | null) | undefined;
       /** Metrics Data Source Id */
-      metrics_data_source_id?: string | null;
+      metrics_data_source_id?: (string | null) | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
     };
     /** Diagnostics */
     Diagnostics: {
@@ -8312,8 +8436,8 @@ export interface components {
        * @enum {string}
        */
       mode: "disabled";
-      full_disk_read?: never;
-      grants?: never;
+      full_disk_read?: never | undefined;
+      grants?: never | undefined;
     };
     /** DiscoverySource */
     DiscoverySource: {
@@ -8334,71 +8458,36 @@ export interface components {
     /** DiskIoMetrics */
     DiskIoMetrics: {
       /** Busy Time Ms */
-      busy_time_ms?: number | null;
+      busy_time_ms?: (number | null) | undefined;
       /** Identity */
       identity: string;
       /** In Progress */
-      in_progress?: number | null;
+      in_progress?: (number | null) | undefined;
       /** Read Bytes */
-      read_bytes?: number | null;
+      read_bytes?: (number | null) | undefined;
       /** Read Operations */
-      read_operations?: number | null;
+      read_operations?: (number | null) | undefined;
       /** Read Time Ms */
-      read_time_ms?: number | null;
+      read_time_ms?: (number | null) | undefined;
       /** Weighted Time Ms */
-      weighted_time_ms?: number | null;
+      weighted_time_ms?: (number | null) | undefined;
       /** Write Operations */
-      write_operations?: number | null;
+      write_operations?: (number | null) | undefined;
       /** Write Time Ms */
-      write_time_ms?: number | null;
+      write_time_ms?: (number | null) | undefined;
       /** Written Bytes */
-      written_bytes?: number | null;
+      written_bytes?: (number | null) | undefined;
     };
     /** DiskMetrics */
     DiskMetrics: {
       /** Devices */
-      devices?: {
-        [key: string]: components["schemas"]["DiskIoMetrics"];
-      };
+      devices?:
+        | {
+            [key: string]: components["schemas"]["DiskIoMetrics"];
+          }
+        | undefined;
       /** Truncated */
       truncated: boolean;
-    };
-    /**
-     * DynamicSubagents
-     * @description Root-only task-specific delegation within the parent's capability boundary.
-     */
-    "DynamicSubagents-Input": {
-      /**
-       * Allowed Models
-       * @default []
-       */
-      allowed_models?: string[];
-      /** Default Model */
-      default_model?: string | null;
-      /** Default Thinking */
-      default_thinking?: string | boolean | null;
-      /**
-       * Enabled
-       * @default false
-       */
-      enabled?: boolean;
-    };
-    /**
-     * DynamicSubagents
-     * @description Root-only task-specific delegation within the parent's capability boundary.
-     */
-    "DynamicSubagents-Output": {
-      /** Allowed Models */
-      allowed_models?: string[];
-      /** Default Model */
-      default_model?: string | null;
-      /** Default Thinking */
-      default_thinking?: string | boolean | null;
-      /**
-       * Enabled
-       * @default false
-       */
-      enabled?: boolean;
     };
     /** EgressConfiguration */
     EgressConfiguration: {
@@ -8407,7 +8496,7 @@ export interface components {
        * Secrets
        * @default []
        */
-      secrets?: components["schemas"]["SecretReference"][];
+      secrets?: components["schemas"]["SecretReference"][] | undefined;
     };
     EgressDestinations:
       | components["schemas"]["PublicDestinations"]
@@ -8416,7 +8505,7 @@ export interface components {
      * EgressMode
      * @enum {string}
      */
-    EgressMode: "inherit" | "deny" | "controlled";
+    EgressMode: "inherit" | "deny" | "controlled" | OpenString;
     /** EmailChangeConfirm */
     EmailChangeConfirm: {
       /** Token */
@@ -8432,10 +8521,12 @@ export interface components {
       /** Next Cursor */
       next_cursor: string | null;
       /** Unavailable */
-      unavailable?: components["schemas"]["UnavailableConfiguration"][];
+      unavailable?:
+        components["schemas"]["UnavailableConfiguration"][] | undefined;
     };
     /** @enum {string} */
-    EntryStatus: "pending" | "assigned" | "consumed" | "failed" | "withdrawn";
+    EntryStatus:
+      "pending" | "assigned" | "consumed" | "failed" | "withdrawn" | OpenString;
     /** EntrySummary */
     EntrySummary: {
       /** Agent Id */
@@ -8443,7 +8534,7 @@ export interface components {
       /** Agent Revision Id */
       agent_revision_id: string | null;
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       /** Assigned Run Id */
       assigned_run_id: string | null;
       /** Child Run Id */
@@ -8475,7 +8566,7 @@ export interface components {
        *       "options"
        *     ]
        */
-      omitted_sections?: string[];
+      omitted_sections?: string[] | undefined;
       /** Origin Run Id */
       origin_run_id: string | null;
       payload: components["schemas"]["Preview"];
@@ -8491,7 +8582,7 @@ export interface components {
        * @default compact
        * @constant
        */
-      view?: "compact";
+      view?: "compact" | undefined;
     };
     /** EntrySummaryPage */
     EntrySummaryPage: {
@@ -8500,7 +8591,8 @@ export interface components {
       /** Next Cursor */
       next_cursor: string | null;
       /** Unavailable */
-      unavailable?: components["schemas"]["UnavailableConfiguration"][];
+      unavailable?:
+        components["schemas"]["UnavailableConfiguration"][] | undefined;
     };
     /**
      * EntryUpdate
@@ -8508,10 +8600,10 @@ export interface components {
      */
     EntryUpdate: {
       /** Agent Revision Id */
-      agent_revision_id?: string | null;
-      delivery?: components["schemas"]["Delivery"] | null;
-      options?: components["schemas"]["RunOptions-Input"] | null;
-      payload?: components["schemas"]["MessagePayload"] | null;
+      agent_revision_id?: (string | null) | undefined;
+      delivery?: (components["schemas"]["Delivery"] | null) | undefined;
+      options?: (components["schemas"]["RunOptions"] | null) | undefined;
+      payload?: (components["schemas"]["MessagePayload"] | null) | undefined;
     };
     /** EntryView */
     EntryView: {
@@ -8520,7 +8612,7 @@ export interface components {
       /** Agent Revision Id */
       agent_revision_id: string | null;
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       /** Assigned Run Id */
       assigned_run_id: string | null;
       /** Child Run Id */
@@ -8549,7 +8641,7 @@ export interface components {
         | "tool_result"
         | "browser_handback"
         | "desktop_handback";
-      options: components["schemas"]["RunOptions-Output"];
+      options: components["schemas"]["RunOptions"];
       /** Origin Run Id */
       origin_run_id: string | null;
       /** Payload */
@@ -8699,7 +8791,8 @@ export interface components {
       | "environment.computer.atspi_text_selection_add"
       | "environment.computer.atspi_text_selection_remove"
       | "environment.computer.atspi_text_selection_set"
-      | "environment.computer.atspi_value_set";
+      | "environment.computer.atspi_value_set"
+      | OpenString;
     /**
      * EnvironmentFailure
      * @description The last error of the outstanding operation or, on a ready instance, of its last renewal.
@@ -8767,20 +8860,22 @@ export interface components {
        *       ]
        *     }
        */
-      permission_ceiling?: components["schemas"]["EnvironmentPermissionSet-Output"];
+      permission_ceiling?:
+        components["schemas"]["EnvironmentPermissionSet"] | undefined;
       /**
        * Session Binding
        * @default default
        */
-      session_binding?: string;
-      session_configuration?: components["schemas"]["SessionConfiguration"];
+      session_binding?: string | undefined;
+      session_configuration?:
+        components["schemas"]["SessionConfiguration"] | undefined;
       /**
        * Session Version
        * @default 0
        */
-      session_version?: number;
+      session_version?: number | undefined;
       /** Working Directory */
-      working_directory?: string | null;
+      working_directory?: (string | null) | undefined;
     };
     /** EnvironmentPage */
     EnvironmentPage: {
@@ -8788,19 +8883,6 @@ export interface components {
       items: components["schemas"]["EnvironmentView"][];
       /** Next Cursor */
       next_cursor: string | null;
-    };
-    /** EnvironmentPermissionSet */
-    "EnvironmentPermissionSet-Input": {
-      /**
-       * Operations
-       * @default []
-       */
-      operations?: components["schemas"]["EnvironmentAction"][];
-    };
-    /** EnvironmentPermissionSet */
-    "EnvironmentPermissionSet-Output": {
-      /** Operations */
-      operations?: components["schemas"]["EnvironmentAction"][];
     };
     /** EnvironmentProviderReferences */
     EnvironmentProviderReferences: {
@@ -8822,12 +8904,12 @@ export interface components {
        * @default configured
        * @enum {string}
        */
-      history?: "configured" | "temporary";
+      history?: ("configured" | "temporary") | undefined;
       /**
        * Include Snapshot
        * @default false
        */
-      include_snapshot?: boolean;
+      include_snapshot?: boolean | undefined;
       /** Metric */
       metric:
         | (
@@ -8890,11 +8972,11 @@ export interface components {
      */
     EnvironmentUpdate: {
       /** Endpoint */
-      endpoint?: string | null;
+      endpoint?: (string | null) | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
       /** Token */
-      token?: string | null;
+      token?: (string | null) | undefined;
     };
     /** @description Default variables for Agent commands. Ordinary readable configuration, not secret storage. Command variables override these defaults. */
     EnvironmentVariables: {
@@ -8903,9 +8985,10 @@ export interface components {
     /** EnvironmentView */
     EnvironmentView: {
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       client_connection?:
-        components["schemas"]["ClientConnectionObservation"] | null;
+        | (components["schemas"]["ClientConnectionObservation"] | null)
+        | undefined;
       /**
        * Created At
        * Format: date-time
@@ -8914,14 +8997,14 @@ export interface components {
       /** Created By Id */
       created_by_id: string;
       /** Debug Hold Until */
-      debug_hold_until?: string | null;
+      debug_hold_until?: (string | null) | undefined;
       /**
        * Desktop Preview
        * @default not_configured
        * @enum {string}
        */
       desktop_preview?:
-        "supported" | "connection_unsupported" | "not_configured";
+        ("supported" | "connection_unsupported" | "not_configured") | undefined;
       /** Device Id */
       device_id: string | null;
       /** Endpoint */
@@ -8936,13 +9019,16 @@ export interface components {
       kind: "managed" | "external_http" | "external";
       /** Last Used At */
       last_used_at: string | null;
-      metrics_application?: components["schemas"]["MetricsApplication"] | null;
+      metrics_application?:
+        (components["schemas"]["MetricsApplication"] | null) | undefined;
       /** Metrics Data Source Id */
-      metrics_data_source_id?: string | null;
+      metrics_data_source_id?: (string | null) | undefined;
       /** Metrics Labels */
-      metrics_labels?: {
-        [key: string]: string;
-      };
+      metrics_labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /** Name */
       name: string;
       /** Operation Id */
@@ -8954,13 +9040,14 @@ export interface components {
       /** Owner Principal Id */
       owner_principal_id: string | null;
       /** Preparation Deadline */
-      preparation_deadline?: string | null;
+      preparation_deadline?: (string | null) | undefined;
       /** Preparation Failed At */
-      preparation_failed_at?: string | null;
+      preparation_failed_at?: (string | null) | undefined;
       /** Provider Id */
       provider_id: string | null;
-      reclamation?: components["schemas"]["Reclamation"] | null;
-      retirement_state?: components["schemas"]["EnvironmentState"] | null;
+      reclamation?: (components["schemas"]["Reclamation"] | null) | undefined;
+      retirement_state?:
+        (components["schemas"]["EnvironmentState"] | null) | undefined;
       /** Status */
       status: string;
       /** Template Id */
@@ -8974,6 +9061,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** ErrorBody */
     ErrorBody: {
@@ -9003,7 +9091,8 @@ export interface components {
       | "disabled"
       | "unavailable"
       | "rate_limited"
-      | "internal";
+      | "internal"
+      | OpenString;
     /**
      * ErrorEnvelope
      * @description How every failure answers, whatever its status.
@@ -9014,33 +9103,107 @@ export interface components {
     /** Event */
     Event: {
       /** Count */
-      count?: number | null;
+      count?: (number | null) | undefined;
       /** First Timestamp */
-      first_timestamp?: string | null;
+      first_timestamp?: (string | null) | undefined;
       /** Last Timestamp */
-      last_timestamp?: string | null;
+      last_timestamp?: (string | null) | undefined;
       /** Message */
-      message?: string | null;
+      message?: (string | null) | undefined;
       /** Reason */
-      reason?: string | null;
+      reason?: (string | null) | undefined;
       /** Resource Uid */
       resource_uid: string;
       /** Type */
-      type?: string | null;
+      type?: (string | null) | undefined;
+    };
+    /** EventPage */
+    EventPage: {
+      /** Items */
+      items: components["schemas"]["ConnectorEvent"][];
+      /** Next Cursor */
+      next_cursor: string | null;
+    };
+    /** EventThreadTarget */
+    EventThreadTarget: {
+      /** Agent Id */
+      agent_id: string;
+      /** Agent Revision Id */
+      agent_revision_id?: (string | null) | undefined;
+      /**
+       * Instruction
+       * @default Process the following connector event.
+       */
+      instruction?: string | undefined;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "new_thread";
+      /** Principal Id */
+      principal_id: string;
+      /** Session Id */
+      session_id: string;
+      thread_id?: never | undefined;
+    };
+    /** EventType */
+    EventType: {
+      /** App */
+      app: string;
+      /** Config Schema */
+      config_schema: {
+        [key: string]: components["schemas"]["JsonValue"];
+      };
+      /**
+       * Description
+       * @default
+       */
+      description?: string | undefined;
+      /**
+       * Instructions
+       * @default
+       */
+      instructions?: string | undefined;
+      /** Key */
+      key: string;
+      /** Name */
+      name: string;
+      /** Payload Schema */
+      payload_schema?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
+      /**
+       * Requires Provider Setup
+       * @default false
+       */
+      requires_provider_setup?: boolean | undefined;
+      /** Version */
+      version?: (string | null) | undefined;
+    };
+    /** EventTypePage */
+    EventTypePage: {
+      /** Items */
+      items: components["schemas"]["EventType"][];
+      /** Next Cursor */
+      next_cursor?: null | undefined;
     };
     /** Evidence */
     Evidence: {
       /** Run Id */
       run_id: string;
       /** Span Ids */
-      span_ids?: string[];
+      span_ids?: string[] | undefined;
       /** Trace Id */
       trace_id: string;
     };
+    /** @enum {string} */
+    ExecutionKind: "shell" | "mcp_task" | "external" | OpenString;
     /** ExecutionObservation */
     ExecutionObservation: {
       execution: components["schemas"]["ExecutionView"];
-      shell?: components["schemas"]["ShellPreview"] | null;
+      shell?: (components["schemas"]["ShellPreview"] | null) | undefined;
       /**
        * Source
        * @enum {string}
@@ -9052,9 +9215,11 @@ export interface components {
      * @description Sparse choices: null inherits; Thread PATCH distinguishes omission from null.
      */
     ExecutionOverride: {
-      environment?: components["schemas"]["EnvironmentVariables"] | null;
-      steering?: components["schemas"]["Steering"] | null;
-      tools?: components["schemas"]["ToolExecutionOverride"] | null;
+      environment?:
+        (components["schemas"]["EnvironmentVariables"] | null) | undefined;
+      steering?: (components["schemas"]["Steering"] | null) | undefined;
+      tools?:
+        (components["schemas"]["ToolExecutionOverride"] | null) | undefined;
     };
     /** ExecutionPage */
     ExecutionPage: {
@@ -9065,7 +9230,7 @@ export interface components {
     };
     /**
      * ExecutionView
-     * @description Run identity is the Service Run; attempt and worker identify the retained owner.
+     * @description Attempt identifies the origin. Worker identifies the owner of a worker-backed execution.
      */
     ExecutionView: {
       /** Attempt Id */
@@ -9074,39 +9239,43 @@ export interface components {
        * Cancel Requested
        * @default false
        */
-      cancel_requested?: boolean;
+      cancel_requested?: boolean | undefined;
       /** Cancel Requested At */
       cancel_requested_at: string | null;
       /** Completed At */
-      completed_at?: string | null;
+      completed_at?: (string | null) | undefined;
       /**
        * Created At
        * Format: date-time
        */
-      created_at?: string;
+      created_at?: string | undefined;
       /**
        * Delivery Acknowledged
        * @default false
        */
-      delivery_acknowledged?: boolean;
+      delivery_acknowledged?: boolean | undefined;
       /** Error */
-      error?: string | null;
+      error?: (string | null) | undefined;
       /** Execution Id */
       execution_id: string;
       /** Expires At */
       expires_at: string | null;
+      external?:
+        (components["schemas"]["ExternalExecutionView"] | null) | undefined;
+      external_kind?:
+        (components["schemas"]["ExternalExecutionKind"] | null) | undefined;
       /** First Delivered At */
       first_delivered_at: string | null;
       /**
        * Foreground Released
        * @default false
        */
-      foreground_released?: boolean;
+      foreground_released?: boolean | undefined;
       /**
        * Result Available
        * @default false
        */
-      result_available?: boolean;
+      result_available?: boolean | undefined;
       /** Run Id */
       run_id: string;
       /**
@@ -9115,7 +9284,8 @@ export interface components {
        * @enum {string}
        */
       status?:
-        "queued" | "running" | "succeeded" | "failed" | "cancelled" | "lost";
+        | ("queued" | "running" | "succeeded" | "failed" | "cancelled" | "lost")
+        | undefined;
       /** Thread Id */
       thread_id: string;
       /** Tool Call Id */
@@ -9123,129 +9293,29 @@ export interface components {
       /** Tool Name */
       tool_name: string;
       /** Worker Id */
-      worker_id: string;
+      worker_id?: (string | null) | undefined;
     };
-    /**
-     * ExistingRunEnvironment
-     * @description Use this exact primary instance for the Run; absence never triggers allocation.
-     */
-    "ExistingRunEnvironment-Input": {
-      /** Environment Id */
-      environment_id: string;
+    /** ExistingThreadTarget */
+    ExistingThreadTarget: {
+      /** Agent Id */
+      agent_id: string;
+      /** Agent Revision Id */
+      agent_revision_id?: (string | null) | undefined;
+      /**
+       * Instruction
+       * @default Process the following connector event.
+       */
+      instruction?: string | undefined;
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
        */
-      mode: "existing";
-      /**
-       * @default {
-       *       "operations": [
-       *         "environment.file.copy_destination",
-       *         "environment.file.copy_source",
-       *         "environment.file.list",
-       *         "environment.file.mkdir",
-       *         "environment.file.move",
-       *         "environment.file.patch_text",
-       *         "environment.file.query",
-       *         "environment.file.read_bytes",
-       *         "environment.file.read_text",
-       *         "environment.file.remove",
-       *         "environment.file.search_text",
-       *         "environment.file.stat",
-       *         "environment.file.write_bytes",
-       *         "environment.file.write_text",
-       *         "environment.output.read",
-       *         "environment.output.release",
-       *         "environment.port.inspect",
-       *         "environment.port.wait",
-       *         "environment.process.close_stdin",
-       *         "environment.process.inspect",
-       *         "environment.process.kill",
-       *         "environment.process.list",
-       *         "environment.process.read_output",
-       *         "environment.process.release",
-       *         "environment.process.signal",
-       *         "environment.process.start",
-       *         "environment.process.wait",
-       *         "environment.process.write_stdin",
-       *         "environment.shell.exec",
-       *         "environment.state.export",
-       *         "environment.state.restore"
-       *       ]
-       *     }
-       */
-      permission_ceiling?: components["schemas"]["EnvironmentPermissionSet-Input"];
-      /**
-       * Session Binding
-       * @default default
-       */
-      session_binding?: string;
-      session_configuration?:
-        components["schemas"]["SessionConfiguration"] | null;
-      /** Working Directory */
-      working_directory?: string | null;
-      template_id?: never;
-    };
-    /**
-     * ExistingRunEnvironment
-     * @description Use this exact primary instance for the Run; absence never triggers allocation.
-     */
-    "ExistingRunEnvironment-Output": {
-      /** Environment Id */
-      environment_id: string;
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      mode: "existing";
-      /**
-       * @default {
-       *       "operations": [
-       *         "environment.file.copy_destination",
-       *         "environment.file.copy_source",
-       *         "environment.file.list",
-       *         "environment.file.mkdir",
-       *         "environment.file.move",
-       *         "environment.file.patch_text",
-       *         "environment.file.query",
-       *         "environment.file.read_bytes",
-       *         "environment.file.read_text",
-       *         "environment.file.remove",
-       *         "environment.file.search_text",
-       *         "environment.file.stat",
-       *         "environment.file.write_bytes",
-       *         "environment.file.write_text",
-       *         "environment.output.read",
-       *         "environment.output.release",
-       *         "environment.port.inspect",
-       *         "environment.port.wait",
-       *         "environment.process.close_stdin",
-       *         "environment.process.inspect",
-       *         "environment.process.kill",
-       *         "environment.process.list",
-       *         "environment.process.read_output",
-       *         "environment.process.release",
-       *         "environment.process.signal",
-       *         "environment.process.start",
-       *         "environment.process.wait",
-       *         "environment.process.write_stdin",
-       *         "environment.shell.exec",
-       *         "environment.state.export",
-       *         "environment.state.restore"
-       *       ]
-       *     }
-       */
-      permission_ceiling?: components["schemas"]["EnvironmentPermissionSet-Output"];
-      /**
-       * Session Binding
-       * @default default
-       */
-      session_binding?: string;
-      session_configuration?:
-        components["schemas"]["SessionConfiguration"] | null;
-      /** Working Directory */
-      working_directory?: string | null;
-      template_id?: never;
+      mode: "thread";
+      /** Principal Id */
+      principal_id: string;
+      /** Thread Id */
+      thread_id: string;
+      session_id?: never | undefined;
     };
     /** Export */
     Export: {
@@ -9255,13 +9325,13 @@ export interface components {
        * Interval Seconds
        * @default 30
        */
-      interval_seconds?: number;
+      interval_seconds?: number | undefined;
       /**
        * Protocol
        * @default http/protobuf
        * @enum {string}
        */
-      protocol?: "http/protobuf" | "grpc";
+      protocol?: ("http/protobuf" | "grpc") | undefined;
     };
     /** ExportHealth */
     ExportHealth: {
@@ -9269,24 +9339,36 @@ export interface components {
        * Dropped
        * @default 0
        */
-      dropped?: number;
+      dropped?: number | undefined;
       /**
        * Exported
        * @default 0
        */
-      exported?: number;
+      exported?: number | undefined;
       /**
        * Failed
        * @default 0
        */
-      failed?: number;
+      failed?: number | undefined;
       /** Last Success At */
-      last_success_at?: string | null;
+      last_success_at?: (string | null) | undefined;
       /**
        * Queued
        * @default 0
        */
-      queued?: number;
+      queued?: number | undefined;
+    };
+    /** @enum {string} */
+    ExternalExecutionKind: "ask_user_question" | "client_tool" | OpenString;
+    /** ExternalExecutionView */
+    ExternalExecutionView: {
+      /** Arguments */
+      arguments: {
+        [key: string]: components["schemas"]["JsonValue"];
+      };
+      /** Awaiting Response */
+      awaiting_response: boolean;
+      kind: components["schemas"]["ExternalExecutionKind"];
     };
     /**
      * ExternalTargetCreate
@@ -9296,13 +9378,15 @@ export interface components {
       /** Endpoint */
       endpoint: string;
       /** Metrics Data Source Id */
-      metrics_data_source_id?: string | null;
+      metrics_data_source_id?: (string | null) | undefined;
       /** Metrics Labels */
-      metrics_labels?: {
-        [key: string]: string;
-      };
+      metrics_labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
       /**
        * Token
        * Format: password
@@ -9321,7 +9405,17 @@ export interface components {
        * @enum {string}
        */
       status: "failed";
-      value?: never;
+      value?: never | undefined;
+    };
+    /** FailedResponse */
+    FailedResponse: {
+      /** Error */
+      error: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      status: "failed";
     };
     /** Failure */
     Failure: {
@@ -9342,18 +9436,18 @@ export interface components {
        * Custom
        * @default
        */
-      custom?: string;
+      custom?: string | undefined;
       /** Modules */
-      modules?: components["schemas"]["GuideModule"][] | null;
+      modules?: (components["schemas"]["GuideModule"][] | null) | undefined;
       /** System Override */
-      system_override?: string | null;
+      system_override?: (string | null) | undefined;
       /** @default general */
-      system_preset?: components["schemas"]["SystemPreset"];
+      system_preset?: components["schemas"]["SystemPreset"] | undefined;
       /**
        * Timezone
        * @default UTC
        */
-      timezone?: string;
+      timezone?: string | undefined;
     };
     /** FileMemoryTarget */
     FileMemoryTarget: {
@@ -9368,9 +9462,11 @@ export interface components {
     /** FilesystemInventory */
     FilesystemInventory: {
       /** Filesystems */
-      filesystems?: {
-        [key: string]: components["schemas"]["FilesystemObservation"];
-      };
+      filesystems?:
+        | {
+            [key: string]: components["schemas"]["FilesystemObservation"];
+          }
+        | undefined;
       /** Truncated */
       truncated: boolean;
     };
@@ -9379,19 +9475,19 @@ export interface components {
       /** Available Bytes */
       available_bytes: number;
       /** Available Inodes */
-      available_inodes?: number | null;
+      available_inodes?: (number | null) | undefined;
       /** Free Bytes */
       free_bytes: number;
       /** Free Inodes */
-      free_inodes?: number | null;
+      free_inodes?: (number | null) | undefined;
       /** Total Bytes */
       total_bytes: number;
       /** Total Inodes */
-      total_inodes?: number | null;
+      total_inodes?: (number | null) | undefined;
     };
     /** FilesystemObservation */
     FilesystemObservation: {
-      metrics?: components["schemas"]["FilesystemMetrics"] | null;
+      metrics?: (components["schemas"]["FilesystemMetrics"] | null) | undefined;
     };
     /** Finding */
     Finding: {
@@ -9428,9 +9524,9 @@ export interface components {
        * Limitations
        * @default
        */
-      limitations?: string;
+      limitations?: string | undefined;
       /** @default warning */
-      severity?: components["schemas"]["Severity"];
+      severity?: components["schemas"]["Severity"] | undefined;
       /** Source Key */
       source_key: string;
       /** Source Run Id */
@@ -9448,6 +9544,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** FindingCreate */
     FindingCreate: {
@@ -9468,9 +9565,9 @@ export interface components {
        * Limitations
        * @default
        */
-      limitations?: string;
+      limitations?: string | undefined;
       /** @default warning */
-      severity?: components["schemas"]["Severity"];
+      severity?: components["schemas"]["Severity"] | undefined;
       /** Source Key */
       source_key: string;
       /** Suggestion */
@@ -9487,162 +9584,40 @@ export interface components {
     };
     /** FindingUpdate */
     FindingUpdate: {
-      assessment?: components["schemas"]["Assessment"] | null;
+      assessment?: (components["schemas"]["Assessment"] | null) | undefined;
       /** Assessment Note */
-      assessment_note?: string | null;
+      assessment_note?: (string | null) | undefined;
       /** Closed */
-      closed?: boolean | null;
+      closed?: (boolean | null) | undefined;
     };
     /** Fork */
     Fork: {
       /** Agent Id */
       agent_id: string;
       /** Agent Revision Id */
-      agent_revision_id?: string | null;
+      agent_revision_id?: (string | null) | undefined;
       /** @default steer */
-      delivery?: components["schemas"]["Delivery"];
+      delivery?: components["schemas"]["Delivery"] | undefined;
       /** @default [] */
-      environments?: components["schemas"]["InitialMounts"];
+      environments?: components["schemas"]["InitialMounts"] | undefined;
       /**
        * Fresh Environments
        * @default false
        */
-      fresh_environments?: boolean;
+      fresh_environments?: boolean | undefined;
       /**
        * Kind
        * @default message
        * @constant
        */
-      kind?: "message";
+      kind?: "message" | undefined;
       /**
        * Memories
        * @default []
        */
-      memories?: components["schemas"]["MemoryMount"][];
-      options?: components["schemas"]["RunOptions-Input"];
+      memories?: components["schemas"]["MemoryMount"][] | undefined;
+      options?: components["schemas"]["RunOptions"] | undefined;
       payload: components["schemas"]["MessagePayload"];
-    };
-    /**
-     * FreshRunEnvironment
-     * @description Reserve a primary instance for this accepted Run without changing Thread mounts.
-     */
-    "FreshRunEnvironment-Input": {
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      mode: "fresh";
-      /**
-       * @default {
-       *       "operations": [
-       *         "environment.file.copy_destination",
-       *         "environment.file.copy_source",
-       *         "environment.file.list",
-       *         "environment.file.mkdir",
-       *         "environment.file.move",
-       *         "environment.file.patch_text",
-       *         "environment.file.query",
-       *         "environment.file.read_bytes",
-       *         "environment.file.read_text",
-       *         "environment.file.remove",
-       *         "environment.file.search_text",
-       *         "environment.file.stat",
-       *         "environment.file.write_bytes",
-       *         "environment.file.write_text",
-       *         "environment.output.read",
-       *         "environment.output.release",
-       *         "environment.port.inspect",
-       *         "environment.port.wait",
-       *         "environment.process.close_stdin",
-       *         "environment.process.inspect",
-       *         "environment.process.kill",
-       *         "environment.process.list",
-       *         "environment.process.read_output",
-       *         "environment.process.release",
-       *         "environment.process.signal",
-       *         "environment.process.start",
-       *         "environment.process.wait",
-       *         "environment.process.write_stdin",
-       *         "environment.shell.exec",
-       *         "environment.state.export",
-       *         "environment.state.restore"
-       *       ]
-       *     }
-       */
-      permission_ceiling?: components["schemas"]["EnvironmentPermissionSet-Input"];
-      /**
-       * Session Binding
-       * @default default
-       */
-      session_binding?: string;
-      session_configuration?:
-        components["schemas"]["SessionConfiguration"] | null;
-      /** Template Id */
-      template_id: string;
-      /** Working Directory */
-      working_directory?: string | null;
-      environment_id?: never;
-    };
-    /**
-     * FreshRunEnvironment
-     * @description Reserve a primary instance for this accepted Run without changing Thread mounts.
-     */
-    "FreshRunEnvironment-Output": {
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      mode: "fresh";
-      /**
-       * @default {
-       *       "operations": [
-       *         "environment.file.copy_destination",
-       *         "environment.file.copy_source",
-       *         "environment.file.list",
-       *         "environment.file.mkdir",
-       *         "environment.file.move",
-       *         "environment.file.patch_text",
-       *         "environment.file.query",
-       *         "environment.file.read_bytes",
-       *         "environment.file.read_text",
-       *         "environment.file.remove",
-       *         "environment.file.search_text",
-       *         "environment.file.stat",
-       *         "environment.file.write_bytes",
-       *         "environment.file.write_text",
-       *         "environment.output.read",
-       *         "environment.output.release",
-       *         "environment.port.inspect",
-       *         "environment.port.wait",
-       *         "environment.process.close_stdin",
-       *         "environment.process.inspect",
-       *         "environment.process.kill",
-       *         "environment.process.list",
-       *         "environment.process.read_output",
-       *         "environment.process.release",
-       *         "environment.process.signal",
-       *         "environment.process.start",
-       *         "environment.process.wait",
-       *         "environment.process.write_stdin",
-       *         "environment.shell.exec",
-       *         "environment.state.export",
-       *         "environment.state.restore"
-       *       ]
-       *     }
-       */
-      permission_ceiling?: components["schemas"]["EnvironmentPermissionSet-Output"];
-      /**
-       * Session Binding
-       * @default default
-       */
-      session_binding?: string;
-      session_configuration?:
-        components["schemas"]["SessionConfiguration"] | null;
-      /** Template Id */
-      template_id: string;
-      /** Working Directory */
-      working_directory?: string | null;
-      environment_id?: never;
     };
     /** FrontendView */
     FrontendView: {
@@ -9662,7 +9637,7 @@ export interface components {
      */
     GitHubSource: {
       /** Commit */
-      commit?: string | null;
+      commit?: (string | null) | undefined;
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
@@ -9672,9 +9647,9 @@ export interface components {
        * Path
        * @default
        */
-      path?: string;
+      path?: string | undefined;
       /** Ref */
-      ref?: string | null;
+      ref?: (string | null) | undefined;
       /** Repository */
       repository: string;
     };
@@ -9682,7 +9657,7 @@ export interface components {
      * GrantAccess
      * @enum {string}
      */
-    GrantAccess: "read_only" | "read_write";
+    GrantAccess: "read_only" | "read_write" | OpenString;
     /** GrantCreate */
     GrantCreate: {
       /** Principal Id */
@@ -9720,7 +9695,7 @@ export interface components {
        * @description The manual grant overrides an SSO default at this scope.
        * @default false
        */
-      overrides_sso?: boolean;
+      overrides_sso?: boolean | undefined;
       principal: components["schemas"]["PrincipalSummary"];
       /** Role */
       role: string;
@@ -9729,60 +9704,12 @@ export interface components {
        * @default manual
        * @enum {string}
        */
-      source?: "manual" | "oidc";
+      source?: ("manual" | "oidc") | undefined;
       /** Workspace Id */
       workspace_id: string | null;
     };
     /** @enum {string} */
-    GuideModule: "topics" | "journal" | "session_notes";
-    /**
-     * HarnessModelCharacteristics
-     * @description Resolved Harness characteristics of the active Agent model.
-     */
-    "HarnessModelCharacteristics-Input": {
-      /** Capabilities */
-      capabilities?: components["schemas"]["ModelCapability"][];
-      /**
-       * Compact Threshold
-       * @default 0.9
-       */
-      compact_threshold?: number;
-      /** Context Window Tokens */
-      context_window_tokens?: number | null;
-      /** @description Image preparation policy; omitted uses native defaults, null disables automatic preparation. */
-      image_input?: components["schemas"]["ImageInputPolicy"] | null;
-      /**
-       * Proactive Context Management Threshold
-       * @default 0.65
-       */
-      proactive_context_management_threshold?: number | null;
-      url_input?: components["schemas"]["UrlInputSupport-Input"];
-      video_input?: components["schemas"]["VideoInputPolicy"];
-    };
-    /**
-     * HarnessModelCharacteristics
-     * @description Resolved Harness characteristics of the active Agent model.
-     */
-    "HarnessModelCharacteristics-Output": {
-      /** Capabilities */
-      capabilities?: string[];
-      /**
-       * Compact Threshold
-       * @default 0.9
-       */
-      compact_threshold?: number;
-      /** Context Window Tokens */
-      context_window_tokens?: number | null;
-      /** @description Image preparation policy; omitted uses native defaults, null disables automatic preparation. */
-      image_input?: components["schemas"]["ImageInputPolicy"] | null;
-      /**
-       * Proactive Context Management Threshold
-       * @default 0.65
-       */
-      proactive_context_management_threshold?: number | null;
-      url_input?: components["schemas"]["UrlInputSupport-Output"];
-      video_input?: components["schemas"]["VideoInputPolicy"];
-    };
+    GuideModule: "topics" | "journal" | "session_notes" | OpenString;
     /** HeadersCredential */
     HeadersCredential: {
       /** Headers */
@@ -9812,12 +9739,12 @@ export interface components {
        * Inventory Truncated
        * @default false
        */
-      inventory_truncated?: boolean;
+      inventory_truncated?: boolean | undefined;
       /**
        * Omitted Sources
        * @default 0
        */
-      omitted_sources?: number;
+      omitted_sources?: number | undefined;
       /** Resolution Seconds */
       resolution_seconds: number;
       /** Retention Seconds */
@@ -9829,12 +9756,12 @@ export interface components {
        * @default temporary
        * @constant
        */
-      source?: "temporary";
+      source?: "temporary" | undefined;
       /**
        * Temporary
        * @default true
        */
-      temporary?: boolean;
+      temporary?: boolean | undefined;
     };
     /** HistoryPurge */
     HistoryPurge: {
@@ -9842,6 +9769,15 @@ export interface components {
       purged: number;
     };
     Hosts: string[];
+    /** IceServer */
+    IceServer: {
+      /** Credential */
+      credential?: (string | null) | undefined;
+      /** Urls */
+      urls: string | string[];
+      /** Username */
+      username?: (string | null) | undefined;
+    };
     /**
      * ImageInputPolicy
      * @description Preparation limits for one model's image input, not native ModelSettings.
@@ -9852,45 +9788,45 @@ export interface components {
        * @description Fraction of max_images retained at the first overflow; one evicts only the excess images.
        * @default 0.6
        */
-      image_retention_ratio?: number;
+      image_retention_ratio?: number | undefined;
       /**
        * Image Split Max Height
        * @default 4096
        */
-      image_split_max_height?: number;
+      image_split_max_height?: number | undefined;
       /**
        * Image Split Overlap
        * @default 50
        */
-      image_split_overlap?: number;
+      image_split_overlap?: number | undefined;
       /**
        * Max Image Bytes
        * @description Maximum base64-encoded bytes per image; zero disables this byte limit.
        * @default 5242880
        */
-      max_image_bytes?: number;
+      max_image_bytes?: number | undefined;
       /**
        * Max Image Dimension
        * @description Maximum image axis; zero disables this limit.
        * @default 8000
        */
-      max_image_dimension?: number;
+      max_image_dimension?: number | undefined;
       /**
        * Max Images
        * @description Maximum retained images; zero removes all image input.
        * @default 20
        */
-      max_images?: number;
+      max_images?: number | undefined;
       /**
        * Split Large Images
        * @default true
        */
-      split_large_images?: boolean;
+      split_large_images?: boolean | undefined;
       /**
        * Support Gif
        * @default true
        */
-      support_gif?: boolean;
+      support_gif?: boolean | undefined;
     };
     /** InboxOrder */
     InboxOrder: {
@@ -9919,7 +9855,7 @@ export interface components {
        */
       kind: "instant";
       /** Time */
-      time?: number | null;
+      time?: (number | null) | undefined;
     };
     /**
      * InstrumentationScope
@@ -9968,11 +9904,12 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string | null;
+      readonly etag: string;
     };
     /** InvitationAccept */
     InvitationAccept: {
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
       /**
        * Password
        * Format: password
@@ -10018,7 +9955,7 @@ export interface components {
        * Cache Count
        * @default 128
        */
-      cache_count?: number;
+      cache_count?: number | undefined;
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
@@ -10038,11 +9975,13 @@ export interface components {
         [key: string]: components["schemas"]["JsonValue"];
       };
       /** Content Refs */
-      content_refs?: {
-        [key: string]: components["schemas"]["ContentRef"];
-      };
+      content_refs?:
+        | {
+            [key: string]: components["schemas"]["ContentRef"];
+          }
+        | undefined;
       /** Ended At */
-      ended_at?: string | null;
+      ended_at?: (string | null) | undefined;
       /** First Stream Id */
       first_stream_id: string;
       /** Id */
@@ -10061,7 +10000,11 @@ export interface components {
     };
     /** @enum {string} */
     ItemKind:
-      "text_message" | "reasoning_message" | "tool_call" | "observation";
+      | "text_message"
+      | "reasoning_message"
+      | "tool_call"
+      | "observation"
+      | OpenString;
     /** ItemPage */
     ItemPage: {
       /** Complete */
@@ -10071,9 +10014,9 @@ export interface components {
         components["schemas"]["ItemSummary"] | components["schemas"]["Item"]
       )[];
       /** Next After */
-      next_after?: number | null;
+      next_after?: (number | null) | undefined;
       /** Next Before */
-      next_before?: number | null;
+      next_before?: (number | null) | undefined;
       run: components["schemas"]["RunSummary"];
       /**
        * View
@@ -10082,7 +10025,8 @@ export interface components {
       view: "compact" | "detailed";
     };
     /** @enum {string} */
-    ItemState: "in_progress" | "completed" | "interrupted" | "failed";
+    ItemState:
+      "in_progress" | "completed" | "interrupted" | "failed" | OpenString;
     /** ItemSummary */
     ItemSummary: {
       arguments: components["schemas"]["Preview"];
@@ -10098,7 +10042,7 @@ export interface components {
        *       "content_refs"
        *     ]
        */
-      omitted_sections?: string[];
+      omitted_sections?: string[] | undefined;
       /** Ordinal */
       ordinal: number;
       result: components["schemas"]["Preview"];
@@ -10126,15 +10070,15 @@ export interface components {
        */
       type: "json";
       value: components["schemas"]["JsonValue"];
-      text?: never;
-      asset_id?: never;
-      url?: never;
+      text?: never | undefined;
+      asset_id?: never | undefined;
+      url?: never | undefined;
     };
     JsonValue: unknown;
     /** KeyCreate */
     KeyCreate: {
       /** Expires At */
-      expires_at?: string | null;
+      expires_at?: (string | null) | undefined;
       /** Name */
       name: string;
     };
@@ -10160,7 +10104,8 @@ export interface components {
       | "schedule_occurrence.skipped"
       | "schedule_occurrence.failed"
       | "schedule_occurrence.cancelled"
-      | "schedule_occurrence.completed";
+      | "schedule_occurrence.completed"
+      | OpenString;
     /** LimitedCpuLimit */
     LimitedCpuLimit: {
       /**
@@ -10184,7 +10129,7 @@ export interface components {
       kind: "limited";
     };
     /** @enum {string} */
-    Lineage: "root" | "continue" | "fork";
+    Lineage: "root" | "continue" | "fork" | OpenString;
     /** ListedAsset */
     ListedAsset: {
       /** Content Type */
@@ -10225,10 +10170,11 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** LocalResult */
     LocalResult: {
-      export?: components["schemas"]["ExportHealth"] | null;
+      export?: (components["schemas"]["ExportHealth"] | null) | undefined;
       history: components["schemas"]["History"];
       observation: components["schemas"]["Observation"];
       /**
@@ -10236,7 +10182,7 @@ export interface components {
        * @default temporary
        * @constant
        */
-      source?: "temporary";
+      source?: "temporary" | undefined;
     };
     /** LoginInput */
     LoginInput: {
@@ -10295,7 +10241,7 @@ export interface components {
        * Limit Bytes
        * @default 65536
        */
-      limit_bytes?: number;
+      limit_bytes?: number | undefined;
       /** Pod Uid */
       pod_uid: string;
       /** Previous */
@@ -10309,19 +10255,21 @@ export interface components {
      */
     ManagedEnvironmentCreate: {
       /** Metrics Data Source Id */
-      metrics_data_source_id?: string | null;
+      metrics_data_source_id?: (string | null) | undefined;
       /** Metrics Labels */
-      metrics_labels?: {
-        [key: string]: string;
-      };
+      metrics_labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /** Name */
-      name?: string | null;
-      recipe_overrides?: components["schemas"]["RecipeOverrides"];
+      name?: (string | null) | undefined;
+      recipe_overrides?: components["schemas"]["RecipeOverrides"] | undefined;
       /** Template Id */
       template_id: string;
     };
     /** @enum {string} */
-    McpAuth: "none" | "bearer" | "headers" | "oauth";
+    McpAuth: "none" | "bearer" | "headers" | "oauth" | OpenString;
     /** McpConfig */
     McpConfig: {
       /**
@@ -10329,31 +10277,33 @@ export interface components {
        * @default operator
        * @enum {string}
        */
-      authority?: "operator" | "user" | "none";
+      authority?: ("operator" | "user" | "none") | undefined;
       /**
        * Durable Tasks
        * @default false
        */
-      durable_tasks?: boolean;
+      durable_tasks?: boolean | undefined;
       /** Forward Context Headers */
-      forward_context_headers?: boolean;
+      forward_context_headers?: boolean | undefined;
       /**
        * Headers
        * @default []
        */
-      headers?: string[];
-      oauth?: components["schemas"]["OAuthSettings"] | null;
+      headers?: string[] | undefined;
+      oauth?: (components["schemas"]["OAuthSettings"] | null) | undefined;
       /**
        * Object Ref Tools
        * @description Object Reference Transport rules by original tool name; '*' matches any characters. Exact names win, then more literal characters, with false winning equally specific patterns. Use {'*': true} to enable all tools; unmatched tools retain native metadata, defaulting to false.
        */
-      object_ref_tools?: {
-        [key: string]: boolean;
-      };
+      object_ref_tools?:
+        | {
+            [key: string]: boolean;
+          }
+        | undefined;
       /** @default raise */
-      on_error?: components["schemas"]["StartupErrorPolicy"];
+      on_error?: components["schemas"]["StartupErrorPolicy"] | undefined;
       /** Tools */
-      tools?: string[] | null;
+      tools?: (string[] | null) | undefined;
       /** Url */
       url: string;
     };
@@ -10369,7 +10319,7 @@ export interface components {
        * @default mcp_elicitation
        * @constant
        */
-      kind?: "mcp_elicitation";
+      kind?: "mcp_elicitation" | undefined;
       /** Message */
       message: string;
       /**
@@ -10380,23 +10330,25 @@ export interface components {
       /** Request Id */
       request_id: string;
       /** Run Id */
-      run_id?: string | null;
+      run_id?: (string | null) | undefined;
       /** Schema */
-      schema?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
+      schema?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
       /** Server Id */
       server_id: string;
       /** Server Name */
-      server_name?: string | null;
+      server_name?: (string | null) | undefined;
       /** Thread Id */
       thread_id: string;
       /** Tool Call Id */
-      tool_call_id?: string | null;
+      tool_call_id?: (string | null) | undefined;
       /** Url */
-      url?: string | null;
+      url?: (string | null) | undefined;
       /** Url Host */
-      url_host?: string | null;
+      url_host?: (string | null) | undefined;
     };
     McpHeaders: {
       [key: string]: {
@@ -10411,9 +10363,11 @@ export interface components {
        */
       action: "accept" | "decline" | "cancel";
       /** Content */
-      content?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
+      content?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
     };
     /** McpServer */
     McpServer: {
@@ -10421,23 +10375,23 @@ export interface components {
       /** Description */
       description: string;
       /** Documentation Url */
-      documentation_url?: string | null;
+      documentation_url?: (string | null) | undefined;
       /**
        * Header Names
        * @default []
        */
-      header_names?: string[];
+      header_names?: string[] | undefined;
       /** Key */
       key: string;
       /** Logo Url */
-      logo_url?: string | null;
+      logo_url?: (string | null) | undefined;
       /** Name */
       name: string;
       /**
        * Requirements
        * @default
        */
-      requirements?: string;
+      requirements?: string | undefined;
       /** Url */
       url: string;
     };
@@ -10454,15 +10408,16 @@ export interface components {
      */
     MediaDefaults: {
       /** Audio */
-      audio?: string | null;
+      audio?: (string | null) | undefined;
       /** Id */
       id: string;
       /** Image */
-      image?: string | null;
+      image?: (string | null) | undefined;
       /** Version */
       version: number;
       /** Video */
-      video?: string | null;
+      video?: (string | null) | undefined;
+      readonly etag: string;
     };
     /**
      * MediaUnderstandingSelection
@@ -10470,11 +10425,11 @@ export interface components {
      */
     MediaUnderstandingSelection: {
       /** Audio */
-      audio?: string | null;
+      audio?: (string | null) | undefined;
       /** Image */
-      image?: string | null;
+      image?: (string | null) | undefined;
       /** Video */
-      video?: string | null;
+      video?: (string | null) | undefined;
     };
     /** MemberPage */
     MemberPage: {
@@ -10561,9 +10516,10 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** @enum {string} */
-    MemoryAccess: "read" | "write";
+    MemoryAccess: "read" | "write" | OpenString;
     /** MemoryAutomation */
     MemoryAutomation: {
       /** Id */
@@ -10574,6 +10530,7 @@ export interface components {
       status: components["schemas"]["SpaceOrganizationStatus"];
       /** Version */
       version: number;
+      readonly etag: string;
     };
     /**
      * MemoryCreate
@@ -10585,42 +10542,45 @@ export interface components {
        * Always Load
        * @default []
        */
-      always_load?: string[];
+      always_load?: string[] | undefined;
       /** Description */
-      description?: string | null;
-      guidance?: components["schemas"]["FileMemoryGuidance"] | null;
+      description?: (string | null) | undefined;
+      guidance?:
+        (components["schemas"]["FileMemoryGuidance"] | null) | undefined;
       /** Guide */
-      guide?: string | null;
+      guide?: (string | null) | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      };
+      labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /** Name */
       name: string;
       /** Namespace */
-      namespace?: string | null;
+      namespace?: (string | null) | undefined;
       /** Provider Id */
-      provider_id?: string | null;
+      provider_id?: (string | null) | undefined;
       /**
        * Type
        * @default postgres
        */
-      type?: string;
+      type?: string | undefined;
     };
     /** MemoryEvents */
     MemoryEvents: {
       /** High */
-      high?: number | null;
+      high?: (number | null) | undefined;
       /** Low */
-      low?: number | null;
+      low?: (number | null) | undefined;
       /** Max */
-      max?: number | null;
+      max?: (number | null) | undefined;
       /** Oom */
-      oom?: number | null;
+      oom?: (number | null) | undefined;
       /** Oom Group Kill */
-      oom_group_kill?: number | null;
+      oom_group_kill?: (number | null) | undefined;
       /** Oom Kill */
-      oom_kill?: number | null;
+      oom_kill?: (number | null) | undefined;
     };
     /** MemoryFile */
     MemoryFile: {
@@ -10650,6 +10610,7 @@ export interface components {
       updated_by_run_id: string | null;
       /** Version */
       version: number;
+      readonly etag: string;
     };
     /** MemoryFileCreate */
     MemoryFileCreate: {
@@ -10684,6 +10645,7 @@ export interface components {
       updated_by_run_id: string | null;
       /** Version */
       version: number;
+      readonly etag: string;
     };
     /**
      * MemoryFileMove
@@ -10744,7 +10706,7 @@ export interface components {
       modules: components["schemas"]["MemoryGuidanceModule"][];
     };
     /** @enum {string} */
-    MemoryKind: "file" | "record";
+    MemoryKind: "file" | "record" | OpenString;
     MemoryLimit:
       | components["schemas"]["UnlimitedMemoryLimit"]
       | components["schemas"]["LimitedMemoryLimit"];
@@ -10763,28 +10725,28 @@ export interface components {
        * Recall
        * @default true
        */
-      recall?: boolean;
+      recall?: boolean | undefined;
     };
     /** MemoryMountPage */
     MemoryMountPage: {
       /** Items */
       items: components["schemas"]["MemoryMount"][];
       /** Next Cursor */
-      next_cursor?: string | null;
+      next_cursor?: (string | null) | undefined;
     };
     /**
      * MemoryMountUpdate
      * @description Fields left out stay unchanged.
      */
     MemoryMountUpdate: {
-      access?: components["schemas"]["MemoryAccess"] | null;
+      access?: (components["schemas"]["MemoryAccess"] | null) | undefined;
       /** Recall */
-      recall?: boolean | null;
+      recall?: (boolean | null) | undefined;
     };
     /** MemoryOrganization */
     MemoryOrganization: {
       /** Candidate Memory Id */
-      candidate_memory_id?: string | null;
+      candidate_memory_id?: (string | null) | undefined;
       /**
        * Created At
        * Format: date-time
@@ -10811,7 +10773,7 @@ export interface components {
       /** Items */
       items: components["schemas"]["MemoryOrganization"][];
       /** Next Cursor */
-      next_cursor?: string | null;
+      next_cursor?: (string | null) | undefined;
     };
     /** MemoryPage */
     MemoryPage: {
@@ -10840,7 +10802,7 @@ export interface components {
        * Limit
        * @default 10
        */
-      limit?: number;
+      limit?: number | undefined;
       /** Query */
       query: string;
     };
@@ -10859,7 +10821,7 @@ export interface components {
       /** Principal Id */
       principal_id: string | null;
       /** Principal Name */
-      principal_name?: string | null;
+      principal_name?: (string | null) | undefined;
       /** Run Id */
       run_id: string | null;
       /** Tool Call Id */
@@ -10877,13 +10839,14 @@ export interface components {
     MemoryRecordView: {
       /** Id */
       id: string;
-      provenance?: components["schemas"]["MemoryRecordProvenance"] | null;
+      provenance?:
+        (components["schemas"]["MemoryRecordProvenance"] | null) | undefined;
       /** Score */
-      score?: number | null;
+      score?: (number | null) | undefined;
       /** Text */
       text: string;
       /** Updated At */
-      updated_at?: string | null;
+      updated_at?: (string | null) | undefined;
     };
     /**
      * MemoryRevision
@@ -10956,7 +10919,7 @@ export interface components {
       /** Always Load */
       always_load: string[];
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       /** Content Bytes */
       content_bytes: number;
       /**
@@ -10999,6 +10962,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** MemorySpaceCreate */
     MemorySpaceCreate: {
@@ -11008,22 +10972,24 @@ export interface components {
        *       "global/MEMORY.md"
        *     ]
        */
-      always_load?: string[];
+      always_load?: string[] | undefined;
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /**
        * Enabled
        * @default true
        */
-      enabled?: boolean;
-      guidance?: components["schemas"]["FileMemoryGuidance"];
+      enabled?: boolean | undefined;
+      guidance?: components["schemas"]["FileMemoryGuidance"] | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      };
+      labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /** Name */
       name: string;
-      organization?: components["schemas"]["OrganizationPolicy"];
+      organization?: components["schemas"]["OrganizationPolicy"] | undefined;
     };
     /** MemorySpacePage */
     MemorySpacePage: {
@@ -11035,19 +11001,23 @@ export interface components {
     /** MemorySpaceUpdate */
     MemorySpaceUpdate: {
       /** Always Load */
-      always_load?: string[] | null;
+      always_load?: (string[] | null) | undefined;
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Enabled */
-      enabled?: boolean | null;
-      guidance?: components["schemas"]["FileMemoryGuidance"] | null;
+      enabled?: (boolean | null) | undefined;
+      guidance?:
+        (components["schemas"]["FileMemoryGuidance"] | null) | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      } | null;
+      labels?:
+        | ({
+            [key: string]: string;
+          } | null)
+        | undefined;
       /** Name */
-      name?: string | null;
-      organization?: components["schemas"]["OrganizationPolicy"] | null;
+      name?: (string | null) | undefined;
+      organization?:
+        (components["schemas"]["OrganizationPolicy"] | null) | undefined;
     };
     /**
      * MemoryUpdate
@@ -11055,34 +11025,37 @@ export interface components {
      */
     MemoryUpdate: {
       /** Always Load */
-      always_load?: string[] | null;
+      always_load?: (string[] | null) | undefined;
       /** Description */
-      description?: string | null;
-      guidance?: components["schemas"]["FileMemoryGuidance"] | null;
+      description?: (string | null) | undefined;
+      guidance?:
+        (components["schemas"]["FileMemoryGuidance"] | null) | undefined;
       /** Guide */
-      guide?: string | null;
+      guide?: (string | null) | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      } | null;
+      labels?:
+        | ({
+            [key: string]: string;
+          } | null)
+        | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
     };
     /** Message */
     Message: {
       /** Agent Id */
       agent_id: string;
       /** Agent Revision Id */
-      agent_revision_id?: string | null;
+      agent_revision_id?: (string | null) | undefined;
       /** @default steer */
-      delivery?: components["schemas"]["Delivery"];
+      delivery?: components["schemas"]["Delivery"] | undefined;
       /**
        * Kind
        * @default message
        * @constant
        */
-      kind?: "message";
-      options?: components["schemas"]["RunOptions-Input"];
+      kind?: "message" | undefined;
+      options?: components["schemas"]["RunOptions"] | undefined;
       payload: components["schemas"]["MessagePayload"];
     };
     /** MessageAuthor */
@@ -11118,7 +11091,7 @@ export interface components {
      */
     MetricsApplication: {
       /** Applied At */
-      applied_at?: string | null;
+      applied_at?: (string | null) | undefined;
       /**
        * Collection
        * @enum {string}
@@ -11133,18 +11106,22 @@ export interface components {
     };
     /** MetricsSample */
     MetricsSample: {
-      cgroup_v2?: components["schemas"]["CgroupMetrics"] | null;
+      cgroup_v2?: (components["schemas"]["CgroupMetrics"] | null) | undefined;
       /** Collection Duration Ms */
       collection_duration_ms: number;
-      connections?: components["schemas"]["ConnectionMetrics"] | null;
-      daemon?: components["schemas"]["DaemonMetrics"] | null;
-      disks?: components["schemas"]["DiskMetrics"] | null;
+      connections?:
+        (components["schemas"]["ConnectionMetrics"] | null) | undefined;
+      daemon?: (components["schemas"]["DaemonMetrics"] | null) | undefined;
+      disks?: (components["schemas"]["DiskMetrics"] | null) | undefined;
       /** Filesystems */
-      filesystems?: {
-        [key: string]: components["schemas"]["FilesystemObservation"];
-      };
-      local_filesystems?: components["schemas"]["FilesystemInventory"] | null;
-      network?: components["schemas"]["NetworkMetrics"] | null;
+      filesystems?:
+        | {
+            [key: string]: components["schemas"]["FilesystemObservation"];
+          }
+        | undefined;
+      local_filesystems?:
+        (components["schemas"]["FilesystemInventory"] | null) | undefined;
+      network?: (components["schemas"]["NetworkMetrics"] | null) | undefined;
       /** Sample Age Ms */
       sample_age_ms: number;
       /**
@@ -11164,16 +11141,16 @@ export interface components {
        * Read only
        * @default false
        */
-      read_only?: boolean;
+      read_only?: boolean | undefined;
       /** Volume subpath */
-      sub_path?: string | null;
+      sub_path?: (string | null) | undefined;
       /** Volume name */
       volume_name: string;
     };
     /** Model */
     Model: {
       catalog_ref: components["schemas"]["CatalogRef"] | null;
-      config: components["schemas"]["ModelConfig-Output"];
+      config: components["schemas"]["ModelConfig"];
       /**
        * Created At
        * Format: date-time
@@ -11191,7 +11168,7 @@ export interface components {
       name: string;
       /** Organization Id */
       organization_id: string;
-      pricing: components["schemas"]["ModelPricingEntry-Output"] | null;
+      pricing: components["schemas"]["ModelPricingEntry"] | null;
       /** Provider Id */
       provider_id: string;
       /**
@@ -11205,6 +11182,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /**
      * ModelCapability
@@ -11215,7 +11193,8 @@ export interface components {
       | "image_understanding"
       | "video_understanding"
       | "audio_understanding"
-      | "document_understanding";
+      | "document_understanding"
+      | OpenString;
     /**
      * ModelCatalog
      * @description `ready` is fresh, `stale` the last catalog after a failed refresh, `unavailable` none fetched yet.
@@ -11244,88 +11223,36 @@ export interface components {
        */
       status: "ready" | "stale" | "unavailable";
     };
-    /** ModelConfig */
-    "ModelConfig-Input": {
-      characteristics?: components["schemas"]["HarnessModelCharacteristics-Input"];
-      /** Extra Body */
-      extra_body?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
-      /** Extra Headers */
-      extra_headers?: {
-        [key: string]: string;
-      };
-      /** Max Tokens */
-      max_tokens?: number | null;
-      /** Model Api */
-      model_api: string;
-      /** Model Name */
-      model_name: string;
-      /** Settings */
-      settings?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
-      /** Temperature */
-      temperature?: number | null;
-      /** Top P */
-      top_p?: number | null;
-    };
-    /** ModelConfig */
-    "ModelConfig-Output": {
-      characteristics?: components["schemas"]["HarnessModelCharacteristics-Output"];
-      /** Extra Body */
-      extra_body?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
-      /** Extra Headers */
-      extra_headers?: {
-        [key: string]: string;
-      };
-      /** Max Tokens */
-      max_tokens?: number | null;
-      /** Model Api */
-      model_api: string;
-      /** Model Name */
-      model_name: string;
-      /** Settings */
-      settings?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
-      /** Temperature */
-      temperature?: number | null;
-      /** Top P */
-      top_p?: number | null;
-    };
     /** ModelCreate */
     ModelCreate: {
-      catalog_ref?: components["schemas"]["CatalogRef"] | null;
-      config: components["schemas"]["ModelConfig-Input"];
+      catalog_ref?: (components["schemas"]["CatalogRef"] | null) | undefined;
+      config: components["schemas"]["ModelConfig"];
       /**
        * Description
        * @default
        */
-      description?: string;
+      description?: string | undefined;
       /**
        * Enabled
        * @default true
        */
-      enabled?: boolean;
+      enabled?: boolean | undefined;
       /** Key */
-      key?: string | null;
+      key?: (string | null) | undefined;
       /** Name */
       name: string;
-      pricing?: components["schemas"]["ModelPricingEntry-Input"] | null;
+      pricing?: (components["schemas"]["ModelPricingEntry"] | null) | undefined;
       /** Provider Id */
       provider_id: string;
     };
     /** ModelDuplicate */
     ModelDuplicate: {
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Key */
       key: string;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
     };
     /** ModelMetrics */
     ModelMetrics: {
@@ -11350,76 +11277,6 @@ export interface components {
       items: components["schemas"]["Model"][];
       /** Next Cursor */
       next_cursor: string | null;
-    };
-    /**
-     * ModelPriceRule
-     * @description One complete set of prices and the condition selecting it.
-     */
-    "ModelPriceRule-Input": {
-      constraint?: components["schemas"]["PricingConstraint"];
-      /** Max Input Tokens */
-      max_input_tokens?: number | null;
-      /** Prices */
-      prices: components["schemas"]["PriceComponent-Input"][];
-      /** Rule Id */
-      rule_id: string;
-      /** Service Tier */
-      service_tier?: string | null;
-    };
-    /**
-     * ModelPriceRule
-     * @description One complete set of prices and the condition selecting it.
-     */
-    "ModelPriceRule-Output": {
-      constraint?: components["schemas"]["PricingConstraint"];
-      /** Max Input Tokens */
-      max_input_tokens?: number | null;
-      /** Prices */
-      prices: components["schemas"]["PriceComponent-Output"][];
-      /** Rule Id */
-      rule_id: string;
-      /** Service Tier */
-      service_tier?: string | null;
-    };
-    /**
-     * ModelPricingEntry
-     * @description Complete pricing declaration for one provider-qualified model.
-     */
-    "ModelPricingEntry-Input": {
-      /** Context Window */
-      context_window?: number | null;
-      /** Model */
-      model: string;
-      /** Provider */
-      provider: string;
-      /** Rules */
-      rules: components["schemas"]["ModelPriceRule-Input"][];
-      /** Source */
-      source: string;
-      /** Source Revision */
-      source_revision: string;
-      /** Source Url */
-      source_url?: string | null;
-    };
-    /**
-     * ModelPricingEntry
-     * @description Complete pricing declaration for one provider-qualified model.
-     */
-    "ModelPricingEntry-Output": {
-      /** Context Window */
-      context_window?: number | null;
-      /** Model */
-      model: string;
-      /** Provider */
-      provider: string;
-      /** Rules */
-      rules: components["schemas"]["ModelPriceRule-Output"][];
-      /** Source */
-      source: string;
-      /** Source Revision */
-      source_revision: string;
-      /** Source Url */
-      source_url?: string | null;
     };
     /**
      * ModelRequestMetrics
@@ -11448,7 +11305,7 @@ export interface components {
        *       "pricing"
        *     ]
        */
-      omitted_sections?: string[];
+      omitted_sections?: string[] | undefined;
       /** Pricing Available */
       pricing_available: boolean;
       ref: components["schemas"]["CatalogRef"];
@@ -11457,19 +11314,19 @@ export interface components {
        * @default compact
        * @constant
        */
-      view?: "compact";
+      view?: "compact" | undefined;
     };
     /** ModelUpdate */
     ModelUpdate: {
-      catalog_ref?: components["schemas"]["CatalogRef"] | null;
-      config?: components["schemas"]["ModelConfig-Input"] | null;
+      catalog_ref?: (components["schemas"]["CatalogRef"] | null) | undefined;
+      config?: (components["schemas"]["ModelConfig"] | null) | undefined;
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Enabled */
-      enabled?: boolean | null;
+      enabled?: (boolean | null) | undefined;
       /** Name */
-      name?: string | null;
-      pricing?: components["schemas"]["ModelPricingEntry-Input"] | null;
+      name?: (string | null) | undefined;
+      pricing?: (components["schemas"]["ModelPricingEntry"] | null) | undefined;
     };
     /** ModelUsage */
     ModelUsage: {
@@ -11552,27 +11409,28 @@ export interface components {
        *       ]
        *     }
        */
-      permission_ceiling?: components["schemas"]["EnvironmentPermissionSet-Input"];
+      permission_ceiling?:
+        components["schemas"]["EnvironmentPermissionSet"] | undefined;
       /**
        * Session Binding
        * @default default
        */
-      session_binding?: string;
+      session_binding?: string | undefined;
       session_configuration?:
-        components["schemas"]["SessionConfiguration"] | null;
+        (components["schemas"]["SessionConfiguration"] | null) | undefined;
       /** Working Directory */
-      working_directory?: string | null;
+      working_directory?: (string | null) | undefined;
     };
     /** MountPage */
     MountPage: {
       /** Items */
       items: components["schemas"]["MountView"][];
       /** Next Cursor */
-      next_cursor?: string | null;
+      next_cursor?: (string | null) | undefined;
     };
     /** MountUpdate */
     MountUpdate: {
-      permission_ceiling: components["schemas"]["EnvironmentPermissionSet-Input"];
+      permission_ceiling: components["schemas"]["EnvironmentPermissionSet"];
     };
     /** MountView */
     MountView: {
@@ -11622,7 +11480,8 @@ export interface components {
        *       ]
        *     }
        */
-      permission_ceiling?: components["schemas"]["EnvironmentPermissionSet-Output"];
+      permission_ceiling?:
+        components["schemas"]["EnvironmentPermissionSet"] | undefined;
       /** Session Binding */
       session_binding: string;
       /** Working Directory */
@@ -11636,11 +11495,11 @@ export interface components {
        * @enum {string}
        */
       mode: "native";
-      backend?: never;
-      cpus?: never;
-      image?: never;
-      memory_mib?: never;
-      mounts?: never;
+      backend?: never | undefined;
+      cpus?: never | undefined;
+      image?: never | undefined;
+      memory_mib?: never | undefined;
+      mounts?: never | undefined;
     };
     /**
      * NativeToolSearch
@@ -11652,35 +11511,37 @@ export interface components {
        * @constant
        */
       mode: "native";
-      sources?: components["schemas"]["AutomaticToolSearch"];
+      sources?: components["schemas"]["AutomaticToolSearch"] | undefined;
     };
     /** NetworkInterfaceMetrics */
     NetworkInterfaceMetrics: {
       /** Identity */
       identity: string;
       /** Receive Drops */
-      receive_drops?: number | null;
+      receive_drops?: (number | null) | undefined;
       /** Receive Errors */
-      receive_errors?: number | null;
+      receive_errors?: (number | null) | undefined;
       /** Received Bytes */
-      received_bytes?: number | null;
+      received_bytes?: (number | null) | undefined;
       /** Received Packets */
-      received_packets?: number | null;
+      received_packets?: (number | null) | undefined;
       /** Transmit Drops */
-      transmit_drops?: number | null;
+      transmit_drops?: (number | null) | undefined;
       /** Transmit Errors */
-      transmit_errors?: number | null;
+      transmit_errors?: (number | null) | undefined;
       /** Transmitted Bytes */
-      transmitted_bytes?: number | null;
+      transmitted_bytes?: (number | null) | undefined;
       /** Transmitted Packets */
-      transmitted_packets?: number | null;
+      transmitted_packets?: (number | null) | undefined;
     };
     /** NetworkMetrics */
     NetworkMetrics: {
       /** Interfaces */
-      interfaces?: {
-        [key: string]: components["schemas"]["NetworkInterfaceMetrics"];
-      };
+      interfaces?:
+        | {
+            [key: string]: components["schemas"]["NetworkInterfaceMetrics"];
+          }
+        | undefined;
       /** Truncated */
       truncated: boolean;
     };
@@ -11689,31 +11550,33 @@ export interface components {
       /** Agent Id */
       agent_id: string;
       /** Agent Revision Id */
-      agent_revision_id?: string | null;
-      browser_binding?: components["schemas"]["BrowserBinding"] | null;
+      agent_revision_id?: (string | null) | undefined;
+      browser_binding?:
+        (components["schemas"]["BrowserBinding"] | null) | undefined;
       /** @default steer */
-      delivery?: components["schemas"]["Delivery"];
+      delivery?: components["schemas"]["Delivery"] | undefined;
       /** @default [] */
-      environments?: components["schemas"]["InitialMounts"];
-      execution?: components["schemas"]["ExecutionOverride"] | null;
+      environments?: components["schemas"]["InitialMounts"] | undefined;
+      execution?:
+        (components["schemas"]["ExecutionOverride"] | null) | undefined;
       /**
        * Kind
        * @default message
        * @constant
        */
-      kind?: "message";
-      mcp_headers?: components["schemas"]["McpHeaders"];
+      kind?: "message" | undefined;
+      mcp_headers?: components["schemas"]["McpHeaders"] | undefined;
       /**
        * Memories
        * @default []
        */
-      memories?: components["schemas"]["MemoryMount"][];
-      message_history?: components["schemas"]["MessageHistory"];
-      options?: components["schemas"]["RunOptions-Input"];
+      memories?: components["schemas"]["MemoryMount"][] | undefined;
+      message_history?: components["schemas"]["MessageHistory"] | undefined;
+      options?: components["schemas"]["RunOptions"] | undefined;
       payload: components["schemas"]["MessagePayload"];
-      session?: components["schemas"]["SessionCreate"] | null;
+      session?: (components["schemas"]["SessionCreate"] | null) | undefined;
       /** Session Id */
-      session_id?: string | null;
+      session_id?: (string | null) | undefined;
     };
     /**
      * NoPrimaryEnvironment
@@ -11725,15 +11588,15 @@ export interface components {
        * @enum {string}
        */
       mode: "none";
-      permission_ceiling?: never;
-      session_binding?: never;
-      session_configuration?: never;
-      template_id?: never;
-      working_directory?: never;
-      environment_id?: never;
+      permission_ceiling?: never | undefined;
+      session_binding?: never | undefined;
+      session_configuration?: never | undefined;
+      template_id?: never | undefined;
+      working_directory?: never | undefined;
+      environment_id?: never | undefined;
     };
     /** @enum {string} */
-    OAuthGrant: "authorization_code" | "client_credentials";
+    OAuthGrant: "authorization_code" | "client_credentials" | OpenString;
     /** OAuthRedirect */
     OAuthRedirect: {
       /** Redirect Uri */
@@ -11742,16 +11605,17 @@ export interface components {
     /** OAuthSettings */
     OAuthSettings: {
       /** Client Id */
-      client_id?: string | null;
+      client_id?: (string | null) | undefined;
       /** @default authorization_code */
-      grant_type?: components["schemas"]["OAuthGrant"];
+      grant_type?: components["schemas"]["OAuthGrant"] | undefined;
       /**
        * Scopes
        * @default []
        */
-      scopes?: string[];
+      scopes?: string[] | undefined;
       /** @default none */
-      token_endpoint_auth_method?: components["schemas"]["ClientAuthentication"];
+      token_endpoint_auth_method?:
+        components["schemas"]["ClientAuthentication"] | undefined;
     };
     /** @enum {string} */
     OIDCBrand:
@@ -11766,7 +11630,8 @@ export interface components {
       | "authentik"
       | "keycloak"
       | "authelia"
-      | "zitadel";
+      | "zitadel"
+      | OpenString;
     /** OIDCSignIn */
     OIDCSignIn: {
       brand: components["schemas"]["OIDCBrand"];
@@ -11778,29 +11643,29 @@ export interface components {
     /** Observation */
     Observation: {
       /** Age Ms */
-      age_ms?: number | null;
+      age_ms?: (number | null) | undefined;
       /** Device Id */
       device_id: string;
       /** Generation */
-      generation?: number | null;
+      generation?: (number | null) | undefined;
       /** Last Sample At */
-      last_sample_at?: string | null;
+      last_sample_at?: (string | null) | undefined;
       /** Received At */
-      received_at?: string | null;
-      sample?: components["schemas"]["MetricsSample"] | null;
+      received_at?: (string | null) | undefined;
+      sample?: (components["schemas"]["MetricsSample"] | null) | undefined;
       /** Sample Interval Ms */
-      sample_interval_ms?: number | null;
+      sample_interval_ms?: (number | null) | undefined;
       status: components["schemas"]["Status"];
-      system_info?: components["schemas"]["SystemInfo"] | null;
+      system_info?: (components["schemas"]["SystemInfo"] | null) | undefined;
     };
     /** Occurrence */
     Occurrence: {
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       /** Completed At */
-      completed_at?: string | null;
+      completed_at?: (string | null) | undefined;
       /** Completion Run Id */
-      completion_run_id?: string | null;
+      completion_run_id?: (string | null) | undefined;
       /** Covered From At */
       covered_from_at: string | null;
       /**
@@ -11817,9 +11682,11 @@ export interface components {
       dispatch_attempts: number;
       /** Entry Id */
       entry_id: string | null;
-      execution?: components["schemas"]["OccurrenceExecution"] | null;
+      execution?:
+        (components["schemas"]["OccurrenceExecution"] | null) | undefined;
       /** Execution Outcome */
-      execution_outcome?: ("succeeded" | "failed" | "cancelled") | null;
+      execution_outcome?:
+        (("succeeded" | "failed" | "cancelled") | null) | undefined;
       /** Finished At */
       finished_at: string | null;
       /** Id */
@@ -11854,6 +11721,7 @@ export interface components {
       updated_at: string;
       /** Version */
       version: number;
+      readonly etag: string;
     };
     /**
      * OccurrenceExecution
@@ -11875,11 +11743,11 @@ export interface components {
       /** Items */
       items: components["schemas"]["OccurrenceSummary"][];
       /** Next Cursor */
-      next_cursor?: string | null;
+      next_cursor?: (string | null) | undefined;
     };
     /** OccurrenceSnapshot */
     OccurrenceSnapshot: {
-      invocation: components["schemas"]["ScheduleInvocation-Output"];
+      invocation: components["schemas"]["ScheduleInvocation"];
       /** Max Lateness Seconds */
       max_lateness_seconds: number;
       /** Name */
@@ -11897,15 +11765,16 @@ export interface components {
       | "completed"
       | "skipped"
       | "failed"
-      | "cancelled";
+      | "cancelled"
+      | OpenString;
     /** OccurrenceSummary */
     OccurrenceSummary: {
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       /** Completed At */
-      completed_at?: string | null;
+      completed_at?: (string | null) | undefined;
       /** Completion Run Id */
-      completion_run_id?: string | null;
+      completion_run_id?: (string | null) | undefined;
       /** Covered From At */
       covered_from_at: string | null;
       /**
@@ -11922,9 +11791,11 @@ export interface components {
       dispatch_attempts: number;
       /** Entry Id */
       entry_id: string | null;
-      execution?: components["schemas"]["OccurrenceExecution"] | null;
+      execution?:
+        (components["schemas"]["OccurrenceExecution"] | null) | undefined;
       /** Execution Outcome */
-      execution_outcome?: ("succeeded" | "failed" | "cancelled") | null;
+      execution_outcome?:
+        (("succeeded" | "failed" | "cancelled") | null) | undefined;
       /** Finished At */
       finished_at: string | null;
       /** Id */
@@ -11954,6 +11825,7 @@ export interface components {
       updated_at: string;
       /** Version */
       version: number;
+      readonly etag: string;
     };
     /** OnceSchedule */
     OnceSchedule: {
@@ -11971,17 +11843,17 @@ export interface components {
     /** OpenViewer */
     OpenViewer: {
       /** Episode */
-      episode?: number | null;
+      episode?: (number | null) | undefined;
       /** Generation */
-      generation?: number | null;
+      generation?: (number | null) | undefined;
       /**
        * Mode
        * @default view
        * @enum {string}
        */
-      mode?: "view" | "control";
+      mode?: ("view" | "control") | undefined;
       /** Viewer Id */
-      viewer_id?: string | null;
+      viewer_id?: (string | null) | undefined;
     };
     /** OpenedApp */
     OpenedApp: {
@@ -12004,9 +11876,9 @@ export interface components {
      * OperatingSystem
      * @enum {string}
      */
-    OperatingSystem: "linux" | "macos" | "windows";
+    OperatingSystem: "linux" | "macos" | "windows" | OpenString;
     /** @enum {string} */
-    OperationKind: "setup" | "complete" | "refresh" | "revoke";
+    OperationKind: "setup" | "complete" | "refresh" | "revoke" | OpenString;
     /** Organization */
     Organization: {
       /**
@@ -12029,10 +11901,12 @@ export interface components {
       updated_at: string;
       /** Version */
       version: number;
+      readonly etag: string;
     };
     /** OrganizationCandidate */
     OrganizationCandidate: {
-      application?: components["schemas"]["CandidateApplication"] | null;
+      application?:
+        (components["schemas"]["CandidateApplication"] | null) | undefined;
       /** Baseline Seq */
       baseline_seq: number;
       /** Candidate Seq */
@@ -12067,14 +11941,14 @@ export interface components {
      */
     OrganizationHistory: {
       /** After */
-      after?: string | null;
+      after?: (string | null) | undefined;
       /** Before */
-      before?: string | null;
+      before?: (string | null) | undefined;
       /**
        * Max Runs
        * @default 100
        */
-      max_runs?: number;
+      max_runs?: number | undefined;
       /** Session Ids */
       session_ids: string[];
     };
@@ -12091,35 +11965,41 @@ export interface components {
        * Check Interval Seconds
        * @default 10
        */
-      check_interval_seconds?: number;
+      check_interval_seconds?: number | undefined;
       /**
        * Cooldown Seconds
        * @default 300
        */
-      cooldown_seconds?: number;
+      cooldown_seconds?: number | undefined;
       /**
        * Enabled
        * @default false
        */
-      enabled?: boolean;
-      history?: components["schemas"]["AutomaticOrganizationHistory"] | null;
+      enabled?: boolean | undefined;
+      history?:
+        | (components["schemas"]["AutomaticOrganizationHistory"] | null)
+        | undefined;
       /** Instructions */
-      instructions?: string | null;
+      instructions?: (string | null) | undefined;
       /** Model */
-      model?: string | null;
+      model?: (string | null) | undefined;
       /** Trigger */
       trigger?:
-        | components["schemas"]["AnyChangeTrigger"]
-        | components["schemas"]["ChangeCountTrigger"];
+        | (
+            | components["schemas"]["AnyChangeTrigger"]
+            | components["schemas"]["ChangeCountTrigger"]
+          )
+        | undefined;
     };
     /** OrganizationRequest */
     OrganizationRequest: {
-      history?: components["schemas"]["OrganizationHistory"] | null;
+      history?:
+        (components["schemas"]["OrganizationHistory"] | null) | undefined;
       /**
        * Instructions
        * @default Organize the saved memory files.
        */
-      instructions?: string;
+      instructions?: string | undefined;
       /** Model */
       model: string;
       /**
@@ -12127,7 +12007,7 @@ export interface components {
        * @default direct
        * @enum {string}
        */
-      output?: "direct" | "candidate";
+      output?: ("direct" | "candidate") | undefined;
       target: components["schemas"]["OrganizationTarget"];
     };
     /** OrganizationSource */
@@ -12150,7 +12030,7 @@ export interface components {
     /** OrganizationUpdate */
     OrganizationUpdate: {
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
     };
     OutputAlternative:
       | components["schemas"]["OutputReference"]
@@ -12178,36 +12058,43 @@ export interface components {
      */
     OutputSpec: {
       /** Alternatives */
-      alternatives?: components["schemas"]["OutputAlternative"][] | null;
+      alternatives?:
+        (components["schemas"]["OutputAlternative"][] | null) | undefined;
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
       /** Resources */
-      resources?: {
-        [key: string]: {
-          [key: string]: components["schemas"]["JsonValue"];
-        };
-      };
+      resources?:
+        | {
+            [key: string]: {
+              [key: string]: components["schemas"]["JsonValue"];
+            };
+          }
+        | undefined;
       /** Schema */
-      schema?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
+      schema?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
       /** Variants */
-      variants?: components["schemas"]["OutputVariant"][] | null;
+      variants?: (components["schemas"]["OutputVariant"][] | null) | undefined;
     };
     /** OutputVariant */
     OutputVariant: {
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Name */
       name: string;
       /** Resources */
-      resources?: {
-        [key: string]: {
-          [key: string]: components["schemas"]["JsonValue"];
-        };
-      };
+      resources?:
+        | {
+            [key: string]: {
+              [key: string]: components["schemas"]["JsonValue"];
+            };
+          }
+        | undefined;
       /** Schema */
       schema: {
         [key: string]: components["schemas"]["JsonValue"];
@@ -12215,9 +12102,9 @@ export interface components {
     };
     /** Pairing */
     Pairing: {
-      device?: components["schemas"]["DeviceClaim"] | null;
+      device?: (components["schemas"]["DeviceClaim"] | null) | undefined;
       /** Environment Id */
-      environment_id?: string | null;
+      environment_id?: (string | null) | undefined;
       /**
        * Expires At
        * Format: date-time
@@ -12233,7 +12120,7 @@ export interface components {
        * Reused
        * @default false
        */
-      reused?: boolean;
+      reused?: boolean | undefined;
       /** Service Url */
       service_url: string;
       /**
@@ -12241,9 +12128,11 @@ export interface components {
        * @default waiting
        * @enum {string}
        */
-      state?: "waiting" | "claimed" | "approving" | "approved" | "cancelled";
+      state?:
+        | ("waiting" | "claimed" | "approving" | "approved" | "cancelled")
+        | undefined;
       /** Verification Code */
-      verification_code?: string | null;
+      verification_code?: (string | null) | undefined;
       /** Workspace Id */
       workspace_id: string;
     };
@@ -12254,9 +12143,9 @@ export interface components {
     };
     /** PairingCreated */
     PairingCreated: {
-      device?: components["schemas"]["DeviceClaim"] | null;
+      device?: (components["schemas"]["DeviceClaim"] | null) | undefined;
       /** Environment Id */
-      environment_id?: string | null;
+      environment_id?: (string | null) | undefined;
       /**
        * Expires At
        * Format: date-time
@@ -12274,7 +12163,7 @@ export interface components {
        * Reused
        * @default false
        */
-      reused?: boolean;
+      reused?: boolean | undefined;
       /** Service Url */
       service_url: string;
       /**
@@ -12282,9 +12171,11 @@ export interface components {
        * @default waiting
        * @enum {string}
        */
-      state?: "waiting" | "claimed" | "approving" | "approved" | "cancelled";
+      state?:
+        | ("waiting" | "claimed" | "approving" | "approved" | "cancelled")
+        | undefined;
       /** Verification Code */
-      verification_code?: string | null;
+      verification_code?: (string | null) | undefined;
       /** Workspace Id */
       workspace_id: string;
     };
@@ -12294,14 +12185,14 @@ export interface components {
        * Description
        * @default
        */
-      description?: string;
+      description?: string | undefined;
       /** Id */
       id: string;
       /**
        * Legend
        * @default true
        */
-      legend?: boolean;
+      legend?: boolean | undefined;
       position: components["schemas"]["Position"];
       /** Queries */
       queries: components["schemas"]["PanelQuery"][];
@@ -12313,19 +12204,22 @@ export interface components {
        * @enum {string}
        */
       unit?:
-        | "auto"
-        | "ratio"
-        | "bytes"
-        | "bytes_per_second"
-        | "operations_per_second"
-        | "count"
-        | "seconds";
+        | (
+            | "auto"
+            | "ratio"
+            | "bytes"
+            | "bytes_per_second"
+            | "operations_per_second"
+            | "count"
+            | "seconds"
+          )
+        | undefined;
       /**
        * Visualization
        * @default timeseries
        * @enum {string}
        */
-      visualization?: "timeseries" | "stat";
+      visualization?: ("timeseries" | "stat") | undefined;
     };
     PanelQuery:
       | components["schemas"]["TypedQuery"]
@@ -12371,7 +12265,7 @@ export interface components {
       /** Email Queued */
       email_queued: boolean;
       /** Reset Url */
-      reset_url?: string | null;
+      reset_url?: (string | null) | undefined;
     };
     /**
      * Pending
@@ -12390,14 +12284,16 @@ export interface components {
         [key: string]: components["schemas"]["JsonValue"];
       };
       /** Presentation */
-      presentation?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
+      presentation?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
       /**
        * Terminal
        * @default false
        */
-      terminal?: boolean;
+      terminal?: boolean | undefined;
       tool_call_id: components["schemas"]["ToolCallId"];
       /** Tool Name */
       tool_name: string;
@@ -12409,12 +12305,15 @@ export interface components {
       | "connections"
       | "skills"
       | "environment_templates"
+      | "environments"
       | "providers"
       | "execution"
+      | "execution_control"
       | "schedules"
       | "usage"
       | "subscriptions"
-      | "egress_credentials";
+      | "egress_credentials"
+      | OpenString;
     /** PluginCatalog */
     PluginCatalog: {
       /** Items */
@@ -12426,9 +12325,11 @@ export interface components {
      */
     PluginSelection: {
       /** Config */
-      config?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
+      config?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
       /** Instance Name */
       instance_name: string;
       /** Plugin Key */
@@ -12463,13 +12364,13 @@ export interface components {
       y: number;
     };
     /** @enum {string} */
-    Preset: "execution" | "recovery" | "answer";
+    Preset: "execution" | "recovery" | "answer" | OpenString;
     /** @enum {string} */
-    PresetKind: "composer" | "finding" | "memory_organizer";
+    PresetKind: "composer" | "finding" | "memory_organizer" | OpenString;
     /** Pressure */
     Pressure: {
-      full?: components["schemas"]["PressureLevel"] | null;
-      some?: components["schemas"]["PressureLevel"] | null;
+      full?: (components["schemas"]["PressureLevel"] | null) | undefined;
+      some?: (components["schemas"]["PressureLevel"] | null) | undefined;
     };
     /** PressureLevel */
     PressureLevel: {
@@ -12484,9 +12385,9 @@ export interface components {
     };
     /** Pressures */
     Pressures: {
-      cpu?: components["schemas"]["Pressure"] | null;
-      io?: components["schemas"]["Pressure"] | null;
-      memory?: components["schemas"]["Pressure"] | null;
+      cpu?: (components["schemas"]["Pressure"] | null) | undefined;
+      io?: (components["schemas"]["Pressure"] | null) | undefined;
+      memory?: (components["schemas"]["Pressure"] | null) | undefined;
     };
     /** Preview */
     Preview: {
@@ -12496,76 +12397,26 @@ export interface components {
       truncated: boolean;
     };
     /**
-     * PriceComponent
-     * @description One genai-prices usage dimension and its USD unit price.
-     */
-    "PriceComponent-Input": {
-      /** Price */
-      price: number | string;
-      /** Price Key */
-      price_key: string;
-      /**
-       * Tiers
-       * @default []
-       */
-      tiers?: components["schemas"]["PriceTier-Input"][];
-    };
-    /**
-     * PriceComponent
-     * @description One genai-prices usage dimension and its USD unit price.
-     */
-    "PriceComponent-Output": {
-      /** Price */
-      price: string;
-      /** Price Key */
-      price_key: string;
-      /**
-       * Tiers
-       * @default []
-       */
-      tiers?: components["schemas"]["PriceTier-Output"][];
-    };
-    /**
-     * PriceTier
-     * @description One cliff-pricing threshold applied to the complete usage quantity.
-     */
-    "PriceTier-Input": {
-      /** Price */
-      price: number | string;
-      /** Start */
-      start: number;
-    };
-    /**
-     * PriceTier
-     * @description One cliff-pricing threshold applied to the complete usage quantity.
-     */
-    "PriceTier-Output": {
-      /** Price */
-      price: string;
-      /** Start */
-      start: number;
-    };
-    /**
      * PricingConstraint
      * @description A stable condition selecting one ordered model price rule.
      */
     PricingConstraint: {
       /** End Time */
-      end_time?: string | null;
+      end_time?: (string | null) | undefined;
       /** @default always */
-      kind?: components["schemas"]["PricingConstraintKind"];
+      kind?: components["schemas"]["PricingConstraintKind"] | undefined;
       /** Start Date */
-      start_date?: string | null;
+      start_date?: (string | null) | undefined;
       /** Start Time */
-      start_time?: string | null;
+      start_time?: (string | null) | undefined;
       /**
        * Weekdays
        * @default []
        */
-      weekdays?: number[];
+      weekdays?: number[] | undefined;
     };
     /** @enum {string} */
-    PricingConstraintKind: "always" | "start_date" | "daily_time";
+    PricingConstraintKind: "always" | "start_date" | "daily_time" | OpenString;
     /** PrincipalSummary */
     PrincipalSummary: {
       /** Email */
@@ -12579,7 +12430,7 @@ export interface components {
       /** Name */
       name: string;
       /** Oidc Email */
-      oidc_email?: string | null;
+      oidc_email?: (string | null) | undefined;
       /** Status */
       status: string;
     };
@@ -12614,7 +12465,7 @@ export interface components {
       /** Name */
       name: string;
       /** Oidc Email */
-      oidc_email?: string | null;
+      oidc_email?: (string | null) | undefined;
       /** Status */
       status: string;
       /**
@@ -12624,15 +12475,16 @@ export interface components {
       updated_at: string;
       /** Version */
       version: number;
+      readonly etag: string;
     };
     /** ProfileUpdate */
     ProfileUpdate: {
       /** Current Password */
-      current_password?: string | null;
+      current_password?: (string | null) | undefined;
       /** Email */
-      email?: string | null;
+      email?: (string | null) | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
     };
     /** PromQLQuery */
     PromQLQuery: {
@@ -12645,8 +12497,8 @@ export interface components {
       kind: "promql";
       /** Source Id */
       source_id: string;
-      history?: never;
-      metric?: never;
+      history?: never | undefined;
+      metric?: never | undefined;
     };
     /** Provider */
     Provider: {
@@ -12673,7 +12525,7 @@ export interface components {
        * Managed Deployment
        * @default false
        */
-      managed_deployment?: boolean;
+      managed_deployment?: boolean | undefined;
       /** Name */
       name: string;
       /** Organization Id */
@@ -12691,6 +12543,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** ProviderAuthorizationRequest */
     ProviderAuthorizationRequest: {
@@ -12698,27 +12551,33 @@ export interface components {
        * New Registration
        * @default false
        */
-      new_registration?: boolean;
+      new_registration?: boolean | undefined;
     };
     /** ProviderCreate */
     ProviderCreate: {
       /** Config */
-      config?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
+      config?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
       /** Credential */
-      credential?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
+      credential?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
       /**
        * Enabled
        * @default true
        */
-      enabled?: boolean;
+      enabled?: boolean | undefined;
       /** Extra Headers */
-      extra_headers?: {
-        [key: string]: string;
-      };
+      extra_headers?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /** Name */
       name: string;
       /** Type */
@@ -12730,7 +12589,8 @@ export interface components {
      */
     ProviderModel: {
       characteristics?:
-        components["schemas"]["HarnessModelCharacteristics-Output"] | null;
+        | (components["schemas"]["HarnessModelCharacteristics"] | null)
+        | undefined;
       /** Display Name */
       display_name: string;
       /** Slug */
@@ -12770,11 +12630,13 @@ export interface components {
     ProviderType: {
       authentication: components["schemas"]["Authentication"];
       /** Browser Recipe Schema */
-      browser_recipe_schema?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
+      browser_recipe_schema?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
       /** Catalog Providers */
-      catalog_providers?: string[] | null;
+      catalog_providers?: (string[] | null) | undefined;
       /** Configuration Schema */
       configuration_schema: {
         [key: string]: components["schemas"]["JsonValue"];
@@ -12784,46 +12646,56 @@ export interface components {
         [key: string]: components["schemas"]["JsonValue"];
       } | null;
       /** Default Model Api */
-      default_model_api?: string | null;
+      default_model_api?: (string | null) | undefined;
       /** Display Name */
       display_name: string;
       /** Environment Schema */
-      environment_schema?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
+      environment_schema?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
       /** Model Api Labels */
-      model_api_labels?: {
-        [key: string]: string;
-      } | null;
+      model_api_labels?:
+        | ({
+            [key: string]: string;
+          } | null)
+        | undefined;
       /** Model Apis */
-      model_apis?: string[] | null;
+      model_apis?: (string[] | null) | undefined;
       /** Oauth Scheme */
-      oauth_scheme?: string | null;
+      oauth_scheme?: (string | null) | undefined;
       /** Operations */
-      operations?: components["schemas"]["WebOperation"][] | null;
+      operations?: (components["schemas"]["WebOperation"][] | null) | undefined;
+      /** Realtime Model Apis */
+      realtime_model_apis?: (string[] | null) | undefined;
       /** Settings Schemas */
-      settings_schemas?: {
-        [key: string]: {
-          [key: string]: components["schemas"]["JsonValue"];
-        };
-      } | null;
+      settings_schemas?:
+        | ({
+            [key: string]: {
+              [key: string]: components["schemas"]["JsonValue"];
+            };
+          } | null)
+        | undefined;
       /** Setup Label */
       setup_label: string | null;
       /** Setup Url */
       setup_url: string | null;
       /** Supports Destroy */
-      supports_destroy?: boolean | null;
+      supports_destroy?: (boolean | null) | undefined;
       /**
        * Supports Model Discovery
        * @default false
        */
-      supports_model_discovery?: boolean;
+      supports_model_discovery?: boolean | undefined;
+      /** Supports Restricted Scrape */
+      supports_restricted_scrape?: (boolean | null) | undefined;
       /** Supports Stop */
-      supports_stop?: boolean | null;
+      supports_stop?: (boolean | null) | undefined;
       /** Supports Test */
       supports_test: boolean;
       /** Supports Viewer */
-      supports_viewer?: boolean | null;
+      supports_viewer?: (boolean | null) | undefined;
       /** Type */
       type: string;
     };
@@ -12837,21 +12709,27 @@ export interface components {
     /** ProviderUpdate */
     ProviderUpdate: {
       /** Config */
-      config?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
+      config?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
       /** Credential */
-      credential?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
+      credential?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
       /** Enabled */
-      enabled?: boolean | null;
+      enabled?: (boolean | null) | undefined;
       /** Extra Headers */
-      extra_headers?: {
-        [key: string]: string | null;
-      };
+      extra_headers?:
+        | {
+            [key: string]: string | null;
+          }
+        | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
     };
     /** PublicDestinations */
     PublicDestinations: {
@@ -12860,16 +12738,18 @@ export interface components {
        * @enum {string}
        */
       mode: "public";
-      hosts?: never;
+      hosts?: never | undefined;
     };
     /** Query */
     Query: {
       /** Endpoint */
       endpoint: string;
       /** Scope Labels */
-      scope_labels?: {
-        [key: string]: string;
-      };
+      scope_labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
     };
     /** QueryData */
     QueryData: {
@@ -12885,14 +12765,14 @@ export interface components {
     QueryResult: {
       data: components["schemas"]["QueryData"];
       /** Infos */
-      infos?: string[];
+      infos?: string[] | undefined;
       /**
        * Status
        * @constant
        */
       status: "success";
       /** Warnings */
-      warnings?: string[];
+      warnings?: string[] | undefined;
     };
     /** RangeQuery */
     RangeQuery: {
@@ -12911,18 +12791,173 @@ export interface components {
       step: number;
     };
     /** @enum {string} */
-    ReadView: "detailed" | "compact";
+    ReadView: "detailed" | "compact" | OpenString;
+    /** RealtimeAvailability */
+    RealtimeAvailability: {
+      /**
+       * Accepts Images
+       * @default false
+       */
+      accepts_images?: boolean | undefined;
+      /**
+       * Accepts Text
+       * @default false
+       */
+      accepts_text?: boolean | undefined;
+      /** Audio Input Hz */
+      audio_input_hz?: (number | null) | undefined;
+      /** Audio Output Hz */
+      audio_output_hz?: (number | null) | undefined;
+      /**
+       * Can Start
+       * @default false
+       */
+      can_start?: boolean | undefined;
+      /**
+       * Maturity
+       * @default alpha
+       * @constant
+       */
+      maturity?: "alpha" | undefined;
+      /** Max Duration Seconds */
+      max_duration_seconds?: (number | null) | undefined;
+      /**
+       * Max Images Per Input
+       * @default 0
+       */
+      max_images_per_input?: number | undefined;
+      /**
+       * Realtime
+       * @default false
+       */
+      realtime?: boolean | undefined;
+      /** Reason */
+      reason?: (string | null) | undefined;
+      /**
+       * Supported Image Types
+       * @default []
+       */
+      supported_image_types?: string[] | undefined;
+      /**
+       * Supports Interruption
+       * @default false
+       */
+      supports_interruption?: boolean | undefined;
+      /**
+       * Transports
+       * @default []
+       */
+      transports?: components["schemas"]["Transport"][] | undefined;
+    };
+    /** RealtimeSessionCreate */
+    RealtimeSessionCreate: {
+      /** Agent Id */
+      agent_id: string;
+      /** Agent Revision Id */
+      agent_revision_id?: (string | null) | undefined;
+      /**
+       * Audio
+       * @default true
+       */
+      audio?: boolean | undefined;
+      /**
+       * Draft
+       * @default
+       */
+      draft?: string | undefined;
+      /**
+       * Draft Asset Ids
+       * @default []
+       */
+      draft_asset_ids?: string[] | undefined;
+      /** @default [] */
+      environments?: components["schemas"]["InitialMounts"] | undefined;
+      /** Fork Run Id */
+      fork_run_id?: (string | null) | undefined;
+      /**
+       * Fresh Environments
+       * @default false
+       */
+      fresh_environments?: boolean | undefined;
+      /** Max Duration Seconds */
+      max_duration_seconds?: (number | null) | undefined;
+      max_usage?: (components["schemas"]["UsageLimit"] | null) | undefined;
+      /**
+       * Memories
+       * @default []
+       */
+      memories?: components["schemas"]["MemoryMount"][] | undefined;
+      memory?:
+        (components["schemas"]["SessionMemorySettings"] | null) | undefined;
+      options?: components["schemas"]["RunOptions"] | undefined;
+      /** Thread Id */
+      thread_id?: (string | null) | undefined;
+      /** @default websocket */
+      transport?: components["schemas"]["Transport"] | undefined;
+    };
+    /** RealtimeSessionTicket */
+    RealtimeSessionTicket: {
+      /** Audio Input Hz */
+      audio_input_hz: number;
+      /** Audio Output Hz */
+      audio_output_hz: number;
+      /**
+       * Expires In
+       * @description Ticket lifetime in seconds.
+       */
+      expires_in: number;
+      /**
+       * Ice Servers
+       * @default []
+       */
+      ice_servers?: components["schemas"]["IceServer"][] | undefined;
+      /**
+       * Maturity
+       * @default alpha
+       * @constant
+       */
+      maturity?: "alpha" | undefined;
+      /** Max Duration Seconds */
+      max_duration_seconds: number;
+      /** Run Id */
+      run_id: string;
+      /** Session Id */
+      session_id: string;
+      /**
+       * Subprotocol
+       * @description Offer this protocol first and the ticket second.
+       * @constant
+       */
+      subprotocol: "a13n.realtime.v1";
+      /** Thread Id */
+      thread_id: string;
+      /**
+       * Ticket
+       * @description Single-use connection credential. Pass it as the second WebSocket subprotocol.
+       */
+      ticket: string;
+      /**
+       * Websocket Path
+       * @description WebSocket path relative to the Service origin.
+       */
+      websocket_path: string;
+    };
     /** RecipeOverrides */
     RecipeOverrides: {
       /** Volume Mounts */
-      volume_mounts?: {
-        [key: string]: string;
-      };
+      volume_mounts?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /** Volumes */
       volumes?:
-        | components["schemas"]["DaytonaVolumeMount"][]
-        | components["schemas"]["ModalVolumeMount"][]
-        | components["schemas"]["BoxdVolumeMount"][];
+        | (
+            | components["schemas"]["DaytonaVolumeMount"][]
+            | components["schemas"]["ModalVolumeMount"][]
+            | components["schemas"]["BoxdVolumeMount"][]
+          )
+        | undefined;
     };
     /**
      * Reclamation
@@ -12933,17 +12968,17 @@ export interface components {
        * Failed Retention Seconds
        * @default 3600
        */
-      failed_retention_seconds?: number;
+      failed_retention_seconds?: number | undefined;
       /**
        * Idle Delete Seconds
        * @default 1800
        */
-      idle_delete_seconds?: number | null;
+      idle_delete_seconds?: (number | null) | undefined;
       /**
        * Preparation Seconds
        * @default 600
        */
-      preparation_seconds?: number;
+      preparation_seconds?: number | undefined;
     };
     /** Recognition */
     Recognition: {
@@ -12958,16 +12993,16 @@ export interface components {
       /** Connection Path */
       connection_path: string;
       /** Token */
-      token?: string | null;
+      token?: (string | null) | undefined;
     };
     /** Registration */
     Registration: {
       declared_capabilities?:
-        components["schemas"]["EnvironmentPermissionSet-Input"] | null;
+        (components["schemas"]["EnvironmentPermissionSet"] | null) | undefined;
       /** Default Working Directory */
       default_working_directory: string;
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Device Id */
       device_id: string;
       /** Name */
@@ -13009,7 +13044,8 @@ export interface components {
        *       ]
        *     }
        */
-      permission_ceiling?: components["schemas"]["EnvironmentPermissionSet-Input"];
+      permission_ceiling?:
+        components["schemas"]["EnvironmentPermissionSet"] | undefined;
     };
     /** Renew */
     Renew: {
@@ -13018,7 +13054,7 @@ export interface components {
       /** Generation */
       generation: number;
       /** Lease Seconds */
-      lease_seconds?: number | null;
+      lease_seconds?: (number | null) | undefined;
     };
     /** RenewControl */
     RenewControl: {
@@ -13027,7 +13063,7 @@ export interface components {
       /** Generation */
       generation: number;
       /** Lease Seconds */
-      lease_seconds?: number | null;
+      lease_seconds?: (number | null) | undefined;
     };
     /**
      * RequestContext
@@ -13035,9 +13071,11 @@ export interface components {
      */
     RequestContext: {
       /** Headers */
-      headers?: {
-        [key: string]: string;
-      };
+      headers?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
     };
     /** Resource */
     Resource: {
@@ -13046,7 +13084,7 @@ export interface components {
        * @default delete
        * @enum {string}
        */
-      disposition?: "delete" | "retain" | "borrowed";
+      disposition?: ("delete" | "retain" | "borrowed") | undefined;
       /**
        * Kind
        * @enum {string}
@@ -13063,30 +13101,32 @@ export interface components {
        * Sub Paths
        * @default []
        */
-      sub_paths?: string[];
+      sub_paths?: string[] | undefined;
       /** Uid */
-      uid?: string | null;
+      uid?: (string | null) | undefined;
     };
     /** ResourceObservation */
     ResourceObservation: {
       /** Created At */
-      created_at?: string | null;
+      created_at?: (string | null) | undefined;
       /** Deleting At */
-      deleting_at?: string | null;
+      deleting_at?: (string | null) | undefined;
       /** Finalizers */
-      finalizers?: string[];
+      finalizers?: string[] | undefined;
       /**
        * Observation
        * @enum {string}
        */
       observation: "present" | "absent" | "unknown" | "conflict";
       /** Reason */
-      reason?: string | null;
+      reason?: (string | null) | undefined;
       reference: components["schemas"]["Resource"];
       /** Status */
-      status?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
+      status?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
     };
     /** RestrictedSandbox */
     RestrictedSandbox: {
@@ -13094,12 +13134,12 @@ export interface components {
        * Full Disk Read
        * @default false
        */
-      full_disk_read?: boolean;
+      full_disk_read?: boolean | undefined;
       /**
        * Grants
        * @default []
        */
-      grants?: components["schemas"]["SandboxGrant"][];
+      grants?: components["schemas"]["SandboxGrant"][] | undefined;
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
@@ -13119,7 +13159,7 @@ export interface components {
       calls: {
         [key: string]: components["schemas"]["CallResult"];
       };
-      input?: components["schemas"]["MessagePayload"] | null;
+      input?: (components["schemas"]["MessagePayload"] | null) | undefined;
     };
     /** RetryConfig */
     RetryConfig: {
@@ -13127,19 +13167,19 @@ export interface components {
        * Output
        * @default 0
        */
-      output?: number;
+      output?: number | undefined;
       /**
        * Tools
        * @default 0
        */
-      tools?: number;
+      tools?: number | undefined;
     };
     /** RetryOverride */
     RetryOverride: {
       /** Output */
-      output?: number | null;
+      output?: (number | null) | undefined;
       /** Tools */
-      tools?: number | null;
+      tools?: (number | null) | undefined;
     };
     /**
      * Returned
@@ -13152,7 +13192,7 @@ export interface components {
        */
       status: "returned";
       value: components["schemas"]["JsonValue"];
-      message?: never;
+      message?: never | undefined;
     };
     /** RevisionSummary */
     RevisionSummary: {
@@ -13180,13 +13220,13 @@ export interface components {
        *       "note"
        *     ]
        */
-      omitted_sections?: string[];
+      omitted_sections?: string[] | undefined;
       /**
        * View
        * @default compact
        * @constant
        */
-      view?: "compact";
+      view?: "compact" | undefined;
     };
     /** RevisionSummaryPage */
     RevisionSummaryPage: {
@@ -13195,7 +13235,8 @@ export interface components {
       /** Next Cursor */
       next_cursor: string | null;
       /** Unavailable */
-      unavailable?: components["schemas"]["UnavailableConfiguration"][];
+      unavailable?:
+        components["schemas"]["UnavailableConfiguration"][] | undefined;
     };
     /** RevokedConnection */
     RevokedConnection: {
@@ -13245,6 +13286,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /**
      * RunAgent
@@ -13252,7 +13294,7 @@ export interface components {
      *     applied. Models, connections and templates the configuration names stay live.
      */
     RunAgent: {
-      config: components["schemas"]["AgentConfig-Output"];
+      config: components["schemas"]["AgentConfig"];
       /** Definition Id */
       definition_id: string;
       revision: components["schemas"]["AgentRevision"] | null;
@@ -13275,7 +13317,7 @@ export interface components {
        *       "overrides"
        *     ]
        */
-      omitted_sections?: string[];
+      omitted_sections?: string[] | undefined;
       /** Overridden Paths */
       overridden_paths: string[];
       /** References Truncated */
@@ -13291,43 +13333,7 @@ export interface components {
        * @default compact
        * @constant
        */
-      view?: "compact";
-    };
-    /**
-     * RunConfiguration
-     * @description An accepted snapshot, independent of Agent definitions and Capability configuration.
-     *
-     *     Consumers explicitly opt into namespaced extensions and own their validation.
-     *     Extension lookups return detached values, not mutable shared state.
-     */
-    "RunConfiguration-Input": {
-      /**
-       * Allowed Hosts
-       * @description Allowed normalized hostnames/IP literals or regex:<Python pattern> rules matched against the entire normalized hostname. Null is unrestricted; an empty array denies all.
-       */
-      allowed_hosts?: string[] | null;
-      /** Extensions */
-      extensions?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
-    };
-    /**
-     * RunConfiguration
-     * @description An accepted snapshot, independent of Agent definitions and Capability configuration.
-     *
-     *     Consumers explicitly opt into namespaced extensions and own their validation.
-     *     Extension lookups return detached values, not mutable shared state.
-     */
-    "RunConfiguration-Output": {
-      /**
-       * Allowed Hosts
-       * @description Allowed normalized hostnames/IP literals or regex:<Python pattern> rules matched against the entire normalized hostname. Null is unrestricted; an empty array denies all.
-       */
-      allowed_hosts?: string[] | null;
-      /** Extensions */
-      extensions?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
+      view?: "compact" | undefined;
     };
     /**
      * RunContent
@@ -13345,17 +13351,9 @@ export interface components {
        * Truncated
        * @default false
        */
-      truncated?: boolean;
+      truncated?: boolean | undefined;
       value: components["schemas"]["JsonValue"];
     };
-    "RunEnvironment-Input":
-      | components["schemas"]["FreshRunEnvironment-Input"]
-      | components["schemas"]["ExistingRunEnvironment-Input"]
-      | components["schemas"]["NoPrimaryEnvironment"];
-    "RunEnvironment-Output":
-      | components["schemas"]["FreshRunEnvironment-Output"]
-      | components["schemas"]["ExistingRunEnvironment-Output"]
-      | components["schemas"]["NoPrimaryEnvironment"];
     /** RunInputPreview */
     RunInputPreview: {
       /**
@@ -13392,7 +13390,7 @@ export interface components {
       /** Agent Revision Id */
       agent_revision_id: string | null;
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       /** Attempts */
       attempts: number;
       /**
@@ -13425,7 +13423,7 @@ export interface components {
       thread_id: string;
       trigger: components["schemas"]["Trigger"];
       /** Trigger App Id */
-      readonly trigger_app_id?: string | null;
+      readonly trigger_app_id?: (string | null) | undefined;
       /**
        * Updated At
        * Format: date-time
@@ -13436,6 +13434,7 @@ export interface components {
       wait_reason: components["schemas"]["WaitReason"] | null;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /**
      * RunMemoryMount
@@ -13451,14 +13450,14 @@ export interface components {
        * Recall
        * @default true
        */
-      recall?: boolean;
+      recall?: boolean | undefined;
       /**
        * Roots
        * @default []
        */
-      roots?: string[];
+      roots?: string[] | undefined;
       /** Space Id */
-      space_id?: string | null;
+      space_id?: (string | null) | undefined;
     };
     /** RunMetrics */
     RunMetrics: {
@@ -13466,38 +13465,6 @@ export interface components {
       average_duration_seconds: number | null;
       /** Runs */
       runs: number;
-    };
-    /**
-     * RunOptions
-     * @description What a message may choose for the run it starts. A steer joins a run with the defaults or equal options.
-     */
-    "RunOptions-Input": {
-      configuration?: components["schemas"]["RunConfiguration-Input"] | null;
-      context?: components["schemas"]["RequestContext"] | null;
-      environment?: components["schemas"]["RunEnvironment-Input"] | null;
-      execution?: components["schemas"]["ExecutionOverride"] | null;
-      /** Labels */
-      labels?: {
-        [key: string]: string;
-      };
-      max_usage?: components["schemas"]["UsageLimit"] | null;
-      overrides?: components["schemas"]["AgentOverride-Input"] | null;
-    };
-    /**
-     * RunOptions
-     * @description What a message may choose for the run it starts. A steer joins a run with the defaults or equal options.
-     */
-    "RunOptions-Output": {
-      configuration?: components["schemas"]["RunConfiguration-Output"] | null;
-      context?: components["schemas"]["RequestContext"] | null;
-      environment?: components["schemas"]["RunEnvironment-Output"] | null;
-      execution?: components["schemas"]["ExecutionOverride"] | null;
-      /** Labels */
-      labels?: {
-        [key: string]: string;
-      };
-      max_usage?: components["schemas"]["UsageLimit"] | null;
-      overrides?: components["schemas"]["AgentOverride-Output"] | null;
     };
     /** RunPage */
     RunPage: {
@@ -13508,7 +13475,13 @@ export interface components {
     };
     /** @enum {string} */
     RunStatus:
-      "accepted" | "running" | "waiting" | "completed" | "failed" | "cancelled";
+      | "accepted"
+      | "running"
+      | "waiting"
+      | "completed"
+      | "failed"
+      | "cancelled"
+      | OpenString;
     /** RunSummary */
     RunSummary: {
       /** Agent Id */
@@ -13518,7 +13491,7 @@ export interface components {
       /** Agent Revision Id */
       agent_revision_id: string | null;
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       /** Attempts */
       attempts: number;
       /**
@@ -13553,7 +13526,7 @@ export interface components {
        *       "labels"
        *     ]
        */
-      omitted_sections?: string[];
+      omitted_sections?: string[] | undefined;
       output: components["schemas"]["Preview"];
       /** Parent Run Id */
       parent_run_id: string | null;
@@ -13564,7 +13537,8 @@ export interface components {
        * @enum {string}
        */
       revision_selection: "pinned" | "default" | "inherited" | "snapshot";
-      schedule_origin?: components["schemas"]["ScheduleOrigin"] | null;
+      schedule_origin?:
+        (components["schemas"]["ScheduleOrigin"] | null) | undefined;
       /** Sealed At */
       sealed_at: string | null;
       /** Session Id */
@@ -13578,7 +13552,7 @@ export interface components {
       thread_id: string;
       trigger: components["schemas"]["Trigger"];
       /** Trigger App Id */
-      readonly trigger_app_id?: string | null;
+      readonly trigger_app_id?: (string | null) | undefined;
       /**
        * Updated At
        * Format: date-time
@@ -13592,10 +13566,11 @@ export interface components {
        * @default compact
        * @constant
        */
-      view?: "compact";
+      view?: "compact" | undefined;
       wait_reason: components["schemas"]["WaitReason"] | null;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** RunUsage */
     RunUsage: {
@@ -13625,10 +13600,11 @@ export interface components {
       /** Agent Revision Id */
       agent_revision_id: string | null;
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       /** Attempts */
       attempts: number;
-      browser_binding?: components["schemas"]["BrowserBinding"] | null;
+      browser_binding?:
+        (components["schemas"]["BrowserBinding"] | null) | undefined;
       /** Cancel Requested At */
       cancel_requested_at: string | null;
       /**
@@ -13642,13 +13618,15 @@ export interface components {
       environment_mounts: components["schemas"]["EnvironmentMount"][];
       failure: components["schemas"]["Failure"] | null;
       /** Finding Analysis Id */
-      finding_analysis_id?: string | null;
+      finding_analysis_id?: (string | null) | undefined;
       /** Id */
       id: string;
       /** Input */
-      input?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
+      input?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
       /** Labels */
       labels: {
         [key: string]: string;
@@ -13661,7 +13639,7 @@ export interface components {
         | components["schemas"]["MemoryMount"]
         | components["schemas"]["RunMemoryMount"]
       )[];
-      options: components["schemas"]["RunOptions-Output"];
+      options: components["schemas"]["RunOptions"];
       output: components["schemas"]["JsonValue"] | null;
       /** Parent Run Id */
       parent_run_id: string | null;
@@ -13680,7 +13658,8 @@ export interface components {
        * @enum {string}
        */
       revision_selection: "pinned" | "default" | "inherited" | "snapshot";
-      schedule_origin?: components["schemas"]["ScheduleOrigin"] | null;
+      schedule_origin?:
+        (components["schemas"]["ScheduleOrigin"] | null) | undefined;
       /** Sealed At */
       sealed_at: string | null;
       /** Session Id */
@@ -13694,7 +13673,7 @@ export interface components {
       thread_id: string;
       trigger: components["schemas"]["Trigger"];
       /** Trigger App Id */
-      readonly trigger_app_id?: string | null;
+      readonly trigger_app_id?: (string | null) | undefined;
       /**
        * Updated At
        * Format: date-time
@@ -13709,6 +13688,15 @@ export interface components {
       wait_reason: components["schemas"]["WaitReason"] | null;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
+      readonly text: string | null;
+      readonly pendingApprovals: NonNullable<
+        components["schemas"]["RunView"]["pending"]
+      >["approvals"];
+      readonly pendingCalls: NonNullable<
+        components["schemas"]["RunView"]["pending"]
+      >["calls"];
+      outputAs<T>(schema: OutputSchema<T>): Promise<T>;
     };
     /** SandboxGrant */
     SandboxGrant: {
@@ -13722,10 +13710,39 @@ export interface components {
     SandboxPolicy:
       | components["schemas"]["DisabledSandbox"]
       | components["schemas"]["RestrictedSandbox"];
+    /**
+     * SavedNewThreadTarget
+     * @description Old saved targets without a Session retain their original delivery behavior.
+     */
+    SavedNewThreadTarget: {
+      /** Agent Id */
+      agent_id: string;
+      /** Agent Revision Id */
+      agent_revision_id?: (string | null) | undefined;
+      /**
+       * Instruction
+       * @default Process the following connector event.
+       */
+      instruction?: string | undefined;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "new_thread";
+      /** Principal Id */
+      principal_id: string;
+      /** Session Id */
+      session_id?: (string | null) | undefined;
+      thread_id?: never | undefined;
+    };
+    SavedTarget:
+      | components["schemas"]["StoreOnly"]
+      | components["schemas"]["SavedNewThreadTarget"]
+      | components["schemas"]["ExistingThreadTarget"];
     /** Schedule */
     Schedule: {
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       /** Archived At */
       archived_at: string | null;
       /**
@@ -13736,19 +13753,21 @@ export interface components {
       /** Created By Id */
       created_by_id: string;
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Id */
       id: string;
-      invocation: components["schemas"]["ScheduleInvocation-Output"];
+      invocation: components["schemas"]["ScheduleInvocation"];
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      };
+      labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /**
        * Max Lateness Seconds
        * @default 300
        */
-      max_lateness_seconds?: number;
+      max_lateness_seconds?: number | undefined;
       /** Name */
       name: string;
       /** Pause Reason */
@@ -13773,6 +13792,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /**
      * ScheduleCommand
@@ -13782,17 +13802,19 @@ export interface components {
     /** ScheduleCreate */
     ScheduleCreate: {
       /** Description */
-      description?: string | null;
-      invocation: components["schemas"]["ScheduleInvocation-Input"];
+      description?: (string | null) | undefined;
+      invocation: components["schemas"]["ScheduleInvocation"];
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      };
+      labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /**
        * Max Lateness Seconds
        * @default 300
        */
-      max_lateness_seconds?: number;
+      max_lateness_seconds?: number | undefined;
       /** Name */
       name: string;
       schedule: components["schemas"]["ScheduleRule"];
@@ -13801,54 +13823,22 @@ export interface components {
        * @default paused
        * @enum {string}
        */
-      state?: "paused" | "enabled";
-      target?: components["schemas"]["ScheduleTarget"];
+      state?: ("paused" | "enabled") | undefined;
+      target?: components["schemas"]["ScheduleTarget"] | undefined;
     };
     /** ScheduleDuplicate */
     ScheduleDuplicate: {
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      } | null;
+      labels?:
+        | ({
+            [key: string]: string;
+          } | null)
+        | undefined;
       /** Name */
-      name?: string | null;
-      target?: components["schemas"]["ScheduleTarget"] | null;
-    };
-    /** ScheduleInvocation */
-    "ScheduleInvocation-Input": {
-      /** Agent Id */
-      agent_id: string;
-      /** Agent Revision Id */
-      agent_revision_id: string | null;
-      browser_binding?: components["schemas"]["BrowserBinding"] | null;
-      /** @default [] */
-      environments?: components["schemas"]["InitialMounts"];
-      /**
-       * Memories
-       * @default []
-       */
-      memories?: components["schemas"]["MemoryMount"][];
-      options?: components["schemas"]["RunOptions-Input"];
-      payload: components["schemas"]["MessagePayload"];
-    };
-    /** ScheduleInvocation */
-    "ScheduleInvocation-Output": {
-      /** Agent Id */
-      agent_id: string;
-      /** Agent Revision Id */
-      agent_revision_id: string | null;
-      browser_binding?: components["schemas"]["BrowserBinding"] | null;
-      /** @default [] */
-      environments?: components["schemas"]["InitialMounts"];
-      /**
-       * Memories
-       * @default []
-       */
-      memories?: components["schemas"]["MemoryMount"][];
-      options?: components["schemas"]["RunOptions-Output"];
-      payload: components["schemas"]["MessagePayload"];
+      name?: (string | null) | undefined;
+      target?: (components["schemas"]["ScheduleTarget"] | null) | undefined;
     };
     /** ScheduleOrigin */
     ScheduleOrigin: {
@@ -13862,9 +13852,10 @@ export interface components {
       /** Items */
       items: components["schemas"]["Schedule"][];
       /** Next Cursor */
-      next_cursor?: string | null;
+      next_cursor?: (string | null) | undefined;
       /** Unavailable */
-      unavailable?: components["schemas"]["UnavailableConfiguration"][];
+      unavailable?:
+        components["schemas"]["UnavailableConfiguration"][] | undefined;
     };
     /** SchedulePreview */
     SchedulePreview: {
@@ -13882,14 +13873,14 @@ export interface components {
        * Count
        * @default 5
        */
-      count?: number;
+      count?: number | undefined;
       schedule: components["schemas"]["ScheduleRule"];
     };
     ScheduleRule:
       | components["schemas"]["CronSchedule"]
       | components["schemas"]["OnceSchedule"];
     /** @enum {string} */
-    ScheduleState: "paused" | "enabled" | "completed" | "archived";
+    ScheduleState: "paused" | "enabled" | "completed" | "archived" | OpenString;
     /** ScheduleStatus */
     ScheduleStatus: {
       busy_occurrences: components["schemas"]["BusyOccurrencePage"];
@@ -13921,11 +13912,11 @@ export interface components {
        * @default new_thread
        * @enum {string}
        */
-      mode?: "new_thread" | "thread";
+      mode?: ("new_thread" | "thread") | undefined;
       /** Session Id */
-      session_id?: string | null;
+      session_id?: (string | null) | undefined;
       /** Thread Id */
-      thread_id?: string | null;
+      thread_id?: (string | null) | undefined;
     };
     /** ScheduleTime */
     ScheduleTime: {
@@ -13941,22 +13932,25 @@ export interface components {
       utc: string;
     };
     /** @enum {string} */
-    ScheduleTrigger: "scheduled" | "manual";
+    ScheduleTrigger: "scheduled" | "manual" | OpenString;
     /** ScheduleUpdate */
     ScheduleUpdate: {
       /** Description */
-      description?: string | null;
-      invocation?: components["schemas"]["ScheduleInvocation-Input"] | null;
+      description?: (string | null) | undefined;
+      invocation?:
+        (components["schemas"]["ScheduleInvocation"] | null) | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      } | null;
+      labels?:
+        | ({
+            [key: string]: string;
+          } | null)
+        | undefined;
       /** Max Lateness Seconds */
-      max_lateness_seconds?: number | null;
+      max_lateness_seconds?: (number | null) | undefined;
       /** Name */
-      name?: string | null;
-      schedule?: components["schemas"]["ScheduleRule"] | null;
-      target?: components["schemas"]["ScheduleTarget"] | null;
+      name?: (string | null) | undefined;
+      schedule?: (components["schemas"]["ScheduleRule"] | null) | undefined;
+      target?: (components["schemas"]["ScheduleTarget"] | null) | undefined;
     };
     /** SecretReference */
     SecretReference: {
@@ -13987,7 +13981,7 @@ export interface components {
       /** Run Id */
       run_id: string;
       /** Session Id */
-      session_id?: string | null;
+      session_id?: (string | null) | undefined;
       /** Trace Id */
       trace_id: string;
     };
@@ -13996,16 +13990,20 @@ export interface components {
       /** Metrics Data Source Id */
       metrics_data_source_id: string | null;
       /** Metrics Labels */
-      metrics_labels?: {
-        [key: string]: string;
-      };
+      metrics_labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
     };
     /** Series */
     Series: {
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      };
+      labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /** Metric */
       metric: string;
       /** Points */
@@ -14042,6 +14040,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** ServiceAccountCreate */
     ServiceAccountCreate: {
@@ -14049,14 +14048,14 @@ export interface components {
        * Description
        * @default
        */
-      description?: string;
+      description?: string | undefined;
       /** Name */
       name: string;
       /**
        * Role
        * @default runner
        */
-      role?: string;
+      role?: string | undefined;
     };
     /** ServiceAccountPage */
     ServiceAccountPage: {
@@ -14068,13 +14067,13 @@ export interface components {
     /** ServiceAccountUpdate */
     ServiceAccountUpdate: {
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
       /** Role */
-      role?: string | null;
+      role?: (string | null) | undefined;
       /** Status */
-      status?: ("active" | "disabled") | null;
+      status?: (("active" | "disabled") | null) | undefined;
     };
     /**
      * SessionApplicationSummary
@@ -14114,14 +14113,17 @@ export interface components {
      */
     SessionConfiguration: {
       /** Commands */
-      commands?: boolean | null;
-      egress?: components["schemas"]["EgressConfiguration"] | null;
-      egress_mode?: components["schemas"]["EgressMode"] | null;
-      isolation?: components["schemas"]["SessionIsolation"] | null;
-      lifecycle?: components["schemas"]["SessionLifecyclePolicy"] | null;
-      sandbox?: components["schemas"]["SandboxPolicy"] | null;
+      commands?: (boolean | null) | undefined;
+      egress?:
+        (components["schemas"]["EgressConfiguration"] | null) | undefined;
+      egress_mode?: (components["schemas"]["EgressMode"] | null) | undefined;
+      isolation?:
+        (components["schemas"]["SessionIsolation"] | null) | undefined;
+      lifecycle?:
+        (components["schemas"]["SessionLifecyclePolicy"] | null) | undefined;
+      sandbox?: (components["schemas"]["SandboxPolicy"] | null) | undefined;
       /** Working Directory */
-      working_directory?: string | null;
+      working_directory?: (string | null) | undefined;
     };
     /** SessionCreate */
     SessionCreate: {
@@ -14129,15 +14131,18 @@ export interface components {
        * Auto Recreate Lost Environment
        * @default true
        */
-      auto_recreate_lost_environment?: boolean;
+      auto_recreate_lost_environment?: boolean | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      };
-      memory?: components["schemas"]["SessionMemorySettings"] | null;
-      origin?: components["schemas"]["SessionOrigin"] | null;
+      labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
+      memory?:
+        (components["schemas"]["SessionMemorySettings"] | null) | undefined;
+      origin?: (components["schemas"]["SessionOrigin"] | null) | undefined;
       /** Title */
-      title?: string | null;
+      title?: (string | null) | undefined;
     };
     /** SessionCredential */
     SessionCredential: {
@@ -14169,7 +14174,7 @@ export interface components {
       /** Environment Name */
       environment_name: string;
       /** Error Code */
-      error_code?: string | null;
+      error_code?: (string | null) | undefined;
       /** Execution Active */
       execution_active: boolean;
       /** Inject Hosts */
@@ -14177,7 +14182,7 @@ export interface components {
       /** Native Session Id */
       native_session_id: string | null;
       /** Retry At */
-      retry_at?: string | null;
+      retry_at?: (string | null) | undefined;
       /** Session Version */
       session_version: number;
       status: components["schemas"]["ApplicationStatus"];
@@ -14200,7 +14205,7 @@ export interface components {
       /** Idle Timeout Ms */
       idle_timeout_ms: number;
       /** Max Lifetime Ms */
-      max_lifetime_ms?: number | null;
+      max_lifetime_ms?: (number | null) | undefined;
     };
     /**
      * SessionMemorySettings
@@ -14211,12 +14216,12 @@ export interface components {
        * Enabled
        * @default false
        */
-      enabled?: boolean;
+      enabled?: boolean | undefined;
       /**
        * Spaces
        * @default []
        */
-      spaces?: components["schemas"]["SpaceBinding"][];
+      spaces?: components["schemas"]["SpaceBinding"][] | undefined;
     };
     /**
      * SessionOrigin
@@ -14226,9 +14231,9 @@ export interface components {
       /** Application */
       application: string;
       /** External Id */
-      external_id?: string | null;
+      external_id?: (string | null) | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
     };
     /** SessionPage */
     SessionPage: {
@@ -14269,15 +14274,18 @@ export interface components {
     /** SessionUpdate */
     SessionUpdate: {
       /** Auto Recreate Lost Environment */
-      auto_recreate_lost_environment?: boolean;
+      auto_recreate_lost_environment?: boolean | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      } | null;
-      memory?: components["schemas"]["SessionMemorySettings"] | null;
-      origin?: components["schemas"]["SessionOrigin"] | null;
+      labels?:
+        | ({
+            [key: string]: string;
+          } | null)
+        | undefined;
+      memory?:
+        (components["schemas"]["SessionMemorySettings"] | null) | undefined;
+      origin?: (components["schemas"]["SessionOrigin"] | null) | undefined;
       /** Title */
-      title?: string | null;
+      title?: (string | null) | undefined;
     };
     /** SessionUsage */
     SessionUsage: {
@@ -14298,7 +14306,7 @@ export interface components {
     /** SessionView */
     SessionView: {
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       /** Auto Recreate Lost Environment */
       auto_recreate_lost_environment: boolean;
       /** Cost */
@@ -14318,21 +14326,21 @@ export interface components {
       };
       /** Last Run Id */
       last_run_id: string | null;
-      memory?: components["schemas"]["SessionMemorySettings"];
-      origin?: components["schemas"]["SessionOrigin"] | null;
-      preview?: components["schemas"]["SessionPreview"] | null;
+      memory?: components["schemas"]["SessionMemorySettings"] | undefined;
+      origin?: (components["schemas"]["SessionOrigin"] | null) | undefined;
+      preview?: (components["schemas"]["SessionPreview"] | null) | undefined;
       /**
        * Purpose
        * @default conversation
        * @enum {string}
        */
-      purpose?: "conversation" | "memory_organization";
+      purpose?: ("conversation" | "memory_organization") | undefined;
       /** Run Count */
       run_count: number;
       /** Schedule Id */
-      schedule_id?: string | null;
+      schedule_id?: (string | null) | undefined;
       /** Title */
-      title?: string | null;
+      title?: (string | null) | undefined;
       /** Unpriced Requests */
       unpriced_requests: number;
       /**
@@ -14344,9 +14352,10 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** @enum {string} */
-    Severity: "critical" | "warning" | "suggestion";
+    Severity: "critical" | "warning" | "suggestion" | OpenString;
     /**
      * SharedSkillSync
      * @description Publish mutable conventional names; the last completed publication wins.
@@ -14356,7 +14365,7 @@ export interface components {
        * Cleanup
        * @default false
        */
-      cleanup?: boolean;
+      cleanup?: boolean | undefined;
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
@@ -14366,7 +14375,7 @@ export interface components {
        * Overwrite
        * @default true
        */
-      overwrite?: boolean;
+      overwrite?: boolean | undefined;
     };
     /** ShellPreview */
     ShellPreview: {
@@ -14411,6 +14420,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /**
      * SkillCreate
@@ -14418,13 +14428,15 @@ export interface components {
      */
     SkillCreate: {
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      };
+      labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
       /** Source */
       source:
         | components["schemas"]["UploadSource"]
@@ -14433,15 +14445,17 @@ export interface components {
     /** SkillDuplicate */
     SkillDuplicate: {
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      } | null;
+      labels?:
+        | ({
+            [key: string]: string;
+          } | null)
+        | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
       /** Revision Id */
-      revision_id?: string | null;
+      revision_id?: (string | null) | undefined;
     };
     /** SkillFile */
     SkillFile: {
@@ -14516,9 +14530,9 @@ export interface components {
        * Make Default
        * @default true
        */
-      make_default?: boolean;
+      make_default?: boolean | undefined;
       /** Note */
-      note?: string | null;
+      note?: (string | null) | undefined;
       /** Source */
       source:
         | components["schemas"]["UploadSource"]
@@ -14548,20 +14562,22 @@ export interface components {
     /** SkillSelection */
     SkillSelection: {
       /** Revision Id */
-      revision_id?: string | null;
+      revision_id?: (string | null) | undefined;
       /** Skill Id */
       skill_id: string;
     };
     /** SkillUpdate */
     SkillUpdate: {
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      } | null;
+      labels?:
+        | ({
+            [key: string]: string;
+          } | null)
+        | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
     };
     /**
      * SkillValidate
@@ -14579,7 +14595,7 @@ export interface components {
      */
     SpaceBinding: {
       /** @default write */
-      access?: components["schemas"]["MemoryAccess"];
+      access?: components["schemas"]["MemoryAccess"] | undefined;
       /** Name */
       name: string;
       /** Space Id */
@@ -14588,29 +14604,29 @@ export interface components {
     /** SpaceOrganizationStatus */
     SpaceOrganizationStatus: {
       /** Active Run Id */
-      active_run_id?: string | null;
+      active_run_id?: (string | null) | undefined;
       /** Due At */
-      due_at?: string | null;
-      failure?: components["schemas"]["Failure"] | null;
+      due_at?: (string | null) | undefined;
+      failure?: (components["schemas"]["Failure"] | null) | undefined;
       /**
        * History Gap
        * @default false
        */
-      history_gap?: boolean;
+      history_gap?: boolean | undefined;
       /** Last Run Id */
-      last_run_id?: string | null;
+      last_run_id?: (string | null) | undefined;
       /**
        * Pending
        * @default false
        */
-      pending?: boolean;
+      pending?: boolean | undefined;
       /**
        * Processed Seq
        * @default 0
        */
-      processed_seq?: number;
+      processed_seq?: number | undefined;
       /** Session Id */
-      session_id?: string | null;
+      session_id?: (string | null) | undefined;
     };
     /** SpaceTarget */
     SpaceTarget: {
@@ -14760,7 +14776,7 @@ export interface components {
        * @default overview
        * @constant
        */
-      view?: "overview";
+      view?: "overview" | undefined;
     };
     /** SpanPage */
     SpanPage: {
@@ -14807,7 +14823,7 @@ export interface components {
        *       "usage"
        *     ]
        */
-      omitted_sections?: string[];
+      omitted_sections?: string[] | undefined;
       /** Parent Id */
       parent_id: string | null;
       /**
@@ -14828,7 +14844,7 @@ export interface components {
        * @default compact
        * @constant
        */
-      view?: "compact";
+      view?: "compact" | undefined;
     };
     /** StableRelease */
     StableRelease: {
@@ -14840,7 +14856,7 @@ export interface components {
       version: string;
     };
     /** @enum {string} */
-    StartupErrorPolicy: "skip" | "raise";
+    StartupErrorPolicy: "skip" | "raise" | OpenString;
     /** @enum {string} */
     State:
       | "reload_requested"
@@ -14848,7 +14864,8 @@ export interface components {
       | "unsupported"
       | "disabled"
       | "discovery_failed"
-      | "changed";
+      | "changed"
+      | OpenString;
     /** @enum {string} */
     Status:
       | "waiting"
@@ -14858,7 +14875,8 @@ export interface components {
       | "disabled"
       | "unsupported"
       | "not_ready"
-      | "capacity";
+      | "capacity"
+      | OpenString;
     /** StatusChange */
     StatusChange: {
       /**
@@ -14868,11 +14886,25 @@ export interface components {
       status: "ready" | "disabled";
     };
     /** @enum {string} */
-    Steering: "boundary" | "immediate";
+    Steering: "boundary" | "immediate" | OpenString;
+    /** StoreOnly */
+    StoreOnly: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "store_only";
+      agent_id?: never | undefined;
+      agent_revision_id?: never | undefined;
+      instruction?: never | undefined;
+      principal_id?: never | undefined;
+      session_id?: never | undefined;
+      thread_id?: never | undefined;
+    };
     /** StructuredOutputAlternative */
     StructuredOutputAlternative: {
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
@@ -14881,67 +14913,18 @@ export interface components {
       /** Name */
       name: string;
       /** Resources */
-      resources?: {
-        [key: string]: {
-          [key: string]: components["schemas"]["JsonValue"];
-        };
-      };
+      resources?:
+        | {
+            [key: string]: {
+              [key: string]: components["schemas"]["JsonValue"];
+            };
+          }
+        | undefined;
       /** Schema */
       schema: {
         [key: string]: components["schemas"]["JsonValue"];
       };
-    };
-    /** SubagentSelection */
-    "SubagentSelection-Input": {
-      /** Agent Id */
-      agent_id: string;
-      context?: components["schemas"]["DelegationContextPolicy"];
-      /** Description */
-      description?: string | null;
-      environment?: components["schemas"]["ChildEnvironmentPolicy"];
-      /** Revision Id */
-      revision_id?: string | null;
-      usage_limits?: components["schemas"]["UsageLimits-Input"] | null;
-    };
-    /** SubagentSelection */
-    "SubagentSelection-Output": {
-      /** Agent Id */
-      agent_id: string;
-      context?: components["schemas"]["DelegationContextPolicy"];
-      /** Description */
-      description?: string | null;
-      environment?: components["schemas"]["ChildEnvironmentPolicy"];
-      /** Revision Id */
-      revision_id?: string | null;
-      usage_limits?: components["schemas"]["UsageLimits-Output"] | null;
-    };
-    /** Subagents */
-    "Subagents-Input": {
-      dynamic?: components["schemas"]["DynamicSubagents-Input"];
-      /**
-       * Mode
-       * @default async
-       * @enum {string}
-       */
-      mode?: "inline" | "async";
-      /** Named */
-      named?: {
-        [key: string]: components["schemas"]["SubagentSelection-Input"];
-      };
-    };
-    /** Subagents */
-    "Subagents-Output": {
-      dynamic?: components["schemas"]["DynamicSubagents-Output"];
-      /**
-       * Mode
-       * @default async
-       * @enum {string}
-       */
-      mode?: "inline" | "async";
-      /** Named */
-      named?: {
-        [key: string]: components["schemas"]["SubagentSelection-Output"];
-      };
+      mode?: never | undefined;
     };
     /**
      * Submitted
@@ -14983,6 +14966,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /**
      * SubscriptionCreate
@@ -14993,14 +14977,14 @@ export interface components {
        * Enabled
        * @default true
        */
-      enabled?: boolean;
-      filter?: components["schemas"]["SubscriptionFilter"];
+      enabled?: boolean | undefined;
+      filter?: components["schemas"]["SubscriptionFilter"] | undefined;
       /** Kinds */
       kinds: components["schemas"]["LifecycleKind"][];
       /** Name */
       name: string;
       /** Signing Secret */
-      signing_secret?: string | null;
+      signing_secret?: (string | null) | undefined;
       /** Url */
       url: string;
     };
@@ -15010,13 +14994,13 @@ export interface components {
      */
     SubscriptionFilter: {
       /** Agent Id */
-      agent_id?: string | null;
+      agent_id?: (string | null) | undefined;
       /** Schedule Id */
-      schedule_id?: string | null;
+      schedule_id?: (string | null) | undefined;
       /** Session Id */
-      session_id?: string | null;
+      session_id?: (string | null) | undefined;
       /** Thread Id */
-      thread_id?: string | null;
+      thread_id?: (string | null) | undefined;
     };
     /** SubscriptionPage */
     SubscriptionPage: {
@@ -15031,64 +15015,78 @@ export interface components {
      */
     SubscriptionUpdate: {
       /** Enabled */
-      enabled?: boolean | null;
-      filter?: components["schemas"]["SubscriptionFilter"] | null;
+      enabled?: (boolean | null) | undefined;
+      filter?: (components["schemas"]["SubscriptionFilter"] | null) | undefined;
       /** Kinds */
-      kinds?: components["schemas"]["LifecycleKind"][] | null;
+      kinds?: (components["schemas"]["LifecycleKind"][] | null) | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
       /** Signing Secret */
-      signing_secret?: string | null;
+      signing_secret?: (string | null) | undefined;
       /** Url */
-      url?: string | null;
+      url?: (string | null) | undefined;
+    };
+    /** SuccessfulResponse */
+    SuccessfulResponse: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      status: "succeeded";
+      value: components["schemas"]["JsonValue"];
     };
     /** SystemInfo */
     SystemInfo: {
       /** Architecture */
-      architecture?: string | null;
+      architecture?: (string | null) | undefined;
       /** Cpu Model */
-      cpu_model?: string | null;
+      cpu_model?: (string | null) | undefined;
       /** Kernel Version */
-      kernel_version?: string | null;
+      kernel_version?: (string | null) | undefined;
       os: components["schemas"]["OperatingSystem"];
       /** Os Version */
-      os_version?: string | null;
+      os_version?: (string | null) | undefined;
     };
     /** SystemMetrics */
     SystemMetrics: {
       /** Commit Limit Bytes */
-      commit_limit_bytes?: number | null;
+      commit_limit_bytes?: (number | null) | undefined;
       /** Commit Total Bytes */
-      commit_total_bytes?: number | null;
+      commit_total_bytes?: (number | null) | undefined;
       /** Cpu Busy Percent */
-      cpu_busy_percent?: number | null;
-      cpu_time_seconds?: components["schemas"]["CpuTimeSeconds"] | null;
+      cpu_busy_percent?: (number | null) | undefined;
+      cpu_time_seconds?:
+        (components["schemas"]["CpuTimeSeconds"] | null) | undefined;
       /** Handle Count */
-      handle_count?: number | null;
+      handle_count?: (number | null) | undefined;
       /** Logical Cpu Count */
-      logical_cpu_count?: number | null;
+      logical_cpu_count?: (number | null) | undefined;
       /** Memory Available Bytes */
-      memory_available_bytes?: number | null;
+      memory_available_bytes?: (number | null) | undefined;
       /** Memory Cache Bytes */
-      memory_cache_bytes?: number | null;
+      memory_cache_bytes?: (number | null) | undefined;
       /** Memory Compressed Bytes */
-      memory_compressed_bytes?: number | null;
+      memory_compressed_bytes?: (number | null) | undefined;
       /** Memory Total Bytes */
-      memory_total_bytes?: number | null;
+      memory_total_bytes?: (number | null) | undefined;
       /** Memory Wired Bytes */
-      memory_wired_bytes?: number | null;
-      pressure?: components["schemas"]["Pressures"] | null;
+      memory_wired_bytes?: (number | null) | undefined;
+      pressure?: (components["schemas"]["Pressures"] | null) | undefined;
       /** Process Count */
-      process_count?: number | null;
+      process_count?: (number | null) | undefined;
       /** Swap Total Bytes */
-      swap_total_bytes?: number | null;
+      swap_total_bytes?: (number | null) | undefined;
       /** Swap Used Bytes */
-      swap_used_bytes?: number | null;
+      swap_used_bytes?: (number | null) | undefined;
       /** Thread Count */
-      thread_count?: number | null;
+      thread_count?: (number | null) | undefined;
     };
     /** @enum {string} */
-    SystemPreset: "general" | "journal";
+    SystemPreset: "general" | "journal" | OpenString;
+    Target:
+      | components["schemas"]["StoreOnly"]
+      | components["schemas"]["EventThreadTarget"]
+      | components["schemas"]["ExistingThreadTarget"];
     /** Template */
     Template: {
       config: components["schemas"]["TemplateConfig"];
@@ -15126,31 +15124,36 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /** TemplateConfig */
     TemplateConfig: {
       /** Delete After Seconds */
-      delete_after_seconds?: number | null;
+      delete_after_seconds?: (number | null) | undefined;
       /** Recipe */
-      recipe?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
-      reclamation?: components["schemas"]["Reclamation"] | null;
+      recipe?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      reclamation?: (components["schemas"]["Reclamation"] | null) | undefined;
       /**
        * Stop After Seconds
        * @default 1800
        */
-      stop_after_seconds?: number | null;
+      stop_after_seconds?: (number | null) | undefined;
     };
     /** TemplateCreate */
     TemplateCreate: {
-      config?: components["schemas"]["TemplateConfig"];
+      config?: components["schemas"]["TemplateConfig"] | undefined;
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      };
+      labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /** Name */
       name: string;
       /** Provider Id */
@@ -15159,13 +15162,15 @@ export interface components {
     /** TemplateDuplicate */
     TemplateDuplicate: {
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      } | null;
+      labels?:
+        | ({
+            [key: string]: string;
+          } | null)
+        | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
     };
     /** TemplatePage */
     TemplatePage: {
@@ -15183,19 +15188,21 @@ export interface components {
      *     refuses new environments, including reserved ones never created; created ones keep working.
      */
     TemplateUpdate: {
-      config?: components["schemas"]["TemplateConfig"] | null;
+      config?: (components["schemas"]["TemplateConfig"] | null) | undefined;
       /** Description */
-      description?: string | null;
+      description?: (string | null) | undefined;
       /** Enabled */
-      enabled?: boolean | null;
+      enabled?: (boolean | null) | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      } | null;
+      labels?:
+        | ({
+            [key: string]: string;
+          } | null)
+        | undefined;
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
       /** Provider Id */
-      provider_id?: string | null;
+      provider_id?: (string | null) | undefined;
     };
     /** TextPart */
     TextPart: {
@@ -15206,9 +15213,9 @@ export interface components {
        * @enum {string}
        */
       type: "text";
-      asset_id?: never;
-      url?: never;
-      value?: never;
+      asset_id?: never | undefined;
+      url?: never | undefined;
+      value?: never | undefined;
     };
     /**
      * TextRead
@@ -15218,7 +15225,7 @@ export interface components {
       /** Has More */
       has_more: boolean;
       /** Match Offset */
-      match_offset?: number | null;
+      match_offset?: (number | null) | undefined;
       /**
        * Media Type
        * @enum {string}
@@ -15229,26 +15236,91 @@ export interface components {
       /** Offset */
       offset: number;
       /** Query */
-      query?: string | null;
+      query?: (string | null) | undefined;
       /**
        * Representation
        * @default fragment
        * @constant
        */
-      representation?: "fragment";
+      representation?: "fragment" | undefined;
       /** Source */
       source: string;
       /**
        * Source Truncated
        * @default false
        */
-      source_truncated?: boolean;
+      source_truncated?: boolean | undefined;
       /** Text */
       text: string;
       /** Total Chars */
       total_chars: number;
       /** Version */
       version: string;
+    };
+    /** ThreadDetail */
+    ThreadDetail: {
+      /** App Id */
+      readonly app_id?: (string | null) | undefined;
+      /** Archived At */
+      archived_at: string | null;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Current Run Id */
+      current_run_id: string | null;
+      /** Environment Mounts */
+      environment_mounts: components["schemas"]["MountView"][];
+      execution?:
+        (components["schemas"]["ExecutionOverride"] | null) | undefined;
+      /** Id */
+      id: string;
+      /** Labels */
+      labels: {
+        [key: string]: string;
+      };
+      /** Last Run Id */
+      last_run_id: string | null;
+      /** Mcp Headers */
+      mcp_headers: {
+        [key: string]: {
+          [key: string]: string;
+        };
+      };
+      /**
+       * Origin
+       * @enum {string}
+       */
+      origin: "new" | "fork" | "child";
+      /** Origin Run Id */
+      origin_run_id: string | null;
+      /** Origin Thread Id */
+      origin_thread_id: string | null;
+      /** Origin Tool Call Id */
+      origin_tool_call_id: string | null;
+      /**
+       * Purpose
+       * @default conversation
+       * @enum {string}
+       */
+      purpose?: ("conversation" | "memory_organization") | undefined;
+      /** Schedule Occurrence Id */
+      schedule_occurrence_id?: (string | null) | undefined;
+      /** Session Id */
+      session_id: string;
+      /** Subagent */
+      subagent: string | null;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      /** Version */
+      version: number;
+      /** Workspace Id */
+      workspace_id: string;
+      readonly etag: string;
     };
     /**
      * ThreadNavigation
@@ -15317,7 +15389,7 @@ export interface components {
       /** Agent Revision Id */
       agent_revision_id: string | null;
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       /** Attempts */
       attempts: number;
       /** Cost */
@@ -15356,7 +15428,7 @@ export interface components {
       thread_id: string;
       trigger: components["schemas"]["Trigger"];
       /** Trigger App Id */
-      readonly trigger_app_id?: string | null;
+      readonly trigger_app_id?: (string | null) | undefined;
       /** Unpriced Requests */
       unpriced_requests: number;
       /**
@@ -15369,6 +15441,7 @@ export interface components {
       wait_reason: components["schemas"]["WaitReason"] | null;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     /**
      * ThreadRunPage
@@ -15386,17 +15459,20 @@ export interface components {
     };
     /** ThreadUpdate */
     ThreadUpdate: {
-      execution?: components["schemas"]["ExecutionOverride"] | null;
+      execution?:
+        (components["schemas"]["ExecutionOverride"] | null) | undefined;
       /** Labels */
-      labels?: {
-        [key: string]: string;
-      } | null;
-      mcp_headers?: components["schemas"]["McpHeaders"] | null;
+      labels?:
+        | ({
+            [key: string]: string;
+          } | null)
+        | undefined;
+      mcp_headers?: (components["schemas"]["McpHeaders"] | null) | undefined;
     };
     /** ThreadView */
     ThreadView: {
       /** App Id */
-      readonly app_id?: string | null;
+      readonly app_id?: (string | null) | undefined;
       /** Archived At */
       archived_at: string | null;
       /**
@@ -15406,7 +15482,8 @@ export interface components {
       created_at: string;
       /** Current Run Id */
       current_run_id: string | null;
-      execution?: components["schemas"]["ExecutionOverride"] | null;
+      execution?:
+        (components["schemas"]["ExecutionOverride"] | null) | undefined;
       /** Id */
       id: string;
       /** Labels */
@@ -15437,9 +15514,9 @@ export interface components {
        * @default conversation
        * @enum {string}
        */
-      purpose?: "conversation" | "memory_organization";
+      purpose?: ("conversation" | "memory_organization") | undefined;
       /** Schedule Occurrence Id */
-      schedule_occurrence_id?: string | null;
+      schedule_occurrence_id?: (string | null) | undefined;
       /** Session Id */
       session_id: string;
       /** Subagent */
@@ -15453,6 +15530,7 @@ export interface components {
       version: number;
       /** Workspace Id */
       workspace_id: string;
+      readonly etag: string;
     };
     ToolCallId: string;
     /** ToolDefinition */
@@ -15470,7 +15548,7 @@ export interface components {
        * Description
        * @default
        */
-      description?: string;
+      description?: string | undefined;
       /** Display Name */
       display_name: string;
       /** Execution Id */
@@ -15488,16 +15566,18 @@ export interface components {
     /** ToolExecutionOverride */
     ToolExecutionOverride: {
       /** Foreground Wait Seconds */
-      foreground_wait_seconds?: number | null;
+      foreground_wait_seconds?: (number | null) | undefined;
       /** Mode */
-      mode?: ("inline" | "auto") | null;
+      mode?: (("inline" | "auto") | null) | undefined;
     };
     /** ToolInfo */
     ToolInfo: {
       /** Annotations */
-      annotations?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
+      annotations?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
       /** Description */
       description: string | null;
       /** Input Schema */
@@ -15505,17 +15585,21 @@ export interface components {
         [key: string]: components["schemas"]["JsonValue"];
       };
       /** Metadata */
-      metadata?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
+      metadata?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
       /** Name */
       name: string;
       /** Output Schema */
-      output_schema?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      } | null;
+      output_schema?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
       /** Provider Version */
-      provider_version?: string | null;
+      provider_version?: (string | null) | undefined;
     };
     /** ToolPage */
     ToolPage: {
@@ -15525,7 +15609,7 @@ export interface components {
       next_cursor: string | null;
     };
     /** @enum {string} */
-    ToolPermissionMode: "allow" | "deny" | "ask" | "review";
+    ToolPermissionMode: "allow" | "deny" | "ask" | "review" | OpenString;
     ToolPermissionSetting:
       components["schemas"]["ToolPermissionMode"] | "inherit";
     /**
@@ -15546,25 +15630,29 @@ export interface components {
      */
     ToolReviewRule: {
       /** On Flagged */
-      on_flagged?: ("deny" | "approval_required") | null;
-      risk_threshold?: components["schemas"]["ToolRiskLevel"] | null;
+      on_flagged?: (("deny" | "approval_required") | null) | undefined;
+      risk_threshold?:
+        (components["schemas"]["ToolRiskLevel"] | null) | undefined;
     };
     /**
      * ToolRiskLevel
      * @enum {string}
      */
-    ToolRiskLevel: "low" | "medium" | "high" | "extra_high";
+    ToolRiskLevel: "low" | "medium" | "high" | "extra_high" | OpenString;
     /**
      * ToolSearch
      * @description Presentation of already-selected sources, composed by Harness once per agent.
      */
     ToolSearch: {
-      automatic?: components["schemas"]["AutomaticToolSearch"] | null;
-      config?: components["schemas"]["ToolSearchConfig"];
+      automatic?:
+        (components["schemas"]["AutomaticToolSearch"] | null) | undefined;
+      config?: components["schemas"]["ToolSearchConfig"] | undefined;
       /** Groups */
-      groups?: {
-        [key: string]: components["schemas"]["ToolSearchGroup"];
-      };
+      groups?:
+        | {
+            [key: string]: components["schemas"]["ToolSearchGroup"];
+          }
+        | undefined;
     };
     /**
      * ProxyToolSearchConfig
@@ -15575,43 +15663,43 @@ export interface components {
        * Call Name
        * @default call_tool
        */
-      call_name?: string;
+      call_name?: string | undefined;
       /**
        * Describe Name
        * @default describe_tool
        */
-      describe_name?: string;
+      describe_name?: string | undefined;
       /**
        * Groups Name
        * @default list_tool_groups
        */
-      groups_name?: string;
+      groups_name?: string | undefined;
       /**
        * List Name
        * @default list_tools
        */
-      list_name?: string;
+      list_name?: string | undefined;
       /**
        * Max Results
        * @default 10
        */
-      max_results?: number;
+      max_results?: number | undefined;
       /**
        * Max Search Bytes
        * @default 32768
        */
-      max_search_bytes?: number;
+      max_search_bytes?: number | undefined;
       /**
        * Mode
        * @default proxy
        * @constant
        */
-      mode?: "proxy";
+      mode?: "proxy" | undefined;
       /**
        * Search Name
        * @default discover_tools
        */
-      search_name?: string;
+      search_name?: string | undefined;
     };
     /** ToolSearchGroup */
     ToolSearchGroup: {
@@ -15619,38 +15707,40 @@ export interface components {
        * Capabilities
        * @default []
        */
-      capabilities?: components["schemas"]["BuiltinToolsetKey"][];
+      capabilities?: components["schemas"]["BuiltinToolsetKey"][] | undefined;
       /**
        * Connections
        * @default []
        */
-      connections?: string[];
+      connections?: string[] | undefined;
       /** Description */
       description: string;
       /**
        * Platform
        * @default false
        */
-      platform?: boolean;
+      platform?: boolean | undefined;
       /**
        * Plugins
        * @default []
        */
-      plugins?: string[];
+      plugins?: string[] | undefined;
     };
     /** ToolSelection */
     ToolSelection: {
       /** Config */
-      config?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
+      config?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
       /**
        * Enabled
        * @default true
        */
-      enabled?: boolean;
+      enabled?: boolean | undefined;
       /** @default inherit */
-      permission?: components["schemas"]["ToolPermissionSetting"];
+      permission?: components["schemas"]["ToolPermissionSetting"] | undefined;
     };
     /** ToolsetCatalog */
     ToolsetCatalog: {
@@ -15672,7 +15762,7 @@ export interface components {
        * Description
        * @default
        */
-      description?: string;
+      description?: string | undefined;
       /** Display Name */
       display_name: string;
       key: components["schemas"]["ToolsetKey"];
@@ -15680,7 +15770,7 @@ export interface components {
        * Platform
        * @default false
        */
-      platform?: boolean;
+      platform?: boolean | undefined;
       /** Tools */
       tools: components["schemas"]["ToolDefinition"][];
     };
@@ -15690,18 +15780,22 @@ export interface components {
     /** ToolsetSelection */
     ToolsetSelection: {
       /** Config */
-      config?: {
-        [key: string]: components["schemas"]["JsonValue"];
-      };
+      config?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
       /**
        * Enabled
        * @default true
        */
-      enabled?: boolean;
+      enabled?: boolean | undefined;
       /** Tools */
-      tools?: {
-        [key: string]: components["schemas"]["ToolSelection"];
-      };
+      tools?:
+        | {
+            [key: string]: components["schemas"]["ToolSelection"];
+          }
+        | undefined;
     };
     /**
      * TraceBackend
@@ -15736,7 +15830,10 @@ export interface components {
       total: number;
     };
     /** @enum {string} */
+    Transport: "websocket" | "webrtc" | OpenString;
+    /** @enum {string} */
     Trigger:
+      | "realtime"
       | "input"
       | "queued"
       | "resume"
@@ -15745,7 +15842,37 @@ export interface components {
       | "tool_result"
       | "browser_handback"
       | "desktop_handback"
-      | "spawned";
+      | "spawned"
+      | OpenString;
+    /** TriggerCreate */
+    TriggerCreate: {
+      /** Connection Id */
+      connection_id: string;
+      /** Event Type */
+      event_type: string;
+      /** Name */
+      name: string;
+      /** Parameters */
+      parameters?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      target?: components["schemas"]["Target"] | undefined;
+    };
+    /** TriggerPage */
+    TriggerPage: {
+      /** Items */
+      items: components["schemas"]["ConnectorTrigger"][];
+      /** Next Cursor */
+      next_cursor: string | null;
+    };
+    /** TriggerUpdate */
+    TriggerUpdate: {
+      /** Name */
+      name?: (string | null) | undefined;
+      target?: (components["schemas"]["Target"] | null) | undefined;
+    };
     /** TypedQuery */
     TypedQuery: {
       /**
@@ -15753,7 +15880,7 @@ export interface components {
        * @default configured
        * @enum {string}
        */
-      history?: "configured" | "temporary";
+      history?: ("configured" | "temporary") | undefined;
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
@@ -15798,8 +15925,8 @@ export interface components {
             | "cgroup_io_read_operations_per_second"
             | "cgroup_io_write_operations_per_second"
           );
-      expression?: never;
-      source_id?: never;
+      expression?: never | undefined;
+      source_id?: never | undefined;
     };
     /**
      * UnavailableConfiguration
@@ -15815,7 +15942,7 @@ export interface components {
        * @default configuration_unavailable
        * @constant
        */
-      reason?: "configuration_unavailable";
+      reason?: "configuration_unavailable" | undefined;
     };
     /** UnlimitedCpuLimit */
     UnlimitedCpuLimit: {
@@ -15824,8 +15951,8 @@ export interface components {
        * @enum {string}
        */
       kind: "unlimited";
-      period_usec?: never;
-      quota_usec?: never;
+      period_usec?: never | undefined;
+      quota_usec?: never | undefined;
     };
     /** UnlimitedMemoryLimit */
     UnlimitedMemoryLimit: {
@@ -15834,7 +15961,7 @@ export interface components {
        * @enum {string}
        */
       kind: "unlimited";
-      bytes?: never;
+      bytes?: never | undefined;
     };
     /** UpdateNotices */
     UpdateNotices: {
@@ -15878,22 +16005,6 @@ export interface components {
       /** Upload Id */
       upload_id: string;
     };
-    /**
-     * UrlInputSupport
-     * @description URL subtypes consumed natively by the selected transport.
-     */
-    "UrlInputSupport-Input": {
-      /** Video */
-      video?: components["schemas"]["VideoUrlType"][];
-    };
-    /**
-     * UrlInputSupport
-     * @description URL subtypes consumed natively by the selected transport.
-     */
-    "UrlInputSupport-Output": {
-      /** Video */
-      video?: string[];
-    };
     /** UrlPart */
     UrlPart: {
       /**
@@ -15903,80 +16014,14 @@ export interface components {
       type: "url";
       /** Url */
       url: string;
-      text?: never;
-      asset_id?: never;
-      value?: never;
+      text?: never | undefined;
+      asset_id?: never | undefined;
+      value?: never | undefined;
     };
     /** UsageLimit */
     UsageLimit: {
       /** Requests */
       requests: number;
-    };
-    /**
-     * UsageLimits
-     * @description Limits on model usage.
-     *
-     *     The request count is tracked by Pydantic AI, and the request limit is checked at the start of each step of the
-     *     agent loop. Token counts are provided in responses from the model, and the token limits are checked after each response.
-     *
-     *     Each of the limits can be set to `None` to disable that limit.
-     */
-    "UsageLimits-Input": {
-      /** Cost Limit */
-      cost_limit?: number | string | null;
-      /**
-       * Count Tokens Before Request
-       * @default false
-       */
-      count_tokens_before_request?: boolean;
-      /** Input Tokens Limit */
-      input_tokens_limit?: number | null;
-      /** Output Tokens Limit */
-      output_tokens_limit?: number | null;
-      /** Per Request Input Tokens Limit */
-      per_request_input_tokens_limit?: number | null;
-      /**
-       * Request Limit
-       * @default 50
-       */
-      request_limit?: number | null;
-      /** Tool Calls Limit */
-      tool_calls_limit?: number | null;
-      /** Total Tokens Limit */
-      total_tokens_limit?: number | null;
-    };
-    /**
-     * UsageLimits
-     * @description Limits on model usage.
-     *
-     *     The request count is tracked by Pydantic AI, and the request limit is checked at the start of each step of the
-     *     agent loop. Token counts are provided in responses from the model, and the token limits are checked after each response.
-     *
-     *     Each of the limits can be set to `None` to disable that limit.
-     */
-    "UsageLimits-Output": {
-      /** Cost Limit */
-      cost_limit?: string | null;
-      /**
-       * Count Tokens Before Request
-       * @default false
-       */
-      count_tokens_before_request?: boolean;
-      /** Input Tokens Limit */
-      input_tokens_limit?: number | null;
-      /** Output Tokens Limit */
-      output_tokens_limit?: number | null;
-      /** Per Request Input Tokens Limit */
-      per_request_input_tokens_limit?: number | null;
-      /**
-       * Request Limit
-       * @default 50
-       */
-      request_limit?: number | null;
-      /** Tool Calls Limit */
-      tool_calls_limit?: number | null;
-      /** Total Tokens Limit */
-      total_tokens_limit?: number | null;
     };
     /** UsageOverview */
     UsageOverview: {
@@ -15984,7 +16029,7 @@ export interface components {
       daily: components["schemas"]["DailyUsage"][];
       runs: components["schemas"]["RunMetrics"];
       /** Series */
-      series?: components["schemas"]["UsageSeries"][];
+      series?: components["schemas"]["UsageSeries"][] | undefined;
       usage: components["schemas"]["ModelMetrics"];
     };
     /** UsageSeries */
@@ -16004,14 +16049,14 @@ export interface components {
     /** UserKeyCreate */
     UserKeyCreate: {
       /** Expires At */
-      expires_at?: string | null;
+      expires_at?: (string | null) | undefined;
       /** Name */
       name: string;
       /** Workspace Id */
       workspace_id: string;
     };
     /** @enum {string} */
-    Verb: "read" | "run" | "write" | "admin";
+    Verb: "read" | "run" | "write" | "admin" | OpenString;
     /** VercelOption */
     VercelOption: {
       /** Id */
@@ -16022,7 +16067,7 @@ export interface components {
     /** VercelOptions */
     VercelOptions: {
       /** Cursor */
-      cursor?: number | null;
+      cursor?: (number | null) | undefined;
       /** Items */
       items: components["schemas"]["VercelOption"][];
     };
@@ -16034,9 +16079,9 @@ export interface components {
        */
       api_key: string;
       /** Cursor */
-      cursor?: number | null;
+      cursor?: (number | null) | undefined;
       /** Team Id */
-      team_id?: string | null;
+      team_id?: (string | null) | undefined;
     };
     /**
      * VideoInputPolicy
@@ -16048,18 +16093,18 @@ export interface components {
        * @description Maximum Base64-encoded bytes per video and in aggregate per model request.
        * @default 10485760
        */
-      max_video_bytes?: number;
+      max_video_bytes?: number | undefined;
     };
     /**
      * VideoUrlType
      * @enum {string}
      */
-    VideoUrlType: "youtube";
+    VideoUrlType: "youtube" | OpenString;
     /**
      * VmBackend
      * @enum {string}
      */
-    VmBackend: "boxlite" | "microsandbox";
+    VmBackend: "boxlite" | "microsandbox" | OpenString;
     /** VmIsolation */
     VmIsolation: {
       backend: components["schemas"]["VmBackend"];
@@ -16078,7 +16123,7 @@ export interface components {
        * Mounts
        * @default []
        */
-      mounts?: components["schemas"]["VmMount"][];
+      mounts?: components["schemas"]["VmMount"][] | undefined;
     };
     /** VmMount */
     VmMount: {
@@ -16095,9 +16140,31 @@ export interface components {
       target: string;
     };
     /** @enum {string} */
-    WaitReason: "approval" | "call" | "multiple" | "desktop_control";
+    WaitReason:
+      "approval" | "call" | "multiple" | "desktop_control" | OpenString;
     /** @enum {string} */
-    WebOperation: "search" | "scrape";
+    WebOperation: "search" | "scrape" | OpenString;
+    /** Webhook */
+    Webhook: {
+      /** Configured */
+      configured: boolean;
+      /** Failure */
+      failure: string | null;
+      /** Operation */
+      operation: string | null;
+      /** Provider Id */
+      provider_id: string;
+      /** Remote Id */
+      remote_id: string | null;
+      /** Retryable */
+      retryable: boolean;
+      /** Secret Version */
+      secret_version: number;
+      /** Url */
+      url: string | null;
+      /** Version */
+      version: number;
+    };
     /**
      * WebhookDelivery
      * @description One webhook outbox row; its ID is the delivery ID receivers deduplicate by.
@@ -16165,6 +16232,7 @@ export interface components {
       updated_at: string;
       /** Version */
       version: number;
+      readonly etag: string;
     };
     /** WorkspaceCreate */
     WorkspaceCreate: {
@@ -16194,12 +16262,12 @@ export interface components {
     /** WorkspaceUpdate */
     WorkspaceUpdate: {
       /** Name */
-      name?: string | null;
+      name?: (string | null) | undefined;
     };
     /** Takeover */
     a13n_service__runs__browsers__schemas__Takeover: {
       /** Lease Seconds */
-      lease_seconds?: number | null;
+      lease_seconds?: (number | null) | undefined;
       /** Thread Id */
       thread_id: string;
     };
@@ -16216,24 +16284,24 @@ export interface components {
        */
       expires_at: string;
       /** Generation */
-      generation?: number | null;
+      generation?: (number | null) | undefined;
       /** Password */
-      password?: string | null;
+      password?: (string | null) | undefined;
       /**
        * Protocol
        * @default iframe
        * @enum {string}
        */
-      protocol?: "iframe" | "vnc";
+      protocol?: ("iframe" | "vnc") | undefined;
       /** Token */
-      token?: string | null;
+      token?: (string | null) | undefined;
       /** Url */
       url: string;
     };
     /** Takeover */
     a13n_service__runs__environments__desktop__schemas__Takeover: {
       /** Lease Seconds */
-      lease_seconds?: number | null;
+      lease_seconds?: (number | null) | undefined;
       /** Thread Id */
       thread_id: string;
     };
@@ -16256,9 +16324,582 @@ export interface components {
       /** Password */
       password: string;
       /** Viewer Id */
-      viewer_id?: string | null;
+      viewer_id?: (string | null) | undefined;
       /** Websocket Url */
       websocket_url: string;
+    };
+    /** AgentConfig */
+    AgentConfig: {
+      /**
+       * Async User Questions
+       * @default false
+       */
+      async_user_questions?: boolean | undefined;
+      background_compaction?:
+        components["schemas"]["BackgroundCompactionPolicy"] | undefined;
+      /**
+       * Builtin Skills
+       * @default []
+       */
+      builtin_skills?: components["schemas"]["BuiltinSkillName"][] | undefined;
+      /**
+       * Client Tools
+       * @default []
+       */
+      client_tools?:
+        components["schemas"]["ClientToolDefinition"][] | undefined;
+      /**
+       * Connection Tools
+       * @default []
+       */
+      connection_tools?:
+        components["schemas"]["ConnectionSelection"][] | undefined;
+      /** Default Environment Id */
+      default_environment_id?: (string | null) | undefined;
+      /** Default Environment Template Id */
+      default_environment_template_id?: (string | null) | undefined;
+      default_session_configuration?:
+        (components["schemas"]["SessionConfiguration"] | null) | undefined;
+      execution?:
+        (components["schemas"]["ExecutionOverride"] | null) | undefined;
+      /**
+       * Instructions
+       * @default
+       */
+      instructions?: string | undefined;
+      /**
+       * Lazy Environment
+       * @default true
+       */
+      lazy_environment?:
+        (("on_demand" | "warmup" | "eager") | boolean) | undefined;
+      media_understanding?:
+        components["schemas"]["MediaUnderstandingSelection"] | undefined;
+      memory?: components["schemas"]["SessionMemorySettings"] | undefined;
+      /**
+       * Memory Mounts
+       * @default []
+       */
+      memory_mounts?: components["schemas"]["MemoryMount"][] | undefined;
+      /** Model */
+      model: string;
+      model_characteristics?:
+        components["schemas"]["AgentModelCharacteristics"] | undefined;
+      /** Model Settings */
+      model_settings?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      output_spec?: (components["schemas"]["OutputSpec"] | null) | undefined;
+      /**
+       * Plugins
+       * @default []
+       */
+      plugins?: components["schemas"]["PluginSelection"][] | undefined;
+      /**
+       * Respect Mcp Annotations
+       * @default false
+       */
+      respect_mcp_annotations?: boolean | undefined;
+      retries?: (components["schemas"]["RetryConfig"] | null) | undefined;
+      reviewer?: (components["schemas"]["AgentReviewer"] | null) | undefined;
+      /** Skill Sync */
+      skill_sync?:
+        | (
+            | components["schemas"]["SharedSkillSync"]
+            | components["schemas"]["IsolatedSkillSync"]
+          )
+        | undefined;
+      /**
+       * Skills
+       * @default []
+       */
+      skills?: components["schemas"]["SkillSelection"][] | undefined;
+      subagents?: components["schemas"]["Subagents"] | undefined;
+      /**
+       * Summarize
+       * @default false
+       */
+      summarize?: boolean | undefined;
+      /** Tool Search */
+      tool_search?:
+        | (
+            | components["schemas"]["ToolSearch"]
+            | components["schemas"]["NativeToolSearch"]
+            | null
+          )
+        | undefined;
+      /** Toolsets */
+      toolsets?:
+        | {
+            [key: string]: components["schemas"]["ToolsetSelection"];
+          }
+        | undefined;
+      /**
+       * User Questions
+       * @default false
+       */
+      user_questions?: boolean | undefined;
+    };
+    /**
+     * AgentOverride
+     * @description What one run changes of its revision's configuration; an omitted or null field keeps the revision's.
+     *
+     *     `toolsets` replaces whole toolsets; `retries` replaces supplied members.
+     *     Every other field, including `subagents`, replaces the whole value.
+     */
+    AgentOverride: {
+      /** Builtin Skills */
+      builtin_skills?:
+        (components["schemas"]["BuiltinSkillName"][] | null) | undefined;
+      /** Client Tools */
+      client_tools?:
+        (components["schemas"]["ClientToolDefinition"][] | null) | undefined;
+      /** Connection Tools */
+      connection_tools?:
+        (components["schemas"]["ConnectionSelection"][] | null) | undefined;
+      /** Instructions */
+      instructions?: (string | null) | undefined;
+      /** Lazy Environment */
+      lazy_environment?:
+        (("on_demand" | "warmup" | "eager") | boolean | null) | undefined;
+      media_understanding?:
+        | (components["schemas"]["MediaUnderstandingSelection"] | null)
+        | undefined;
+      /** Model */
+      model?: (string | null) | undefined;
+      model_characteristics?:
+        (components["schemas"]["AgentModelCharacteristics"] | null) | undefined;
+      /** Model Settings */
+      model_settings?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
+      output_spec?: (components["schemas"]["OutputSpec"] | null) | undefined;
+      /** Plugins */
+      plugins?: (components["schemas"]["PluginSelection"][] | null) | undefined;
+      retries?: (components["schemas"]["RetryOverride"] | null) | undefined;
+      reviewer?: (components["schemas"]["AgentReviewer"] | null) | undefined;
+      /** Skill Sync */
+      skill_sync?:
+        | (
+            | (
+                | components["schemas"]["SharedSkillSync"]
+                | components["schemas"]["IsolatedSkillSync"]
+              )
+            | null
+          )
+        | undefined;
+      /** Skills */
+      skills?: (components["schemas"]["SkillSelection"][] | null) | undefined;
+      subagents?: (components["schemas"]["Subagents"] | null) | undefined;
+      /** Tool Search */
+      tool_search?:
+        | (
+            | components["schemas"]["ToolSearch"]
+            | components["schemas"]["NativeToolSearch"]
+            | null
+          )
+        | undefined;
+      /** Toolsets */
+      toolsets?:
+        | ({
+            [key: string]: components["schemas"]["ToolsetSelection"];
+          } | null)
+        | undefined;
+    };
+    /**
+     * DynamicSubagents
+     * @description Root-only task-specific delegation within the parent's capability boundary.
+     */
+    DynamicSubagents: {
+      allowed_models?: (string[] | string[]) | undefined;
+      /** Default Model */
+      default_model?: (string | null) | undefined;
+      /** Default Thinking */
+      default_thinking?: (string | boolean | null) | undefined;
+      /**
+       * Enabled
+       * @default false
+       */
+      enabled?: boolean | undefined;
+    };
+    /** EnvironmentPermissionSet */
+    EnvironmentPermissionSet: {
+      operations?:
+        | (
+            | components["schemas"]["EnvironmentAction"][]
+            | components["schemas"]["EnvironmentAction"][]
+          )
+        | undefined;
+    };
+    /**
+     * ExistingRunEnvironment
+     * @description Use this exact primary instance for the Run; absence never triggers allocation.
+     */
+    ExistingRunEnvironment: {
+      /** Environment Id */
+      environment_id: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "existing";
+      /**
+       * @default {
+       *       "operations": [
+       *         "environment.file.copy_destination",
+       *         "environment.file.copy_source",
+       *         "environment.file.list",
+       *         "environment.file.mkdir",
+       *         "environment.file.move",
+       *         "environment.file.patch_text",
+       *         "environment.file.query",
+       *         "environment.file.read_bytes",
+       *         "environment.file.read_text",
+       *         "environment.file.remove",
+       *         "environment.file.search_text",
+       *         "environment.file.stat",
+       *         "environment.file.write_bytes",
+       *         "environment.file.write_text",
+       *         "environment.output.read",
+       *         "environment.output.release",
+       *         "environment.port.inspect",
+       *         "environment.port.wait",
+       *         "environment.process.close_stdin",
+       *         "environment.process.inspect",
+       *         "environment.process.kill",
+       *         "environment.process.list",
+       *         "environment.process.read_output",
+       *         "environment.process.release",
+       *         "environment.process.signal",
+       *         "environment.process.start",
+       *         "environment.process.wait",
+       *         "environment.process.write_stdin",
+       *         "environment.shell.exec",
+       *         "environment.state.export",
+       *         "environment.state.restore"
+       *       ]
+       *     }
+       */
+      permission_ceiling?:
+        components["schemas"]["EnvironmentPermissionSet"] | undefined;
+      /**
+       * Session Binding
+       * @default default
+       */
+      session_binding?: string | undefined;
+      session_configuration?:
+        (components["schemas"]["SessionConfiguration"] | null) | undefined;
+      /** Working Directory */
+      working_directory?: (string | null) | undefined;
+      template_id?: never | undefined;
+    };
+    /**
+     * FreshRunEnvironment
+     * @description Reserve a primary instance for this accepted Run without changing Thread mounts.
+     */
+    FreshRunEnvironment: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "fresh";
+      /**
+       * @default {
+       *       "operations": [
+       *         "environment.file.copy_destination",
+       *         "environment.file.copy_source",
+       *         "environment.file.list",
+       *         "environment.file.mkdir",
+       *         "environment.file.move",
+       *         "environment.file.patch_text",
+       *         "environment.file.query",
+       *         "environment.file.read_bytes",
+       *         "environment.file.read_text",
+       *         "environment.file.remove",
+       *         "environment.file.search_text",
+       *         "environment.file.stat",
+       *         "environment.file.write_bytes",
+       *         "environment.file.write_text",
+       *         "environment.output.read",
+       *         "environment.output.release",
+       *         "environment.port.inspect",
+       *         "environment.port.wait",
+       *         "environment.process.close_stdin",
+       *         "environment.process.inspect",
+       *         "environment.process.kill",
+       *         "environment.process.list",
+       *         "environment.process.read_output",
+       *         "environment.process.release",
+       *         "environment.process.signal",
+       *         "environment.process.start",
+       *         "environment.process.wait",
+       *         "environment.process.write_stdin",
+       *         "environment.shell.exec",
+       *         "environment.state.export",
+       *         "environment.state.restore"
+       *       ]
+       *     }
+       */
+      permission_ceiling?:
+        components["schemas"]["EnvironmentPermissionSet"] | undefined;
+      /**
+       * Session Binding
+       * @default default
+       */
+      session_binding?: string | undefined;
+      session_configuration?:
+        (components["schemas"]["SessionConfiguration"] | null) | undefined;
+      /** Template Id */
+      template_id: string;
+      /** Working Directory */
+      working_directory?: (string | null) | undefined;
+      environment_id?: never | undefined;
+    };
+    /**
+     * HarnessModelCharacteristics
+     * @description Resolved Harness characteristics of the active Agent model.
+     */
+    HarnessModelCharacteristics: {
+      capabilities?:
+        (components["schemas"]["ModelCapability"][] | string[]) | undefined;
+      /**
+       * Compact Threshold
+       * @default 0.9
+       */
+      compact_threshold?: number | undefined;
+      /** Context Window Tokens */
+      context_window_tokens?: (number | null) | undefined;
+      /** @description Image preparation policy; omitted uses native defaults, null disables automatic preparation. */
+      image_input?:
+        (components["schemas"]["ImageInputPolicy"] | null) | undefined;
+      /**
+       * Proactive Context Management Threshold
+       * @default 0.65
+       */
+      proactive_context_management_threshold?: (number | null) | undefined;
+      url_input?: components["schemas"]["UrlInputSupport"] | undefined;
+      video_input?: components["schemas"]["VideoInputPolicy"] | undefined;
+    };
+    /** ModelConfig */
+    ModelConfig: {
+      characteristics?:
+        components["schemas"]["HarnessModelCharacteristics"] | undefined;
+      /** Extra Body */
+      extra_body?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      /** Extra Headers */
+      extra_headers?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
+      /** Max Tokens */
+      max_tokens?: (number | null) | undefined;
+      /** Model Api */
+      model_api: string;
+      /** Model Name */
+      model_name: string;
+      /** Settings */
+      settings?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      /** Temperature */
+      temperature?: (number | null) | undefined;
+      /** Top P */
+      top_p?: (number | null) | undefined;
+    };
+    /**
+     * ModelPriceRule
+     * @description One complete set of prices and the condition selecting it.
+     */
+    ModelPriceRule: {
+      constraint?: components["schemas"]["PricingConstraint"] | undefined;
+      /** Max Input Tokens */
+      max_input_tokens?: (number | null) | undefined;
+      /** Prices */
+      prices: components["schemas"]["PriceComponent"][];
+      /** Rule Id */
+      rule_id: string;
+      /** Service Tier */
+      service_tier?: (string | null) | undefined;
+    };
+    /**
+     * ModelPricingEntry
+     * @description Complete pricing declaration for one provider-qualified model.
+     */
+    ModelPricingEntry: {
+      /** Context Window */
+      context_window?: (number | null) | undefined;
+      /** Model */
+      model: string;
+      /** Provider */
+      provider: string;
+      /** Rules */
+      rules: components["schemas"]["ModelPriceRule"][];
+      /** Source */
+      source: string;
+      /** Source Revision */
+      source_revision: string;
+      /** Source Url */
+      source_url?: (string | null) | undefined;
+    };
+    /**
+     * PriceComponent
+     * @description One genai-prices usage dimension and its USD unit price.
+     */
+    PriceComponent: {
+      price: (number | string) | string;
+      /** Price Key */
+      price_key: string;
+      /**
+       * Tiers
+       * @default []
+       */
+      tiers?: components["schemas"]["PriceTier"][] | undefined;
+    };
+    /**
+     * PriceTier
+     * @description One cliff-pricing threshold applied to the complete usage quantity.
+     */
+    PriceTier: {
+      price: (number | string) | string;
+      /** Start */
+      start: number;
+    };
+    /**
+     * RunConfiguration
+     * @description An accepted snapshot, independent of Agent definitions and Capability configuration.
+     *
+     *     Consumers explicitly opt into namespaced extensions and own their validation.
+     *     Extension lookups return detached values, not mutable shared state.
+     */
+    RunConfiguration: {
+      allowed_hosts?: ((string[] | null) | (string[] | null)) | undefined;
+      /** Extensions */
+      extensions?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+    };
+    RunEnvironment:
+      | components["schemas"]["FreshRunEnvironment"]
+      | components["schemas"]["ExistingRunEnvironment"]
+      | components["schemas"]["NoPrimaryEnvironment"];
+    /**
+     * RunOptions
+     * @description What a message may choose for the run it starts. A steer joins a run with the defaults or equal options.
+     */
+    RunOptions: {
+      configuration?:
+        (components["schemas"]["RunConfiguration"] | null) | undefined;
+      context?: (components["schemas"]["RequestContext"] | null) | undefined;
+      environment?:
+        (components["schemas"]["RunEnvironment"] | null) | undefined;
+      execution?:
+        (components["schemas"]["ExecutionOverride"] | null) | undefined;
+      /** Labels */
+      labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
+      max_usage?: (components["schemas"]["UsageLimit"] | null) | undefined;
+      overrides?: (components["schemas"]["AgentOverride"] | null) | undefined;
+    };
+    /** ScheduleInvocation */
+    ScheduleInvocation: {
+      /** Agent Id */
+      agent_id: string;
+      /** Agent Revision Id */
+      agent_revision_id: string | null;
+      browser_binding?:
+        (components["schemas"]["BrowserBinding"] | null) | undefined;
+      /** @default [] */
+      environments?: components["schemas"]["InitialMounts"] | undefined;
+      /**
+       * Memories
+       * @default []
+       */
+      memories?: components["schemas"]["MemoryMount"][] | undefined;
+      options?: components["schemas"]["RunOptions"] | undefined;
+      payload: components["schemas"]["MessagePayload"];
+    };
+    /** SubagentSelection */
+    SubagentSelection: {
+      /** Agent Id */
+      agent_id: string;
+      context?: components["schemas"]["DelegationContextPolicy"] | undefined;
+      /** Description */
+      description?: (string | null) | undefined;
+      environment?: components["schemas"]["ChildEnvironmentPolicy"] | undefined;
+      /** Revision Id */
+      revision_id?: (string | null) | undefined;
+      usage_limits?: (components["schemas"]["UsageLimits"] | null) | undefined;
+    };
+    /** Subagents */
+    Subagents: {
+      dynamic?: components["schemas"]["DynamicSubagents"] | undefined;
+      /**
+       * Mode
+       * @default async
+       * @enum {string}
+       */
+      mode?: ("inline" | "async") | undefined;
+      /** Named */
+      named?:
+        | {
+            [key: string]: components["schemas"]["SubagentSelection"];
+          }
+        | undefined;
+    };
+    /**
+     * UrlInputSupport
+     * @description URL subtypes consumed natively by the selected transport.
+     */
+    UrlInputSupport: {
+      video?: (components["schemas"]["VideoUrlType"][] | string[]) | undefined;
+    };
+    /**
+     * UsageLimits
+     * @description Limits on model usage.
+     *
+     *     The request count is tracked by Pydantic AI, and the request limit is checked at the start of each step of the
+     *     agent loop. Token counts are provided in responses from the model, and the token limits are checked after each response.
+     *
+     *     Each of the limits can be set to `None` to disable that limit.
+     */
+    UsageLimits: {
+      cost_limit?: ((number | string | null) | (string | null)) | undefined;
+      /**
+       * Count Tokens Before Request
+       * @default false
+       */
+      count_tokens_before_request?: boolean | undefined;
+      /** Input Tokens Limit */
+      input_tokens_limit?: (number | null) | undefined;
+      /** Output Tokens Limit */
+      output_tokens_limit?: (number | null) | undefined;
+      /** Per Request Input Tokens Limit */
+      per_request_input_tokens_limit?: (number | null) | undefined;
+      /**
+       * Request Limit
+       * @default 50
+       */
+      request_limit?: (number | null) | undefined;
+      /** Tool Calls Limit */
+      tool_calls_limit?: (number | null) | undefined;
+      /** Total Tokens Limit */
+      total_tokens_limit?: (number | null) | undefined;
     };
   };
   responses: {
@@ -16738,6 +17379,7 @@ export interface operations {
           | "builtin_skills"
           | "client_tools"
           | "user_questions"
+          | "async_user_questions"
           | "subagents"
           | "reviewer"
           | "media_understanding"
@@ -18625,6 +19267,91 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
+  list_connector_events: {
+    parameters: {
+      query?: {
+        trigger_id?: string | null;
+        limit?: number;
+        cursor?: string | null;
+      };
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["EventPage"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  get_connector_event: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        event_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorEvent"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  retry_connector_event: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        event_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorEvent"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
   list_connector_providers: {
     parameters: {
       query?: {
@@ -18930,6 +19657,123 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
+  list_connector_event_types: {
+    parameters: {
+      query?: {
+        refresh?: boolean;
+      };
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        provider_id: string;
+        app: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["EventTypePage"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  get_connector_event_type: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        provider_id: string;
+        app: string;
+        event_type: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["EventType"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  get_connector_event_webhook: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        provider_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Webhook"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  configure_connector_event_webhook: {
+    parameters: {
+      query?: {
+        rotate?: boolean;
+      };
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        provider_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Webhook"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
   test_connector_provider: {
     parameters: {
       query?: never;
@@ -18951,6 +19795,155 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["ProviderTest"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  list_connector_triggers: {
+    parameters: {
+      query?: {
+        connection_id?: string | null;
+        limit?: number;
+        cursor?: string | null;
+      };
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TriggerPage"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  create_connector_trigger: {
+    parameters: {
+      query?: never;
+      header: {
+        "Idempotency-Key": string;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TriggerCreate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorTrigger"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  get_connector_trigger: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        trigger_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorTrigger"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  update_connector_trigger: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        trigger_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TriggerUpdate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorTrigger"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  transition_connector_trigger: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        trigger_id: string;
+        command: "enable" | "pause" | "retire" | "reconcile";
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorTrigger"];
         };
       };
       400: components["responses"]["Error"];
@@ -23675,6 +24668,66 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
+  realtime_availability: {
+    parameters: {
+      query: {
+        agent_id: string;
+        agent_revision_id?: string | null;
+        thread_id?: string | null;
+        fork_run_id?: string | null;
+        model?: string | null;
+      };
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RealtimeAvailability"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  create_realtime_session: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RealtimeSessionCreate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RealtimeSessionTicket"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
   list_runs: {
     parameters: {
       query?: {
@@ -23830,6 +24883,7 @@ export interface operations {
           | "builtin_skills"
           | "client_tools"
           | "user_questions"
+          | "async_user_questions"
           | "subagents"
           | "reviewer"
           | "media_understanding"
@@ -25776,7 +26830,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["ThreadView"];
+          "application/json": components["schemas"]["ThreadDetail"];
         };
       };
       400: components["responses"]["Error"];
@@ -26501,6 +27555,7 @@ export interface operations {
         active?: boolean | null;
         limit?: number;
         cursor?: string | null;
+        kind?: components["schemas"]["ExecutionKind"] | null;
       };
       header?: {
         /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
@@ -26604,6 +27659,40 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["ExecutionObservation"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  respond_to_tool_execution: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        thread_id: string;
+        execution_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json":
+          | components["schemas"]["SuccessfulResponse"]
+          | components["schemas"]["FailedResponse"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ExecutionView"];
         };
       };
       400: components["responses"]["Error"];
@@ -26770,6 +27859,8 @@ export interface operations {
         session_id?: string | null;
         thread_id?: string | null;
         run_id?: string | null;
+        /** @description Match the owning Service Run's recorded Agent ID. Traces without Agent correlation are excluded; omit this filter to retain historical lookup behavior. */
+        agent_id?: string | null;
         /** @description key:value, an exact root span attribute */
         attribute?: string[] | null;
         started_after?: string | null;
@@ -26813,6 +27904,8 @@ export interface operations {
         session_id?: string | null;
         thread_id?: string | null;
         run_id?: string | null;
+        /** @description Match the owning Service Run's recorded Agent ID. Traces without Agent correlation are excluded; omit this filter to retain historical lookup behavior. */
+        agent_id?: string | null;
         attribute?: string[];
         started_after: string;
         started_before: string;
@@ -28561,3 +29654,4 @@ export interface operations {
 }
 
 export type Binary = Blob | ReadableStream<Uint8Array>;
+export type OpenString = string & Record<never, never>;

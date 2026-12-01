@@ -1,47 +1,38 @@
-# Use a same-origin browser session
+# Use a browser session
 
-Browser applications should use a signed-in Service session, not embed a workspace API key in JavaScript. Your application must be served from the **same origin** as Service (or through a correctly configured same-origin reverse proxy), have a login form, and know the workspace and Agent IDs selected for this user. Bundle the npm ESM package for your browser app; a bare package import in an unbundled HTML script will not resolve by itself.
+For a browser application, authenticate with a Service login session and select the workspace. Prefer the same origin where Service is deployed.
 
-The function below accepts login form values and selected IDs. Call it from your own UI; never hardcode the password in a source file:
+```ts
+import { Client } from "@converge.ai/a13n";
 
-```js
-import { createClient } from "@converge.ai/a13n";
-
-export async function askFromBrowser({
+const session = await Client.loginSession({
+  serviceUrl,
   email,
   password,
-  workspaceId,
-  agentId,
-}) {
-  const client = createClient({
-    baseUrl: location.origin,
-    auth: { type: "session", workspaceId },
-  });
-  try {
-    const login = await client.api.auth.login({ email, password });
-    client.setCsrfToken(login.data.csrf_token);
-    const interaction = await client.agents.ref(agentId).start("Hello");
-    const result = await interaction.result();
-    if (result.status !== "completed") {
-      return {
-        status: result.status,
-        pending: result.pending,
-        failure: result.failure,
-      };
-    }
-    await interaction.close();
-    return {
-      status: result.status,
-      output: result.output,
-      text: result.text,
-      threadId: result.threadId,
-    };
-  } finally {
-    client.close();
-  }
-}
+  signal,
+});
+const client = session.withOptions({ workspace: workspaceId });
+const page = await client.agents.list({ limit: 20, signal });
 ```
 
-A signed-in user with permission should see a `completed` status and authoritative output, or a distinct `waiting`/failure state to display appropriately. The SDK sends session cookies with same-origin requests and attaches `X-CSRF-Token` to protected mutations after `setCsrfToken`. It attaches `X-Workspace-ID` only to operations declaring workspace scope. A session caller must select a workspace; `client.setWorkspaceId(id)` can change that selection, while a conflicting explicitly supplied workspace header is rejected instead of silently overwritten.
+Fetch includes the Service cookie and supplies the browser's Origin where applicable. The SDK attaches the login CSRF token to mutations and workspace selection to scoped requests. Service still validates origin and workspace access. Static API keys in browsers are disabled unless the caller explicitly sets `dangerouslyAllowBrowser: true`.
 
-Do not assume a login makes organization administration available. Public and organization-wide routes are not automatically given a workspace header; grants are still enforced by Service. Node.js session configuration does not create a browser cookie jar, and `client.close()` does not sign the user out of Service—it only closes SDK-local work. If your app needs logout, call the declared `client.api.auth.logout()` route and handle its session lifecycle intentionally. For HTTP permissions and errors, see [recovery](07-errors-and-recovery.md).
+## Realtime over WebRTC
+
+```ts
+import { connect } from "@converge.ai/a13n/realtime/browser";
+
+const ticket = await client.realtime.createSession({
+  agent_id: agentId,
+  transport: "webrtc",
+});
+const call = await connect(client, ticket, {
+  audio: microphone,
+  onTrack,
+  signal,
+});
+call.input("Can you hear me?");
+const run = await call.stop();
+```
+
+`connect` sends a local SDP offer, applies Service's answer, and waits for control and media readiness. Keep ownership of your microphone tracks and stop them when your UI is done. Use `client.realtime.connect(ticket)` for the core WebSocket PCM16LE transport from Node, Edge, or a browser. Tickets are single-use credentials; request one per connection and keep it out of logs.
