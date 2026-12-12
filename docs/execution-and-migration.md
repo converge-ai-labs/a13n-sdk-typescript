@@ -1,8 +1,8 @@
-# Migrate to the 1.0 TypeScript SDK
+# Migrate to the 0.19.0 TypeScript SDK
 
 Update the SDK and Service together. The callable resource graph and the `agent.run`, `agent.stream`, and `agent.submit` helpers remain the entry points for Agent execution.
 
-| Area                   | 1.0 migration                                                                                                                                                                                                                    |
+| Area                   | 0.19.0 migration                                                                                                                                                                                                                 |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Schedule archive       | Call `client.schedules(id).archive({ ifMatch: schedule.etag })`; the result is the archived Schedule.                                                                                                                            |
 | Asset retirement       | Call `client.assets(id).retire({ ifMatch: asset.etag })`; the result is the retired Asset.                                                                                                                                       |
@@ -16,4 +16,4 @@ Cloudflare deployment listings now support cursor iteration and retain the respo
 
 Input and output types retain their wire distinctions. For example, `PriceComponentInput.price` accepts a number or decimal string, while `PriceComponentOutput.price` is a decimal string. Finding analysis creation uses the native focus filters; analysis readback exposes its scope and trigger.
 
-For a pre-release install, select the candidate explicitly with `npm install @converge.ai/a13n@1.0.0-rc.1` after publication.
+After the SDK is published, install the version for Service 0.19.0 with `npm install @converge.ai/a13n@0.19.0`.
