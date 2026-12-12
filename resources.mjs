@@ -65,15 +65,25 @@ export function overlayOperations(document, overlay) {
           : "conditional"
         : "none";
       const keyed = headers.includes("Idempotency-Key");
-      const replay = keyed && statuses.includes(200);
       const retry =
-        verb === "get" || verb === "head"
+        (verb === "get" || verb === "head") &&
+        operation["x-a13n-retry"] !== "none"
           ? "safe_read"
-          : verb === "post" && operation["x-a13n-safe-repeat"] === true
-            ? replay
-              ? "idempotent_keyed_post"
-              : "safe_repeat_post"
-            : "none";
+          : keyed
+            ? "idempotent_keyed_post"
+            : operation["x-a13n-safe-repeat"] === true
+              ? "safe_repeat_post"
+              : "none";
+      const query = new Set(
+        parameters.filter((p) => p.in === "query").map((p) => p.name),
+      );
+      const pagination = query.has("cursor")
+        ? query.has("offset")
+          ? "hybrid"
+          : "cursor"
+        : ["before", "after", "limit"].every((name) => query.has(name))
+          ? "ordinal"
+          : "none";
       if (
         JSON.stringify(selectorNames) !==
           JSON.stringify(path.match(/\{[^}]+\}/g) ?? []) ||
@@ -82,7 +92,8 @@ export function overlayOperations(document, overlay) {
         route.idempotency_key !== keyed ||
         (if_match !== "none") !== headers.includes("If-Match") ||
         route.if_match !== if_match ||
-        route.retry !== retry
+        route.retry !== retry ||
+        route.pagination !== pagination
       )
         throw new Error(`Wrong overlay wire metadata: ${id}`);
       const node = route.node.map((part) =>

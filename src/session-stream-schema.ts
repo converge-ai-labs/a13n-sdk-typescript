@@ -85,6 +85,8 @@ export interface components {
       retries?: components["schemas"]["RetryOverride"] | null;
       /** @default null */
       reviewer?: components["schemas"]["AgentReviewer"] | null;
+      /** @default null */
+      skill_policy?: components["schemas"]["SkillPolicy"] | null;
       /**
        * Skill Sync
        * @default null
@@ -558,6 +560,14 @@ export interface components {
      */
     EgressMode: "inherit" | "deny" | "controlled";
     /** @enum {string} */
+    EntryKind:
+      | "message"
+      | "child_result"
+      | "child_message"
+      | "tool_result"
+      | "browser_handback"
+      | "desktop_handback";
+    /** @enum {string} */
     EntryStatus: "pending" | "assigned" | "consumed" | "failed" | "withdrawn";
     /** EntryView */
     EntryView: {
@@ -596,17 +606,7 @@ export interface components {
       input: {
         [key: string]: components["schemas"]["JsonValue"];
       };
-      /**
-       * Kind
-       * @enum {string}
-       */
-      kind:
-        | "message"
-        | "child_result"
-        | "child_message"
-        | "tool_result"
-        | "browser_handback"
-        | "desktop_handback";
+      kind: components["schemas"]["EntryKind"];
       options: components["schemas"]["RunOptions"];
       /** Origin Run Id */
       origin_run_id: string | null;
@@ -923,6 +923,37 @@ export interface components {
       message: string;
     };
     /**
+     * FilePathTrigger
+     * @description Match a logical path or a glob anchored by a literal component.
+     */
+    FilePathTrigger: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "file_path";
+      /** Path */
+      path: string;
+      executable?: never;
+      subcommands?: never;
+      tool_id?: never;
+      group?: never;
+    };
+    /** FilesystemSandbox */
+    FilesystemSandbox: {
+      /**
+       * Grants
+       * @default []
+       */
+      grants?: components["schemas"]["SandboxGrant"][];
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "filesystem";
+      full_disk_read?: never;
+    };
+    /**
      * FreshRunEnvironment
      * @description Reserve a primary instance for this accepted Run without changing Thread mounts.
      */
@@ -1219,6 +1250,11 @@ export interface components {
        * @default null
        */
       audio?: string | null;
+      /**
+       * Document
+       * @default null
+       */
+      document?: string | null;
       /**
        * Image
        * @default null
@@ -1747,6 +1783,8 @@ export interface components {
       attempts: number;
       /** @default null */
       browser_binding?: components["schemas"]["BrowserBinding"] | null;
+      /** Browser Bindings */
+      browser_bindings?: components["schemas"]["BrowserBinding"][];
       /** Cancel Requested At */
       cancel_requested_at: string | null;
       /**
@@ -1849,7 +1887,8 @@ export interface components {
     };
     SandboxPolicy:
       | components["schemas"]["DisabledSandbox"]
-      | components["schemas"]["RestrictedSandbox"];
+      | components["schemas"]["RestrictedSandbox"]
+      | components["schemas"]["FilesystemSandbox"];
     /** ScheduleEvent */
     ScheduleEvent: {
       configuration: components["schemas"]["Configuration"];
@@ -1941,8 +1980,80 @@ export interface components {
        */
       overwrite?: boolean;
     };
+    /**
+     * ShellCommandTrigger
+     * @description Match the executable basename and an optional literal argument prefix.
+     */
+    ShellCommandTrigger: {
+      /** Executable */
+      executable: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "shell_command";
+      /**
+       * Subcommands
+       * @default []
+       */
+      subcommands?: string[];
+      path?: never;
+      tool_id?: never;
+      group?: never;
+    };
+    /** SkillOverride */
+    SkillOverride: {
+      /**
+       * Expose In Instructions
+       * @default null
+       */
+      expose_in_instructions?: boolean | null;
+      /** @default null */
+      trigger_override?: components["schemas"]["SkillTriggerOverride"] | null;
+    };
+    /**
+     * SkillPolicy
+     * @description Instruction catalog and review delivery for the Agent's bound skills.
+     */
+    SkillPolicy: {
+      /** Builtin Overrides */
+      builtin_overrides?: {
+        [key: string]: components["schemas"]["SkillOverride"];
+      };
+      /**
+       * Gate Mode
+       * @default reject
+       * @enum {string}
+       */
+      gate_mode?: "off" | "reject" | "reject_and_inline";
+      /**
+       * Instruction Catalog
+       * @default null
+       */
+      instruction_catalog?: ("all" | "none" | "untriggered") | null;
+      /**
+       * Max Blocks Per Skill
+       * @default 4
+       */
+      max_blocks_per_skill?: number;
+      /**
+       * Max Inline Bytes
+       * @default 8192
+       */
+      max_inline_bytes?: number;
+      /**
+       * Max Skills Per Checkpoint
+       * @default 8
+       */
+      max_skills_per_checkpoint?: number;
+    };
     /** SkillSelection */
     SkillSelection: {
+      /**
+       * Expose In Instructions
+       * @default null
+       */
+      expose_in_instructions?: boolean | null;
       /**
        * Revision Id
        * @default null
@@ -1950,6 +2061,30 @@ export interface components {
       revision_id?: string | null;
       /** Skill Id */
       skill_id: string;
+      /** @default null */
+      trigger_override?: components["schemas"]["SkillTriggerOverride"] | null;
+    };
+    SkillTrigger:
+      | components["schemas"]["ShellCommandTrigger"]
+      | components["schemas"]["FilePathTrigger"]
+      | components["schemas"]["ToolTrigger"]
+      | components["schemas"]["ToolGroupTrigger"];
+    /**
+     * SkillTriggerOverride
+     * @description Inherit, clear, replace, or append to a skill's declared triggers.
+     */
+    SkillTriggerOverride: {
+      /**
+       * Mode
+       * @default inherit
+       * @enum {string}
+       */
+      mode?: "inherit" | "none" | "replace" | "append";
+      /**
+       * Rules
+       * @default []
+       */
+      rules?: components["schemas"]["SkillTrigger"][];
     };
     /** @enum {string} */
     Steering: "boundary" | "immediate";
@@ -2120,6 +2255,23 @@ export interface components {
        */
       mode?: ("inline" | "auto") | null;
     };
+    /**
+     * ToolGroupTrigger
+     * @description Match a prepared tool's ToolSearch group membership.
+     */
+    ToolGroupTrigger: {
+      /** Group */
+      group: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "tool_group";
+      executable?: never;
+      subcommands?: never;
+      path?: never;
+      tool_id?: never;
+    };
     /** @enum {string} */
     ToolPermissionMode: "allow" | "deny" | "ask" | "review";
     ToolPermissionSetting:
@@ -2241,6 +2393,23 @@ export interface components {
       /** @default inherit */
       permission?: components["schemas"]["ToolPermissionSetting"];
     };
+    /**
+     * ToolTrigger
+     * @description Match an exact stable tool ID or an explicit namespace prefix.
+     */
+    ToolTrigger: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "tool";
+      /** Tool Id */
+      tool_id: string;
+      executable?: never;
+      subcommands?: never;
+      path?: never;
+      group?: never;
+    };
     ToolsetKey:
       | components["schemas"]["BuiltinToolsetKey"]
       | components["schemas"]["PlatformGroup"];
@@ -2312,6 +2481,11 @@ export interface components {
      *
      *     The request count is tracked by Pydantic AI, and the request limit is checked at the start of each step of the
      *     agent loop. Token counts are provided in responses from the model, and the token limits are checked after each response.
+     *
+     *     The limits are checked against the run's [`RunUsage`][pydantic_ai.usage.RunUsage], which starts from the usage
+     *     the run carries in. A run given `conversation=` or `usage=` counts on from that usage, so the limits cover the
+     *     earlier runs as well as this one. A run given only `message_history=` starts from zero. To limit what each turn of
+     *     a conversation adds, see [Limiting each turn of a conversation](../agent.md#limiting-each-turn-of-a-conversation).
      *
      *     Each of the limits can be set to `None` to disable that limit.
      */

@@ -37,7 +37,26 @@ export function isA13nError(error: unknown): error is A13nError {
   );
 }
 export class APIError extends A13nError {}
+
+export interface FieldIssue {
+  readonly field: string;
+  readonly reason: string;
+}
+
 export class APIStatusError extends APIError {
+  /** Structured field validation errors; raw Service details remain available. */
+  get fieldIssues(): readonly FieldIssue[] {
+    const fields = this.details.fields;
+    if (!Array.isArray(fields)) return [];
+    return fields.flatMap((issue: unknown) =>
+      isRecord(issue) &&
+      typeof issue.field === "string" &&
+      typeof issue.reason === "string"
+        ? [{ field: issue.field, reason: issue.reason }]
+        : [],
+    );
+  }
+
   constructor(
     status: number,
     code: string,

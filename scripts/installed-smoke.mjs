@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   applyItemPatch,
+  BadRequestError,
   Client,
   InboxEntryError,
   isA13nError,
@@ -49,11 +50,105 @@ if (!process.argv.includes("--live")) {
   try {
     await client.health();
     await client.ready();
-    const agent = client.agents(process.env.A13N_AGENT);
+    const agentId = process.env.A13N_AGENT;
+    const agent = client.agents(agentId);
+    const sealedAfter = new Date(Date.now() - 60_000).toISOString();
+    stage = "patch_partial_update";
+    const initial = await agent.get();
+    const description = "Installed SDK acceptance";
+    const set = await agent.update({ description }, { ifMatch: initial.etag });
+    assert.equal(set.description, description);
+    const preserved = await agent.update(
+      { labels: { acceptance: "1.0" } },
+      { ifMatch: set.etag },
+    );
+    assert.equal(preserved.description, description);
+    await agent.update({ description: null }, { ifMatch: preserved.etag });
+    const cleared = await agent.get();
+    assert.equal(cleared.description, "");
+    stage = "patch_field_errors";
+    await assert.rejects(
+      agent.update({ name: null }, { ifMatch: cleared.etag }),
+      (error) => {
+        assert.ok(error instanceof BadRequestError);
+        assert.equal(error.status, 400);
+        assert.equal(error.code, "invalid_argument");
+        assert.deepEqual(error.details.fields, error.fieldIssues);
+        assert.ok(
+          error.fieldIssues.some(
+            ({ field, reason }) => field === "body.name" && reason.length,
+          ),
+        );
+        return true;
+      },
+    );
+    stage = "schedule_archive";
+    const schedule = await client.schedules.create(
+      {
+        name: "SDK acceptance schedule",
+        state: "paused",
+        schedule: { type: "cron", expression: "0 9 * * *", timezone: "UTC" },
+        invocation: {
+          agent_id: agentId,
+          agent_revision_id: null,
+          payload: { content: [{ type: "text", text: "verify schedule" }] },
+        },
+      },
+      { idempotencyKey: globalThis.crypto.randomUUID() },
+    );
+    const archived = await client
+      .schedules(schedule.id)
+      .archive({ ifMatch: schedule.etag });
+    assert.equal(archived.id, schedule.id);
+    assert.equal(archived.state, "archived");
+    assert.ok(archived.archived_at);
+    stage = "asset_retire";
+    const asset = await client.assets.upload(
+      new TextEncoder().encode("SDK acceptance asset"),
+      {
+        filename: "sdk-acceptance.txt",
+      },
+    );
+    const retired = await client
+      .assets(asset.id)
+      .retire({ ifMatch: asset.etag });
+    assert.equal(retired.id, asset.id);
+    assert.ok(retired.retired_at);
+    stage = "connections_archive_view";
+    const connectionPage = await client.connections.list({
+      archiveView: "all",
+      limit: 1,
+    });
+    assert.ok(Array.isArray(connectionPage.items));
+    assert.ok(
+      connectionPage.items.every(
+        ({ archived }) => typeof archived === "boolean",
+      ),
+    );
+    stage = "model_pricing";
+    assert.ok(initial.default_revision_id);
+    const revision = await agent.revisions(initial.default_revision_id).get();
+    const pricing = await client.models(revision.config.model).pricing();
+    assert.ok(["priced", "missing", "off"].includes(pricing.status));
+    assert.ok("effective_pricing" in pricing && "source" in pricing);
     stage = "text";
     const result = await agent.run("say hello", wait);
     assert.equal(result.status, "completed");
     assert.equal(result.text, hello);
+    stage = "run_summary";
+    const summary = await client.runs.summarize({
+      sealedAfter,
+      agentId,
+      sessionIds: [result.session_id],
+    });
+    assert.equal(summary.total, 1);
+    assert.equal(summary.completed, 1);
+    assert.ok(summary.groups.some((group) => group.agent_id === agentId));
+    stage = "thread_browser_bindings";
+    assert.deepEqual(
+      (await client.threads(result.thread_id).browsers.get()).items,
+      [],
+    );
     stage = "stream";
     const stream = agent.stream("say hello", wait);
     let preview = "";
@@ -235,6 +330,14 @@ if (!process.argv.includes("--live")) {
         blocking_tool: "passed",
         async_tool: "passed",
         failed: "passed",
+        patch_partial_update: "passed",
+        patch_field_errors: "passed",
+        schedule_archive: "passed",
+        asset_retire: "passed",
+        run_summary: "passed",
+        thread_browser_bindings: "passed",
+        connections_archive_view: "passed",
+        model_pricing: "passed",
         login_session: login,
       }),
     );

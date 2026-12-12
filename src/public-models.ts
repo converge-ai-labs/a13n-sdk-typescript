@@ -1,12 +1,17 @@
 import type { components } from "./schema.js";
+export type AccessMode = components["schemas"]["AccessMode"];
 export type AccountDisable = components["schemas"]["AccountDisable"];
 export type Agent = components["schemas"]["Agent"];
-export type AgentConfig = components["schemas"]["AgentConfig"];
+export type AgentConfig = components["schemas"]["AgentConfig-Output"];
+export type AgentConfigInput = components["schemas"]["AgentConfig-Input"];
+export type AgentConfigOutput = components["schemas"]["AgentConfig-Output"];
 export type AgentCreate = components["schemas"]["AgentCreate"];
 export type AgentDuplicate = components["schemas"]["AgentDuplicate"];
 export type AgentModelCharacteristics =
   components["schemas"]["AgentModelCharacteristics"];
-export type AgentOverride = components["schemas"]["AgentOverride"];
+export type AgentOverride = components["schemas"]["AgentOverride-Output"];
+export type AgentOverrideInput = components["schemas"]["AgentOverride-Input"];
+export type AgentOverrideOutput = components["schemas"]["AgentOverride-Output"];
 export type AgentPage = components["schemas"]["AgentPage"];
 export type AgentReviewer = components["schemas"]["AgentReviewer"];
 export type AgentRevision = components["schemas"]["AgentRevision"];
@@ -22,6 +27,8 @@ export type AllowlistDestinations =
 export type Analysis = components["schemas"]["Analysis"];
 export type AnalysisCreate = components["schemas"]["AnalysisCreate"];
 export type AnalysisPage = components["schemas"]["AnalysisPage"];
+export type AnalysisScope = components["schemas"]["AnalysisScope"];
+export type AnalysisTrigger = components["schemas"]["AnalysisTrigger"];
 export type AnyChangeTrigger = components["schemas"]["AnyChangeTrigger"];
 export type ApiKey = components["schemas"]["ApiKey"];
 export type ApiKeyPage = components["schemas"]["ApiKeyPage"];
@@ -30,6 +37,7 @@ export type AppPlugins = components["schemas"]["AppPlugins"];
 export type AppReference = components["schemas"]["AppReference"];
 export type AppResource = components["schemas"]["AppResource"];
 export type AppResourceRead = components["schemas"]["AppResourceRead"];
+export type AppThemeUpdate = components["schemas"]["AppThemeUpdate"];
 export type AppToolCall = components["schemas"]["AppToolCall"];
 export type AppToolResult = components["schemas"]["AppToolResult"];
 export type AppUpdate = components["schemas"]["AppUpdate"];
@@ -61,17 +69,41 @@ export type AuthorizationStatus = components["schemas"]["AuthorizationStatus"];
 export type AutomaticOrganizationHistory =
   components["schemas"]["AutomaticOrganizationHistory"];
 export type AutomaticToolSearch = components["schemas"]["AutomaticToolSearch"];
+export type AutomationConfig = components["schemas"]["AutomationConfig"];
+export type AutomationDispatch = components["schemas"]["AutomationDispatch"];
+export type AutomationPolicy = components["schemas"]["AutomationPolicy"];
+export type AutomationStatus = components["schemas"]["AutomationStatus"];
 export type BackgroundCompactionPolicy =
   components["schemas"]["BackgroundCompactionPolicy"];
 export type BearerCredential = components["schemas"]["BearerCredential"];
 export type BootstrapInput = components["schemas"]["BootstrapInput"];
 export type BoxdVolumeMount = components["schemas"]["BoxdVolumeMount"];
+export type Browse = components["schemas"]["Browse"];
 export type Browser = components["schemas"]["Browser"];
 export type BrowserAttach = components["schemas"]["BrowserAttach"];
 export type BrowserBinding = components["schemas"]["BrowserBinding"];
+export type BrowserBindingInput =
+  components["schemas"]["BrowserBindingInput-Input"];
+export type BrowserBindingInputInput =
+  components["schemas"]["BrowserBindingInput-Input"];
+export type BrowserBindingInputOutput =
+  components["schemas"]["BrowserBindingInput-Output"];
+export type BrowserBindingsInput =
+  components["schemas"]["BrowserBindingsInput-Input"];
+export type BrowserBindingsInputInput =
+  components["schemas"]["BrowserBindingsInput-Input"];
+export type BrowserBindingsInputOutput =
+  components["schemas"]["BrowserBindingsInput-Output"];
+export type BrowserBindingsUpdate =
+  components["schemas"]["BrowserBindingsUpdate"];
+export type BrowserBindingsView = components["schemas"]["BrowserBindingsView"];
 export type BrowserCreate = components["schemas"]["BrowserCreate"];
 export type BrowserPage = components["schemas"]["BrowserPage"];
+export type BrowserResizeResult = components["schemas"]["BrowserResizeResult"];
+export type BrowserSize = components["schemas"]["BrowserSize"];
 export type BrowserStatus = components["schemas"]["BrowserStatus"];
+export type BrowserTakeover = components["schemas"]["BrowserTakeover"];
+export type BrowserViewer = components["schemas"]["BrowserViewer"];
 export type BuiltinSkill = components["schemas"]["BuiltinSkill"];
 export type BuiltinSkillCatalog = components["schemas"]["BuiltinSkillCatalog"];
 export type BuiltinSkillDetail = components["schemas"]["BuiltinSkillDetail"];
@@ -79,6 +111,7 @@ export type BuiltinSkillName = components["schemas"]["BuiltinSkillName"];
 export type BuiltinToolsetKey = components["schemas"]["BuiltinToolsetKey"];
 export type BusyOccurrence = components["schemas"]["BusyOccurrence"];
 export type BusyOccurrencePage = components["schemas"]["BusyOccurrencePage"];
+export type Cadence = components["schemas"]["Cadence"];
 export type CallResult = components["schemas"]["CallResult"];
 export type CallbackOutcome = components["schemas"]["CallbackOutcome"];
 export type CandidateApplication =
@@ -121,6 +154,11 @@ export type ConfigSection = components["schemas"]["ConfigSection"];
 export type ConfigSummary = components["schemas"]["ConfigSummary"];
 export type Configuration = components["schemas"]["Configuration"];
 export type Connection = components["schemas"]["Connection"];
+export type ConnectionAccess = components["schemas"]["ConnectionAccess"];
+export type ConnectionAccessPage =
+  components["schemas"]["ConnectionAccessPage"];
+export type ConnectionAccessUpdate =
+  components["schemas"]["ConnectionAccessUpdate"];
 export type ConnectionAuth = components["schemas"]["ConnectionAuth"];
 export type ConnectionConfig = components["schemas"]["ConnectionConfig"];
 export type ConnectionCreate = components["schemas"]["ConnectionCreate"];
@@ -188,6 +226,8 @@ export type DeploymentPreset = components["schemas"]["DeploymentPreset"];
 export type DeploymentRetry = components["schemas"]["DeploymentRetry"];
 export type DeploymentUpgrade = components["schemas"]["DeploymentUpgrade"];
 export type Description = components["schemas"]["Description"];
+export type DesktopTakeover = components["schemas"]["DesktopTakeover"];
+export type DesktopViewer = components["schemas"]["DesktopViewer"];
 export type Device = components["schemas"]["Device"];
 export type DeviceClaim = components["schemas"]["DeviceClaim"];
 export type DeviceCreate = components["schemas"]["DeviceCreate"];
@@ -195,16 +235,28 @@ export type DeviceCredential = components["schemas"]["DeviceCredential"];
 export type DevicePage = components["schemas"]["DevicePage"];
 export type DeviceUpdate = components["schemas"]["DeviceUpdate"];
 export type Diagnostics = components["schemas"]["Diagnostics"];
+export type DirectArguments = components["schemas"]["DirectArguments"];
+export type DirectResult = components["schemas"]["DirectResult"];
+export type Directory = components["schemas"]["Directory"];
 export type DisabledSandbox = components["schemas"]["DisabledSandbox"];
 export type DiscoverySource = components["schemas"]["DiscoverySource"];
 export type DiskIoMetrics = components["schemas"]["DiskIoMetrics"];
 export type DiskMetrics = components["schemas"]["DiskMetrics"];
-export type DynamicSubagents = components["schemas"]["DynamicSubagents"];
+export type DispatchOutcome = components["schemas"]["DispatchOutcome"];
+export type DisplaySize = components["schemas"]["DisplaySize"];
+export type Document = components["schemas"]["Document"];
+export type DynamicSubagents = components["schemas"]["DynamicSubagents-Output"];
+export type DynamicSubagentsInput =
+  components["schemas"]["DynamicSubagents-Input"];
+export type DynamicSubagentsOutput =
+  components["schemas"]["DynamicSubagents-Output"];
 export type EgressConfiguration = components["schemas"]["EgressConfiguration"];
 export type EgressDestinations = components["schemas"]["EgressDestinations"];
 export type EgressMode = components["schemas"]["EgressMode"];
 export type EmailChangeConfirm = components["schemas"]["EmailChangeConfirm"];
 export type EnteredCredential = components["schemas"]["EnteredCredential"];
+export type Entry = components["schemas"]["Entry"];
+export type EntryKind = components["schemas"]["EntryKind"];
 export type EntryPage = components["schemas"]["EntryPage"];
 export type EntryStatus = components["schemas"]["EntryStatus"];
 export type EntrySummary = components["schemas"]["EntrySummary"];
@@ -216,7 +268,11 @@ export type EnvironmentFailure = components["schemas"]["EnvironmentFailure"];
 export type EnvironmentMount = components["schemas"]["EnvironmentMount"];
 export type EnvironmentPage = components["schemas"]["EnvironmentPage"];
 export type EnvironmentPermissionSet =
-  components["schemas"]["EnvironmentPermissionSet"];
+  components["schemas"]["EnvironmentPermissionSet-Output"];
+export type EnvironmentPermissionSetInput =
+  components["schemas"]["EnvironmentPermissionSet-Input"];
+export type EnvironmentPermissionSetOutput =
+  components["schemas"]["EnvironmentPermissionSet-Output"];
 export type EnvironmentProviderReferences =
   components["schemas"]["EnvironmentProviderReferences"];
 export type EnvironmentQuery = components["schemas"]["EnvironmentQuery"];
@@ -241,7 +297,11 @@ export type ExecutionOverride = components["schemas"]["ExecutionOverride"];
 export type ExecutionPage = components["schemas"]["ExecutionPage"];
 export type ExecutionView = components["schemas"]["ExecutionView"];
 export type ExistingRunEnvironment =
-  components["schemas"]["ExistingRunEnvironment"];
+  components["schemas"]["ExistingRunEnvironment-Output"];
+export type ExistingRunEnvironmentInput =
+  components["schemas"]["ExistingRunEnvironment-Input"];
+export type ExistingRunEnvironmentOutput =
+  components["schemas"]["ExistingRunEnvironment-Output"];
 export type ExistingThreadTarget =
   components["schemas"]["ExistingThreadTarget"];
 export type Export = components["schemas"]["Export"];
@@ -256,19 +316,32 @@ export type Failed = components["schemas"]["Failed"];
 export type FailedResponse = components["schemas"]["FailedResponse"];
 export type Failure = components["schemas"]["Failure"];
 export type FailureSummary = components["schemas"]["FailureSummary"];
+export type FileLocation = components["schemas"]["FileLocation"];
 export type FileMemoryGuidance = components["schemas"]["FileMemoryGuidance"];
 export type FileMemoryTarget = components["schemas"]["FileMemoryTarget"];
+export type FilePathTrigger = components["schemas"]["FilePathTrigger"];
+export type FileUnderstandingPolicy =
+  components["schemas"]["FileUnderstandingPolicy"];
 export type FilesystemInventory = components["schemas"]["FilesystemInventory"];
 export type FilesystemMetrics = components["schemas"]["FilesystemMetrics"];
 export type FilesystemObservation =
   components["schemas"]["FilesystemObservation"];
+export type FilesystemSandbox = components["schemas"]["FilesystemSandbox"];
 export type Finding = components["schemas"]["Finding"];
 export type FindingCreate = components["schemas"]["FindingCreate"];
 export type FindingPage = components["schemas"]["FindingPage"];
+export type FindingRecurrence = components["schemas"]["FindingRecurrence"];
 export type FindingUpdate = components["schemas"]["FindingUpdate"];
 export type Fork = components["schemas"]["Fork"];
-export type FreshRunEnvironment = components["schemas"]["FreshRunEnvironment"];
+export type FreshRunEnvironment =
+  components["schemas"]["FreshRunEnvironment-Output"];
+export type FreshRunEnvironmentInput =
+  components["schemas"]["FreshRunEnvironment-Input"];
+export type FreshRunEnvironmentOutput =
+  components["schemas"]["FreshRunEnvironment-Output"];
 export type FrontendView = components["schemas"]["FrontendView"];
+export type GeometryChange = components["schemas"]["GeometryChange"];
+export type GeometryResult = components["schemas"]["GeometryResult"];
 export type GitHubSource = components["schemas"]["GitHubSource"];
 export type GrantAccess = components["schemas"]["GrantAccess"];
 export type GrantCreate = components["schemas"]["GrantCreate"];
@@ -277,7 +350,11 @@ export type GrantUpdate = components["schemas"]["GrantUpdate"];
 export type GrantView = components["schemas"]["GrantView"];
 export type GuideModule = components["schemas"]["GuideModule"];
 export type HarnessModelCharacteristics =
-  components["schemas"]["HarnessModelCharacteristics"];
+  components["schemas"]["HarnessModelCharacteristics-Output"];
+export type HarnessModelCharacteristicsInput =
+  components["schemas"]["HarnessModelCharacteristics-Input"];
+export type HarnessModelCharacteristicsOutput =
+  components["schemas"]["HarnessModelCharacteristics-Output"];
 export type HeadersCredential = components["schemas"]["HeadersCredential"];
 export type HistoricalDesktopPending =
   components["schemas"]["HistoricalDesktopPending"];
@@ -301,6 +378,14 @@ export type InvitationAccept = components["schemas"]["InvitationAccept"];
 export type InvitationCreate = components["schemas"]["InvitationCreate"];
 export type InvitationPage = components["schemas"]["InvitationPage"];
 export type InvitationReceipt = components["schemas"]["InvitationReceipt"];
+export type InviteLink = components["schemas"]["InviteLink"];
+export type InviteLinkCreate = components["schemas"]["InviteLinkCreate"];
+export type InviteLinkPage = components["schemas"]["InviteLinkPage"];
+export type InviteLinkReceipt = components["schemas"]["InviteLinkReceipt"];
+export type InviteLinkRedeem = components["schemas"]["InviteLinkRedeem"];
+export type InviteLinkRedeemResult =
+  components["schemas"]["InviteLinkRedeemResult"];
+export type InviteLinkRegister = components["schemas"]["InviteLinkRegister"];
 export type IsolatedSkillSync = components["schemas"]["IsolatedSkillSync"];
 export type IssuedKey = components["schemas"]["IssuedKey"];
 export type Item = components["schemas"]["Item"];
@@ -317,6 +402,7 @@ export type LimitedMemoryLimit = components["schemas"]["LimitedMemoryLimit"];
 export type Lineage = components["schemas"]["Lineage"];
 export type ListedAsset = components["schemas"]["ListedAsset"];
 export type LocalResult = components["schemas"]["LocalResult"];
+export type Locate = components["schemas"]["Locate"];
 export type LoginInput = components["schemas"]["LoginInput"];
 export type LoginOutput = components["schemas"]["LoginOutput"];
 export type LoginSession = components["schemas"]["LoginSession"];
@@ -333,6 +419,12 @@ export type McpInputResponse = components["schemas"]["McpInputResponse"];
 export type McpServer = components["schemas"]["McpServer"];
 export type McpServerPage = components["schemas"]["McpServerPage"];
 export type MediaDefaults = components["schemas"]["MediaDefaults"];
+export type MediaProfileOverride =
+  components["schemas"]["MediaProfileOverride-Output"];
+export type MediaProfileOverrideInput =
+  components["schemas"]["MediaProfileOverride-Input"];
+export type MediaProfileOverrideOutput =
+  components["schemas"]["MediaProfileOverride-Output"];
 export type MediaUnderstandingSelection =
   components["schemas"]["MediaUnderstandingSelection"];
 export type MemberPage = components["schemas"]["MemberPage"];
@@ -393,13 +485,26 @@ export type Model = components["schemas"]["Model"];
 export type ModelCapability = components["schemas"]["ModelCapability"];
 export type ModelCatalog = components["schemas"]["ModelCatalog"];
 export type ModelCatalogPage = components["schemas"]["ModelCatalogPage"];
-export type ModelConfig = components["schemas"]["ModelConfig"];
+export type ModelConfig = components["schemas"]["ModelConfig-Output"];
+export type ModelConfigInput = components["schemas"]["ModelConfig-Input"];
+export type ModelConfigOutput = components["schemas"]["ModelConfig-Output"];
+export type ModelCostQuoteSource =
+  components["schemas"]["ModelCostQuoteSource"];
 export type ModelCreate = components["schemas"]["ModelCreate"];
 export type ModelDuplicate = components["schemas"]["ModelDuplicate"];
 export type ModelMetrics = components["schemas"]["ModelMetrics"];
 export type ModelPage = components["schemas"]["ModelPage"];
-export type ModelPriceRule = components["schemas"]["ModelPriceRule"];
-export type ModelPricingEntry = components["schemas"]["ModelPricingEntry"];
+export type ModelPriceRule = components["schemas"]["ModelPriceRule-Output"];
+export type ModelPriceRuleInput = components["schemas"]["ModelPriceRule-Input"];
+export type ModelPriceRuleOutput =
+  components["schemas"]["ModelPriceRule-Output"];
+export type ModelPricing = components["schemas"]["ModelPricing"];
+export type ModelPricingEntry =
+  components["schemas"]["ModelPricingEntry-Output"];
+export type ModelPricingEntryInput =
+  components["schemas"]["ModelPricingEntry-Input"];
+export type ModelPricingEntryOutput =
+  components["schemas"]["ModelPricingEntry-Output"];
 export type ModelRequestMetrics = components["schemas"]["ModelRequestMetrics"];
 export type ModelSummary = components["schemas"]["ModelSummary"];
 export type ModelUpdate = components["schemas"]["ModelUpdate"];
@@ -477,11 +582,18 @@ export type Pressure = components["schemas"]["Pressure"];
 export type PressureLevel = components["schemas"]["PressureLevel"];
 export type Pressures = components["schemas"]["Pressures"];
 export type Preview = components["schemas"]["Preview"];
-export type PriceComponent = components["schemas"]["PriceComponent"];
-export type PriceTier = components["schemas"]["PriceTier"];
+export type PriceComponent = components["schemas"]["PriceComponent-Output"];
+export type PriceComponentInput = components["schemas"]["PriceComponent-Input"];
+export type PriceComponentOutput =
+  components["schemas"]["PriceComponent-Output"];
+export type PriceTier = components["schemas"]["PriceTier-Output"];
+export type PriceTierInput = components["schemas"]["PriceTier-Input"];
+export type PriceTierOutput = components["schemas"]["PriceTier-Output"];
 export type PricingConstraint = components["schemas"]["PricingConstraint"];
 export type PricingConstraintKind =
   components["schemas"]["PricingConstraintKind"];
+export type PricingMode = components["schemas"]["PricingMode"];
+export type PricingStatus = components["schemas"]["PricingStatus"];
 export type PrincipalSummary = components["schemas"]["PrincipalSummary"];
 export type ProcessStatusProjection =
   components["schemas"]["ProcessStatusProjection"];
@@ -504,6 +616,7 @@ export type Query = components["schemas"]["Query"];
 export type QueryData = components["schemas"]["QueryData"];
 export type QueryResult = components["schemas"]["QueryResult"];
 export type RangeQuery = components["schemas"]["RangeQuery"];
+export type Read = components["schemas"]["Read"];
 export type ReadView = components["schemas"]["ReadView"];
 export type RealtimeAvailability =
   components["schemas"]["RealtimeAvailability"];
@@ -514,6 +627,7 @@ export type RealtimeSessionTicket =
 export type RecipeOverrides = components["schemas"]["RecipeOverrides"];
 export type Reclamation = components["schemas"]["Reclamation"];
 export type Recognition = components["schemas"]["Recognition"];
+export type RecurrencePage = components["schemas"]["RecurrencePage"];
 export type Registered = components["schemas"]["Registered"];
 export type Registration = components["schemas"]["Registration"];
 export type Renew = components["schemas"]["Renew"];
@@ -530,18 +644,31 @@ export type RevisionSummaryPage = components["schemas"]["RevisionSummaryPage"];
 export type RevokedConnection = components["schemas"]["RevokedConnection"];
 export type RunAgent = components["schemas"]["RunAgent"];
 export type RunAgentSummary = components["schemas"]["RunAgentSummary"];
-export type RunConfiguration = components["schemas"]["RunConfiguration"];
+export type RunCompact = components["schemas"]["RunCompact"];
+export type RunConfiguration = components["schemas"]["RunConfiguration-Output"];
+export type RunConfigurationInput =
+  components["schemas"]["RunConfiguration-Input"];
+export type RunConfigurationOutput =
+  components["schemas"]["RunConfiguration-Output"];
 export type RunContent = components["schemas"]["RunContent"];
-export type RunEnvironment = components["schemas"]["RunEnvironment"];
+export type RunEnvironment = components["schemas"]["RunEnvironment-Output"];
+export type RunEnvironmentInput = components["schemas"]["RunEnvironment-Input"];
+export type RunEnvironmentOutput =
+  components["schemas"]["RunEnvironment-Output"];
 export type RunInputPreview = components["schemas"]["RunInputPreview"];
 export type RunItems = components["schemas"]["RunItems"];
 export type RunLabels = components["schemas"]["RunLabels"];
 export type RunListItem = components["schemas"]["RunListItem"];
 export type RunMemoryMount = components["schemas"]["RunMemoryMount"];
 export type RunMetrics = components["schemas"]["RunMetrics"];
+export type RunOptions = components["schemas"]["RunOptions-Input"];
+export type RunOptionsInput = components["schemas"]["RunOptions-Input"];
+export type RunOptionsOutput = components["schemas"]["RunOptions-Output"];
 export type RunPage = components["schemas"]["RunPage"];
+export type RunSample = components["schemas"]["RunSample"];
 export type RunStatus = components["schemas"]["RunStatus"];
 export type RunSummary = components["schemas"]["RunSummary"];
+export type RunSummaryGroup = components["schemas"]["RunSummaryGroup"];
 export type RunUsage = components["schemas"]["RunUsage"];
 export type RunUsagePage = components["schemas"]["RunUsagePage"];
 export type RunView = components["schemas"]["RunView"];
@@ -554,7 +681,12 @@ export type Schedule = components["schemas"]["Schedule"];
 export type ScheduleCommand = components["schemas"]["ScheduleCommand"];
 export type ScheduleCreate = components["schemas"]["ScheduleCreate"];
 export type ScheduleDuplicate = components["schemas"]["ScheduleDuplicate"];
-export type ScheduleInvocation = components["schemas"]["ScheduleInvocation"];
+export type ScheduleInvocation =
+  components["schemas"]["ScheduleInvocation-Output"];
+export type ScheduleInvocationInput =
+  components["schemas"]["ScheduleInvocation-Input"];
+export type ScheduleInvocationOutput =
+  components["schemas"]["ScheduleInvocation-Output"];
 export type ScheduleOrigin = components["schemas"]["ScheduleOrigin"];
 export type SchedulePage = components["schemas"]["SchedulePage"];
 export type SchedulePreview = components["schemas"]["SchedulePreview"];
@@ -569,7 +701,6 @@ export type ScheduleTrigger = components["schemas"]["ScheduleTrigger"];
 export type ScheduleUpdate = components["schemas"]["ScheduleUpdate"];
 export type SecretReference = components["schemas"]["SecretReference"];
 export type SecurityAdvisory = components["schemas"]["SecurityAdvisory"];
-export type SelectedTrace = components["schemas"]["SelectedTrace"];
 export type Selection = components["schemas"]["Selection"];
 export type Series = components["schemas"]["Series"];
 export type ServiceAccount = components["schemas"]["ServiceAccount"];
@@ -606,19 +737,25 @@ export type SessionUsagePage = components["schemas"]["SessionUsagePage"];
 export type SessionView = components["schemas"]["SessionView"];
 export type Severity = components["schemas"]["Severity"];
 export type SharedSkillSync = components["schemas"]["SharedSkillSync"];
+export type ShellCommandTrigger = components["schemas"]["ShellCommandTrigger"];
 export type ShellPreview = components["schemas"]["ShellPreview"];
 export type Skill = components["schemas"]["Skill"];
 export type SkillCreate = components["schemas"]["SkillCreate"];
 export type SkillDuplicate = components["schemas"]["SkillDuplicate"];
 export type SkillFile = components["schemas"]["SkillFile"];
 export type SkillManifest = components["schemas"]["SkillManifest"];
+export type SkillOverride = components["schemas"]["SkillOverride"];
 export type SkillPage = components["schemas"]["SkillPage"];
+export type SkillPolicy = components["schemas"]["SkillPolicy"];
 export type SkillRevision = components["schemas"]["SkillRevision"];
 export type SkillRevisionCreate = components["schemas"]["SkillRevisionCreate"];
 export type SkillRevisionPage = components["schemas"]["SkillRevisionPage"];
 export type SkillRevisionSummary =
   components["schemas"]["SkillRevisionSummary"];
 export type SkillSelection = components["schemas"]["SkillSelection"];
+export type SkillTrigger = components["schemas"]["SkillTrigger"];
+export type SkillTriggerOverride =
+  components["schemas"]["SkillTriggerOverride"];
 export type SkillUpdate = components["schemas"]["SkillUpdate"];
 export type SkillValidate = components["schemas"]["SkillValidate"];
 export type SpaceBinding = components["schemas"]["SpaceBinding"];
@@ -626,7 +763,6 @@ export type SpaceOrganizationStatus =
   components["schemas"]["SpaceOrganizationStatus"];
 export type SpaceTarget = components["schemas"]["SpaceTarget"];
 export type Span = components["schemas"]["Span"];
-export type SpanContentPage = components["schemas"]["SpanContentPage"];
 export type SpanEvent = components["schemas"]["SpanEvent"];
 export type SpanLink = components["schemas"]["SpanLink"];
 export type SpanOverview = components["schemas"]["SpanOverview"];
@@ -642,8 +778,15 @@ export type Steering = components["schemas"]["Steering"];
 export type StoreOnly = components["schemas"]["StoreOnly"];
 export type StructuredOutputAlternative =
   components["schemas"]["StructuredOutputAlternative"];
-export type SubagentSelection = components["schemas"]["SubagentSelection"];
-export type Subagents = components["schemas"]["Subagents"];
+export type SubagentSelection =
+  components["schemas"]["SubagentSelection-Output"];
+export type SubagentSelectionInput =
+  components["schemas"]["SubagentSelection-Input"];
+export type SubagentSelectionOutput =
+  components["schemas"]["SubagentSelection-Output"];
+export type Subagents = components["schemas"]["Subagents-Output"];
+export type SubagentsInput = components["schemas"]["Subagents-Input"];
+export type SubagentsOutput = components["schemas"]["Subagents-Output"];
 export type Subscription = components["schemas"]["Subscription"];
 export type SubscriptionCreate = components["schemas"]["SubscriptionCreate"];
 export type SubscriptionFilter = components["schemas"]["SubscriptionFilter"];
@@ -662,6 +805,7 @@ export type TemplatePage = components["schemas"]["TemplatePage"];
 export type TemplateUpdate = components["schemas"]["TemplateUpdate"];
 export type TextPart = components["schemas"]["TextPart"];
 export type TextRead = components["schemas"]["TextRead"];
+export type ThemeView = components["schemas"]["ThemeView"];
 export type ThreadDetail = components["schemas"]["ThreadDetail"];
 export type ThreadNavigation = components["schemas"]["ThreadNavigation"];
 export type ThreadNavigationPage =
@@ -678,6 +822,7 @@ export type ToolCallId = components["schemas"]["ToolCallId"];
 export type ToolDefinition = components["schemas"]["ToolDefinition"];
 export type ToolExecutionOverride =
   components["schemas"]["ToolExecutionOverride"];
+export type ToolGroupTrigger = components["schemas"]["ToolGroupTrigger"];
 export type ToolInfo = components["schemas"]["ToolInfo"];
 export type ToolPage = components["schemas"]["ToolPage"];
 export type ToolPermissionMode = components["schemas"]["ToolPermissionMode"];
@@ -691,6 +836,7 @@ export type ToolSearch = components["schemas"]["ToolSearch"];
 export type ToolSearchConfig = components["schemas"]["ToolSearchConfig"];
 export type ToolSearchGroup = components["schemas"]["ToolSearchGroup"];
 export type ToolSelection = components["schemas"]["ToolSelection"];
+export type ToolTrigger = components["schemas"]["ToolTrigger"];
 export type ToolsetCatalog = components["schemas"]["ToolsetCatalog"];
 export type ToolsetDefinition = components["schemas"]["ToolsetDefinition"];
 export type ToolsetKey = components["schemas"]["ToolsetKey"];
@@ -712,10 +858,16 @@ export type UpdateNotices = components["schemas"]["UpdateNotices"];
 export type Upload = components["schemas"]["Upload"];
 export type UploadCreate = components["schemas"]["UploadCreate"];
 export type UploadSource = components["schemas"]["UploadSource"];
-export type UrlInputSupport = components["schemas"]["UrlInputSupport"];
+export type UrlInputSupport = components["schemas"]["UrlInputSupport-Output"];
+export type UrlInputSupportInput =
+  components["schemas"]["UrlInputSupport-Input"];
+export type UrlInputSupportOutput =
+  components["schemas"]["UrlInputSupport-Output"];
 export type UrlPart = components["schemas"]["UrlPart"];
 export type UsageLimit = components["schemas"]["UsageLimit"];
-export type UsageLimits = components["schemas"]["UsageLimits"];
+export type UsageLimits = components["schemas"]["UsageLimits-Output"];
+export type UsageLimitsInput = components["schemas"]["UsageLimits-Input"];
+export type UsageLimitsOutput = components["schemas"]["UsageLimits-Output"];
 export type UsageOverview = components["schemas"]["UsageOverview"];
 export type UsageSeries = components["schemas"]["UsageSeries"];
 export type UsageSummary = components["schemas"]["UsageSummary"];
@@ -727,6 +879,9 @@ export type VercelOptionsRequest =
   components["schemas"]["VercelOptionsRequest"];
 export type VideoInputPolicy = components["schemas"]["VideoInputPolicy"];
 export type VideoUrlType = components["schemas"]["VideoUrlType"];
+export type ViewportHeight = components["schemas"]["ViewportHeight"];
+export type ViewportSize = components["schemas"]["ViewportSize"];
+export type ViewportWidth = components["schemas"]["ViewportWidth"];
 export type VmBackend = components["schemas"]["VmBackend"];
 export type VmIsolation = components["schemas"]["VmIsolation"];
 export type VmMount = components["schemas"]["VmMount"];
@@ -739,15 +894,7 @@ export type WorkspaceCreate = components["schemas"]["WorkspaceCreate"];
 export type WorkspacePage = components["schemas"]["WorkspacePage"];
 export type WorkspaceStorage = components["schemas"]["WorkspaceStorage"];
 export type WorkspaceUpdate = components["schemas"]["WorkspaceUpdate"];
-export type a13n_service__runs__browsers__schemas__Takeover =
-  components["schemas"]["a13n_service__runs__browsers__schemas__Takeover"];
-export type a13n_service__runs__browsers__schemas__Viewer =
-  components["schemas"]["a13n_service__runs__browsers__schemas__Viewer"];
-export type a13n_service__runs__environments__desktop__schemas__Takeover =
-  components["schemas"]["a13n_service__runs__environments__desktop__schemas__Takeover"];
-export type a13n_service__runs__environments__desktop__schemas__Viewer =
-  components["schemas"]["a13n_service__runs__environments__desktop__schemas__Viewer"];
-export type RunOptions = components["schemas"]["RunOptions"];
+export type Write = components["schemas"]["Write"];
 export type Run = RunView;
 export type Thread = ThreadView;
 export type InboxEntry = EntryView;

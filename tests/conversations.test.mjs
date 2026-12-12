@@ -390,7 +390,7 @@ test("run, stream preview, stream result and entry.wait read a blocked EntryView
   }
 });
 
-test("cancel uses the sole 0.9 Run route and does not request If-Match", async () => {
+test("cancel uses the native Run route and does not request If-Match", async () => {
   const requests = [];
   const client = clientWith(async (request) => {
     requests.push(request);
@@ -406,4 +406,29 @@ test("cancel uses the sole 0.9 Run route and does not request If-Match", async (
   assert.equal(requests[0].method, "POST");
   assert.equal(new URL(requests[0].url).pathname, "/api/v1/runs/run/cancel");
   assert.equal(requests[0].headers.get("If-Match"), null);
+});
+
+test("new-thread submissions forward native browser shorthand and ordered bindings", async () => {
+  const bodies = [];
+  const client = clientWith(async (request) => {
+    assert.equal(new URL(request.url).pathname, "/api/v1/threads");
+    bodies.push(await request.json());
+    return json(receipt(), { status: 201 });
+  });
+  const agent = client.agents("a");
+  await agent.submit("first", { browserBinding: "browser-1" });
+  await agent.submit("second", {
+    browserBindings: [
+      "browser-2",
+      { browser_id: "browser-3", preparation: "run_start" },
+    ],
+  });
+  assert.equal(bodies[0].browser_binding, "browser-1");
+  assert.equal("browser_bindings" in bodies[0], false);
+  assert.deepEqual(bodies[1].browser_bindings, [
+    "browser-2",
+    { browser_id: "browser-3", preparation: "run_start" },
+  ]);
+  assert.equal("browser_binding" in bodies[1], false);
+  client.close();
 });

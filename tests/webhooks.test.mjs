@@ -45,9 +45,10 @@ test("unwrap verifies exact bytes, rotation signatures, case-insensitive names a
   );
 });
 
-test("unwrap rejects byte changes, malformed keys, expired/future timestamps and signed invalid JSON", async () => {
+test("unwrap rejects byte changes, malformed keys, expired/future timestamps and signed invalid JSON", async (t) => {
   const raw = JSON.stringify(payload);
   const now = Math.floor(Date.now() / 1000);
+  t.mock.method(Date, "now", () => now * 1000);
   const check = (reason) => (error) =>
     error instanceof WebhookVerificationError &&
     error.reason === reason &&

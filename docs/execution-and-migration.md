@@ -1,29 +1,19 @@
-# Migrate to the 0.9.0 TypeScript SDK
+# Migrate to the 1.0 TypeScript SDK
 
-## From 0.8.0
+Update the SDK and Service together. The callable resource graph and the `agent.run`, `agent.stream`, and `agent.submit` helpers remain the entry points for Agent execution.
 
-| Previous surface                | 0.9.0 surface                                                               |
-| ------------------------------- | --------------------------------------------------------------------------- |
-| Request and inbox `payload`     | `input` on the wire; high-level `agent.run(input)` is unchanged             |
-| `client.runs(id).interrupt()`   | `client.runs(id).cancel()`                                                  |
-| `entry.result()`                | `entry.wait()`; `RunStream.result()` and exact Run `result()` are unchanged |
-| `delta.item` item reference     | `delta.item` is an `ItemPatch` or `null`; apply it with `applyItemPatch`    |
-| Session snapshot `continuation` | Seed display from `items`; snapshots carry no client fold state             |
+| Area                   | 1.0 migration                                                                                                                                                                                                                    |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Schedule archive       | Call `client.schedules(id).archive({ ifMatch: schedule.etag })`; the result is the archived Schedule.                                                                                                                            |
+| Asset retirement       | Call `client.assets(id).retire({ ifMatch: asset.etag })`; the result is the retired Asset.                                                                                                                                       |
+| Thread browsers        | Read or replace the ordered bindings with `client.threads(id).browsers.get()` and `.replace()`. Use the Thread ETag for replacement. When submitting a new Thread, pass its initial `browserBindings` in the invocation options. |
+| Connector triggers     | Call `enable`, `pause`, `reconcile`, or `retire` on `client.connectors.triggers(id)`.                                                                                                                                            |
+| Run readback           | `client.runs.list()` returns `RunListItem` rows. `client.runs(id).get({ view: "compact" })` requests a `RunCompact`; `client.runs.summarize({ sealedAfter })` returns the aggregate `RunSummary`.                                |
+| Partial updates        | Omit fields to keep them. Send `null` only when the request type allows clearing the value. Read `BadRequestError.fieldIssues` for structured validation errors.                                                                 |
+| Models and Connections | Use `context_window_tokens` on pricing entries, `client.models(key).pricing()` for effective pricing, and `archiveView` to select archived, unarchived, or all Connections.                                                      |
 
-`InboxEntryError.entry.blocked_by_run_id` identifies a Run blocking a pending entry. Allow `waiting` in Item state and treat `steer_incompatible` as a specific `ConflictError.reason` when submitting steering input.
+Cloudflare deployment listings now support cursor iteration and retain the response's `available` flag. Bounded catalogs—including provider types, tool and event types, connector actions, and Thread mounts—return an `items` array without a continuation cursor.
 
-## From releases before 0.8.0
+Input and output types retain their wire distinctions. For example, `PriceComponentInput.price` accepts a number or decimal string, while `PriceComponentOutput.price` is a decimal string. Finding analysis creation uses the native focus filters; analysis readback exposes its scope and trigger.
 
-The current SDK uses the callable resource model introduced in 0.8.0. Update authentication, navigation, and how you observe Run results together.
-
-| Previous surface                  | Current surface                                                                 |
-| --------------------------------- | ------------------------------------------------------------------------------- |
-| `createClient({ baseUrl, auth })` | `new Client({ serviceUrl, apiKey })`, `Client.public`, or `Client.loginSession` |
-| `A13N_API_TOKEN`                  | `A13N_API_KEY`                                                                  |
-| `client.api.agents.ref(id).get()` | `client.agents(id).get()`                                                       |
-| Default `{ data, response }`      | Representation directly; `client.withRawResponse` for HTTP metadata             |
-| Start/send Interaction            | `agent.run`, `agent.stream`, or `agent.submit`                                  |
-| Run outcome wrapper               | Plain Run with `text`, `outputAs`, and `pendingCalls`                           |
-| Per-operation workspace header    | `session.withOptions({ workspace })`                                            |
-
-Use `client.runs(id).resume(answers)` for blocking tool responses and approvals. It returns the successor Run handle. Use the Thread's independent `toolExecutions` collection for async external tools; MCP elicitation lives under the Run's `mcpInputs` collection.
+For a pre-release install, select the candidate explicitly with `npm install @converge.ai/a13n@1.0.0-rc.1` after publication.

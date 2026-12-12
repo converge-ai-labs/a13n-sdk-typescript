@@ -30,7 +30,7 @@ export {
   UnknownOutcomeError,
   UnexpectedResponseError,
 } from "./errors.js";
-export type { ErrorKind } from "./errors.js";
+export type { ErrorKind, FieldIssue } from "./errors.js";
 export { RunStream } from "./conversations.js";
 export type {
   InboxEntryHandle,

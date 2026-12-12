@@ -4,6 +4,19 @@ import {
   applyItemPatch,
   returned,
   type Agent,
+  type ConnectorActionPage,
+  type DeploymentList,
+  type ErrorCode,
+  type EventTypePage,
+  type MemoryMountPage,
+  type MountPage,
+  type PriceComponentInput,
+  type PriceComponentOutput,
+  type ProviderTypePage,
+  type RunCompact,
+  type RunListItem,
+  type RunSummary,
+  type ToolPage,
   type DisplayItem,
   type Asset,
   type Model,
@@ -89,6 +102,30 @@ export async function contract(
     break;
   }
   await client.runs(run.id).cancel();
+  const runs = await client.runs.list({ sealedAfter: "2026-12-01T00:00:00Z" });
+  const listed: RunListItem = runs.items[0]!;
+  listed.etag.toUpperCase();
+  const selected = await client.runs(run.id).get({ view: "compact" });
+  if ("view" in selected && selected.view === "compact") {
+    const compact: RunCompact = selected;
+    compact.etag.toUpperCase();
+  }
+  const summary: RunSummary = await client.runs.summarize({
+    sealedAfter: "2026-12-01T00:00:00Z",
+  });
+  void summary.groups;
+  const deployments: DeploymentList =
+    await client.providers.cloudflareDeployments.list({ limit: 2 });
+  void deployments.available;
+  const pricing = await client.models(model.key).pricing();
+  void pricing.effective_pricing?.context_window_tokens;
+  const connections = await client.connections.list({ archiveView: "all" });
+  void connections.items[0]?.archived;
+  const bindings = await client.threads(run.thread_id).browsers.get();
+  void bindings.items;
+  await client.agents(agent.id).submit("start", {
+    browserBindings: ["browser", { browser_id: "second" }],
+  });
   await client.environments("env").start({ ifMatch: tag });
   await client.providers
     .cloudflareDeployments("deployment")
@@ -131,6 +168,14 @@ export function typesOnly(client: Client, agent: Agent, display: TextMessage) {
   agent.etag = "x";
   // @ts-expect-error CAS operations require If-Match
   client.agents("a").update({ name: "target" });
+  // @ts-expect-error omit a non-nullable PATCH field to leave it unchanged
+  client.agents("a").update({ labels: null }, { ifMatch: agent.etag });
+  // @ts-expect-error archive requires the current Schedule ETag
+  client.schedules("s").archive();
+  // @ts-expect-error retire requires the current Asset ETag
+  client.assets("a").retire();
+  // @ts-expect-error Desktop Control commands require its current ETag
+  client.environments("env").desktopControl.handback();
   // @ts-expect-error workspace scope belongs to withOptions()
   client.agents.list({ xWorkspaceId: "w" });
   // @ts-expect-error no legacy .ref()
@@ -151,3 +196,21 @@ export function typesOnly(client: Client, agent: Agent, display: TextMessage) {
   client.runs("r").mcpInputs("x").respond({ action: "unknown" });
 }
 export const futureRunStatus: Run["status"] = "a_future_status";
+export const skillPolicyError: ErrorCode = "invalid_skill_policy";
+export const numericInputPrice: PriceComponentInput["price"] = 3;
+// @ts-expect-error output prices are decimal strings on the wire
+export const numericOutputPrice: PriceComponentOutput["price"] = 3;
+
+export function boundedCatalogs(
+  page:
+    | ConnectorActionPage
+    | EventTypePage
+    | MemoryMountPage
+    | MountPage
+    | ProviderTypePage
+    | ToolPage,
+) {
+  void page.items;
+  // @ts-expect-error none of these catalogs has a cursor
+  void page.next_cursor;
+}
