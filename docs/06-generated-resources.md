@@ -9,7 +9,7 @@ const updated = await client
   .update({ description: "Handles triage" }, { ifMatch: agent.etag });
 ```
 
-An optional JSON value of `undefined` is omitted. An allowed `null` is sent as JSON `null`. A readonly `etag` is available on versioned representations; serialization retains the Service's original shape.
+An omitted PATCH field keeps its current value. The SDK omits `undefined` from JSON objects and sends an allowed `null` as JSON `null` to clear the field. A readonly `etag` is available on versioned representations; serialization retains the Service's original shape.
 
 | Mutation                        | ETag owner                    |
 | ------------------------------- | ----------------------------- |
@@ -19,6 +19,7 @@ An optional JSON value of `undefined` is omitted. An allowed `null` is sent as J
 | Inbox entry / Thread mount      | The owning Thread             |
 | Organization AppPlugins         | The owning Organization       |
 | Connector webhook configuration | The owning Provider           |
+| Desktop takeover and handback   | The Desktop Control resource  |
 
 Memory revision restore accepts `ifMatch` when there is a current file to replace. Immutable records and mounts without their own versions have no resource ETag.
 

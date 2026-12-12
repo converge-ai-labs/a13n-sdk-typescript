@@ -4,9 +4,9 @@ type Schema = components["schemas"];
 /** Public structural values backed by the pinned Service contract. */
 export type ExecutionOverride = Schema["ExecutionOverride"];
 export type ToolExecutionOverride = Schema["ToolExecutionOverride"];
-export type RunOptions = Schema["RunOptions"];
-export type RunConfiguration = Schema["RunConfiguration"];
-export type AgentOverride = Schema["AgentOverride"];
+export type RunOptions = Schema["RunOptions-Input"];
+export type RunConfiguration = Schema["RunConfiguration-Input"];
+export type AgentOverride = Schema["AgentOverride-Input"];
 export type MemoryMount = Schema["MemoryMount"];
 export type EnvironmentMounts = Schema["InitialMounts"];
 export type McpHeaders = Schema["McpHeaders"];
@@ -78,7 +78,8 @@ export interface SendOptions extends SubmissionOptions {
   options?: RunOptions;
 }
 export interface StartOptions extends SendOptions {
-  browserBinding?: Schema["BrowserBinding"] | null;
+  browserBinding?: Schema["NewThread"]["browser_binding"];
+  browserBindings?: Schema["NewThread"]["browser_bindings"];
   execution?: ExecutionOverride | null;
   sessionId?: string | null;
   session?: Schema["SessionCreate"] | null;
@@ -129,6 +130,9 @@ export function startFields(options: StartOptions) {
     ...sendFields(options),
     ...(options.browserBinding !== undefined
       ? { browser_binding: options.browserBinding }
+      : {}),
+    ...(options.browserBindings !== undefined
+      ? { browser_bindings: options.browserBindings }
       : {}),
     ...(options.session !== undefined ? { session: options.session } : {}),
     ...(options.execution !== undefined

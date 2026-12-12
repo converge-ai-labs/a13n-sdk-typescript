@@ -17,6 +17,8 @@ try {
 }
 ```
 
+For a `BadRequestError` with code `invalid_argument`, use `fieldIssues` to associate each `{ field, reason }` with the relevant input. `details` retains the raw Service payload. HTTP 422 errors, including `invalid_skill_policy`, surface as `UnprocessableEntityError`.
+
 For a stale ETag (412), read the current resource and decide whether to apply your change again. For an unknown write outcome, inspect the durable resource; use the original idempotency key when replay is supported. Persist Thread and entry IDs from `submit()` to resume waiting after an interruption. Typed HTTP errors describe request failures; a Run may itself successfully return in a failed state.
 
 Automatic retries cover only safe reads and OpenAPI-declared repeat-safe POSTs, with a stable key when required. Conditional writes and request streams are not retried. If `Retry-After` asks for more than 60 seconds, the SDK returns the HTTP error with the original header and leaves scheduling to the caller. The `onEvent` hook receives static route templates, attempt numbers, and HTTP statuses.

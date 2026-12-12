@@ -65,58 +65,6 @@ export function projectOperations(document, overlay) {
   return projected;
 }
 
-function unifyModels(document) {
-  const schemas = document.components.schemas;
-  const pairs = new Set(
-    Object.keys(schemas)
-      .filter(
-        (name) =>
-          name.endsWith("-Input") &&
-          schemas[name.replace(/-Input$/, "-Output")],
-      )
-      .map((name) => name.slice(0, -6)),
-  );
-  const rewrite = (value) => {
-    if (
-      typeof value === "string" &&
-      value.startsWith("#/components/schemas/")
-    ) {
-      const name = value.split("/").at(-1);
-      if (pairs.has(name.replace(/-(Input|Output)$/, "")))
-        return value.replace(/-(Input|Output)$/, "");
-    }
-    if (Array.isArray(value)) return value.map(rewrite);
-    if (value && typeof value === "object")
-      return Object.fromEntries(
-        Object.entries(value).map(([k, v]) => [k, rewrite(v)]),
-      );
-    return value;
-  };
-  const unified = rewrite(document);
-  const target = unified.components.schemas;
-  for (const name of pairs) {
-    const input = target[`${name}-Input`];
-    const output = target[`${name}-Output`];
-    if (target[name]) throw new Error(`Unified schema name collision: ${name}`);
-    const both = { ...input };
-    if (input.properties && output.properties) {
-      both.properties = { ...input.properties, ...output.properties };
-      for (const [field, rule] of Object.entries(input.properties)) {
-        const other = output.properties[field];
-        if (other && JSON.stringify(rule) !== JSON.stringify(other))
-          both.properties[field] = { anyOf: [rule, other] };
-      }
-      both.required = (input.required ?? []).filter((field) =>
-        output.required?.includes(field),
-      );
-    }
-    target[name] = both;
-    delete target[`${name}-Input`];
-    delete target[`${name}-Output`];
-  }
-  return unified;
-}
-
 function schemaOptions(schemas) {
   const closed = closedUnionTransform(schemas);
   return {
@@ -208,7 +156,11 @@ export async function generate({
     await fs.readFile(new URL("contract/sdk-overlay.json", root), "utf8"),
   );
   const original = JSON.parse(upstream);
-  const document = unifyModels(projectOperations(original, overlay));
+  if (!overlay.schema_merges || Object.keys(overlay.schema_merges).length)
+    throw new Error(
+      "The SDK requires unmerged OpenAPI input and output schemas",
+    );
+  const document = projectOperations(original, overlay);
   const schemas = document.components.schemas;
   const operations = overlayOperations(original, overlay).map((op) => ({
     ...op,
@@ -221,35 +173,48 @@ export async function generate({
       "\nexport type Binary = Blob | ReadableStream<Uint8Array>;\nexport type OpenString = string & Record<never, never>;\n",
     { parser: "typescript" },
   );
-  const aliases = Object.keys(schemas)
-    .sort()
-    .filter(
-      (name) =>
-        /^[A-Za-z_$]\w*$/.test(name) &&
-        ![
-          "Run",
-          "Thread",
-          "Submitted",
-          "Resume",
-          "Transport",
-          "OpenString",
-          "Binary",
-          "OutputSchema",
-          "RunOptions",
-          "MessageInput",
-          "WaitOptions",
-          "SessionStreamFrame",
-          "ClientOptions",
-          "A13nError",
-        ].includes(name),
-    );
-  aliases.push("RunOptions");
+  const reserved = new Set([
+    "Run",
+    "Thread",
+    "Submitted",
+    "Resume",
+    "Transport",
+    "OpenString",
+    "Binary",
+    "OutputSchema",
+    "MessageInput",
+    "WaitOptions",
+    "SessionStreamFrame",
+    "ClientOptions",
+    "A13nError",
+  ]);
+  const aliases = new Map();
+  function alias(name, schema) {
+    if (reserved.has(name) || !/^[A-Za-z_$]\w*$/.test(name)) return;
+    if (aliases.has(name)) throw new Error(`Duplicate public model: ${name}`);
+    aliases.set(name, schema);
+  }
+  for (const name of Object.keys(schemas).sort()) {
+    const direction = name.match(/^(.*)-(Input|Output)$/);
+    if (!direction) {
+      alias(name, name);
+      continue;
+    }
+    const [, base, suffix] = direction;
+    alias(base + suffix, name);
+    // Keep the established unsuffixed name without merging either wire schema.
+    // RunOptions is the public input to the authored conversation helpers.
+    const preferred =
+      base === "RunOptions" || base.endsWith("Input") ? "Input" : "Output";
+    if (!schemas[base] && suffix === preferred) alias(base, name);
+  }
   const publicModels = await prettier.format(
     'import type { components } from "./schema.js";\n' +
-      aliases
+      [...aliases.entries()]
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
         .map(
-          (name) =>
-            `export type ${name} = components["schemas"][${JSON.stringify(name)}];`,
+          ([name, schema]) =>
+            `export type ${name} = components["schemas"][${JSON.stringify(schema)}];`,
         )
         .join("\n") +
       "\nexport type Run = RunView;\nexport type Thread = ThreadView;\nexport type InboxEntry = EntryView;\n",

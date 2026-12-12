@@ -56,8 +56,9 @@ export interface paths {
     put?: never;
     /**
      * Validate Agent
-     * @description No content when creating a revision of the configuration would accept it, else the same `invalid_argument`
-     *     error with the field's path relative to `config`; nothing is stored.
+     * @description Check whether a revision would accept this configuration without storing it.
+     *
+     *     Field errors report paths relative to `config`. A selection above the deployment limit returns `invalid_skill_policy`.
      */
     post: operations["validate_agent"];
     delete?: never;
@@ -258,8 +259,7 @@ export interface paths {
     get: operations["get_asset"];
     put?: never;
     post?: never;
-    /** Retire Asset */
-    delete: operations["retire_asset"];
+    delete?: never;
     options?: never;
     head?: never;
     patch?: never;
@@ -276,6 +276,26 @@ export interface paths {
     get: operations["read_asset_content"];
     put?: never;
     post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/assets/{asset_id}/retire": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Retire Asset
+     * @description Retire the asset while keeping its content available for existing references.
+     */
+    post: operations["retire_asset"];
     delete?: never;
     options?: never;
     head?: never;
@@ -530,6 +550,26 @@ export interface paths {
     get: operations["get_browser"];
     put?: never;
     post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/browsers/{browser_id}/geometry": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Change Browser Geometry
+     * @description Resize the managed browser during the current human control episode.
+     */
+    post: operations["change_browser_geometry"];
     delete?: never;
     options?: never;
     head?: never;
@@ -926,7 +966,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List Cloudflare Deployments */
+    /**
+     * List Cloudflare Deployments
+     * @description List non-retired deployments and report whether managed provisioning is available.
+     */
     get: operations["list_cloudflare_deployments"];
     put?: never;
     /** Create Cloudflare Deployment */
@@ -1014,7 +1057,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Upgrade Cloudflare Deployment */
+    /**
+     * Upgrade Cloudflare Deployment
+     * @description Queue an upgrade for the selected components and check the observed target fingerprint when supplied.
+     */
     post: operations["upgrade_cloudflare_deployment"];
     delete?: never;
     options?: never;
@@ -1207,6 +1253,26 @@ export interface paths {
     get: operations["index_connection_tools"];
     put?: never;
     post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connections/{connection_id}/tools/{tool_name}/execute": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Execute Connection Tool
+     * @description Execute one explicitly granted connection tool synchronously.
+     */
+    post: operations["execute_connection_tool"];
     delete?: never;
     options?: never;
     head?: never;
@@ -1441,7 +1507,11 @@ export interface paths {
     put?: never;
     /** Configure Connector Event Webhook */
     post: operations["configure_connector_event_webhook"];
-    delete?: never;
+    /**
+     * Delete Connector Event Webhook
+     * @description Clear the local callback binding and signing secret without modifying the upstream project.
+     */
+    delete: operations["delete_connector_event_webhook"];
     options?: never;
     head?: never;
     patch?: never;
@@ -1500,7 +1570,7 @@ export interface paths {
     patch: operations["update_connector_trigger"];
     trace?: never;
   };
-  "/api/v1/connector-triggers/{trigger_id}/{command}": {
+  "/api/v1/connector-triggers/{trigger_id}/enable": {
     parameters: {
       query?: never;
       header?: never;
@@ -1509,8 +1579,71 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Transition Connector Trigger */
-    post: operations["transition_connector_trigger"];
+    /**
+     * Enable Connector Trigger
+     * @description Enable the trigger to accept matching provider events.
+     */
+    post: operations["enable_connector_trigger"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-triggers/{trigger_id}/pause": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Pause Connector Trigger
+     * @description Pause future event acceptance without withdrawing accepted events.
+     */
+    post: operations["pause_connector_trigger"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-triggers/{trigger_id}/reconcile": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Reconcile Connector Trigger
+     * @description Retry an eligible trigger reconciliation.
+     */
+    post: operations["reconcile_connector_trigger"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/connector-triggers/{trigger_id}/retire": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Retire Connector Trigger
+     * @description Retire the trigger and remove its remote subscription.
+     */
+    post: operations["retire_connector_trigger"];
     delete?: never;
     options?: never;
     head?: never;
@@ -2052,6 +2185,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/environments/{environment_id}/files": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Access Instance Files */
+    post: operations["access_instance_files"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/environments/{environment_id}/kubernetes/diagnostics": {
     parameters: {
       query?: never;
@@ -2223,6 +2373,90 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/finding-analyses/{analysis_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Finding Analysis
+     * @description Read analysis scope, focus window, Run status and evidence counts.
+     */
+    get: operations["get_finding_analysis"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/finding-automation": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Finding Automation
+     * @description Read the workspace investigation policy and its configuration ETag.
+     */
+    get: operations["get_finding_automation"];
+    /**
+     * Configure Finding Automation
+     * @description Replace the policy under If-Match and delegate execution within the editor's current workspace authority.
+     */
+    put: operations["configure_finding_automation"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/finding-automation/run": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Run Finding Automation
+     * @description Check the saved policy now. A quiet window does not create an analysis Run.
+     */
+    post: operations["run_finding_automation"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/finding-automation/status": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Finding Automation Status
+     * @description Read the next check, completed watermark and latest automated analysis without changing the policy ETag.
+     */
+    get: operations["get_finding_automation_status"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/findings": {
     parameters: {
       query?: never;
@@ -2263,6 +2497,26 @@ export interface paths {
     patch: operations["update_finding"];
     trace?: never;
   };
+  "/api/v1/findings/{finding_id}/recurrences": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Finding Recurrences
+     * @description List independently verified subsequent Runs for a Finding, newest first.
+     */
+    get: operations["list_finding_recurrences"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/invitations/{invitation_id}/accept": {
     parameters: {
       query?: never;
@@ -2277,6 +2531,40 @@ export interface paths {
      * @description Public by token: creates or joins the invited account and starts a login session.
      */
     post: operations["accept"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/invite-links/{link_id}/redeem": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Redeem Invite Link */
+    post: operations["redeem_invite_link"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/invite-links/{link_id}/register": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Register With Invite Link */
+    post: operations["register_with_invite_link"];
     delete?: never;
     options?: never;
     head?: never;
@@ -3008,7 +3296,7 @@ export interface paths {
      *
      *     Both filters match exactly and combine with AND; omitted filters leave that dimension unrestricted.
      *     No match returns empty items with the catalog status. Refreshes always fetch the full catalog when due.
-     *     Copy the selected item's characteristics, pricing and ref into model config, pricing and catalog_ref when saving.
+     *     Select characteristics and catalog provenance here. Models follow their exact Harness pricing channel by default.
      */
     get: operations["get_model_catalog"];
     put?: never;
@@ -3111,6 +3399,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/model-providers/{provider_id}/catalog-pricing": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Preview Model Catalog Pricing
+     * @description Preview the catalog price on the provider's exact channel for a proposed model.
+     */
+    get: operations["preview_model_catalog_pricing"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/model-providers/{provider_id}/models": {
     parameters: {
       query?: never;
@@ -3204,6 +3512,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/models/{key}/pricing": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Model Pricing
+     * @description Read the current pricing policy and price entry for a configured model.
+     */
+    get: operations["get_model_pricing"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/organizations": {
     parameters: {
       query?: never;
@@ -3256,7 +3584,11 @@ export interface paths {
     delete?: never;
     options?: never;
     head?: never;
-    patch?: never;
+    /**
+     * Update App Plugin Defaults
+     * @description Update organization-level App plugin preferences (default Console theme); outside MCP.
+     */
+    patch: operations["update_app_plugin_defaults"];
     trace?: never;
   };
   "/api/v1/organizations/{organization_id}/app-plugins/{app_id}": {
@@ -3397,6 +3729,41 @@ export interface paths {
     put?: never;
     /** Revoke Organization Invitation */
     post: operations["revoke_organization_invitation"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/organizations/{organization_id}/invite-links": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Organization Invite Links */
+    get: operations["list_organization_invite_links"];
+    put?: never;
+    /** Create Organization Invite Link */
+    post: operations["create_organization_invite_link"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/organizations/{organization_id}/invite-links/{link_id}/revoke": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Revoke Organization Invite Link */
+    post: operations["revoke_organization_invite_link"];
     delete?: never;
     options?: never;
     head?: never;
@@ -3561,6 +3928,26 @@ export interface paths {
     };
     /** List Runs */
     get: operations["list_runs"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/runs/summary": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Summarize Runs
+     * @description Summarize started, ended non-Finding Runs by Agent revision in a seal-time window.
+     */
+    get: operations["summarize_runs"];
     put?: never;
     post?: never;
     delete?: never;
@@ -3974,12 +4361,31 @@ export interface paths {
     get: operations["get_schedule"];
     put?: never;
     post?: never;
-    /** Archive Schedule */
-    delete: operations["archive_schedule"];
+    delete?: never;
     options?: never;
     head?: never;
     /** Update Schedule */
     patch: operations["update_schedule"];
+    trace?: never;
+  };
+  "/api/v1/schedules/{schedule_id}/archive": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Archive Schedule
+     * @description Archive the schedule and return its retained configuration.
+     */
+    post: operations["archive_schedule"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
     trace?: never;
   };
   "/api/v1/schedules/{schedule_id}/dispatch": {
@@ -4492,6 +4898,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/subscriptions/{subscription_id}/deliveries/{delivery_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Delivery
+     * @description Read one delivery belonging to this subscription.
+     */
+    get: operations["get_delivery"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/subscriptions/{subscription_id}/deliveries/{delivery_id}/redeliver": {
     parameters: {
       query?: never;
@@ -4501,7 +4927,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Redeliver */
+    /**
+     * Redeliver
+     * @description Queue one dead delivery for retry with the same delivery ID.
+     */
     post: operations["redeliver"];
     delete?: never;
     options?: never;
@@ -4565,17 +4994,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/api/v1/threads/{thread_id}/browser": {
+  "/api/v1/threads/{thread_id}/browsers": {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    /** Get Binding */
-    get: operations["get_binding"];
-    /** Bind Browser */
-    put: operations["bind_browser"];
+    /**
+     * Get Browser Bindings
+     * @description List desired browser bindings in default-first order.
+     */
+    get: operations["get_browser_bindings"];
+    /**
+     * Replace Browser Bindings
+     * @description Replace all desired browser bindings, with the default first.
+     */
+    put: operations["replace_browser_bindings"];
     post?: never;
     delete?: never;
     options?: never;
@@ -4601,7 +5036,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/api/v1/threads/{thread_id}/environments/{name}": {
+  "/api/v1/threads/{thread_id}/environments/{mount_name}": {
     parameters: {
       query?: never;
       header?: never;
@@ -4617,6 +5052,23 @@ export interface paths {
     head?: never;
     /** Update Environment Mount */
     patch: operations["update_environment_mount"];
+    trace?: never;
+  };
+  "/api/v1/threads/{thread_id}/environments/{mount_name}/files": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Access Mounted Files */
+    post: operations["access_mounted_files"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
     trace?: never;
   };
   "/api/v1/threads/{thread_id}/inbox": {
@@ -5075,8 +5527,7 @@ export interface paths {
     };
     /**
      * Read Span Content
-     * @description Read a fragment of one span's content. The backend is queried for that span alone; items is empty when the
-     *     trace has no such span. Continue fragments with version and next_offset.
+     * @description Read a fragment of one span's content. Continue fragments with version and next_offset.
      */
     get: operations["read_span_content"];
     put?: never;
@@ -5684,6 +6135,41 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/workspaces/{workspace_id}/invite-links": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Workspace Invite Links */
+    get: operations["list_workspace_invite_links"];
+    put?: never;
+    /** Create Workspace Invite Link */
+    post: operations["create_workspace_invite_link"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/workspaces/{workspace_id}/invite-links/{link_id}/revoke": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Revoke Workspace Invite Link */
+    post: operations["revoke_workspace_invite_link"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/workspaces/{workspace_id}/keys": {
     parameters: {
       query?: never;
@@ -5755,6 +6241,46 @@ export interface paths {
     patch: operations["update_service_account"];
     trace?: never;
   };
+  "/api/v1/workspaces/{workspace_id}/service-accounts/{account_id}/connections": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Service Account Connections
+     * @description List the workspace connections and their direct access for this service account.
+     */
+    get: operations["list_service_account_connections"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/workspaces/{workspace_id}/service-accounts/{account_id}/connections/{connection_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Set Service Account Connection Access
+     * @description Allow or revoke direct calls to the tools exposed by one connection.
+     */
+    put: operations["set_service_account_connection_access"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/workspaces/{workspace_id}/service-accounts/{account_id}/keys": {
     parameters: {
       query?: never;
@@ -5818,6 +6344,8 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    /** @enum {string} */
+    AccessMode: "all" | "limited" | "none" | OpenString;
     /** AccountDisable */
     AccountDisable: {
       /**
@@ -5868,9 +6396,243 @@ export interface components {
       workspace_id: string;
       readonly etag: string;
     };
+    /** AgentConfig */
+    "AgentConfig-Input": {
+      /**
+       * Async User Questions
+       * @default false
+       */
+      async_user_questions?: boolean | undefined;
+      background_compaction?:
+        components["schemas"]["BackgroundCompactionPolicy"] | undefined;
+      /**
+       * Builtin Skills
+       * @default []
+       */
+      builtin_skills?: components["schemas"]["BuiltinSkillName"][] | undefined;
+      /**
+       * Client Tools
+       * @default []
+       */
+      client_tools?:
+        components["schemas"]["ClientToolDefinition"][] | undefined;
+      /**
+       * Connection Tools
+       * @default []
+       */
+      connection_tools?:
+        components["schemas"]["ConnectionSelection"][] | undefined;
+      /** Default Environment Id */
+      default_environment_id?: (string | null) | undefined;
+      /** Default Environment Template Id */
+      default_environment_template_id?: (string | null) | undefined;
+      default_session_configuration?:
+        (components["schemas"]["SessionConfiguration"] | null) | undefined;
+      execution?:
+        (components["schemas"]["ExecutionOverride"] | null) | undefined;
+      file_understanding?:
+        (components["schemas"]["FileUnderstandingPolicy"] | null) | undefined;
+      /**
+       * Instructions
+       * @default
+       */
+      instructions?: string | undefined;
+      /**
+       * Lazy Environment
+       * @default true
+       */
+      lazy_environment?:
+        (("on_demand" | "warmup" | "eager") | boolean) | undefined;
+      media_understanding?:
+        components["schemas"]["MediaUnderstandingSelection"] | undefined;
+      memory?: components["schemas"]["SessionMemorySettings"] | undefined;
+      /**
+       * Memory Mounts
+       * @default []
+       */
+      memory_mounts?: components["schemas"]["MemoryMount"][] | undefined;
+      /** Model */
+      model: string;
+      model_characteristics?:
+        components["schemas"]["AgentModelCharacteristics"] | undefined;
+      /** Model Settings */
+      model_settings?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      output_spec?: (components["schemas"]["OutputSpec"] | null) | undefined;
+      /**
+       * Plugins
+       * @default []
+       */
+      plugins?: components["schemas"]["PluginSelection"][] | undefined;
+      /**
+       * Respect Mcp Annotations
+       * @default false
+       */
+      respect_mcp_annotations?: boolean | undefined;
+      retries?: (components["schemas"]["RetryConfig"] | null) | undefined;
+      reviewer?: (components["schemas"]["AgentReviewer"] | null) | undefined;
+      skill_policy?: (components["schemas"]["SkillPolicy"] | null) | undefined;
+      /** Skill Sync */
+      skill_sync?:
+        | (
+            | components["schemas"]["SharedSkillSync"]
+            | components["schemas"]["IsolatedSkillSync"]
+          )
+        | undefined;
+      /**
+       * Skills
+       * @default []
+       */
+      skills?: components["schemas"]["SkillSelection"][] | undefined;
+      subagents?: components["schemas"]["Subagents-Input"] | undefined;
+      /**
+       * Summarize
+       * @default false
+       */
+      summarize?: boolean | undefined;
+      /** Tool Search */
+      tool_search?:
+        | (
+            | components["schemas"]["ToolSearch"]
+            | components["schemas"]["NativeToolSearch"]
+            | null
+          )
+        | undefined;
+      /** Toolsets */
+      toolsets?:
+        | {
+            [key: string]: components["schemas"]["ToolsetSelection"];
+          }
+        | undefined;
+      /**
+       * User Questions
+       * @default false
+       */
+      user_questions?: boolean | undefined;
+    };
+    /** AgentConfig */
+    "AgentConfig-Output": {
+      /**
+       * Async User Questions
+       * @default false
+       */
+      async_user_questions?: boolean | undefined;
+      background_compaction?:
+        components["schemas"]["BackgroundCompactionPolicy"] | undefined;
+      /**
+       * Builtin Skills
+       * @default []
+       */
+      builtin_skills?: components["schemas"]["BuiltinSkillName"][] | undefined;
+      /**
+       * Client Tools
+       * @default []
+       */
+      client_tools?:
+        components["schemas"]["ClientToolDefinition"][] | undefined;
+      /**
+       * Connection Tools
+       * @default []
+       */
+      connection_tools?:
+        components["schemas"]["ConnectionSelection"][] | undefined;
+      /** Default Environment Id */
+      default_environment_id?: (string | null) | undefined;
+      /** Default Environment Template Id */
+      default_environment_template_id?: (string | null) | undefined;
+      default_session_configuration?:
+        (components["schemas"]["SessionConfiguration"] | null) | undefined;
+      execution?:
+        (components["schemas"]["ExecutionOverride"] | null) | undefined;
+      file_understanding?:
+        (components["schemas"]["FileUnderstandingPolicy"] | null) | undefined;
+      /**
+       * Instructions
+       * @default
+       */
+      instructions?: string | undefined;
+      /**
+       * Lazy Environment
+       * @default true
+       */
+      lazy_environment?:
+        (("on_demand" | "warmup" | "eager") | boolean) | undefined;
+      media_understanding?:
+        components["schemas"]["MediaUnderstandingSelection"] | undefined;
+      memory?: components["schemas"]["SessionMemorySettings"] | undefined;
+      /**
+       * Memory Mounts
+       * @default []
+       */
+      memory_mounts?: components["schemas"]["MemoryMount"][] | undefined;
+      /** Model */
+      model: string;
+      model_characteristics?:
+        components["schemas"]["AgentModelCharacteristics"] | undefined;
+      /** Model Settings */
+      model_settings?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      output_spec?: (components["schemas"]["OutputSpec"] | null) | undefined;
+      /**
+       * Plugins
+       * @default []
+       */
+      plugins?: components["schemas"]["PluginSelection"][] | undefined;
+      /**
+       * Respect Mcp Annotations
+       * @default false
+       */
+      respect_mcp_annotations?: boolean | undefined;
+      retries?: (components["schemas"]["RetryConfig"] | null) | undefined;
+      reviewer?: (components["schemas"]["AgentReviewer"] | null) | undefined;
+      skill_policy?: (components["schemas"]["SkillPolicy"] | null) | undefined;
+      /** Skill Sync */
+      skill_sync?:
+        | (
+            | components["schemas"]["SharedSkillSync"]
+            | components["schemas"]["IsolatedSkillSync"]
+          )
+        | undefined;
+      /**
+       * Skills
+       * @default []
+       */
+      skills?: components["schemas"]["SkillSelection"][] | undefined;
+      subagents?: components["schemas"]["Subagents-Output"] | undefined;
+      /**
+       * Summarize
+       * @default false
+       */
+      summarize?: boolean | undefined;
+      /** Tool Search */
+      tool_search?:
+        | (
+            | components["schemas"]["ToolSearch"]
+            | components["schemas"]["NativeToolSearch"]
+            | null
+          )
+        | undefined;
+      /** Toolsets */
+      toolsets?:
+        | {
+            [key: string]: components["schemas"]["ToolsetSelection"];
+          }
+        | undefined;
+      /**
+       * User Questions
+       * @default false
+       */
+      user_questions?: boolean | undefined;
+    };
     /** AgentCreate */
     AgentCreate: {
-      config: components["schemas"]["AgentConfig"];
+      config: components["schemas"]["AgentConfig-Input"];
       /**
        * Description
        * @default
@@ -5923,6 +6685,145 @@ export interface components {
        * @default 0.65
        */
       proactive_context_management_threshold?: (number | null) | undefined;
+    };
+    /**
+     * AgentOverride
+     * @description What one run changes of its revision's configuration; an omitted or null field keeps the revision's.
+     *
+     *     `toolsets` replaces whole toolsets; `retries` replaces supplied members.
+     *     Every other field, including `subagents`, replaces the whole value.
+     */
+    "AgentOverride-Input": {
+      /** Builtin Skills */
+      builtin_skills?:
+        (components["schemas"]["BuiltinSkillName"][] | null) | undefined;
+      /** Client Tools */
+      client_tools?:
+        (components["schemas"]["ClientToolDefinition"][] | null) | undefined;
+      /** Connection Tools */
+      connection_tools?:
+        (components["schemas"]["ConnectionSelection"][] | null) | undefined;
+      /** Instructions */
+      instructions?: (string | null) | undefined;
+      /** Lazy Environment */
+      lazy_environment?:
+        (("on_demand" | "warmup" | "eager") | boolean | null) | undefined;
+      media_understanding?:
+        | (components["schemas"]["MediaUnderstandingSelection"] | null)
+        | undefined;
+      /** Model */
+      model?: (string | null) | undefined;
+      model_characteristics?:
+        (components["schemas"]["AgentModelCharacteristics"] | null) | undefined;
+      /** Model Settings */
+      model_settings?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
+      output_spec?: (components["schemas"]["OutputSpec"] | null) | undefined;
+      /** Plugins */
+      plugins?: (components["schemas"]["PluginSelection"][] | null) | undefined;
+      retries?: (components["schemas"]["RetryOverride"] | null) | undefined;
+      reviewer?: (components["schemas"]["AgentReviewer"] | null) | undefined;
+      skill_policy?: (components["schemas"]["SkillPolicy"] | null) | undefined;
+      /** Skill Sync */
+      skill_sync?:
+        | (
+            | (
+                | components["schemas"]["SharedSkillSync"]
+                | components["schemas"]["IsolatedSkillSync"]
+              )
+            | null
+          )
+        | undefined;
+      /** Skills */
+      skills?: (components["schemas"]["SkillSelection"][] | null) | undefined;
+      subagents?: (components["schemas"]["Subagents-Input"] | null) | undefined;
+      /** Tool Search */
+      tool_search?:
+        | (
+            | components["schemas"]["ToolSearch"]
+            | components["schemas"]["NativeToolSearch"]
+            | null
+          )
+        | undefined;
+      /** Toolsets */
+      toolsets?:
+        | ({
+            [key: string]: components["schemas"]["ToolsetSelection"];
+          } | null)
+        | undefined;
+    };
+    /**
+     * AgentOverride
+     * @description What one run changes of its revision's configuration; an omitted or null field keeps the revision's.
+     *
+     *     `toolsets` replaces whole toolsets; `retries` replaces supplied members.
+     *     Every other field, including `subagents`, replaces the whole value.
+     */
+    "AgentOverride-Output": {
+      /** Builtin Skills */
+      builtin_skills?:
+        (components["schemas"]["BuiltinSkillName"][] | null) | undefined;
+      /** Client Tools */
+      client_tools?:
+        (components["schemas"]["ClientToolDefinition"][] | null) | undefined;
+      /** Connection Tools */
+      connection_tools?:
+        (components["schemas"]["ConnectionSelection"][] | null) | undefined;
+      /** Instructions */
+      instructions?: (string | null) | undefined;
+      /** Lazy Environment */
+      lazy_environment?:
+        (("on_demand" | "warmup" | "eager") | boolean | null) | undefined;
+      media_understanding?:
+        | (components["schemas"]["MediaUnderstandingSelection"] | null)
+        | undefined;
+      /** Model */
+      model?: (string | null) | undefined;
+      model_characteristics?:
+        (components["schemas"]["AgentModelCharacteristics"] | null) | undefined;
+      /** Model Settings */
+      model_settings?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
+      output_spec?: (components["schemas"]["OutputSpec"] | null) | undefined;
+      /** Plugins */
+      plugins?: (components["schemas"]["PluginSelection"][] | null) | undefined;
+      retries?: (components["schemas"]["RetryOverride"] | null) | undefined;
+      reviewer?: (components["schemas"]["AgentReviewer"] | null) | undefined;
+      skill_policy?: (components["schemas"]["SkillPolicy"] | null) | undefined;
+      /** Skill Sync */
+      skill_sync?:
+        | (
+            | (
+                | components["schemas"]["SharedSkillSync"]
+                | components["schemas"]["IsolatedSkillSync"]
+              )
+            | null
+          )
+        | undefined;
+      /** Skills */
+      skills?: (components["schemas"]["SkillSelection"][] | null) | undefined;
+      subagents?:
+        (components["schemas"]["Subagents-Output"] | null) | undefined;
+      /** Tool Search */
+      tool_search?:
+        | (
+            | components["schemas"]["ToolSearch"]
+            | components["schemas"]["NativeToolSearch"]
+            | null
+          )
+        | undefined;
+      /** Toolsets */
+      toolsets?:
+        | ({
+            [key: string]: components["schemas"]["ToolsetSelection"];
+          } | null)
+        | undefined;
     };
     /** AgentPage */
     AgentPage: {
@@ -5983,7 +6884,7 @@ export interface components {
        * @description Current deployment guidance for this builtin Agent, not a revision or Run snapshot.
        */
       builtin_instructions?: (string | null) | undefined;
-      config: components["schemas"]["AgentConfig"];
+      config: components["schemas"]["AgentConfig-Output"];
       /**
        * Created At
        * Format: date-time
@@ -6002,7 +6903,7 @@ export interface components {
     };
     /** AgentRevisionCreate */
     AgentRevisionCreate: {
-      config: components["schemas"]["AgentConfig"];
+      config: components["schemas"]["AgentConfig-Input"];
       /**
        * Make Default
        * @default true
@@ -6029,12 +6930,12 @@ export interface components {
       description?: (string | null) | undefined;
       /** Labels */
       labels?:
-        | ({
+        | {
             [key: string]: string;
-          } | null)
+          }
         | undefined;
       /** Name */
-      name?: (string | null) | undefined;
+      name?: string | undefined;
     };
     /** AgentUsage */
     AgentUsage: {
@@ -6062,7 +6963,7 @@ export interface components {
     AgentValidate: {
       /** Agent Id */
       agent_id?: (string | null) | undefined;
-      config: components["schemas"]["AgentConfig"];
+      config: components["schemas"]["AgentConfig-Input"];
     };
     /** AllowlistDestinations */
     AllowlistDestinations: {
@@ -6081,6 +6982,8 @@ export interface components {
     Analysis: {
       /** Agent Id */
       agent_id: string | null;
+      /** Auto Reopen */
+      auto_reopen: boolean;
       /** Cited Trace Count */
       cited_trace_count: number;
       /**
@@ -6090,23 +6993,32 @@ export interface components {
       created_at: string;
       /** Finding Count */
       finding_count: number;
+      /** Focus After */
+      focus_after: string | null;
+      /** Focus Before */
+      focus_before: string | null;
       /** Id */
       id: string;
+      /** Instructions */
+      instructions: string;
+      /** Presets */
+      presets: components["schemas"]["Preset"][];
+      /** Previous Analysis Id */
+      previous_analysis_id: string | null;
       /** Read Trace Ids */
       read_trace_ids: string[];
+      /** Recurrence Count */
+      recurrence_count: number;
       /** Run Id */
       run_id: string;
       /** Run Status */
       run_status: string;
-      /** Selected Traces */
-      selected_traces: components["schemas"]["SelectedTrace"][];
-      selection: components["schemas"]["AnalysisCreate"];
-      /** Selection Truncated */
-      selection_truncated: boolean;
+      scope: components["schemas"]["AnalysisScope"];
       /** Session Id */
       session_id: string;
       /** Thread Id */
       thread_id: string;
+      trigger: components["schemas"]["AnalysisTrigger"];
     };
     /** AnalysisCreate */
     AnalysisCreate: {
@@ -6114,7 +7026,7 @@ export interface components {
       agent_id?: (string | null) | undefined;
       /**
        * Attribute
-       * @description Root-span key:value selectors matching the trace listing rules, combined with AND. With agent_id, searches the Agent's newest 100 ended Runs in the window.
+       * @description Exact key:value selectors on trace roots, combined with AND.
        */
       attribute?: string[] | undefined;
       /**
@@ -6122,11 +7034,6 @@ export interface components {
        * @default
        */
       instructions?: string | undefined;
-      /**
-       * Max Traces
-       * @default 10
-       */
-      max_traces?: number | undefined;
       /** Presets */
       presets?: components["schemas"]["Preset"][] | undefined;
       /** Session Ids */
@@ -6145,6 +7052,26 @@ export interface components {
       /** Next Cursor */
       next_cursor: string | null;
     };
+    /** AnalysisScope */
+    AnalysisScope: {
+      /** Agent Id */
+      agent_id?: (string | null) | undefined;
+      /**
+       * Attribute
+       * @description Exact key:value selectors on trace roots, combined with AND.
+       */
+      attribute?: string[] | undefined;
+      /** Session Ids */
+      session_ids?: string[] | undefined;
+      /** Started After */
+      started_after?: (string | null) | undefined;
+      /** Started Before */
+      started_before?: (string | null) | undefined;
+      /** Trace Id */
+      trace_id?: (string | null) | undefined;
+    };
+    /** @enum {string} */
+    AnalysisTrigger: "manual" | "scheduled" | "run_now" | OpenString;
     /** AnyChangeTrigger */
     AnyChangeTrigger: {
       /**
@@ -6191,6 +7118,8 @@ export interface components {
     AppIdFilter: string;
     /** AppPlugins */
     AppPlugins: {
+      /** Default Theme */
+      default_theme?: (string | null) | undefined;
       /** Id */
       id: string;
       /** Items */
@@ -6240,6 +7169,11 @@ export interface components {
     AppResourceRead: {
       /** Uri */
       uri: string;
+    };
+    /** AppThemeUpdate */
+    AppThemeUpdate: {
+      /** Default Theme */
+      default_theme?: (string | null) | undefined;
     };
     /** AppToolCall */
     AppToolCall: {
@@ -6610,6 +7544,75 @@ export interface components {
        */
       exclude_platform?: boolean | undefined;
     };
+    /** AutomationConfig */
+    AutomationConfig: {
+      /** Agent Id */
+      agent_id?: (string | null) | undefined;
+      /**
+       * Auto Reopen
+       * @default true
+       */
+      auto_reopen?: boolean | undefined;
+      /** @default 86400 */
+      cadence_seconds?: components["schemas"]["Cadence"] | undefined;
+      /**
+       * Enabled
+       * @default false
+       */
+      enabled?: boolean | undefined;
+      /** Id */
+      id: string;
+      /**
+       * Instructions
+       * @default
+       */
+      instructions?: string | undefined;
+      /** Presets */
+      presets?: components["schemas"]["Preset"][] | undefined;
+      /** Version */
+      version: number;
+      readonly etag: string;
+    };
+    /** AutomationDispatch */
+    AutomationDispatch: {
+      analysis: components["schemas"]["Analysis"] | null;
+      outcome: components["schemas"]["DispatchOutcome"];
+    };
+    /** AutomationPolicy */
+    AutomationPolicy: {
+      /** Agent Id */
+      agent_id?: (string | null) | undefined;
+      /**
+       * Auto Reopen
+       * @default true
+       */
+      auto_reopen?: boolean | undefined;
+      /** @default 86400 */
+      cadence_seconds?: components["schemas"]["Cadence"] | undefined;
+      /**
+       * Enabled
+       * @default false
+       */
+      enabled?: boolean | undefined;
+      /**
+       * Instructions
+       * @default
+       */
+      instructions?: string | undefined;
+      /** Presets */
+      presets?: components["schemas"]["Preset"][] | undefined;
+    };
+    /** AutomationStatus */
+    AutomationStatus: {
+      last_analysis: components["schemas"]["Analysis"] | null;
+      last_dispatch_outcome: components["schemas"]["DispatchOutcome"] | null;
+      /** Last Successful Analysis Id */
+      last_successful_analysis_id: string | null;
+      /** Next Due At */
+      next_due_at: string | null;
+      /** Watermark */
+      watermark: string | null;
+    };
     /**
      * BackgroundCompactionPolicy
      * @description Host-selected overlap policy, separate from the common compaction trigger.
@@ -6659,6 +7662,25 @@ export interface components {
        */
       read_only?: boolean | undefined;
     };
+    /** Browse */
+    Browse: {
+      /**
+       * Action
+       * @constant
+       */
+      action: "list";
+      /** Binding */
+      binding?: (string | null) | undefined;
+      /** Environment Id */
+      environment_id: string;
+      /**
+       * Offset
+       * @default 0
+       */
+      offset?: number | undefined;
+      /** Path */
+      path: string;
+    };
     /** Browser */
     Browser: {
       /** App Id */
@@ -6673,6 +7695,12 @@ export interface components {
       created_at: string;
       /** Delete After Seconds */
       delete_after_seconds: number | null;
+      /**
+       * Desktop Resize Available
+       * @default false
+       */
+      desktop_resize_available?: boolean | undefined;
+      display_size?: (components["schemas"]["BrowserSize"] | null) | undefined;
       /** Episode */
       episode: number;
       /** Expires At */
@@ -6681,6 +7709,11 @@ export interface components {
       failure: string | null;
       /** Generation */
       generation: number;
+      /**
+       * Geometry Revision
+       * @default 0
+       */
+      geometry_revision?: number | undefined;
       /** Id */
       id: string;
       /** Idle Seconds */
@@ -6750,6 +7783,20 @@ export interface components {
        */
       tab_access?: ("global" | "thread") | undefined;
     };
+    "BrowserBindingInput-Input":
+      string | components["schemas"]["BrowserBinding"];
+    "BrowserBindingInput-Output": components["schemas"]["BrowserBinding"];
+    "BrowserBindingsInput-Input": components["schemas"]["BrowserBindingInput-Input"][];
+    "BrowserBindingsInput-Output": components["schemas"]["BrowserBindingInput-Output"][];
+    /** BrowserBindingsUpdate */
+    BrowserBindingsUpdate: {
+      items: components["schemas"]["BrowserBindingsInput-Input"];
+    };
+    /** BrowserBindingsView */
+    BrowserBindingsView: {
+      /** Items */
+      items: components["schemas"]["BrowserBinding"][];
+    };
     /** BrowserCreate */
     BrowserCreate: {
       /** Delete After Seconds */
@@ -6784,6 +7831,29 @@ export interface components {
       /** Next Cursor */
       next_cursor?: (string | null) | undefined;
     };
+    /** BrowserResizeResult */
+    BrowserResizeResult: {
+      actual?: (components["schemas"]["BrowserSize"] | null) | undefined;
+      display?: (components["schemas"]["BrowserSize"] | null) | undefined;
+      /**
+       * Reobserve
+       * @default false
+       */
+      reobserve?: boolean | undefined;
+      requested: components["schemas"]["BrowserSize"];
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "ok" | "clamped" | "cannot_fit" | "unsupported";
+    };
+    /** BrowserSize */
+    BrowserSize: {
+      /** Height */
+      height: number;
+      /** Width */
+      width: number;
+    };
     /** @enum {string} */
     BrowserStatus:
       | "reserved"
@@ -6796,6 +7866,40 @@ export interface components {
       | "deleted"
       | "lost"
       | OpenString;
+    /** BrowserTakeover */
+    BrowserTakeover: {
+      /** Lease Seconds */
+      lease_seconds?: (number | null) | undefined;
+      /** Thread Id */
+      thread_id?: (string | null) | undefined;
+    };
+    /**
+     * BrowserViewer
+     * @description Sensitive, authorized control response; excluded from ordinary Browser reads.
+     */
+    BrowserViewer: {
+      /** Episode */
+      episode: number;
+      /**
+       * Expires At
+       * Format: date-time
+       */
+      expires_at: string;
+      /** Generation */
+      generation?: (number | null) | undefined;
+      /** Password */
+      password?: (string | null) | undefined;
+      /**
+       * Protocol
+       * @default iframe
+       * @enum {string}
+       */
+      protocol?: ("iframe" | "vnc") | undefined;
+      /** Token */
+      token?: (string | null) | undefined;
+      /** Url */
+      url: string;
+    };
     /** BuiltinSkill */
     BuiltinSkill: {
       /** Description */
@@ -6853,6 +7957,8 @@ export interface components {
       /** Next Cursor */
       next_cursor?: (string | null) | undefined;
     };
+    /** @enum {integer} */
+    Cadence: 3600 | 21600 | 86400 | 604800;
     CallResult:
       components["schemas"]["Returned"] | components["schemas"]["Failed"];
     /** CallbackOutcome */
@@ -6973,17 +8079,17 @@ export interface components {
     };
     /**
      * CatalogModel
-     * @description A catalog model, with the characteristics and pricing a model created from it starts with.
+     * @description A directory model with starting characteristics and an optional reference rate.
      */
     CatalogModel: {
-      characteristics: components["schemas"]["HarnessModelCharacteristics"];
+      characteristics: components["schemas"]["HarnessModelCharacteristics-Output"];
       /** Identity */
       identity: string;
       /** Model Api */
       model_api?: (string | null) | undefined;
       /** Name */
       name: string;
-      pricing: components["schemas"]["ModelPricingEntry"] | null;
+      pricing: components["schemas"]["ModelPricingEntry-Output"] | null;
       /** Pricing Warning */
       pricing_warning: string | null;
       /** Provider Name */
@@ -7113,7 +8219,8 @@ export interface components {
     /** ClientEnvironmentConfiguration */
     ClientEnvironmentConfiguration: {
       declared_capabilities?:
-        (components["schemas"]["EnvironmentPermissionSet"] | null) | undefined;
+        | (components["schemas"]["EnvironmentPermissionSet-Output"] | null)
+        | undefined;
       /** Default Working Directory */
       default_working_directory: string;
       /** Description */
@@ -7156,7 +8263,7 @@ export interface components {
        *     }
        */
       permission_ceiling?:
-        components["schemas"]["EnvironmentPermissionSet"] | undefined;
+        components["schemas"]["EnvironmentPermissionSet-Output"] | undefined;
     };
     /** ClientOutputAlternative */
     ClientOutputAlternative: {
@@ -7237,7 +8344,7 @@ export interface components {
     /** CollectorStatus */
     CollectorStatus: {
       /** Checked At */
-      checked_at?: (number | null) | undefined;
+      checked_at?: (string | null) | undefined;
       collector?: (components["schemas"]["Collector"] | null) | undefined;
       /** State */
       state:
@@ -7290,6 +8397,7 @@ export interface components {
       | "toolsets"
       | "skills"
       | "skill_sync"
+      | "skill_policy"
       | "connection_tools"
       | "tool_search"
       | "builtin_skills"
@@ -7337,6 +8445,8 @@ export interface components {
     };
     /** Connection */
     Connection: {
+      /** Archived */
+      archived: boolean;
       auth: components["schemas"]["ConnectionAuth"];
       /** Authorization Pending */
       authorization_pending: boolean;
@@ -7379,6 +8489,31 @@ export interface components {
       /** Workspace Id */
       workspace_id: string;
       readonly etag: string;
+    };
+    /** ConnectionAccess */
+    ConnectionAccess: {
+      access: components["schemas"]["AccessMode"];
+      /** Connection Id */
+      connection_id: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Name */
+      name: string;
+    };
+    /** ConnectionAccessPage */
+    ConnectionAccessPage: {
+      /** Items */
+      items: components["schemas"]["ConnectionAccess"][];
+      /** Next Cursor */
+      next_cursor: string | null;
+    };
+    /** ConnectionAccessUpdate */
+    ConnectionAccessUpdate: {
+      /** Allowed */
+      allowed: boolean;
     };
     /** @enum {string} */
     ConnectionAuth:
@@ -7441,7 +8576,8 @@ export interface components {
     /** ConnectionRequest */
     ConnectionRequest: {
       declared_capabilities?:
-        (components["schemas"]["EnvironmentPermissionSet"] | null) | undefined;
+        | (components["schemas"]["EnvironmentPermissionSet-Input"] | null)
+        | undefined;
       /** Default Working Directory */
       default_working_directory: string;
       /** Description */
@@ -7490,7 +8626,7 @@ export interface components {
        *     }
        */
       permission_ceiling?:
-        components["schemas"]["EnvironmentPermissionSet"] | undefined;
+        components["schemas"]["EnvironmentPermissionSet-Input"] | undefined;
     };
     /**
      * ConnectionSelection
@@ -7556,23 +8692,26 @@ export interface components {
     };
     /** ConnectionUpdate */
     ConnectionUpdate: {
-      auth?: (components["schemas"]["ConnectionAuth"] | null) | undefined;
+      /** Archived */
+      archived?: boolean | undefined;
+      /** Auth */
+      auth?: components["schemas"]["ConnectionAuth"] | undefined;
       /** Client Secret */
       client_secret?: (string | null) | undefined;
-      config?: (components["schemas"]["ConnectionConfig"] | null) | undefined;
+      /** Config */
+      config?: components["schemas"]["ConnectionConfig"] | undefined;
+      /** Credential */
       credential?:
         (components["schemas"]["EnteredCredential"] | null) | undefined;
       /** Enabled */
-      enabled?: (boolean | null) | undefined;
+      enabled?: boolean | undefined;
       /** Name */
-      name?: (string | null) | undefined;
+      name?: string | undefined;
     };
     /** ConnectorActionPage */
     ConnectorActionPage: {
       /** Items */
       items: components["schemas"]["ToolInfo"][];
-      /** Next Cursor */
-      next_cursor: string | null;
     };
     /** ConnectorApp */
     ConnectorApp: {
@@ -7991,8 +9130,10 @@ export interface components {
     };
     /** CredentialUpdate */
     CredentialUpdate: {
+      /** Description */
       description?: (components["schemas"]["Description"] | null) | undefined;
-      name?: (components["schemas"]["Name"] | null) | undefined;
+      /** Name */
+      name?: components["schemas"]["Name"] | undefined;
     };
     /** Format: password */
     CredentialValue: string;
@@ -8108,9 +9249,10 @@ export interface components {
     };
     /** DashboardUpdate */
     DashboardUpdate: {
-      config?: (components["schemas"]["DashboardConfig"] | null) | undefined;
+      /** Config */
+      config?: components["schemas"]["DashboardConfig"] | undefined;
       /** Name */
-      name?: (string | null) | undefined;
+      name?: string | undefined;
     };
     /** DataSource */
     DataSource: {
@@ -8180,13 +9322,16 @@ export interface components {
     };
     /** DataSourceUpdate */
     DataSourceUpdate: {
-      config?: (components["schemas"]["Configuration"] | null) | undefined;
+      /** Config */
+      config?: components["schemas"]["Configuration"] | undefined;
       /** Enabled */
-      enabled?: (boolean | null) | undefined;
+      enabled?: boolean | undefined;
+      /** Export Credentials */
       export_credentials?:
         (components["schemas"]["Credentials"] | null) | undefined;
       /** Name */
-      name?: (string | null) | undefined;
+      name?: string | undefined;
+      /** Query Credentials */
       query_credentials?:
         (components["schemas"]["Credentials"] | null) | undefined;
     };
@@ -8342,6 +9487,11 @@ export interface components {
         | "retired";
       /** Target Envd Version */
       target_envd_version: string | null;
+      /**
+       * Target Fingerprint
+       * @description Opaque fingerprint of the current upgrade target.
+       */
+      target_fingerprint: string;
       /** Target Gateway Revision */
       target_gateway_revision: number;
       /**
@@ -8382,6 +9532,8 @@ export interface components {
       available: boolean;
       /** Items */
       items: components["schemas"]["Deployment"][];
+      /** Next Cursor */
+      next_cursor: string | null;
     };
     /** DeploymentPreset */
     DeploymentPreset: {
@@ -8407,8 +9559,43 @@ export interface components {
        * @enum {string}
        */
       target: "worker" | "envd" | "all";
+      /**
+       * Target Fingerprint
+       * @description The upgrade target fingerprint from the deployment view.
+       */
+      target_fingerprint?: string | undefined;
     };
     Description: string;
+    /** DesktopTakeover */
+    DesktopTakeover: {
+      /** Lease Seconds */
+      lease_seconds?: (number | null) | undefined;
+      /** Thread Id */
+      thread_id: string;
+    };
+    /** DesktopViewer */
+    DesktopViewer: {
+      /** Episode */
+      episode: number;
+      /**
+       * Expires At
+       * Format: date-time
+       */
+      expires_at: string;
+      /** Generation */
+      generation: number;
+      /**
+       * Mode
+       * @enum {string}
+       */
+      mode: "view" | "control";
+      /** Password */
+      password: string;
+      /** Viewer Id */
+      viewer_id?: (string | null) | undefined;
+      /** Websocket Url */
+      websocket_url: string;
+    };
     /** Device */
     Device: {
       /**
@@ -8485,11 +9672,11 @@ export interface components {
     /** DeviceUpdate */
     DeviceUpdate: {
       /** Enabled */
-      enabled?: (boolean | null) | undefined;
+      enabled?: boolean | undefined;
       /** Metrics Data Source Id */
       metrics_data_source_id?: (string | null) | undefined;
       /** Name */
-      name?: (string | null) | undefined;
+      name?: string | undefined;
     };
     /** Diagnostics */
     Diagnostics: {
@@ -8531,6 +9718,40 @@ export interface components {
       resources: components["schemas"]["ResourceObservation"][];
       /** Stage */
       stage: string;
+    };
+    /** DirectArguments */
+    DirectArguments: {
+      /** Arguments */
+      arguments: {
+        [key: string]: components["schemas"]["JsonValue"];
+      };
+    };
+    /** DirectResult */
+    DirectResult: {
+      /** Call Id */
+      call_id: string;
+      /** Reason */
+      reason?: (string | null) | undefined;
+      /** Result */
+      result?:
+        | ({
+            [key: string]: components["schemas"]["JsonValue"];
+          } | null)
+        | undefined;
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "succeeded" | "failed" | "outcome_unknown";
+    };
+    /** Directory */
+    Directory: {
+      /** Binding */
+      binding: string;
+      /** Entries */
+      entries: components["schemas"]["Entry"][];
+      /** Next Offset */
+      next_offset: number | null;
     };
     /** DisabledSandbox */
     DisabledSandbox: {
@@ -8592,6 +9813,69 @@ export interface components {
       /** Truncated */
       truncated: boolean;
     };
+    /** @enum {string} */
+    DispatchOutcome:
+      | "admitted"
+      | "no_new_runs"
+      | "trace_unavailable"
+      | "authority_invalid"
+      | "admission_failed"
+      | OpenString;
+    /** DisplaySize */
+    DisplaySize: {
+      /** Height */
+      height: number;
+      /** Width */
+      width: number;
+    };
+    /** Document */
+    Document: {
+      /** Binding */
+      binding: string;
+      /** Content */
+      content: string;
+      /** Path */
+      path: string;
+      /** Revision */
+      revision: string;
+    };
+    /**
+     * DynamicSubagents
+     * @description Root-only task-specific delegation within the parent's capability boundary.
+     */
+    "DynamicSubagents-Input": {
+      /**
+       * Allowed Models
+       * @default []
+       */
+      allowed_models?: string[] | undefined;
+      /** Default Model */
+      default_model?: (string | null) | undefined;
+      /** Default Thinking */
+      default_thinking?: (string | boolean | null) | undefined;
+      /**
+       * Enabled
+       * @default false
+       */
+      enabled?: boolean | undefined;
+    };
+    /**
+     * DynamicSubagents
+     * @description Root-only task-specific delegation within the parent's capability boundary.
+     */
+    "DynamicSubagents-Output": {
+      /** Allowed Models */
+      allowed_models?: string[] | undefined;
+      /** Default Model */
+      default_model?: (string | null) | undefined;
+      /** Default Thinking */
+      default_thinking?: (string | boolean | null) | undefined;
+      /**
+       * Enabled
+       * @default false
+       */
+      enabled?: boolean | undefined;
+    };
     /** EgressConfiguration */
     EgressConfiguration: {
       destinations: components["schemas"]["EgressDestinations"];
@@ -8617,6 +9901,25 @@ export interface components {
     EnteredCredential:
       | components["schemas"]["BearerCredential"]
       | components["schemas"]["HeadersCredential"];
+    /** Entry */
+    Entry: {
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "file" | "directory";
+      /** Name */
+      name: string;
+    };
+    /** @enum {string} */
+    EntryKind:
+      | "message"
+      | "child_result"
+      | "child_message"
+      | "tool_result"
+      | "browser_handback"
+      | "desktop_handback"
+      | OpenString;
     /** EntryPage */
     EntryPage: {
       /** Items */
@@ -8660,11 +9963,7 @@ export interface components {
       /** Id */
       id: string;
       input: components["schemas"]["Preview"];
-      /**
-       * Kind
-       * @enum {string}
-       */
-      kind: "message" | "child_result" | "child_message";
+      kind: components["schemas"]["EntryKind"];
       /**
        * Omitted Sections
        * @default [
@@ -8706,9 +10005,12 @@ export interface components {
     EntryUpdate: {
       /** Agent Revision Id */
       agent_revision_id?: (string | null) | undefined;
-      delivery?: (components["schemas"]["Delivery"] | null) | undefined;
-      input?: (components["schemas"]["MessagePayload"] | null) | undefined;
-      options?: (components["schemas"]["RunOptions"] | null) | undefined;
+      /** Delivery */
+      delivery?: components["schemas"]["Delivery"] | undefined;
+      /** Input */
+      input?: components["schemas"]["MessagePayload"] | undefined;
+      /** Options */
+      options?: components["schemas"]["RunOptions-Input"] | undefined;
     };
     /** EntryView */
     EntryView: {
@@ -8741,18 +10043,8 @@ export interface components {
       input: {
         [key: string]: components["schemas"]["JsonValue"];
       };
-      /**
-       * Kind
-       * @enum {string}
-       */
-      kind:
-        | "message"
-        | "child_result"
-        | "child_message"
-        | "tool_result"
-        | "browser_handback"
-        | "desktop_handback";
-      options: components["schemas"]["RunOptions"];
+      kind: components["schemas"]["EntryKind"];
+      options: components["schemas"]["RunOptions-Output"];
       /** Origin Run Id */
       origin_run_id: string | null;
       /** Position */
@@ -8968,7 +10260,7 @@ export interface components {
        *     }
        */
       permission_ceiling?:
-        components["schemas"]["EnvironmentPermissionSet"] | undefined;
+        components["schemas"]["EnvironmentPermissionSet-Output"] | undefined;
       /**
        * Session Binding
        * @default default
@@ -8990,6 +10282,19 @@ export interface components {
       items: components["schemas"]["EnvironmentView"][];
       /** Next Cursor */
       next_cursor: string | null;
+    };
+    /** EnvironmentPermissionSet */
+    "EnvironmentPermissionSet-Input": {
+      /**
+       * Operations
+       * @default []
+       */
+      operations?: components["schemas"]["EnvironmentAction"][] | undefined;
+    };
+    /** EnvironmentPermissionSet */
+    "EnvironmentPermissionSet-Output": {
+      /** Operations */
+      operations?: components["schemas"]["EnvironmentAction"][] | undefined;
     };
     /** EnvironmentProviderReferences */
     EnvironmentProviderReferences: {
@@ -9079,13 +10384,17 @@ export interface components {
      */
     EnvironmentUpdate: {
       /** Endpoint */
-      endpoint?: (string | null) | undefined;
+      endpoint?: string | undefined;
+      /** Idle Policy */
       idle_policy?: (components["schemas"]["IdlePolicy"] | null) | undefined;
       /** Name */
-      name?: (string | null) | undefined;
-      reclamation?: (components["schemas"]["Reclamation"] | null) | undefined;
-      /** Token */
-      token?: (string | null) | undefined;
+      name?: string | undefined;
+      reclamation?: components["schemas"]["Reclamation"] | undefined;
+      /**
+       * Token
+       * Format: password
+       */
+      token?: string | undefined;
     };
     /** @description Default variables for Agent commands. Ordinary readable configuration, not secret storage. Command variables override these defaults. */
     EnvironmentVariables: {
@@ -9188,6 +10497,7 @@ export interface components {
     /** @enum {string} */
     ErrorCode:
       | "invalid_argument"
+      | "invalid_skill_policy"
       | "invalid_cursor"
       | "unauthenticated"
       | "forbidden"
@@ -9296,8 +10606,6 @@ export interface components {
     EventTypePage: {
       /** Items */
       items: components["schemas"]["EventType"][];
-      /** Next Cursor */
-      next_cursor?: null | undefined;
     };
     /** Evidence */
     Evidence: {
@@ -9404,6 +10712,130 @@ export interface components {
       tool_name: string;
       /** Worker Id */
       worker_id?: (string | null) | undefined;
+    };
+    /**
+     * ExistingRunEnvironment
+     * @description Use this exact primary instance for the Run; absence never triggers allocation.
+     */
+    "ExistingRunEnvironment-Input": {
+      /** Environment Id */
+      environment_id: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "existing";
+      /**
+       * @default {
+       *       "operations": [
+       *         "environment.file.copy_destination",
+       *         "environment.file.copy_source",
+       *         "environment.file.list",
+       *         "environment.file.mkdir",
+       *         "environment.file.move",
+       *         "environment.file.patch_text",
+       *         "environment.file.query",
+       *         "environment.file.read_bytes",
+       *         "environment.file.read_text",
+       *         "environment.file.remove",
+       *         "environment.file.search_text",
+       *         "environment.file.stat",
+       *         "environment.file.write_bytes",
+       *         "environment.file.write_text",
+       *         "environment.output.read",
+       *         "environment.output.release",
+       *         "environment.port.inspect",
+       *         "environment.port.wait",
+       *         "environment.process.close_stdin",
+       *         "environment.process.inspect",
+       *         "environment.process.kill",
+       *         "environment.process.list",
+       *         "environment.process.read_output",
+       *         "environment.process.release",
+       *         "environment.process.signal",
+       *         "environment.process.start",
+       *         "environment.process.wait",
+       *         "environment.process.write_stdin",
+       *         "environment.shell.exec",
+       *         "environment.state.export",
+       *         "environment.state.restore"
+       *       ]
+       *     }
+       */
+      permission_ceiling?:
+        components["schemas"]["EnvironmentPermissionSet-Input"] | undefined;
+      /**
+       * Session Binding
+       * @default default
+       */
+      session_binding?: string | undefined;
+      session_configuration?:
+        (components["schemas"]["SessionConfiguration"] | null) | undefined;
+      /** Working Directory */
+      working_directory?: (string | null) | undefined;
+      template_id?: never | undefined;
+    };
+    /**
+     * ExistingRunEnvironment
+     * @description Use this exact primary instance for the Run; absence never triggers allocation.
+     */
+    "ExistingRunEnvironment-Output": {
+      /** Environment Id */
+      environment_id: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "existing";
+      /**
+       * @default {
+       *       "operations": [
+       *         "environment.file.copy_destination",
+       *         "environment.file.copy_source",
+       *         "environment.file.list",
+       *         "environment.file.mkdir",
+       *         "environment.file.move",
+       *         "environment.file.patch_text",
+       *         "environment.file.query",
+       *         "environment.file.read_bytes",
+       *         "environment.file.read_text",
+       *         "environment.file.remove",
+       *         "environment.file.search_text",
+       *         "environment.file.stat",
+       *         "environment.file.write_bytes",
+       *         "environment.file.write_text",
+       *         "environment.output.read",
+       *         "environment.output.release",
+       *         "environment.port.inspect",
+       *         "environment.port.wait",
+       *         "environment.process.close_stdin",
+       *         "environment.process.inspect",
+       *         "environment.process.kill",
+       *         "environment.process.list",
+       *         "environment.process.read_output",
+       *         "environment.process.release",
+       *         "environment.process.signal",
+       *         "environment.process.start",
+       *         "environment.process.wait",
+       *         "environment.process.write_stdin",
+       *         "environment.shell.exec",
+       *         "environment.state.export",
+       *         "environment.state.restore"
+       *       ]
+       *     }
+       */
+      permission_ceiling?:
+        components["schemas"]["EnvironmentPermissionSet-Output"] | undefined;
+      /**
+       * Session Binding
+       * @default default
+       */
+      session_binding?: string | undefined;
+      session_configuration?:
+        (components["schemas"]["SessionConfiguration"] | null) | undefined;
+      /** Working Directory */
+      working_directory?: (string | null) | undefined;
+      template_id?: never | undefined;
     };
     /** ExistingThreadTarget */
     ExistingThreadTarget: {
@@ -9540,6 +10972,13 @@ export interface components {
       code: string;
       message: components["schemas"]["Preview"];
     };
+    /** FileLocation */
+    FileLocation: {
+      /** Binding */
+      binding: string;
+      /** Path */
+      path: string;
+    };
     /** FileMemoryGuidance */
     FileMemoryGuidance: {
       /**
@@ -9568,6 +11007,44 @@ export interface components {
        * @enum {string}
        */
       kind: "memory";
+    };
+    /**
+     * FilePathTrigger
+     * @description Match a logical path or a glob anchored by a literal component.
+     */
+    FilePathTrigger: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "file_path";
+      /** Path */
+      path: string;
+      executable?: never | undefined;
+      subcommands?: never | undefined;
+      tool_id?: never | undefined;
+      group?: never | undefined;
+    };
+    /**
+     * FileUnderstandingPolicy
+     * @description Bound request-time descriptions of files the serving model cannot read.
+     */
+    FileUnderstandingPolicy: {
+      /**
+       * Enabled
+       * @default true
+       */
+      enabled?: boolean | undefined;
+      /**
+       * Max Files Per Request
+       * @default 4
+       */
+      max_files_per_request?: number | undefined;
+      /**
+       * Max Output Chars
+       * @default 16384
+       */
+      max_output_chars?: number | undefined;
     };
     /** FilesystemInventory */
     FilesystemInventory: {
@@ -9599,6 +11076,20 @@ export interface components {
     FilesystemObservation: {
       metrics?: (components["schemas"]["FilesystemMetrics"] | null) | undefined;
     };
+    /** FilesystemSandbox */
+    FilesystemSandbox: {
+      /**
+       * Grants
+       * @default []
+       */
+      grants?: components["schemas"]["SandboxGrant"][] | undefined;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "filesystem";
+      full_disk_read?: never | undefined;
+    };
     /** Finding */
     Finding: {
       /** Agent Id */
@@ -9614,6 +11105,8 @@ export interface components {
       category: components["schemas"]["Category"];
       /** Closed */
       closed: boolean;
+      /** Closed At */
+      closed_at?: (string | null) | undefined;
       /**
        * Created At
        * Format: date-time
@@ -9692,13 +11185,33 @@ export interface components {
       /** Next Cursor */
       next_cursor: string | null;
     };
+    /** FindingRecurrence */
+    FindingRecurrence: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      evidence: components["schemas"]["Evidence"];
+      /** Finding Id */
+      finding_id: string;
+      /** Id */
+      id: string;
+      /** Note */
+      note: string;
+      /** Reopened */
+      reopened: boolean;
+      /** Source Analysis Id */
+      source_analysis_id: string;
+    };
     /** FindingUpdate */
     FindingUpdate: {
-      assessment?: (components["schemas"]["Assessment"] | null) | undefined;
+      /** Assessment */
+      assessment?: components["schemas"]["Assessment"] | undefined;
       /** Assessment Note */
       assessment_note?: (string | null) | undefined;
       /** Closed */
-      closed?: (boolean | null) | undefined;
+      closed?: boolean | undefined;
     };
     /** Fork */
     Fork: {
@@ -9727,16 +11240,163 @@ export interface components {
        * @default []
        */
       memories?: components["schemas"]["MemoryMount"][] | undefined;
-      options?: components["schemas"]["RunOptions"] | undefined;
+      options?: components["schemas"]["RunOptions-Input"] | undefined;
+    };
+    /**
+     * FreshRunEnvironment
+     * @description Reserve a primary instance for this accepted Run without changing Thread mounts.
+     */
+    "FreshRunEnvironment-Input": {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "fresh";
+      /**
+       * @default {
+       *       "operations": [
+       *         "environment.file.copy_destination",
+       *         "environment.file.copy_source",
+       *         "environment.file.list",
+       *         "environment.file.mkdir",
+       *         "environment.file.move",
+       *         "environment.file.patch_text",
+       *         "environment.file.query",
+       *         "environment.file.read_bytes",
+       *         "environment.file.read_text",
+       *         "environment.file.remove",
+       *         "environment.file.search_text",
+       *         "environment.file.stat",
+       *         "environment.file.write_bytes",
+       *         "environment.file.write_text",
+       *         "environment.output.read",
+       *         "environment.output.release",
+       *         "environment.port.inspect",
+       *         "environment.port.wait",
+       *         "environment.process.close_stdin",
+       *         "environment.process.inspect",
+       *         "environment.process.kill",
+       *         "environment.process.list",
+       *         "environment.process.read_output",
+       *         "environment.process.release",
+       *         "environment.process.signal",
+       *         "environment.process.start",
+       *         "environment.process.wait",
+       *         "environment.process.write_stdin",
+       *         "environment.shell.exec",
+       *         "environment.state.export",
+       *         "environment.state.restore"
+       *       ]
+       *     }
+       */
+      permission_ceiling?:
+        components["schemas"]["EnvironmentPermissionSet-Input"] | undefined;
+      /**
+       * Session Binding
+       * @default default
+       */
+      session_binding?: string | undefined;
+      session_configuration?:
+        (components["schemas"]["SessionConfiguration"] | null) | undefined;
+      /** Template Id */
+      template_id: string;
+      /** Working Directory */
+      working_directory?: (string | null) | undefined;
+      environment_id?: never | undefined;
+    };
+    /**
+     * FreshRunEnvironment
+     * @description Reserve a primary instance for this accepted Run without changing Thread mounts.
+     */
+    "FreshRunEnvironment-Output": {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      mode: "fresh";
+      /**
+       * @default {
+       *       "operations": [
+       *         "environment.file.copy_destination",
+       *         "environment.file.copy_source",
+       *         "environment.file.list",
+       *         "environment.file.mkdir",
+       *         "environment.file.move",
+       *         "environment.file.patch_text",
+       *         "environment.file.query",
+       *         "environment.file.read_bytes",
+       *         "environment.file.read_text",
+       *         "environment.file.remove",
+       *         "environment.file.search_text",
+       *         "environment.file.stat",
+       *         "environment.file.write_bytes",
+       *         "environment.file.write_text",
+       *         "environment.output.read",
+       *         "environment.output.release",
+       *         "environment.port.inspect",
+       *         "environment.port.wait",
+       *         "environment.process.close_stdin",
+       *         "environment.process.inspect",
+       *         "environment.process.kill",
+       *         "environment.process.list",
+       *         "environment.process.read_output",
+       *         "environment.process.release",
+       *         "environment.process.signal",
+       *         "environment.process.start",
+       *         "environment.process.wait",
+       *         "environment.process.write_stdin",
+       *         "environment.shell.exec",
+       *         "environment.state.export",
+       *         "environment.state.restore"
+       *       ]
+       *     }
+       */
+      permission_ceiling?:
+        components["schemas"]["EnvironmentPermissionSet-Output"] | undefined;
+      /**
+       * Session Binding
+       * @default default
+       */
+      session_binding?: string | undefined;
+      session_configuration?:
+        (components["schemas"]["SessionConfiguration"] | null) | undefined;
+      /** Template Id */
+      template_id: string;
+      /** Working Directory */
+      working_directory?: (string | null) | undefined;
+      environment_id?: never | undefined;
     };
     /** FrontendView */
     FrontendView: {
       /** Bridge */
       bridge: number;
       /** Entry */
-      entry: string;
+      entry?: (string | null) | undefined;
       /** Styles */
       styles: string[];
+      /** Themes */
+      themes?: components["schemas"]["ThemeView"][] | undefined;
+    };
+    /** GeometryChange */
+    GeometryChange: {
+      /** Episode */
+      episode: number;
+      /** Generation */
+      generation: number;
+      /**
+       * Mode
+       * @enum {string}
+       */
+      mode: "desktop" | "viewport";
+      /** Size */
+      size:
+        | components["schemas"]["DisplaySize"]
+        | components["schemas"]["ViewportSize"];
+    };
+    /** GeometryResult */
+    GeometryResult: {
+      browser: components["schemas"]["Browser"];
+      result: components["schemas"]["BrowserResizeResult"];
     };
     /**
      * GitHubSource
@@ -9820,6 +11480,64 @@ export interface components {
     };
     /** @enum {string} */
     GuideModule: "topics" | "journal" | "session_notes" | OpenString;
+    /**
+     * HarnessModelCharacteristics
+     * @description Resolved Harness characteristics of the active Agent model.
+     */
+    "HarnessModelCharacteristics-Input": {
+      /** Capabilities */
+      capabilities?: components["schemas"]["ModelCapability"][] | undefined;
+      /**
+       * Compact Threshold
+       * @default 0.9
+       */
+      compact_threshold?: number | undefined;
+      /** Context Window Tokens */
+      context_window_tokens?: (number | null) | undefined;
+      /** @description Image preparation policy; omitted uses native defaults, null disables automatic preparation. */
+      image_input?:
+        (components["schemas"]["ImageInputPolicy"] | null) | undefined;
+      /** @description Native file-input profile overrides for the model; null fields inherit provider defaults. */
+      media_profile?:
+        | (components["schemas"]["MediaProfileOverride-Input"] | null)
+        | undefined;
+      /**
+       * Proactive Context Management Threshold
+       * @default 0.65
+       */
+      proactive_context_management_threshold?: (number | null) | undefined;
+      url_input?: components["schemas"]["UrlInputSupport-Input"] | undefined;
+      video_input?: components["schemas"]["VideoInputPolicy"] | undefined;
+    };
+    /**
+     * HarnessModelCharacteristics
+     * @description Resolved Harness characteristics of the active Agent model.
+     */
+    "HarnessModelCharacteristics-Output": {
+      /** Capabilities */
+      capabilities?: string[] | undefined;
+      /**
+       * Compact Threshold
+       * @default 0.9
+       */
+      compact_threshold?: number | undefined;
+      /** Context Window Tokens */
+      context_window_tokens?: (number | null) | undefined;
+      /** @description Image preparation policy; omitted uses native defaults, null disables automatic preparation. */
+      image_input?:
+        (components["schemas"]["ImageInputPolicy"] | null) | undefined;
+      /** @description Native file-input profile overrides for the model; null fields inherit provider defaults. */
+      media_profile?:
+        | (components["schemas"]["MediaProfileOverride-Output"] | null)
+        | undefined;
+      /**
+       * Proactive Context Management Threshold
+       * @default 0.65
+       */
+      proactive_context_management_threshold?: (number | null) | undefined;
+      url_input?: components["schemas"]["UrlInputSupport-Output"] | undefined;
+      video_input?: components["schemas"]["VideoInputPolicy"] | undefined;
+    };
     /** HeadersCredential */
     HeadersCredential: {
       /** Headers */
@@ -10095,6 +11813,93 @@ export interface components {
       /** Invitation Url */
       invitation_url: string | null;
     };
+    /** InviteLink */
+    InviteLink: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Created By Id */
+      created_by_id: string;
+      /**
+       * Expires At
+       * Format: date-time
+       */
+      expires_at: string;
+      /** Id */
+      id: string;
+      /** Organization Id */
+      organization_id: string;
+      /** Revoked At */
+      revoked_at: string | null;
+      /** Role */
+      role: string;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      /** Version */
+      version: number;
+      /** Workspace Id */
+      workspace_id: string | null;
+      readonly etag: string;
+    };
+    /** InviteLinkCreate */
+    InviteLinkCreate: {
+      /** Role */
+      role: string;
+    };
+    /** InviteLinkPage */
+    InviteLinkPage: {
+      /** Items */
+      items: components["schemas"]["InviteLink"][];
+      /** Next Cursor */
+      next_cursor: string | null;
+    };
+    /** InviteLinkReceipt */
+    InviteLinkReceipt: {
+      invite_link: components["schemas"]["InviteLink"];
+      /** Invite Url */
+      invite_url: string;
+    };
+    /** InviteLinkRedeem */
+    InviteLinkRedeem: {
+      /** Token */
+      token?: (string | null) | undefined;
+    };
+    /** InviteLinkRedeemResult */
+    InviteLinkRedeemResult: {
+      /** Organization Id */
+      organization_id: string;
+      /** Role */
+      role: string;
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "joined" | "already_member";
+      /** Workspace Id */
+      workspace_id: string | null;
+    };
+    /** InviteLinkRegister */
+    InviteLinkRegister: {
+      /**
+       * Email
+       * Format: email
+       */
+      email: string;
+      /** Name */
+      name?: (string | null) | undefined;
+      /**
+       * Password
+       * Format: password
+       */
+      password: string;
+      /** Token */
+      token?: (string | null) | undefined;
+    };
     /**
      * IsolatedSkillSync
      * @description Reuse immutable package directories, with a soft count budget.
@@ -10166,7 +11971,7 @@ export interface components {
       next_after?: (number | null) | undefined;
       /** Next Before */
       next_before?: (number | null) | undefined;
-      run: components["schemas"]["RunSummary"];
+      run: components["schemas"]["RunCompact"];
       /**
        * View
        * @enum {string}
@@ -10337,6 +12142,20 @@ export interface components {
        * @constant
        */
       source?: "temporary" | undefined;
+    };
+    /** Locate */
+    Locate: {
+      /**
+       * Action
+       * @constant
+       */
+      action: "locate";
+      /** Binding */
+      binding?: (string | null) | undefined;
+      /** Environment Id */
+      environment_id: string;
+      /** Path */
+      path: string;
     };
     /** LoginInput */
     LoginInput: {
@@ -10564,6 +12383,8 @@ export interface components {
     MediaDefaults: {
       /** Audio */
       audio?: (string | null) | undefined;
+      /** Document */
+      document?: (string | null) | undefined;
       /** Id */
       id: string;
       /** Image */
@@ -10575,12 +12396,58 @@ export interface components {
       readonly etag: string;
     };
     /**
+     * MediaProfileOverride
+     * @description Explicit native file-input capabilities. Null fields inherit the provider's value.
+     */
+    "MediaProfileOverride-Input": {
+      /** Supported Audio Media Types */
+      supported_audio_media_types?: (string[] | null) | undefined;
+      /** Supported Document Media Types */
+      supported_document_media_types?: (string[] | null) | undefined;
+      /** Supported Image Media Types */
+      supported_image_media_types?: (string[] | null) | undefined;
+      /** Supported Video Media Types */
+      supported_video_media_types?: (string[] | null) | undefined;
+      /** Supports Audio File Input */
+      supports_audio_file_input?: (boolean | null) | undefined;
+      /** Supports Document Input */
+      supports_document_input?: (boolean | null) | undefined;
+      /** Supports Image Input */
+      supports_image_input?: (boolean | null) | undefined;
+      /** Supports Video Input */
+      supports_video_input?: (boolean | null) | undefined;
+    };
+    /**
+     * MediaProfileOverride
+     * @description Explicit native file-input capabilities. Null fields inherit the provider's value.
+     */
+    "MediaProfileOverride-Output": {
+      /** Supported Audio Media Types */
+      supported_audio_media_types?: string[] | undefined;
+      /** Supported Document Media Types */
+      supported_document_media_types?: string[] | undefined;
+      /** Supported Image Media Types */
+      supported_image_media_types?: string[] | undefined;
+      /** Supported Video Media Types */
+      supported_video_media_types?: string[] | undefined;
+      /** Supports Audio File Input */
+      supports_audio_file_input?: (boolean | null) | undefined;
+      /** Supports Document Input */
+      supports_document_input?: (boolean | null) | undefined;
+      /** Supports Image Input */
+      supports_image_input?: (boolean | null) | undefined;
+      /** Supports Video Input */
+      supports_video_input?: (boolean | null) | undefined;
+    };
+    /**
      * MediaUnderstandingSelection
      * @description The model, by key, describing each media kind a model cannot read; a kind without one is unavailable.
      */
     MediaUnderstandingSelection: {
       /** Audio */
       audio?: (string | null) | undefined;
+      /** Document */
+      document?: (string | null) | undefined;
       /** Image */
       image?: (string | null) | undefined;
       /** Video */
@@ -10886,17 +12753,16 @@ export interface components {
     MemoryMountPage: {
       /** Items */
       items: components["schemas"]["MemoryMount"][];
-      /** Next Cursor */
-      next_cursor?: (string | null) | undefined;
     };
     /**
      * MemoryMountUpdate
      * @description Fields left out stay unchanged.
      */
     MemoryMountUpdate: {
-      access?: (components["schemas"]["MemoryAccess"] | null) | undefined;
+      /** Access */
+      access?: components["schemas"]["MemoryAccess"] | undefined;
       /** Recall */
-      recall?: (boolean | null) | undefined;
+      recall?: boolean | undefined;
     };
     /** MemoryOrganization */
     MemoryOrganization: {
@@ -11156,23 +13022,23 @@ export interface components {
     /** MemorySpaceUpdate */
     MemorySpaceUpdate: {
       /** Always Load */
-      always_load?: (string[] | null) | undefined;
+      always_load?: string[] | undefined;
       /** Description */
       description?: (string | null) | undefined;
       /** Enabled */
-      enabled?: (boolean | null) | undefined;
-      guidance?:
-        (components["schemas"]["FileMemoryGuidance"] | null) | undefined;
+      enabled?: boolean | undefined;
+      /** Guidance */
+      guidance?: components["schemas"]["FileMemoryGuidance"] | undefined;
       /** Labels */
       labels?:
-        | ({
+        | {
             [key: string]: string;
-          } | null)
+          }
         | undefined;
       /** Name */
-      name?: (string | null) | undefined;
-      organization?:
-        (components["schemas"]["OrganizationPolicy"] | null) | undefined;
+      name?: string | undefined;
+      /** Organization */
+      organization?: components["schemas"]["OrganizationPolicy"] | undefined;
     };
     /**
      * MemoryUpdate
@@ -11180,21 +13046,21 @@ export interface components {
      */
     MemoryUpdate: {
       /** Always Load */
-      always_load?: (string[] | null) | undefined;
+      always_load?: string[] | undefined;
       /** Description */
       description?: (string | null) | undefined;
-      guidance?:
-        (components["schemas"]["FileMemoryGuidance"] | null) | undefined;
+      /** Guidance */
+      guidance?: components["schemas"]["FileMemoryGuidance"] | undefined;
       /** Guide */
       guide?: (string | null) | undefined;
       /** Labels */
       labels?:
-        | ({
+        | {
             [key: string]: string;
-          } | null)
+          }
         | undefined;
       /** Name */
-      name?: (string | null) | undefined;
+      name?: string | undefined;
     };
     /** Message */
     Message: {
@@ -11211,7 +13077,7 @@ export interface components {
        * @constant
        */
       kind?: "message" | undefined;
-      options?: components["schemas"]["RunOptions"] | undefined;
+      options?: components["schemas"]["RunOptions-Input"] | undefined;
     };
     /** MessageAuthor */
     MessageAuthor: {
@@ -11305,7 +13171,7 @@ export interface components {
     /** Model */
     Model: {
       catalog_ref: components["schemas"]["CatalogRef"] | null;
-      config: components["schemas"]["ModelConfig"];
+      config: components["schemas"]["ModelConfig-Output"];
       /**
        * Created At
        * Format: date-time
@@ -11323,7 +13189,8 @@ export interface components {
       name: string;
       /** Organization Id */
       organization_id: string;
-      pricing: components["schemas"]["ModelPricingEntry"] | null;
+      pricing: components["schemas"]["ModelPricingEntry-Output"] | null;
+      pricing_mode: components["schemas"]["PricingMode"];
       /** Provider Id */
       provider_id: string;
       /**
@@ -11378,10 +13245,78 @@ export interface components {
        */
       status: "ready" | "stale" | "unavailable";
     };
+    /** ModelConfig */
+    "ModelConfig-Input": {
+      characteristics?:
+        components["schemas"]["HarnessModelCharacteristics-Input"] | undefined;
+      /** Extra Body */
+      extra_body?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      /** Extra Headers */
+      extra_headers?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
+      /** Max Tokens */
+      max_tokens?: (number | null) | undefined;
+      /** Model Api */
+      model_api: string;
+      /** Model Name */
+      model_name: string;
+      /** Settings */
+      settings?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      /** Temperature */
+      temperature?: (number | null) | undefined;
+      /** Top P */
+      top_p?: (number | null) | undefined;
+    };
+    /** ModelConfig */
+    "ModelConfig-Output": {
+      characteristics?:
+        components["schemas"]["HarnessModelCharacteristics-Output"] | undefined;
+      /** Extra Body */
+      extra_body?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      /** Extra Headers */
+      extra_headers?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
+      /** Max Tokens */
+      max_tokens?: (number | null) | undefined;
+      /** Model Api */
+      model_api: string;
+      /** Model Name */
+      model_name: string;
+      /** Settings */
+      settings?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      /** Temperature */
+      temperature?: (number | null) | undefined;
+      /** Top P */
+      top_p?: (number | null) | undefined;
+    };
+    /** @enum {string} */
+    ModelCostQuoteSource: "catalog" | "custom" | OpenString;
     /** ModelCreate */
     ModelCreate: {
       catalog_ref?: (components["schemas"]["CatalogRef"] | null) | undefined;
-      config: components["schemas"]["ModelConfig"];
+      config: components["schemas"]["ModelConfig-Input"];
       /**
        * Description
        * @default
@@ -11396,7 +13331,10 @@ export interface components {
       key?: (string | null) | undefined;
       /** Name */
       name: string;
-      pricing?: (components["schemas"]["ModelPricingEntry"] | null) | undefined;
+      pricing?:
+        (components["schemas"]["ModelPricingEntry-Input"] | null) | undefined;
+      /** Pricing Mode */
+      pricing_mode?: components["schemas"]["PricingMode"] | undefined;
       /** Provider Id */
       provider_id: string;
     };
@@ -11432,6 +13370,92 @@ export interface components {
       items: components["schemas"]["Model"][];
       /** Next Cursor */
       next_cursor: string | null;
+      /** Pricing Status By Key */
+      pricing_status_by_key?:
+        | ({
+            [key: string]: components["schemas"]["PricingStatus"];
+          } | null)
+        | undefined;
+    };
+    /**
+     * ModelPriceRule
+     * @description One complete set of prices and the condition selecting it.
+     */
+    "ModelPriceRule-Input": {
+      constraint?: components["schemas"]["PricingConstraint"] | undefined;
+      /** Max Input Tokens */
+      max_input_tokens?: (number | null) | undefined;
+      /** Prices */
+      prices: components["schemas"]["PriceComponent-Input"][];
+      /** Rule Id */
+      rule_id: string;
+      /** Service Tier */
+      service_tier?: (string | null) | undefined;
+    };
+    /**
+     * ModelPriceRule
+     * @description One complete set of prices and the condition selecting it.
+     */
+    "ModelPriceRule-Output": {
+      constraint?: components["schemas"]["PricingConstraint"] | undefined;
+      /** Max Input Tokens */
+      max_input_tokens?: (number | null) | undefined;
+      /** Prices */
+      prices: components["schemas"]["PriceComponent-Output"][];
+      /** Rule Id */
+      rule_id: string;
+      /** Service Tier */
+      service_tier?: (string | null) | undefined;
+    };
+    /**
+     * ModelPricing
+     * @description Current price policy projection. It does not participate in Model versioning.
+     */
+    ModelPricing: {
+      effective_pricing:
+        components["schemas"]["ModelPricingEntry-Output"] | null;
+      source: components["schemas"]["ModelCostQuoteSource"] | null;
+      status: components["schemas"]["PricingStatus"];
+    };
+    /**
+     * ModelPricingEntry
+     * @description Service pricing declaration; the HTTP field names the unit explicitly.
+     */
+    "ModelPricingEntry-Input": {
+      /** Context Window Tokens */
+      context_window_tokens?: (number | null) | undefined;
+      /** Model */
+      model: string;
+      /** Provider */
+      provider: string;
+      /** Rules */
+      rules: components["schemas"]["ModelPriceRule-Input"][];
+      /** Source */
+      source: string;
+      /** Source Revision */
+      source_revision: string;
+      /** Source Url */
+      source_url?: (string | null) | undefined;
+    };
+    /**
+     * ModelPricingEntry
+     * @description Service pricing declaration; the HTTP field names the unit explicitly.
+     */
+    "ModelPricingEntry-Output": {
+      /** Context Window Tokens */
+      context_window_tokens?: (number | null) | undefined;
+      /** Model */
+      model: string;
+      /** Provider */
+      provider: string;
+      /** Rules */
+      rules: components["schemas"]["ModelPriceRule-Output"][];
+      /** Source */
+      source: string;
+      /** Source Revision */
+      source_revision: string;
+      /** Source Url */
+      source_url?: (string | null) | undefined;
     };
     /**
      * ModelRequestMetrics
@@ -11473,15 +13497,23 @@ export interface components {
     };
     /** ModelUpdate */
     ModelUpdate: {
+      /** Catalog Ref */
       catalog_ref?: (components["schemas"]["CatalogRef"] | null) | undefined;
-      config?: (components["schemas"]["ModelConfig"] | null) | undefined;
+      /** Config */
+      config?: components["schemas"]["ModelConfig-Input"] | undefined;
       /** Description */
       description?: (string | null) | undefined;
       /** Enabled */
-      enabled?: (boolean | null) | undefined;
+      enabled?: boolean | undefined;
       /** Name */
-      name?: (string | null) | undefined;
-      pricing?: (components["schemas"]["ModelPricingEntry"] | null) | undefined;
+      name?: string | undefined;
+      /** Pricing */
+      pricing?:
+        (components["schemas"]["ModelPricingEntry-Input"] | null) | undefined;
+      /** Pricing Mode */
+      pricing_mode?: components["schemas"]["PricingMode"] | undefined;
+      /** Provider Id */
+      provider_id?: string | undefined;
     };
     /** ModelUsage */
     ModelUsage: {
@@ -11565,7 +13597,7 @@ export interface components {
        *     }
        */
       permission_ceiling?:
-        components["schemas"]["EnvironmentPermissionSet"] | undefined;
+        components["schemas"]["EnvironmentPermissionSet-Input"] | undefined;
       /**
        * Session Binding
        * @default default
@@ -11580,12 +13612,10 @@ export interface components {
     MountPage: {
       /** Items */
       items: components["schemas"]["MountView"][];
-      /** Next Cursor */
-      next_cursor?: (string | null) | undefined;
     };
     /** MountUpdate */
     MountUpdate: {
-      permission_ceiling: components["schemas"]["EnvironmentPermissionSet"];
+      permission_ceiling: components["schemas"]["EnvironmentPermissionSet-Input"];
     };
     /** MountView */
     MountView: {
@@ -11636,7 +13666,7 @@ export interface components {
        *     }
        */
       permission_ceiling?:
-        components["schemas"]["EnvironmentPermissionSet"] | undefined;
+        components["schemas"]["EnvironmentPermissionSet-Output"] | undefined;
       /** Session Binding */
       session_binding: string;
       /** Working Directory */
@@ -11707,7 +13737,9 @@ export interface components {
       /** Agent Revision Id */
       agent_revision_id?: (string | null) | undefined;
       browser_binding?:
-        (components["schemas"]["BrowserBinding"] | null) | undefined;
+        (components["schemas"]["BrowserBindingInput-Input"] | null) | undefined;
+      browser_bindings?:
+        components["schemas"]["BrowserBindingsInput-Input"] | undefined;
       /** @default steer */
       delivery?: components["schemas"]["Delivery"] | undefined;
       /** @default [] */
@@ -11728,7 +13760,7 @@ export interface components {
        */
       memories?: components["schemas"]["MemoryMount"][] | undefined;
       message_history?: components["schemas"]["MessageHistory"] | undefined;
-      options?: components["schemas"]["RunOptions"] | undefined;
+      options?: components["schemas"]["RunOptions-Input"] | undefined;
       session?: (components["schemas"]["SessionCreate"] | null) | undefined;
       /** Session Id */
       session_id?: (string | null) | undefined;
@@ -11902,7 +13934,7 @@ export interface components {
     };
     /** OccurrenceSnapshot */
     OccurrenceSnapshot: {
-      invocation: components["schemas"]["ScheduleInvocation"];
+      invocation: components["schemas"]["ScheduleInvocation-Output"];
       /** Max Lateness Seconds */
       max_lateness_seconds: number;
       /** Name */
@@ -12185,7 +14217,7 @@ export interface components {
     /** OrganizationUpdate */
     OrganizationUpdate: {
       /** Name */
-      name?: (string | null) | undefined;
+      name?: string | undefined;
     };
     OutputAlternative:
       | components["schemas"]["OutputReference"]
@@ -12552,6 +14584,56 @@ export interface components {
       truncated: boolean;
     };
     /**
+     * PriceComponent
+     * @description One genai-prices usage dimension and its USD unit price.
+     */
+    "PriceComponent-Input": {
+      /** Price */
+      price: number | string;
+      /** Price Key */
+      price_key: string;
+      /**
+       * Tiers
+       * @default []
+       */
+      tiers?: components["schemas"]["PriceTier-Input"][] | undefined;
+    };
+    /**
+     * PriceComponent
+     * @description One genai-prices usage dimension and its USD unit price.
+     */
+    "PriceComponent-Output": {
+      /** Price */
+      price: string;
+      /** Price Key */
+      price_key: string;
+      /**
+       * Tiers
+       * @default []
+       */
+      tiers?: components["schemas"]["PriceTier-Output"][] | undefined;
+    };
+    /**
+     * PriceTier
+     * @description One cliff-pricing threshold applied to the complete usage quantity.
+     */
+    "PriceTier-Input": {
+      /** Price */
+      price: number | string;
+      /** Start */
+      start: number;
+    };
+    /**
+     * PriceTier
+     * @description One cliff-pricing threshold applied to the complete usage quantity.
+     */
+    "PriceTier-Output": {
+      /** Price */
+      price: string;
+      /** Start */
+      start: number;
+    };
+    /**
      * PricingConstraint
      * @description A stable condition selecting one ordered model price rule.
      */
@@ -12572,6 +14654,10 @@ export interface components {
     };
     /** @enum {string} */
     PricingConstraintKind: "always" | "start_date" | "daily_time" | OpenString;
+    /** @enum {string} */
+    PricingMode: "catalog" | "custom" | "none" | OpenString;
+    /** @enum {string} */
+    PricingStatus: "priced" | "missing" | "off" | OpenString;
     /** PrincipalSummary */
     PrincipalSummary: {
       /** Email */
@@ -12634,12 +14720,18 @@ export interface components {
     };
     /** ProfileUpdate */
     ProfileUpdate: {
-      /** Current Password */
-      current_password?: (string | null) | undefined;
-      /** Email */
-      email?: (string | null) | undefined;
+      /**
+       * Current Password
+       * Format: password
+       */
+      current_password?: string | undefined;
+      /**
+       * Email
+       * Format: email
+       */
+      email?: string | undefined;
       /** Name */
-      name?: (string | null) | undefined;
+      name?: string | undefined;
     };
     /** PromQLQuery */
     PromQLQuery: {
@@ -12744,7 +14836,7 @@ export interface components {
      */
     ProviderModel: {
       characteristics?:
-        | (components["schemas"]["HarnessModelCharacteristics"] | null)
+        | (components["schemas"]["HarnessModelCharacteristics-Output"] | null)
         | undefined;
       /** Display Name */
       display_name: string;
@@ -12858,16 +14950,14 @@ export interface components {
     ProviderTypePage: {
       /** Items */
       items: components["schemas"]["ProviderType"][];
-      /** Next Cursor */
-      next_cursor: string | null;
     };
     /** ProviderUpdate */
     ProviderUpdate: {
       /** Config */
       config?:
-        | ({
+        | {
             [key: string]: components["schemas"]["JsonValue"];
-          } | null)
+          }
         | undefined;
       /** Credential */
       credential?:
@@ -12876,7 +14966,7 @@ export interface components {
           } | null)
         | undefined;
       /** Enabled */
-      enabled?: (boolean | null) | undefined;
+      enabled?: boolean | undefined;
       /** Extra Headers */
       extra_headers?:
         | {
@@ -12884,7 +14974,7 @@ export interface components {
           }
         | undefined;
       /** Name */
-      name?: (string | null) | undefined;
+      name?: string | undefined;
     };
     /** PublicDestinations */
     PublicDestinations: {
@@ -12944,6 +15034,26 @@ export interface components {
       start: number;
       /** Step */
       step: number;
+    };
+    /** Read */
+    Read: {
+      /**
+       * Action
+       * @constant
+       */
+      action: "read";
+      /** Binding */
+      binding?: (string | null) | undefined;
+      /**
+       * Encoding
+       * @default utf-8
+       * @enum {string}
+       */
+      encoding?: ("utf-8" | "base64") | undefined;
+      /** Environment Id */
+      environment_id: string;
+      /** Path */
+      path: string;
     };
     /** @enum {string} */
     ReadView: "detailed" | "compact" | OpenString;
@@ -13044,7 +15154,7 @@ export interface components {
       memories?: components["schemas"]["MemoryMount"][] | undefined;
       memory?:
         (components["schemas"]["SessionMemorySettings"] | null) | undefined;
-      options?: components["schemas"]["RunOptions"] | undefined;
+      options?: components["schemas"]["RunOptions-Input"] | undefined;
       /** Thread Id */
       thread_id?: (string | null) | undefined;
       /** @default websocket */
@@ -13142,6 +15252,13 @@ export interface components {
       /** Environment Id */
       environment_id: string;
     };
+    /** RecurrencePage */
+    RecurrencePage: {
+      /** Items */
+      items: components["schemas"]["FindingRecurrence"][];
+      /** Next Cursor */
+      next_cursor: string | null;
+    };
     /** Registered */
     Registered: {
       client: components["schemas"]["ClientEnvironment"];
@@ -13153,7 +15270,8 @@ export interface components {
     /** Registration */
     Registration: {
       declared_capabilities?:
-        (components["schemas"]["EnvironmentPermissionSet"] | null) | undefined;
+        | (components["schemas"]["EnvironmentPermissionSet-Input"] | null)
+        | undefined;
       /** Default Working Directory */
       default_working_directory: string;
       /** Description */
@@ -13200,7 +15318,7 @@ export interface components {
        *     }
        */
       permission_ceiling?:
-        components["schemas"]["EnvironmentPermissionSet"] | undefined;
+        components["schemas"]["EnvironmentPermissionSet-Input"] | undefined;
     };
     /** Renew */
     Renew: {
@@ -13395,6 +15513,8 @@ export interface components {
     };
     /** RevokedConnection */
     RevokedConnection: {
+      /** Archived */
+      archived: boolean;
       auth: components["schemas"]["ConnectionAuth"];
       /** Authorization Pending */
       authorization_pending: boolean;
@@ -13449,7 +15569,7 @@ export interface components {
      *     applied. Models, connections and templates the configuration names stay live.
      */
     RunAgent: {
-      config: components["schemas"]["AgentConfig"];
+      config: components["schemas"]["AgentConfig-Output"];
       /** Definition Id */
       definition_id: string;
       revision: components["schemas"]["AgentRevision"] | null;
@@ -13490,6 +15610,138 @@ export interface components {
        */
       view?: "compact" | undefined;
     };
+    /** RunCompact */
+    RunCompact: {
+      /** Agent Id */
+      agent_id: string;
+      /** Agent Name */
+      agent_name: string | null;
+      /** Agent Revision Id */
+      agent_revision_id: string | null;
+      /** App Id */
+      readonly app_id?: (string | null) | undefined;
+      /** Attempts */
+      attempts: number;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Current Attempt Id */
+      current_attempt_id: string | null;
+      failure: components["schemas"]["FailureSummary"] | null;
+      /** Id */
+      id: string;
+      input: components["schemas"]["Preview"];
+      /**
+       * Lineage
+       * @enum {string}
+       */
+      lineage: "root" | "continue" | "fork";
+      /** Max Attempts */
+      max_attempts: number;
+      /**
+       * Omitted Sections
+       * @default [
+       *       "input",
+       *       "output",
+       *       "resume",
+       *       "pending",
+       *       "options",
+       *       "environment_mounts",
+       *       "browser_binding",
+       *       "browser_bindings",
+       *       "memory_mounts",
+       *       "usage_at_seal",
+       *       "labels"
+       *     ]
+       */
+      omitted_sections?: string[] | undefined;
+      output: components["schemas"]["Preview"];
+      /** Parent Run Id */
+      parent_run_id: string | null;
+      /** Principal Id */
+      principal_id: string;
+      /**
+       * Revision Selection
+       * @enum {string}
+       */
+      revision_selection: "pinned" | "default" | "inherited" | "snapshot";
+      schedule_origin?:
+        (components["schemas"]["ScheduleOrigin"] | null) | undefined;
+      /** Sealed At */
+      sealed_at: string | null;
+      /** Session Id */
+      session_id: string;
+      /** Source Entry Id */
+      source_entry_id: string | null;
+      /** Started At */
+      started_at: string | null;
+      status: components["schemas"]["RunStatus"];
+      /** Thread Id */
+      thread_id: string;
+      trigger: components["schemas"]["Trigger"];
+      /** Trigger App Id */
+      readonly trigger_app_id?: (string | null) | undefined;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      usage: components["schemas"]["Preview"];
+      /** Version */
+      version: number;
+      /**
+       * View
+       * @default compact
+       * @constant
+       */
+      view?: "compact" | undefined;
+      wait_reason: components["schemas"]["WaitReason"] | null;
+      /** Workspace Id */
+      workspace_id: string;
+      readonly etag: string;
+    };
+    /**
+     * RunConfiguration
+     * @description An accepted snapshot, independent of Agent definitions and Capability configuration.
+     *
+     *     Consumers explicitly opt into namespaced extensions and own their validation.
+     *     Extension lookups return detached values, not mutable shared state.
+     */
+    "RunConfiguration-Input": {
+      /**
+       * Allowed Hosts
+       * @description Allowed normalized hostnames/IP literals or regex:<Python pattern> rules matched against the entire normalized hostname. Null is unrestricted; an empty array denies all.
+       */
+      allowed_hosts?: (string[] | null) | undefined;
+      /** Extensions */
+      extensions?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+    };
+    /**
+     * RunConfiguration
+     * @description An accepted snapshot, independent of Agent definitions and Capability configuration.
+     *
+     *     Consumers explicitly opt into namespaced extensions and own their validation.
+     *     Extension lookups return detached values, not mutable shared state.
+     */
+    "RunConfiguration-Output": {
+      /**
+       * Allowed Hosts
+       * @description Allowed normalized hostnames/IP literals or regex:<Python pattern> rules matched against the entire normalized hostname. Null is unrestricted; an empty array denies all.
+       */
+      allowed_hosts?: (string[] | null) | undefined;
+      /** Extensions */
+      extensions?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+    };
     /**
      * RunContent
      * @description One immutable saved display value, possibly truncated, read under the owning run's authority.
@@ -13509,6 +15761,14 @@ export interface components {
       truncated?: boolean | undefined;
       value: components["schemas"]["JsonValue"];
     };
+    "RunEnvironment-Input":
+      | components["schemas"]["FreshRunEnvironment-Input"]
+      | components["schemas"]["ExistingRunEnvironment-Input"]
+      | components["schemas"]["NoPrimaryEnvironment"];
+    "RunEnvironment-Output":
+      | components["schemas"]["FreshRunEnvironment-Output"]
+      | components["schemas"]["ExistingRunEnvironment-Output"]
+      | components["schemas"]["NoPrimaryEnvironment"];
     /** RunInputPreview */
     RunInputPreview: {
       /**
@@ -13621,12 +15881,66 @@ export interface components {
       /** Runs */
       runs: number;
     };
+    /**
+     * RunOptions
+     * @description What a message may choose for the run it starts. A steer joins a run with the defaults or equal options.
+     */
+    "RunOptions-Input": {
+      configuration?:
+        (components["schemas"]["RunConfiguration-Input"] | null) | undefined;
+      context?: (components["schemas"]["RequestContext"] | null) | undefined;
+      environment?:
+        (components["schemas"]["RunEnvironment-Input"] | null) | undefined;
+      execution?:
+        (components["schemas"]["ExecutionOverride"] | null) | undefined;
+      /** Labels */
+      labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
+      max_usage?: (components["schemas"]["UsageLimit"] | null) | undefined;
+      overrides?:
+        (components["schemas"]["AgentOverride-Input"] | null) | undefined;
+    };
+    /**
+     * RunOptions
+     * @description What a message may choose for the run it starts. A steer joins a run with the defaults or equal options.
+     */
+    "RunOptions-Output": {
+      configuration?:
+        (components["schemas"]["RunConfiguration-Output"] | null) | undefined;
+      context?: (components["schemas"]["RequestContext"] | null) | undefined;
+      environment?:
+        (components["schemas"]["RunEnvironment-Output"] | null) | undefined;
+      execution?:
+        (components["schemas"]["ExecutionOverride"] | null) | undefined;
+      /** Labels */
+      labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
+      max_usage?: (components["schemas"]["UsageLimit"] | null) | undefined;
+      overrides?:
+        (components["schemas"]["AgentOverride-Output"] | null) | undefined;
+    };
     /** RunPage */
     RunPage: {
       /** Items */
       items: components["schemas"]["RunListItem"][];
       /** Next Cursor */
       next_cursor: string | null;
+    };
+    /** RunSample */
+    RunSample: {
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "failed" | "recovered" | "completed" | "cancelled";
+      /** Run Id */
+      run_id: string;
     };
     /** @enum {string} */
     RunStatus:
@@ -13639,93 +15953,71 @@ export interface components {
       | OpenString;
     /** RunSummary */
     RunSummary: {
+      /**
+       * Cancelled
+       * @default 0
+       */
+      cancelled?: number | undefined;
+      /**
+       * Completed
+       * @default 0
+       */
+      completed?: number | undefined;
+      /**
+       * Failed
+       * @default 0
+       */
+      failed?: number | undefined;
+      /** Groups */
+      groups: components["schemas"]["RunSummaryGroup"][];
+      /** Omitted Groups */
+      omitted_groups: number;
+      /**
+       * Retried
+       * @default 0
+       */
+      retried?: number | undefined;
+      /**
+       * Total
+       * @default 0
+       */
+      total?: number | undefined;
+    };
+    /** RunSummaryGroup */
+    RunSummaryGroup: {
       /** Agent Id */
       agent_id: string;
       /** Agent Name */
-      agent_name: string | null;
+      agent_name: string;
       /** Agent Revision Id */
       agent_revision_id: string | null;
-      /** App Id */
-      readonly app_id?: (string | null) | undefined;
-      /** Attempts */
-      attempts: number;
       /**
-       * Created At
-       * Format: date-time
+       * Cancelled
+       * @default 0
        */
-      created_at: string;
-      /** Current Attempt Id */
-      current_attempt_id: string | null;
-      failure: components["schemas"]["FailureSummary"] | null;
-      /** Id */
-      id: string;
-      input: components["schemas"]["Preview"];
+      cancelled?: number | undefined;
       /**
-       * Lineage
-       * @enum {string}
+       * Completed
+       * @default 0
        */
-      lineage: "root" | "continue" | "fork";
-      /** Max Attempts */
-      max_attempts: number;
+      completed?: number | undefined;
       /**
-       * Omitted Sections
-       * @default [
-       *       "input",
-       *       "output",
-       *       "resume",
-       *       "pending",
-       *       "options",
-       *       "environment_mounts",
-       *       "memory_mounts",
-       *       "usage_at_seal",
-       *       "labels"
-       *     ]
+       * Failed
+       * @default 0
        */
-      omitted_sections?: string[] | undefined;
-      output: components["schemas"]["Preview"];
-      /** Parent Run Id */
-      parent_run_id: string | null;
-      /** Principal Id */
-      principal_id: string;
+      failed?: number | undefined;
       /**
-       * Revision Selection
-       * @enum {string}
+       * Retried
+       * @default 0
        */
-      revision_selection: "pinned" | "default" | "inherited" | "snapshot";
-      schedule_origin?:
-        (components["schemas"]["ScheduleOrigin"] | null) | undefined;
-      /** Sealed At */
-      sealed_at: string | null;
-      /** Session Id */
-      session_id: string;
-      /** Source Entry Id */
-      source_entry_id: string | null;
-      /** Started At */
-      started_at: string | null;
-      status: components["schemas"]["RunStatus"];
-      /** Thread Id */
-      thread_id: string;
-      trigger: components["schemas"]["Trigger"];
-      /** Trigger App Id */
-      readonly trigger_app_id?: (string | null) | undefined;
+      retried?: number | undefined;
+      /** Samples */
+      samples: components["schemas"]["RunSample"][];
       /**
-       * Updated At
-       * Format: date-time
+       * Total
+       * @default 0
        */
-      updated_at: string;
-      usage: components["schemas"]["Preview"];
-      /** Version */
-      version: number;
-      /**
-       * View
-       * @default compact
-       * @constant
-       */
-      view?: "compact" | undefined;
-      wait_reason: components["schemas"]["WaitReason"] | null;
-      /** Workspace Id */
-      workspace_id: string;
-      readonly etag: string;
+      total?: number | undefined;
     };
     /** RunUsage */
     RunUsage: {
@@ -13760,6 +16052,8 @@ export interface components {
       attempts: number;
       browser_binding?:
         (components["schemas"]["BrowserBinding"] | null) | undefined;
+      /** Browser Bindings */
+      browser_bindings?: components["schemas"]["BrowserBinding"][] | undefined;
       /** Cancel Requested At */
       cancel_requested_at: string | null;
       /**
@@ -13794,7 +16088,7 @@ export interface components {
         | components["schemas"]["MemoryMount"]
         | components["schemas"]["RunMemoryMount"]
       )[];
-      options: components["schemas"]["RunOptions"];
+      options: components["schemas"]["RunOptions-Output"];
       output: components["schemas"]["JsonValue"] | null;
       /** Parent Run Id */
       parent_run_id: string | null;
@@ -13864,7 +16158,8 @@ export interface components {
     };
     SandboxPolicy:
       | components["schemas"]["DisabledSandbox"]
-      | components["schemas"]["RestrictedSandbox"];
+      | components["schemas"]["RestrictedSandbox"]
+      | components["schemas"]["FilesystemSandbox"];
     /**
      * SavedNewThreadTarget
      * @description Old saved targets without a Session retain their original delivery behavior.
@@ -13911,7 +16206,7 @@ export interface components {
       description?: (string | null) | undefined;
       /** Id */
       id: string;
-      invocation: components["schemas"]["ScheduleInvocation"];
+      invocation: components["schemas"]["ScheduleInvocation-Output"];
       /** Labels */
       labels?:
         | {
@@ -13958,7 +16253,7 @@ export interface components {
     ScheduleCreate: {
       /** Description */
       description?: (string | null) | undefined;
-      invocation: components["schemas"]["ScheduleInvocation"];
+      invocation: components["schemas"]["ScheduleInvocation-Input"];
       /** Labels */
       labels?:
         | {
@@ -13994,6 +16289,47 @@ export interface components {
       /** Name */
       name?: (string | null) | undefined;
       target?: (components["schemas"]["ScheduleTarget"] | null) | undefined;
+    };
+    /** ScheduleInvocation */
+    "ScheduleInvocation-Input": {
+      /** Agent Id */
+      agent_id: string;
+      /** Agent Revision Id */
+      agent_revision_id: string | null;
+      browser_binding?:
+        (components["schemas"]["BrowserBindingInput-Input"] | null) | undefined;
+      browser_bindings?:
+        components["schemas"]["BrowserBindingsInput-Input"] | undefined;
+      /** @default [] */
+      environments?: components["schemas"]["InitialMounts"] | undefined;
+      /**
+       * Memories
+       * @default []
+       */
+      memories?: components["schemas"]["MemoryMount"][] | undefined;
+      options?: components["schemas"]["RunOptions-Input"] | undefined;
+      payload: components["schemas"]["MessagePayload"];
+    };
+    /** ScheduleInvocation */
+    "ScheduleInvocation-Output": {
+      /** Agent Id */
+      agent_id: string;
+      /** Agent Revision Id */
+      agent_revision_id: string | null;
+      browser_binding?:
+        | (components["schemas"]["BrowserBindingInput-Output"] | null)
+        | undefined;
+      browser_bindings?:
+        components["schemas"]["BrowserBindingsInput-Output"] | undefined;
+      /** @default [] */
+      environments?: components["schemas"]["InitialMounts"] | undefined;
+      /**
+       * Memories
+       * @default []
+       */
+      memories?: components["schemas"]["MemoryMount"][] | undefined;
+      options?: components["schemas"]["RunOptions-Output"] | undefined;
+      payload: components["schemas"]["MessagePayload"];
     };
     /** ScheduleOrigin */
     ScheduleOrigin: {
@@ -14092,20 +16428,23 @@ export interface components {
     ScheduleUpdate: {
       /** Description */
       description?: (string | null) | undefined;
+      /** Invocation */
       invocation?:
-        (components["schemas"]["ScheduleInvocation"] | null) | undefined;
+        components["schemas"]["ScheduleInvocation-Input"] | undefined;
       /** Labels */
       labels?:
-        | ({
+        | {
             [key: string]: string;
-          } | null)
+          }
         | undefined;
       /** Max Lateness Seconds */
-      max_lateness_seconds?: (number | null) | undefined;
+      max_lateness_seconds?: number | undefined;
       /** Name */
-      name?: (string | null) | undefined;
-      schedule?: (components["schemas"]["ScheduleRule"] | null) | undefined;
-      target?: (components["schemas"]["ScheduleTarget"] | null) | undefined;
+      name?: string | undefined;
+      /** Schedule */
+      schedule?: components["schemas"]["ScheduleRule"] | undefined;
+      /** Target */
+      target?: components["schemas"]["ScheduleTarget"] | undefined;
     };
     /** SecretReference */
     SecretReference: {
@@ -14130,15 +16469,6 @@ export interface components {
       updated_at: string | null;
       /** Url */
       url: string;
-    };
-    /** SelectedTrace */
-    SelectedTrace: {
-      /** Run Id */
-      run_id: string;
-      /** Session Id */
-      session_id?: (string | null) | undefined;
-      /** Trace Id */
-      trace_id: string;
     };
     /** Selection */
     Selection: {
@@ -14224,11 +16554,14 @@ export interface components {
       /** Description */
       description?: (string | null) | undefined;
       /** Name */
-      name?: (string | null) | undefined;
+      name?: string | undefined;
       /** Role */
-      role?: (string | null) | undefined;
-      /** Status */
-      status?: (("active" | "disabled") | null) | undefined;
+      role?: string | undefined;
+      /**
+       * Status
+       * @enum {string}
+       */
+      status?: ("active" | "disabled") | undefined;
     };
     /**
      * SessionApplicationSummary
@@ -14464,12 +16797,13 @@ export interface components {
       auto_recreate_lost_environment?: boolean | undefined;
       /** Labels */
       labels?:
-        | ({
+        | {
             [key: string]: string;
-          } | null)
+          }
         | undefined;
-      memory?:
-        (components["schemas"]["SessionMemorySettings"] | null) | undefined;
+      /** Memory */
+      memory?: components["schemas"]["SessionMemorySettings"] | undefined;
+      /** Origin */
       origin?: (components["schemas"]["SessionOrigin"] | null) | undefined;
       /** Title */
       title?: (string | null) | undefined;
@@ -14563,6 +16897,27 @@ export interface components {
        * @default true
        */
       overwrite?: boolean | undefined;
+    };
+    /**
+     * ShellCommandTrigger
+     * @description Match the executable basename and an optional literal argument prefix.
+     */
+    ShellCommandTrigger: {
+      /** Executable */
+      executable: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "shell_command";
+      /**
+       * Subcommands
+       * @default []
+       */
+      subcommands?: string[] | undefined;
+      path?: never | undefined;
+      tool_id?: never | undefined;
+      group?: never | undefined;
     };
     /** ShellPreview */
     ShellPreview: {
@@ -14658,6 +17013,8 @@ export interface components {
     SkillManifest: {
       /** Description */
       description: string;
+      /** Expose In Instructions */
+      expose_in_instructions?: (boolean | null) | undefined;
       /** Files */
       files: components["schemas"]["SkillFile"][];
       /** Name */
@@ -14680,6 +17037,18 @@ export interface components {
       source:
         | components["schemas"]["UploadSource"]
         | components["schemas"]["GitHubSource"];
+      /**
+       * Triggers
+       * @default []
+       */
+      triggers?: components["schemas"]["SkillTrigger"][] | undefined;
+    };
+    /** SkillOverride */
+    SkillOverride: {
+      /** Expose In Instructions */
+      expose_in_instructions?: (boolean | null) | undefined;
+      trigger_override?:
+        (components["schemas"]["SkillTriggerOverride"] | null) | undefined;
     };
     /** SkillPage */
     SkillPage: {
@@ -14687,6 +17056,42 @@ export interface components {
       items: components["schemas"]["Skill"][];
       /** Next Cursor */
       next_cursor: string | null;
+    };
+    /**
+     * SkillPolicy
+     * @description Instruction catalog and review delivery for the Agent's bound skills.
+     */
+    SkillPolicy: {
+      /** Builtin Overrides */
+      builtin_overrides?:
+        | {
+            [key: string]: components["schemas"]["SkillOverride"];
+          }
+        | undefined;
+      /**
+       * Gate Mode
+       * @default reject
+       * @enum {string}
+       */
+      gate_mode?: ("off" | "reject" | "reject_and_inline") | undefined;
+      /** Instruction Catalog */
+      instruction_catalog?:
+        (("all" | "none" | "untriggered") | null) | undefined;
+      /**
+       * Max Blocks Per Skill
+       * @default 4
+       */
+      max_blocks_per_skill?: number | undefined;
+      /**
+       * Max Inline Bytes
+       * @default 8192
+       */
+      max_inline_bytes?: number | undefined;
+      /**
+       * Max Skills Per Checkpoint
+       * @default 8
+       */
+      max_skills_per_checkpoint?: number | undefined;
     };
     /** SkillRevision */
     SkillRevision: {
@@ -14748,10 +17153,36 @@ export interface components {
     };
     /** SkillSelection */
     SkillSelection: {
+      /** Expose In Instructions */
+      expose_in_instructions?: (boolean | null) | undefined;
       /** Revision Id */
       revision_id?: (string | null) | undefined;
       /** Skill Id */
       skill_id: string;
+      trigger_override?:
+        (components["schemas"]["SkillTriggerOverride"] | null) | undefined;
+    };
+    SkillTrigger:
+      | components["schemas"]["ShellCommandTrigger"]
+      | components["schemas"]["FilePathTrigger"]
+      | components["schemas"]["ToolTrigger"]
+      | components["schemas"]["ToolGroupTrigger"];
+    /**
+     * SkillTriggerOverride
+     * @description Inherit, clear, replace, or append to a skill's declared triggers.
+     */
+    SkillTriggerOverride: {
+      /**
+       * Mode
+       * @default inherit
+       * @enum {string}
+       */
+      mode?: ("inherit" | "none" | "replace" | "append") | undefined;
+      /**
+       * Rules
+       * @default []
+       */
+      rules?: components["schemas"]["SkillTrigger"][] | undefined;
     };
     /** SkillUpdate */
     SkillUpdate: {
@@ -14759,12 +17190,12 @@ export interface components {
       description?: (string | null) | undefined;
       /** Labels */
       labels?:
-        | ({
+        | {
             [key: string]: string;
-          } | null)
+          }
         | undefined;
       /** Name */
-      name?: (string | null) | undefined;
+      name?: string | undefined;
     };
     /**
      * SkillValidate
@@ -14883,16 +17314,6 @@ export interface components {
       usage: {
         [key: string]: number;
       };
-    };
-    /**
-     * SpanContentPage
-     * @description A matching span's selected content, or no items when the trace has no such span.
-     */
-    SpanContentPage: {
-      /** Items */
-      items: components["schemas"]["TextRead"][];
-      /** Next Cursor */
-      next_cursor: string | null;
     };
     /**
      * SpanEvent
@@ -15113,6 +17534,64 @@ export interface components {
       };
       mode?: never | undefined;
     };
+    /** SubagentSelection */
+    "SubagentSelection-Input": {
+      /** Agent Id */
+      agent_id: string;
+      context?: components["schemas"]["DelegationContextPolicy"] | undefined;
+      /** Description */
+      description?: (string | null) | undefined;
+      environment?: components["schemas"]["ChildEnvironmentPolicy"] | undefined;
+      /** Revision Id */
+      revision_id?: (string | null) | undefined;
+      usage_limits?:
+        (components["schemas"]["UsageLimits-Input"] | null) | undefined;
+    };
+    /** SubagentSelection */
+    "SubagentSelection-Output": {
+      /** Agent Id */
+      agent_id: string;
+      context?: components["schemas"]["DelegationContextPolicy"] | undefined;
+      /** Description */
+      description?: (string | null) | undefined;
+      environment?: components["schemas"]["ChildEnvironmentPolicy"] | undefined;
+      /** Revision Id */
+      revision_id?: (string | null) | undefined;
+      usage_limits?:
+        (components["schemas"]["UsageLimits-Output"] | null) | undefined;
+    };
+    /** Subagents */
+    "Subagents-Input": {
+      dynamic?: components["schemas"]["DynamicSubagents-Input"] | undefined;
+      /**
+       * Mode
+       * @default async
+       * @enum {string}
+       */
+      mode?: ("inline" | "async") | undefined;
+      /** Named */
+      named?:
+        | {
+            [key: string]: components["schemas"]["SubagentSelection-Input"];
+          }
+        | undefined;
+    };
+    /** Subagents */
+    "Subagents-Output": {
+      dynamic?: components["schemas"]["DynamicSubagents-Output"] | undefined;
+      /**
+       * Mode
+       * @default async
+       * @enum {string}
+       */
+      mode?: ("inline" | "async") | undefined;
+      /** Named */
+      named?:
+        | {
+            [key: string]: components["schemas"]["SubagentSelection-Output"];
+          }
+        | undefined;
+    };
     /**
      * Submitted
      * @description A submission receipt: the entry and, when the thread was idle, the run it started.
@@ -15202,16 +17681,20 @@ export interface components {
      */
     SubscriptionUpdate: {
       /** Enabled */
-      enabled?: (boolean | null) | undefined;
-      filter?: (components["schemas"]["SubscriptionFilter"] | null) | undefined;
+      enabled?: boolean | undefined;
+      /** Filter */
+      filter?: components["schemas"]["SubscriptionFilter"] | undefined;
       /** Kinds */
-      kinds?: (components["schemas"]["LifecycleKind"][] | null) | undefined;
+      kinds?: components["schemas"]["LifecycleKind"][] | undefined;
       /** Name */
-      name?: (string | null) | undefined;
-      /** Signing Secret */
-      signing_secret?: (string | null) | undefined;
+      name?: string | undefined;
+      /**
+       * Signing Secret
+       * Format: password
+       */
+      signing_secret?: string | undefined;
       /** Url */
-      url?: (string | null) | undefined;
+      url?: string | undefined;
     };
     /** SuccessfulResponse */
     SuccessfulResponse: {
@@ -15375,21 +17858,22 @@ export interface components {
      *     refuses new environments, including reserved ones never created; created ones keep working.
      */
     TemplateUpdate: {
-      config?: (components["schemas"]["TemplateConfig"] | null) | undefined;
+      /** Config */
+      config?: components["schemas"]["TemplateConfig"] | undefined;
       /** Description */
       description?: (string | null) | undefined;
       /** Enabled */
-      enabled?: (boolean | null) | undefined;
+      enabled?: boolean | undefined;
       /** Labels */
       labels?:
-        | ({
+        | {
             [key: string]: string;
-          } | null)
+          }
         | undefined;
       /** Name */
-      name?: (string | null) | undefined;
+      name?: string | undefined;
       /** Provider Id */
-      provider_id?: (string | null) | undefined;
+      provider_id?: string | undefined;
     };
     /** TextPart */
     TextPart: {
@@ -15443,6 +17927,43 @@ export interface components {
       total_chars: number;
       /** Version */
       version: string;
+    };
+    /** ThemeView */
+    ThemeView: {
+      /**
+       * Appearance
+       * @default both
+       * @enum {string}
+       */
+      appearance?: ("light" | "dark" | "both") | undefined;
+      /** Description */
+      description?:
+        | (
+            | string
+            | {
+                [key: string]: string;
+              }
+            | null
+          )
+        | undefined;
+      /** Favicon Url */
+      favicon_url?: (string | null) | undefined;
+      /** Id */
+      id: string;
+      /** Label */
+      label:
+        | string
+        | {
+            [key: string]: string;
+          };
+      /** Logo Url */
+      logo_url?: (string | null) | undefined;
+      /** Preview */
+      preview?: string[] | undefined;
+      /** Stylesheet Url */
+      stylesheet_url: string;
+      /** Title */
+      title?: (string | null) | undefined;
     };
     /** ThreadDetail */
     ThreadDetail: {
@@ -15673,15 +18194,17 @@ export interface components {
     };
     /** ThreadUpdate */
     ThreadUpdate: {
+      /** Execution */
       execution?:
         (components["schemas"]["ExecutionOverride"] | null) | undefined;
       /** Labels */
       labels?:
-        | ({
+        | {
             [key: string]: string;
-          } | null)
+          }
         | undefined;
-      mcp_headers?: (components["schemas"]["McpHeaders"] | null) | undefined;
+      /** Mcp Headers */
+      mcp_headers?: components["schemas"]["McpHeaders"] | undefined;
     };
     /** ThreadView */
     ThreadView: {
@@ -15784,6 +18307,23 @@ export interface components {
       /** Mode */
       mode?: (("inline" | "auto") | null) | undefined;
     };
+    /**
+     * ToolGroupTrigger
+     * @description Match a prepared tool's ToolSearch group membership.
+     */
+    ToolGroupTrigger: {
+      /** Group */
+      group: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "tool_group";
+      executable?: never | undefined;
+      subcommands?: never | undefined;
+      path?: never | undefined;
+      tool_id?: never | undefined;
+    };
     /** ToolInfo */
     ToolInfo: {
       /** Annotations */
@@ -15819,8 +18359,6 @@ export interface components {
     ToolPage: {
       /** Items */
       items: components["schemas"]["ToolInfo"][];
-      /** Next Cursor */
-      next_cursor: string | null;
     };
     /** @enum {string} */
     ToolPermissionMode: "allow" | "deny" | "ask" | "review" | OpenString;
@@ -15956,6 +18494,23 @@ export interface components {
       /** @default inherit */
       permission?: components["schemas"]["ToolPermissionSetting"] | undefined;
     };
+    /**
+     * ToolTrigger
+     * @description Match an exact stable tool ID or an explicit namespace prefix.
+     */
+    ToolTrigger: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "tool";
+      /** Tool Id */
+      tool_id: string;
+      executable?: never | undefined;
+      subcommands?: never | undefined;
+      path?: never | undefined;
+      group?: never | undefined;
+    };
     /** ToolsetCatalog */
     ToolsetCatalog: {
       discovery_defaults: components["schemas"]["AutomaticToolSearch"];
@@ -16084,8 +18639,9 @@ export interface components {
     /** TriggerUpdate */
     TriggerUpdate: {
       /** Name */
-      name?: (string | null) | undefined;
-      target?: (components["schemas"]["Target"] | null) | undefined;
+      name?: string | undefined;
+      /** Target */
+      target?: components["schemas"]["Target"] | undefined;
     };
     /** TypedQuery */
     TypedQuery: {
@@ -16219,6 +18775,22 @@ export interface components {
       /** Upload Id */
       upload_id: string;
     };
+    /**
+     * UrlInputSupport
+     * @description URL subtypes consumed natively by the selected transport.
+     */
+    "UrlInputSupport-Input": {
+      /** Video */
+      video?: components["schemas"]["VideoUrlType"][] | undefined;
+    };
+    /**
+     * UrlInputSupport
+     * @description URL subtypes consumed natively by the selected transport.
+     */
+    "UrlInputSupport-Output": {
+      /** Video */
+      video?: string[] | undefined;
+    };
     /** UrlPart */
     UrlPart: {
       /**
@@ -16236,6 +18808,82 @@ export interface components {
     UsageLimit: {
       /** Requests */
       requests: number;
+    };
+    /**
+     * UsageLimits
+     * @description Limits on model usage.
+     *
+     *     The request count is tracked by Pydantic AI, and the request limit is checked at the start of each step of the
+     *     agent loop. Token counts are provided in responses from the model, and the token limits are checked after each response.
+     *
+     *     The limits are checked against the run's [`RunUsage`][pydantic_ai.usage.RunUsage], which starts from the usage
+     *     the run carries in. A run given `conversation=` or `usage=` counts on from that usage, so the limits cover the
+     *     earlier runs as well as this one. A run given only `message_history=` starts from zero. To limit what each turn of
+     *     a conversation adds, see [Limiting each turn of a conversation](../agent.md#limiting-each-turn-of-a-conversation).
+     *
+     *     Each of the limits can be set to `None` to disable that limit.
+     */
+    "UsageLimits-Input": {
+      /** Cost Limit */
+      cost_limit?: (number | string | null) | undefined;
+      /**
+       * Count Tokens Before Request
+       * @default false
+       */
+      count_tokens_before_request?: boolean | undefined;
+      /** Input Tokens Limit */
+      input_tokens_limit?: (number | null) | undefined;
+      /** Output Tokens Limit */
+      output_tokens_limit?: (number | null) | undefined;
+      /** Per Request Input Tokens Limit */
+      per_request_input_tokens_limit?: (number | null) | undefined;
+      /**
+       * Request Limit
+       * @default 50
+       */
+      request_limit?: (number | null) | undefined;
+      /** Tool Calls Limit */
+      tool_calls_limit?: (number | null) | undefined;
+      /** Total Tokens Limit */
+      total_tokens_limit?: (number | null) | undefined;
+    };
+    /**
+     * UsageLimits
+     * @description Limits on model usage.
+     *
+     *     The request count is tracked by Pydantic AI, and the request limit is checked at the start of each step of the
+     *     agent loop. Token counts are provided in responses from the model, and the token limits are checked after each response.
+     *
+     *     The limits are checked against the run's [`RunUsage`][pydantic_ai.usage.RunUsage], which starts from the usage
+     *     the run carries in. A run given `conversation=` or `usage=` counts on from that usage, so the limits cover the
+     *     earlier runs as well as this one. A run given only `message_history=` starts from zero. To limit what each turn of
+     *     a conversation adds, see [Limiting each turn of a conversation](../agent.md#limiting-each-turn-of-a-conversation).
+     *
+     *     Each of the limits can be set to `None` to disable that limit.
+     */
+    "UsageLimits-Output": {
+      /** Cost Limit */
+      cost_limit?: (string | null) | undefined;
+      /**
+       * Count Tokens Before Request
+       * @default false
+       */
+      count_tokens_before_request?: boolean | undefined;
+      /** Input Tokens Limit */
+      input_tokens_limit?: (number | null) | undefined;
+      /** Output Tokens Limit */
+      output_tokens_limit?: (number | null) | undefined;
+      /** Per Request Input Tokens Limit */
+      per_request_input_tokens_limit?: (number | null) | undefined;
+      /**
+       * Request Limit
+       * @default 50
+       */
+      request_limit?: (number | null) | undefined;
+      /** Tool Calls Limit */
+      tool_calls_limit?: (number | null) | undefined;
+      /** Total Tokens Limit */
+      total_tokens_limit?: (number | null) | undefined;
     };
     /** UsageOverview */
     UsageOverview: {
@@ -16314,6 +18962,13 @@ export interface components {
      * @enum {string}
      */
     VideoUrlType: "youtube" | OpenString;
+    ViewportHeight: number;
+    /** ViewportSize */
+    ViewportSize: {
+      height: components["schemas"]["ViewportHeight"];
+      width: components["schemas"]["ViewportWidth"];
+    };
+    ViewportWidth: number;
     /**
      * VmBackend
      * @enum {string}
@@ -16476,644 +19131,25 @@ export interface components {
     /** WorkspaceUpdate */
     WorkspaceUpdate: {
       /** Name */
-      name?: (string | null) | undefined;
+      name?: string | undefined;
     };
-    /** Takeover */
-    a13n_service__runs__browsers__schemas__Takeover: {
-      /** Lease Seconds */
-      lease_seconds?: (number | null) | undefined;
-      /** Thread Id */
-      thread_id: string;
-    };
-    /**
-     * Viewer
-     * @description Sensitive, authorized control response; excluded from ordinary Browser reads.
-     */
-    a13n_service__runs__browsers__schemas__Viewer: {
-      /** Episode */
-      episode: number;
+    /** Write */
+    Write: {
       /**
-       * Expires At
-       * Format: date-time
+       * Action
+       * @constant
        */
-      expires_at: string;
-      /** Generation */
-      generation?: (number | null) | undefined;
-      /** Password */
-      password?: (string | null) | undefined;
-      /**
-       * Protocol
-       * @default iframe
-       * @enum {string}
-       */
-      protocol?: ("iframe" | "vnc") | undefined;
-      /** Token */
-      token?: (string | null) | undefined;
-      /** Url */
-      url: string;
-    };
-    /** Takeover */
-    a13n_service__runs__environments__desktop__schemas__Takeover: {
-      /** Lease Seconds */
-      lease_seconds?: (number | null) | undefined;
-      /** Thread Id */
-      thread_id: string;
-    };
-    /** Viewer */
-    a13n_service__runs__environments__desktop__schemas__Viewer: {
-      /** Episode */
-      episode: number;
-      /**
-       * Expires At
-       * Format: date-time
-       */
-      expires_at: string;
-      /** Generation */
-      generation: number;
-      /**
-       * Mode
-       * @enum {string}
-       */
-      mode: "view" | "control";
-      /** Password */
-      password: string;
-      /** Viewer Id */
-      viewer_id?: (string | null) | undefined;
-      /** Websocket Url */
-      websocket_url: string;
-    };
-    /** AgentConfig */
-    AgentConfig: {
-      /**
-       * Async User Questions
-       * @default false
-       */
-      async_user_questions?: boolean | undefined;
-      background_compaction?:
-        components["schemas"]["BackgroundCompactionPolicy"] | undefined;
-      /**
-       * Builtin Skills
-       * @default []
-       */
-      builtin_skills?: components["schemas"]["BuiltinSkillName"][] | undefined;
-      /**
-       * Client Tools
-       * @default []
-       */
-      client_tools?:
-        components["schemas"]["ClientToolDefinition"][] | undefined;
-      /**
-       * Connection Tools
-       * @default []
-       */
-      connection_tools?:
-        components["schemas"]["ConnectionSelection"][] | undefined;
-      /** Default Environment Id */
-      default_environment_id?: (string | null) | undefined;
-      /** Default Environment Template Id */
-      default_environment_template_id?: (string | null) | undefined;
-      default_session_configuration?:
-        (components["schemas"]["SessionConfiguration"] | null) | undefined;
-      execution?:
-        (components["schemas"]["ExecutionOverride"] | null) | undefined;
-      /**
-       * Instructions
-       * @default
-       */
-      instructions?: string | undefined;
-      /**
-       * Lazy Environment
-       * @default true
-       */
-      lazy_environment?:
-        (("on_demand" | "warmup" | "eager") | boolean) | undefined;
-      media_understanding?:
-        components["schemas"]["MediaUnderstandingSelection"] | undefined;
-      memory?: components["schemas"]["SessionMemorySettings"] | undefined;
-      /**
-       * Memory Mounts
-       * @default []
-       */
-      memory_mounts?: components["schemas"]["MemoryMount"][] | undefined;
-      /** Model */
-      model: string;
-      model_characteristics?:
-        components["schemas"]["AgentModelCharacteristics"] | undefined;
-      /** Model Settings */
-      model_settings?:
-        | {
-            [key: string]: components["schemas"]["JsonValue"];
-          }
-        | undefined;
-      output_spec?: (components["schemas"]["OutputSpec"] | null) | undefined;
-      /**
-       * Plugins
-       * @default []
-       */
-      plugins?: components["schemas"]["PluginSelection"][] | undefined;
-      /**
-       * Respect Mcp Annotations
-       * @default false
-       */
-      respect_mcp_annotations?: boolean | undefined;
-      retries?: (components["schemas"]["RetryConfig"] | null) | undefined;
-      reviewer?: (components["schemas"]["AgentReviewer"] | null) | undefined;
-      /** Skill Sync */
-      skill_sync?:
-        | (
-            | components["schemas"]["SharedSkillSync"]
-            | components["schemas"]["IsolatedSkillSync"]
-          )
-        | undefined;
-      /**
-       * Skills
-       * @default []
-       */
-      skills?: components["schemas"]["SkillSelection"][] | undefined;
-      subagents?: components["schemas"]["Subagents"] | undefined;
-      /**
-       * Summarize
-       * @default false
-       */
-      summarize?: boolean | undefined;
-      /** Tool Search */
-      tool_search?:
-        | (
-            | components["schemas"]["ToolSearch"]
-            | components["schemas"]["NativeToolSearch"]
-            | null
-          )
-        | undefined;
-      /** Toolsets */
-      toolsets?:
-        | {
-            [key: string]: components["schemas"]["ToolsetSelection"];
-          }
-        | undefined;
-      /**
-       * User Questions
-       * @default false
-       */
-      user_questions?: boolean | undefined;
-    };
-    /**
-     * AgentOverride
-     * @description What one run changes of its revision's configuration; an omitted or null field keeps the revision's.
-     *
-     *     `toolsets` replaces whole toolsets; `retries` replaces supplied members.
-     *     Every other field, including `subagents`, replaces the whole value.
-     */
-    AgentOverride: {
-      /** Builtin Skills */
-      builtin_skills?:
-        (components["schemas"]["BuiltinSkillName"][] | null) | undefined;
-      /** Client Tools */
-      client_tools?:
-        (components["schemas"]["ClientToolDefinition"][] | null) | undefined;
-      /** Connection Tools */
-      connection_tools?:
-        (components["schemas"]["ConnectionSelection"][] | null) | undefined;
-      /** Instructions */
-      instructions?: (string | null) | undefined;
-      /** Lazy Environment */
-      lazy_environment?:
-        (("on_demand" | "warmup" | "eager") | boolean | null) | undefined;
-      media_understanding?:
-        | (components["schemas"]["MediaUnderstandingSelection"] | null)
-        | undefined;
-      /** Model */
-      model?: (string | null) | undefined;
-      model_characteristics?:
-        (components["schemas"]["AgentModelCharacteristics"] | null) | undefined;
-      /** Model Settings */
-      model_settings?:
-        | ({
-            [key: string]: components["schemas"]["JsonValue"];
-          } | null)
-        | undefined;
-      output_spec?: (components["schemas"]["OutputSpec"] | null) | undefined;
-      /** Plugins */
-      plugins?: (components["schemas"]["PluginSelection"][] | null) | undefined;
-      retries?: (components["schemas"]["RetryOverride"] | null) | undefined;
-      reviewer?: (components["schemas"]["AgentReviewer"] | null) | undefined;
-      /** Skill Sync */
-      skill_sync?:
-        | (
-            | (
-                | components["schemas"]["SharedSkillSync"]
-                | components["schemas"]["IsolatedSkillSync"]
-              )
-            | null
-          )
-        | undefined;
-      /** Skills */
-      skills?: (components["schemas"]["SkillSelection"][] | null) | undefined;
-      subagents?: (components["schemas"]["Subagents"] | null) | undefined;
-      /** Tool Search */
-      tool_search?:
-        | (
-            | components["schemas"]["ToolSearch"]
-            | components["schemas"]["NativeToolSearch"]
-            | null
-          )
-        | undefined;
-      /** Toolsets */
-      toolsets?:
-        | ({
-            [key: string]: components["schemas"]["ToolsetSelection"];
-          } | null)
-        | undefined;
-    };
-    /**
-     * DynamicSubagents
-     * @description Root-only task-specific delegation within the parent's capability boundary.
-     */
-    DynamicSubagents: {
-      allowed_models?: (string[] | string[]) | undefined;
-      /** Default Model */
-      default_model?: (string | null) | undefined;
-      /** Default Thinking */
-      default_thinking?: (string | boolean | null) | undefined;
-      /**
-       * Enabled
-       * @default false
-       */
-      enabled?: boolean | undefined;
-    };
-    /** EnvironmentPermissionSet */
-    EnvironmentPermissionSet: {
-      operations?:
-        | (
-            | components["schemas"]["EnvironmentAction"][]
-            | components["schemas"]["EnvironmentAction"][]
-          )
-        | undefined;
-    };
-    /**
-     * ExistingRunEnvironment
-     * @description Use this exact primary instance for the Run; absence never triggers allocation.
-     */
-    ExistingRunEnvironment: {
+      action: "write";
+      /** Binding */
+      binding: string;
+      /** Content */
+      content: string;
       /** Environment Id */
       environment_id: string;
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      mode: "existing";
-      /**
-       * @default {
-       *       "operations": [
-       *         "environment.file.copy_destination",
-       *         "environment.file.copy_source",
-       *         "environment.file.list",
-       *         "environment.file.mkdir",
-       *         "environment.file.move",
-       *         "environment.file.patch_text",
-       *         "environment.file.query",
-       *         "environment.file.read_bytes",
-       *         "environment.file.read_text",
-       *         "environment.file.remove",
-       *         "environment.file.search_text",
-       *         "environment.file.stat",
-       *         "environment.file.write_bytes",
-       *         "environment.file.write_text",
-       *         "environment.output.read",
-       *         "environment.output.release",
-       *         "environment.port.inspect",
-       *         "environment.port.wait",
-       *         "environment.process.close_stdin",
-       *         "environment.process.inspect",
-       *         "environment.process.kill",
-       *         "environment.process.list",
-       *         "environment.process.read_output",
-       *         "environment.process.release",
-       *         "environment.process.signal",
-       *         "environment.process.start",
-       *         "environment.process.wait",
-       *         "environment.process.write_stdin",
-       *         "environment.shell.exec",
-       *         "environment.state.export",
-       *         "environment.state.restore"
-       *       ]
-       *     }
-       */
-      permission_ceiling?:
-        components["schemas"]["EnvironmentPermissionSet"] | undefined;
-      /**
-       * Session Binding
-       * @default default
-       */
-      session_binding?: string | undefined;
-      session_configuration?:
-        (components["schemas"]["SessionConfiguration"] | null) | undefined;
-      /** Working Directory */
-      working_directory?: (string | null) | undefined;
-      template_id?: never | undefined;
-    };
-    /**
-     * FreshRunEnvironment
-     * @description Reserve a primary instance for this accepted Run without changing Thread mounts.
-     */
-    FreshRunEnvironment: {
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      mode: "fresh";
-      /**
-       * @default {
-       *       "operations": [
-       *         "environment.file.copy_destination",
-       *         "environment.file.copy_source",
-       *         "environment.file.list",
-       *         "environment.file.mkdir",
-       *         "environment.file.move",
-       *         "environment.file.patch_text",
-       *         "environment.file.query",
-       *         "environment.file.read_bytes",
-       *         "environment.file.read_text",
-       *         "environment.file.remove",
-       *         "environment.file.search_text",
-       *         "environment.file.stat",
-       *         "environment.file.write_bytes",
-       *         "environment.file.write_text",
-       *         "environment.output.read",
-       *         "environment.output.release",
-       *         "environment.port.inspect",
-       *         "environment.port.wait",
-       *         "environment.process.close_stdin",
-       *         "environment.process.inspect",
-       *         "environment.process.kill",
-       *         "environment.process.list",
-       *         "environment.process.read_output",
-       *         "environment.process.release",
-       *         "environment.process.signal",
-       *         "environment.process.start",
-       *         "environment.process.wait",
-       *         "environment.process.write_stdin",
-       *         "environment.shell.exec",
-       *         "environment.state.export",
-       *         "environment.state.restore"
-       *       ]
-       *     }
-       */
-      permission_ceiling?:
-        components["schemas"]["EnvironmentPermissionSet"] | undefined;
-      /**
-       * Session Binding
-       * @default default
-       */
-      session_binding?: string | undefined;
-      session_configuration?:
-        (components["schemas"]["SessionConfiguration"] | null) | undefined;
-      /** Template Id */
-      template_id: string;
-      /** Working Directory */
-      working_directory?: (string | null) | undefined;
-      environment_id?: never | undefined;
-    };
-    /**
-     * HarnessModelCharacteristics
-     * @description Resolved Harness characteristics of the active Agent model.
-     */
-    HarnessModelCharacteristics: {
-      capabilities?:
-        (components["schemas"]["ModelCapability"][] | string[]) | undefined;
-      /**
-       * Compact Threshold
-       * @default 0.9
-       */
-      compact_threshold?: number | undefined;
-      /** Context Window Tokens */
-      context_window_tokens?: (number | null) | undefined;
-      /** @description Image preparation policy; omitted uses native defaults, null disables automatic preparation. */
-      image_input?:
-        (components["schemas"]["ImageInputPolicy"] | null) | undefined;
-      /**
-       * Proactive Context Management Threshold
-       * @default 0.65
-       */
-      proactive_context_management_threshold?: (number | null) | undefined;
-      url_input?: components["schemas"]["UrlInputSupport"] | undefined;
-      video_input?: components["schemas"]["VideoInputPolicy"] | undefined;
-    };
-    /** ModelConfig */
-    ModelConfig: {
-      characteristics?:
-        components["schemas"]["HarnessModelCharacteristics"] | undefined;
-      /** Extra Body */
-      extra_body?:
-        | {
-            [key: string]: components["schemas"]["JsonValue"];
-          }
-        | undefined;
-      /** Extra Headers */
-      extra_headers?:
-        | {
-            [key: string]: string;
-          }
-        | undefined;
-      /** Max Tokens */
-      max_tokens?: (number | null) | undefined;
-      /** Model Api */
-      model_api: string;
-      /** Model Name */
-      model_name: string;
-      /** Settings */
-      settings?:
-        | {
-            [key: string]: components["schemas"]["JsonValue"];
-          }
-        | undefined;
-      /** Temperature */
-      temperature?: (number | null) | undefined;
-      /** Top P */
-      top_p?: (number | null) | undefined;
-    };
-    /**
-     * ModelPriceRule
-     * @description One complete set of prices and the condition selecting it.
-     */
-    ModelPriceRule: {
-      constraint?: components["schemas"]["PricingConstraint"] | undefined;
-      /** Max Input Tokens */
-      max_input_tokens?: (number | null) | undefined;
-      /** Prices */
-      prices: components["schemas"]["PriceComponent"][];
-      /** Rule Id */
-      rule_id: string;
-      /** Service Tier */
-      service_tier?: (string | null) | undefined;
-    };
-    /**
-     * ModelPricingEntry
-     * @description Complete pricing declaration for one provider-qualified model.
-     */
-    ModelPricingEntry: {
-      /** Context Window */
-      context_window?: (number | null) | undefined;
-      /** Model */
-      model: string;
-      /** Provider */
-      provider: string;
-      /** Rules */
-      rules: components["schemas"]["ModelPriceRule"][];
-      /** Source */
-      source: string;
-      /** Source Revision */
-      source_revision: string;
-      /** Source Url */
-      source_url?: (string | null) | undefined;
-    };
-    /**
-     * PriceComponent
-     * @description One genai-prices usage dimension and its USD unit price.
-     */
-    PriceComponent: {
-      price: (number | string) | string;
-      /** Price Key */
-      price_key: string;
-      /**
-       * Tiers
-       * @default []
-       */
-      tiers?: components["schemas"]["PriceTier"][] | undefined;
-    };
-    /**
-     * PriceTier
-     * @description One cliff-pricing threshold applied to the complete usage quantity.
-     */
-    PriceTier: {
-      price: (number | string) | string;
-      /** Start */
-      start: number;
-    };
-    /**
-     * RunConfiguration
-     * @description An accepted snapshot, independent of Agent definitions and Capability configuration.
-     *
-     *     Consumers explicitly opt into namespaced extensions and own their validation.
-     *     Extension lookups return detached values, not mutable shared state.
-     */
-    RunConfiguration: {
-      allowed_hosts?: ((string[] | null) | (string[] | null)) | undefined;
-      /** Extensions */
-      extensions?:
-        | {
-            [key: string]: components["schemas"]["JsonValue"];
-          }
-        | undefined;
-    };
-    RunEnvironment:
-      | components["schemas"]["FreshRunEnvironment"]
-      | components["schemas"]["ExistingRunEnvironment"]
-      | components["schemas"]["NoPrimaryEnvironment"];
-    /**
-     * RunOptions
-     * @description What a message may choose for the run it starts. A steer joins a run with the defaults or equal options.
-     */
-    RunOptions: {
-      configuration?:
-        (components["schemas"]["RunConfiguration"] | null) | undefined;
-      context?: (components["schemas"]["RequestContext"] | null) | undefined;
-      environment?:
-        (components["schemas"]["RunEnvironment"] | null) | undefined;
-      execution?:
-        (components["schemas"]["ExecutionOverride"] | null) | undefined;
-      /** Labels */
-      labels?:
-        | {
-            [key: string]: string;
-          }
-        | undefined;
-      max_usage?: (components["schemas"]["UsageLimit"] | null) | undefined;
-      overrides?: (components["schemas"]["AgentOverride"] | null) | undefined;
-    };
-    /** ScheduleInvocation */
-    ScheduleInvocation: {
-      /** Agent Id */
-      agent_id: string;
-      /** Agent Revision Id */
-      agent_revision_id: string | null;
-      browser_binding?:
-        (components["schemas"]["BrowserBinding"] | null) | undefined;
-      /** @default [] */
-      environments?: components["schemas"]["InitialMounts"] | undefined;
-      /**
-       * Memories
-       * @default []
-       */
-      memories?: components["schemas"]["MemoryMount"][] | undefined;
-      options?: components["schemas"]["RunOptions"] | undefined;
-      payload: components["schemas"]["MessagePayload"];
-    };
-    /** SubagentSelection */
-    SubagentSelection: {
-      /** Agent Id */
-      agent_id: string;
-      context?: components["schemas"]["DelegationContextPolicy"] | undefined;
-      /** Description */
-      description?: (string | null) | undefined;
-      environment?: components["schemas"]["ChildEnvironmentPolicy"] | undefined;
-      /** Revision Id */
-      revision_id?: (string | null) | undefined;
-      usage_limits?: (components["schemas"]["UsageLimits"] | null) | undefined;
-    };
-    /** Subagents */
-    Subagents: {
-      dynamic?: components["schemas"]["DynamicSubagents"] | undefined;
-      /**
-       * Mode
-       * @default async
-       * @enum {string}
-       */
-      mode?: ("inline" | "async") | undefined;
-      /** Named */
-      named?:
-        | {
-            [key: string]: components["schemas"]["SubagentSelection"];
-          }
-        | undefined;
-    };
-    /**
-     * UrlInputSupport
-     * @description URL subtypes consumed natively by the selected transport.
-     */
-    UrlInputSupport: {
-      video?: (components["schemas"]["VideoUrlType"][] | string[]) | undefined;
-    };
-    /**
-     * UsageLimits
-     * @description Limits on model usage.
-     *
-     *     The request count is tracked by Pydantic AI, and the request limit is checked at the start of each step of the
-     *     agent loop. Token counts are provided in responses from the model, and the token limits are checked after each response.
-     *
-     *     Each of the limits can be set to `None` to disable that limit.
-     */
-    UsageLimits: {
-      cost_limit?: ((number | string | null) | (string | null)) | undefined;
-      /**
-       * Count Tokens Before Request
-       * @default false
-       */
-      count_tokens_before_request?: boolean | undefined;
-      /** Input Tokens Limit */
-      input_tokens_limit?: (number | null) | undefined;
-      /** Output Tokens Limit */
-      output_tokens_limit?: (number | null) | undefined;
-      /** Per Request Input Tokens Limit */
-      per_request_input_tokens_limit?: (number | null) | undefined;
-      /**
-       * Request Limit
-       * @default 50
-       */
-      request_limit?: (number | null) | undefined;
-      /** Tool Calls Limit */
-      tool_calls_limit?: (number | null) | undefined;
-      /** Total Tokens Limit */
-      total_tokens_limit?: (number | null) | undefined;
+      /** Path */
+      path: string;
+      /** Revision */
+      revision: string;
     };
   };
   responses: {
@@ -17162,6 +19198,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17226,6 +19264,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17280,6 +19320,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17313,6 +19355,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17342,6 +19386,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17406,6 +19452,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17435,6 +19483,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17466,6 +19516,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17530,9 +19582,22 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The unchanged default revision */
+      200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AgentRevision"];
+        };
+      };
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17600,6 +19665,7 @@ export interface operations {
           | "toolsets"
           | "skills"
           | "skill_sync"
+          | "skill_policy"
           | "connection_tools"
           | "tool_search"
           | "builtin_skills"
@@ -17671,6 +19737,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17700,6 +19768,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17763,6 +19833,8 @@ export interface operations {
       /** @description The asset already created from this upload */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17772,6 +19844,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17799,35 +19873,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Asset"];
-        };
-      };
-      400: components["responses"]["Error"];
-      default: components["responses"]["Error"];
-    };
-  };
-  retire_asset: {
-    parameters: {
-      query?: never;
-      header?: {
-        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
-        "If-Match"?: string | null;
-        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
-        "X-Workspace-ID"?: string | null;
-      };
-      path: {
-        asset_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -17859,6 +19906,37 @@ export interface operations {
         };
         content: {
           "*/*": Binary;
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  retire_asset: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        asset_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Asset"];
         };
       };
       400: components["responses"]["Error"];
@@ -18111,6 +20189,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18138,6 +20218,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18198,6 +20280,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18283,6 +20367,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18312,6 +20398,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18339,10 +20427,43 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
           "application/json": components["schemas"]["Browser"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  change_browser_geometry: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        browser_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["GeometryChange"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["GeometryResult"];
         };
       };
       400: components["responses"]["Error"];
@@ -18368,6 +20489,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18395,6 +20518,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18424,6 +20549,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18455,6 +20582,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18484,6 +20613,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18508,15 +20639,17 @@ export interface operations {
       };
       cookie?: never;
     };
-    requestBody: {
+    requestBody?: {
       content: {
-        "application/json": components["schemas"]["a13n_service__runs__browsers__schemas__Takeover"];
+        "application/json": components["schemas"]["BrowserTakeover"] | null;
       };
     };
     responses: {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18547,7 +20680,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["a13n_service__runs__browsers__schemas__Viewer"];
+          "application/json": components["schemas"]["BrowserViewer"];
         };
       };
       400: components["responses"]["Error"];
@@ -18654,6 +20787,8 @@ export interface operations {
       /** @description Existing registration; no token is returned */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18663,6 +20798,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18692,6 +20829,8 @@ export interface operations {
       /** @description Existing registration; no token is returned */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18701,6 +20840,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18724,7 +20865,7 @@ export interface operations {
     requestBody?: never;
     responses: {
       /** @description Successful Response */
-      200: {
+      201: {
         headers: {
           [name: string]: unknown;
         };
@@ -18895,6 +21036,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18924,6 +21067,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18953,6 +21098,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18986,6 +21133,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -18998,7 +21147,10 @@ export interface operations {
   };
   list_cloudflare_deployments: {
     parameters: {
-      query?: never;
+      query?: {
+        limit?: number;
+        cursor?: string | null;
+      };
       header?: {
         /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
         "X-Workspace-ID"?: string | null;
@@ -19040,6 +21192,8 @@ export interface operations {
       /** @description Successful Response */
       202: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19067,6 +21221,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19096,6 +21252,8 @@ export interface operations {
       /** @description Successful Response */
       202: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19125,6 +21283,8 @@ export interface operations {
       /** @description Successful Response */
       202: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19158,6 +21318,8 @@ export interface operations {
       /** @description Successful Response */
       202: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19191,6 +21353,8 @@ export interface operations {
       /** @description Successful Response */
       202: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19206,6 +21370,7 @@ export interface operations {
       query?: {
         limit?: number;
         cursor?: string | null;
+        archive_view?: "unarchived" | "archived" | "all";
       };
       header?: {
         /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
@@ -19248,6 +21413,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19332,6 +21499,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19365,6 +21534,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19427,6 +21598,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19562,6 +21735,38 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
+  execute_connection_tool: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        connection_id: string;
+        tool_name: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["DirectArguments"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["DirectResult"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
   list_connector_events: {
     parameters: {
       query?: {
@@ -19608,6 +21813,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19637,6 +21844,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19694,6 +21903,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19721,6 +21932,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -19781,6 +21994,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20069,6 +22284,35 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
+  delete_connector_event_webhook: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        provider_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
   test_connector_provider: {
     parameters: {
       query?: never;
@@ -20145,6 +22389,8 @@ export interface operations {
       /** @description Replayed request */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20154,6 +22400,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20181,6 +22429,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20214,6 +22464,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20224,7 +22476,7 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
-  transition_connector_trigger: {
+  enable_connector_trigger: {
     parameters: {
       query?: never;
       header?: {
@@ -20235,7 +22487,6 @@ export interface operations {
       };
       path: {
         trigger_id: string;
-        command: "enable" | "pause" | "retire" | "reconcile";
       };
       cookie?: never;
     };
@@ -20244,6 +22495,101 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorTrigger"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  pause_connector_trigger: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        trigger_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorTrigger"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  reconcile_connector_trigger: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        trigger_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectorTrigger"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  retire_connector_trigger: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        trigger_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20301,6 +22647,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20328,6 +22676,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20388,6 +22738,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20451,6 +22803,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20509,6 +22863,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20536,6 +22892,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20569,6 +22927,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20598,6 +22958,8 @@ export interface operations {
       /** @description Successful Response */
       202: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20653,8 +23015,10 @@ export interface operations {
     requestBody?: never;
     responses: {
       /** @description Successful Response */
-      202: {
+      200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20688,6 +23052,8 @@ export interface operations {
       /** @description Successful Response */
       202: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20774,6 +23140,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20801,6 +23169,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20861,6 +23231,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -20973,6 +23345,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21000,6 +23374,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21033,6 +23409,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21064,6 +23442,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21126,6 +23506,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21153,6 +23535,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21182,6 +23566,8 @@ export interface operations {
       /** @description Successful Response */
       202: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21215,6 +23601,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21332,6 +23720,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21359,6 +23749,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21388,6 +23780,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21419,6 +23813,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21445,13 +23841,15 @@ export interface operations {
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["a13n_service__runs__environments__desktop__schemas__Takeover"];
+        "application/json": components["schemas"]["DesktopTakeover"];
       };
     };
     responses: {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21514,7 +23912,45 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["a13n_service__runs__environments__desktop__schemas__Viewer"];
+          "application/json": components["schemas"]["DesktopViewer"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  access_instance_files: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        environment_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json":
+          | components["schemas"]["Browse"]
+          | components["schemas"]["Locate"]
+          | components["schemas"]["Read"]
+          | components["schemas"]["Write"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json":
+            | components["schemas"]["Directory"]
+            | components["schemas"]["Document"]
+            | components["schemas"]["FileLocation"];
         };
       };
       400: components["responses"]["Error"];
@@ -21602,6 +24038,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21692,6 +24130,8 @@ export interface operations {
       /** @description Successful Response */
       202: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21721,6 +24161,8 @@ export interface operations {
       /** @description Successful Response */
       202: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21750,6 +24192,8 @@ export interface operations {
       /** @description Successful Response */
       202: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21775,6 +24219,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21852,6 +24298,144 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
+  get_finding_analysis: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        analysis_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Analysis"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  get_finding_automation: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AutomationConfig"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  configure_finding_automation: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["AutomationPolicy"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AutomationConfig"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  run_finding_automation: {
+    parameters: {
+      query?: never;
+      header: {
+        "Idempotency-Key": string;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AutomationDispatch"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  get_finding_automation_status: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AutomationStatus"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
   list_findings: {
     parameters: {
       query?: {
@@ -21904,6 +24488,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21931,6 +24517,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -21964,10 +24552,42 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
           "application/json": components["schemas"]["Finding"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  list_finding_recurrences: {
+    parameters: {
+      query?: {
+        limit?: number;
+        cursor?: string | null;
+      };
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        finding_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RecurrencePage"];
         };
       };
       400: components["responses"]["Error"];
@@ -21986,6 +24606,63 @@ export interface operations {
     requestBody: {
       content: {
         "application/json": components["schemas"]["InvitationAccept"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LoginOutput"];
+        };
+      };
+      400: components["responses"]["Error"];
+      429: components["responses"]["RateLimited"];
+      default: components["responses"]["Error"];
+    };
+  };
+  redeem_invite_link: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        link_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["InviteLinkRedeem"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["InviteLinkRedeemResult"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  register_with_invite_link: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        link_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["InviteLinkRegister"];
       };
     };
     responses: {
@@ -22044,6 +24721,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -22075,6 +24754,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -22135,6 +24816,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -22187,6 +24870,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -22247,6 +24932,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -22310,6 +24997,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -22343,6 +25032,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -22371,6 +25062,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -22405,6 +25098,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -22460,6 +25155,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -22493,6 +25190,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -22763,6 +25462,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -23078,6 +25779,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -23105,6 +25808,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -23165,6 +25870,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -23252,6 +25959,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -23279,6 +25988,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -23339,6 +26050,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -23510,6 +26223,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -23562,6 +26277,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -23622,6 +26339,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -23679,6 +26398,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -23756,6 +26477,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -23816,6 +26539,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -23951,6 +26676,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -23978,6 +26705,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -24038,6 +26767,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -24164,6 +26895,36 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
+  preview_model_catalog_pricing: {
+    parameters: {
+      query: {
+        model_name: string;
+        model_api?: string | null;
+      };
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        provider_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ModelPricing"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
   discover_model_provider_models: {
     parameters: {
       query?: never;
@@ -24223,6 +26984,7 @@ export interface operations {
       query?: {
         limit?: number;
         cursor?: string | null;
+        include_pricing_status?: boolean;
       };
       header?: {
         /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
@@ -24265,6 +27027,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -24292,6 +27056,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -24325,6 +27091,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -24356,10 +27124,39 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
           "application/json": components["schemas"]["Model"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  get_model_pricing: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        key: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ModelPricing"];
         };
       };
       400: components["responses"]["Error"];
@@ -24405,6 +27202,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -24436,6 +27235,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -24460,6 +27261,41 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AppPlugins"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  update_app_plugin_defaults: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+      };
+      path: {
+        organization_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["AppThemeUpdate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -24492,6 +27328,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -24685,6 +27523,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -24712,6 +27552,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -24823,10 +27665,97 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
           "application/json": components["schemas"]["Invitation"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  list_organization_invite_links: {
+    parameters: {
+      query?: {
+        limit?: number;
+        cursor?: string | null;
+      };
+      header?: never;
+      path: {
+        organization_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["InviteLinkPage"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  create_organization_invite_link: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        organization_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["InviteLinkCreate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["InviteLinkReceipt"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  revoke_organization_invite_link: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+      };
+      path: {
+        organization_id: string;
+        link_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["InviteLink"];
         };
       };
       400: components["responses"]["Error"];
@@ -24955,6 +27884,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -25096,6 +28027,11 @@ export interface operations {
           | null;
         created_after?: string | null;
         created_before?: string | null;
+        /** @description Inclusive lower bound on Run seal time. */
+        sealed_after?: string | null;
+        /** @description Exclusive upper bound on Run seal time. */
+        sealed_before?: string | null;
+        agent_revision_id?: string | null;
         limit?: number;
         cursor?: string | null;
       };
@@ -25121,6 +28057,39 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
+  summarize_runs: {
+    parameters: {
+      query: {
+        /** @description Exclusive lower bound on Run seal time. */
+        sealed_after: string;
+        /** @description Inclusive upper bound; defaults to now. */
+        sealed_before?: string | null;
+        agent_id?: string | null;
+        agent_revision_id?: string | null;
+        session_ids?: string[];
+      };
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RunSummary"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
   get_run: {
     parameters: {
       query?: {
@@ -25135,6 +28104,8 @@ export interface operations {
               | "pending"
               | "options"
               | "environment_mounts"
+              | "browser_binding"
+              | "browser_bindings"
               | "memory_mounts"
               | "usage_at_seal"
               | "labels"
@@ -25163,12 +28134,14 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
           "application/json":
             | components["schemas"]["RunView"]
-            | components["schemas"]["RunSummary"]
+            | components["schemas"]["RunCompact"]
             | components["schemas"]["TextRead"];
         };
       };
@@ -25199,6 +28172,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -25225,6 +28200,7 @@ export interface operations {
           | "toolsets"
           | "skills"
           | "skill_sync"
+          | "skill_policy"
           | "connection_tools"
           | "tool_search"
           | "builtin_skills"
@@ -25480,6 +28456,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -25553,6 +28531,8 @@ export interface operations {
       /** @description The replayed submission in its current state */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -25562,6 +28542,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -25799,6 +28781,8 @@ export interface operations {
       /** @description The existing successor run in its current state */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -25808,6 +28792,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -25873,6 +28859,8 @@ export interface operations {
       /** @description Replayed request */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -25882,6 +28870,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -25939,38 +28929,13 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
           "application/json": components["schemas"]["Schedule"];
         };
-      };
-      400: components["responses"]["Error"];
-      default: components["responses"]["Error"];
-    };
-  };
-  archive_schedule: {
-    parameters: {
-      query?: never;
-      header?: {
-        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
-        "If-Match"?: string | null;
-        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
-        "X-Workspace-ID"?: string | null;
-      };
-      path: {
-        schedule_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
       };
       400: components["responses"]["Error"];
       default: components["responses"]["Error"];
@@ -25999,6 +28964,39 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Schedule"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  archive_schedule: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        schedule_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26073,6 +29071,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26107,6 +29107,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26206,6 +29208,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26311,6 +29315,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26338,6 +29344,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26371,6 +29379,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26520,6 +29530,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26578,6 +29590,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26611,6 +29625,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26640,6 +29656,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26671,6 +29689,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26731,9 +29751,22 @@ export interface operations {
       };
     };
     responses: {
+      /** @description The unchanged default revision */
+      200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SkillRevision"];
+        };
+      };
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26850,6 +29883,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26879,6 +29914,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26961,6 +29998,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -26988,6 +30027,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27048,6 +30089,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27088,7 +30131,7 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
-  redeliver: {
+  get_delivery: {
     parameters: {
       query?: never;
       header?: {
@@ -27105,6 +30148,34 @@ export interface operations {
     responses: {
       /** @description Successful Response */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["WebhookDelivery"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  redeliver: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        subscription_id: string;
+        delivery_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      202: {
         headers: {
           [name: string]: unknown;
         };
@@ -27177,6 +30248,8 @@ export interface operations {
       /** @description The replayed submission in its current state */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27186,6 +30259,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27213,6 +30288,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27246,6 +30323,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27275,6 +30354,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27285,7 +30366,7 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
-  get_binding: {
+  get_browser_bindings: {
     parameters: {
       query?: never;
       header?: {
@@ -27302,17 +30383,19 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["BrowserBinding"] | null;
+          "application/json": components["schemas"]["BrowserBindingsView"];
         };
       };
       400: components["responses"]["Error"];
       default: components["responses"]["Error"];
     };
   };
-  bind_browser: {
+  replace_browser_bindings: {
     parameters: {
       query?: never;
       header?: {
@@ -27326,19 +30409,21 @@ export interface operations {
       };
       cookie?: never;
     };
-    requestBody?: {
+    requestBody: {
       content: {
-        "application/json": components["schemas"]["BrowserBinding"] | null;
+        "application/json": components["schemas"]["BrowserBindingsUpdate"];
       };
     };
     responses: {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["BrowserBinding"] | null;
+          "application/json": components["schemas"]["BrowserBindingsView"];
         };
       };
       400: components["responses"]["Error"];
@@ -27362,6 +30447,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27395,6 +30482,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27416,7 +30505,7 @@ export interface operations {
       };
       path: {
         thread_id: string;
-        name: string;
+        mount_name: string;
       };
       cookie?: never;
     };
@@ -27425,6 +30514,8 @@ export interface operations {
       /** @description Successful Response */
       204: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content?: never;
@@ -27444,7 +30535,7 @@ export interface operations {
       };
       path: {
         thread_id: string;
-        name: string;
+        mount_name: string;
       };
       cookie?: never;
     };
@@ -27457,10 +30548,51 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
           "application/json": components["schemas"]["MountView"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  access_mounted_files: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        thread_id: string;
+        mount_name: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json":
+          | components["schemas"]["Browse"]
+          | components["schemas"]["Locate"]
+          | components["schemas"]["Read"]
+          | components["schemas"]["Write"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json":
+            | components["schemas"]["Directory"]
+            | components["schemas"]["Document"]
+            | components["schemas"]["FileLocation"];
         };
       };
       400: components["responses"]["Error"];
@@ -27473,7 +30605,7 @@ export interface operations {
         status?: components["schemas"]["EntryStatus"][] | null;
         /** @description Use compact for discovery; detailed preserves the original response. */
         view?: components["schemas"]["ReadView"];
-        kind?: ("message" | "child_result" | "child_message") | null;
+        kind?: components["schemas"]["EntryKind"] | null;
         limit?: number | null;
         cursor?: string | null;
       };
@@ -27525,6 +30657,8 @@ export interface operations {
       /** @description The replayed submission in its current state */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27534,6 +30668,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27568,6 +30704,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27641,6 +30779,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27675,6 +30815,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27703,6 +30845,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27736,6 +30880,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27766,6 +30912,8 @@ export interface operations {
       /** @description Successful Response */
       204: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content?: never;
@@ -27798,6 +30946,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27860,6 +31010,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -27895,6 +31047,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -28485,7 +31639,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["SpanContentPage"];
+          "application/json": components["schemas"]["TextRead"];
         };
       };
       400: components["responses"]["Error"];
@@ -28509,8 +31663,17 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Successful Response */
+      /** @description Replayed request */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Upload"];
+        };
+      };
+      /** @description Successful Response */
+      201: {
         headers: {
           [name: string]: unknown;
         };
@@ -28817,6 +31980,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -28845,6 +32010,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -28902,6 +32069,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -28927,6 +32096,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29031,6 +32202,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29186,6 +32359,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29213,6 +32388,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29273,6 +32450,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29349,6 +32528,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29380,6 +32561,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29407,6 +32590,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29600,6 +32785,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29627,6 +32814,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29738,10 +32927,97 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
           "application/json": components["schemas"]["Invitation"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  list_workspace_invite_links: {
+    parameters: {
+      query?: {
+        limit?: number;
+        cursor?: string | null;
+      };
+      header?: never;
+      path: {
+        workspace_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["InviteLinkPage"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  create_workspace_invite_link: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        workspace_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["InviteLinkCreate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["InviteLinkReceipt"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  revoke_workspace_invite_link: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+      };
+      path: {
+        workspace_id: string;
+        link_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["InviteLink"];
         };
       };
       400: components["responses"]["Error"];
@@ -29794,6 +33070,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29849,6 +33127,8 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29874,6 +33154,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29902,6 +33184,8 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -29934,10 +33218,71 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
           "application/json": components["schemas"]["ServiceAccount"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  list_service_account_connections: {
+    parameters: {
+      query?: {
+        limit?: number;
+        cursor?: string | null;
+        ready_only?: boolean;
+      };
+      header?: never;
+      path: {
+        workspace_id: string;
+        account_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectionAccessPage"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  set_service_account_connection_access: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        workspace_id: string;
+        account_id: string;
+        connection_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ConnectionAccessUpdate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectionAccess"];
         };
       };
       400: components["responses"]["Error"];

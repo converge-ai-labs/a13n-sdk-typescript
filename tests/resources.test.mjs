@@ -149,3 +149,110 @@ test("binary downloads close their owned stream and expose HTTP metadata separat
   await body.data.close();
   assert.equal(cancel, 1);
 });
+
+test("Cloudflare deployment pages preserve availability, decorate items, and follow cursors", async () => {
+  const calls = [];
+  const client = clientWith(async (request) => {
+    const url = new URL(request.url);
+    assert.equal(url.pathname, "/api/v1/cloudflare-deployments");
+    assert.equal(url.searchParams.get("limit"), "1");
+    const cursor = url.searchParams.get("cursor");
+    calls.push(cursor);
+    if (cursor === "unavailable")
+      return Response.json({ available: false, items: [], next_cursor: null });
+    return Response.json({
+      available: true,
+      items: [
+        {
+          id: cursor === "second" ? "deployment-2" : "deployment-1",
+          version: 3,
+        },
+      ],
+      next_cursor: cursor === "second" ? null : "second",
+    });
+  });
+  const list = client.providers.cloudflareDeployments.list({ limit: 1 });
+  assert.ok(list instanceof PagePromise);
+  assert.equal((await list).available, true);
+  assert.equal((await list).next_cursor, "second");
+  assert.deepEqual(await Array.fromAsync(list, (item) => item.etag), [
+    '"deployment-1:3"',
+    '"deployment-2:3"',
+  ]);
+  const raw = await client.withRawResponse.providers.cloudflareDeployments.list(
+    { limit: 1, cursor: "unavailable" },
+  );
+  assert.deepEqual(raw.data, {
+    available: false,
+    items: [],
+    next_cursor: null,
+  });
+  assert.deepEqual(calls, [null, "second", "unavailable"]);
+  client.close();
+});
+
+test("desktop takeover and handback use the Desktop Control resource ETag", async () => {
+  const sequence = [
+    ["GET", "/desktop-control", null],
+    ["POST", "/desktop-control/takeover", '"desktop-control:1"'],
+    ["POST", "/desktop-control/handback", '"desktop-control:2"'],
+  ];
+  let call = 0;
+  const client = clientWith(async (request) => {
+    const [method, path, etag] = sequence[call++];
+    assert.equal(request.method, method);
+    assert.equal(
+      new URL(request.url).pathname,
+      `/api/v1/environments/environment-id${path}`,
+    );
+    assert.equal(request.headers.get("If-Match"), etag);
+    if (path.endsWith("/takeover"))
+      assert.deepEqual(await request.json(), { thread_id: "thread-id" });
+    return Response.json(
+      { id: "desktop-control", version: call },
+      {
+        headers: { ETag: `"desktop-control:${call}"` },
+      },
+    );
+  });
+  const desktop = client.environments("environment-id").desktopControl;
+  const control = await desktop.get();
+  const taken = await desktop.takeover(
+    { thread_id: "thread-id" },
+    { ifMatch: control.etag },
+  );
+  const returned = await desktop.handback({ ifMatch: taken.etag });
+  assert.equal(returned.etag, '"desktop-control:3"');
+  assert.equal(call, sequence.length);
+  client.close();
+});
+
+test("schedule archive and asset retirement post with ETags and return updated resources", async () => {
+  const client = clientWith(async (request) => {
+    const { pathname } = new URL(request.url);
+    assert.equal(request.method, "POST");
+    assert.equal(request.body, null);
+    if (pathname === "/api/v1/schedules/schedule%2Fid/archive") {
+      assert.equal(request.headers.get("If-Match"), '"schedule:1"');
+      return Response.json({ id: "schedule", version: 2, state: "archived" });
+    }
+    assert.equal(pathname, "/api/v1/assets/asset%2Fid/retire");
+    assert.equal(request.headers.get("If-Match"), '"asset:1"');
+    return Response.json({
+      id: "asset",
+      version: 2,
+      retired_at: "2026-01-01T00:00:00Z",
+    });
+  });
+  const schedule = await client
+    .schedules("schedule/id")
+    .archive({ ifMatch: '"schedule:1"' });
+  assert.equal(schedule.state, "archived");
+  assert.equal(schedule.etag, '"schedule:2"');
+  const asset = await client
+    .assets("asset/id")
+    .retire({ ifMatch: '"asset:1"' });
+  assert.equal(asset.etag, '"asset:2"');
+  assert.ok(asset.retired_at);
+  client.close();
+});

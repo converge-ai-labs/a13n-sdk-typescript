@@ -2,11 +2,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   A13nError,
+  BadRequestError,
   Client,
+  InternalServerError,
   NotFoundError,
   PreconditionFailedError,
   RateLimitError,
   UnknownOutcomeError,
+  UnprocessableEntityError,
   isA13nError,
 } from "../dist/index.js";
 
@@ -436,4 +439,103 @@ test("generated start uses required If-Match and cannot retry a stale write", as
     PreconditionFailedError,
   );
   assert.equal(calls, 1);
+});
+
+test("PATCH omits missing and undefined fields, preserves null, and sends concrete values", async () => {
+  const bodies = [];
+  const client = Client.public(ROOT, {
+    fetch: async (request) => {
+      assert.equal(request.method, "PATCH");
+      assert.equal(request.headers.get("If-Match"), '"a:1"');
+      assert.equal(request.headers.get("Content-Type"), "application/json");
+      bodies.push(await request.json());
+      return Response.json({ id: "a", version: 2 });
+    },
+  });
+  const agent = client.agents("a");
+  const options = { ifMatch: '"a:1"' };
+  await agent.update({ name: "renamed" }, options);
+  await agent.update({ name: "renamed", description: undefined }, options);
+  await agent.update({ description: null }, options);
+  await agent.update({ description: "updated" }, options);
+  assert.deepEqual(bodies, [
+    { name: "renamed" },
+    { name: "renamed" },
+    { description: null },
+    { description: "updated" },
+  ]);
+  client.close();
+});
+
+test("field issues preserve raw details, reason, message, and HTTP error classes", async () => {
+  const details = {
+    reason: "validation_failed",
+    fields: [
+      { field: "name", reason: "must not be null" },
+      { field: "labels.owner", reason: "must be a string", future: true },
+      { field: "unrecognized", reason: false },
+      null,
+    ],
+  };
+  const responses = [
+    problem(400, "invalid_argument", details),
+    problem(422, "invalid_skill_policy", { field: "package" }),
+  ];
+  const client = Client.public(ROOT, { fetch: async () => responses.shift() });
+  await assert.rejects(
+    client.agents("a").update({}, { ifMatch: '"a:1"' }),
+    (error) => {
+      assert.ok(error instanceof BadRequestError);
+      assert.equal(error.code, "invalid_argument");
+      assert.equal(error.reason, "validation_failed");
+      assert.equal(error.requestId, "request-1");
+      assert.equal(error.message, "Service message [request request-1]");
+      assert.deepEqual(error.details, details);
+      assert.deepEqual(error.fieldIssues, [
+        { field: "name", reason: "must not be null" },
+        { field: "labels.owner", reason: "must be a string" },
+      ]);
+      return true;
+    },
+  );
+  await assert.rejects(client.health(), (error) => {
+    assert.ok(error instanceof UnprocessableEntityError);
+    assert.equal(error.status, 422);
+    assert.equal(error.code, "invalid_skill_policy");
+    assert.deepEqual(error.details, { field: "package" });
+    assert.deepEqual(error.fieldIssues, []);
+    return true;
+  });
+  client.close();
+});
+
+test("connection callbacks and native SSE requests do not replay transient HTTP failures", async () => {
+  const calls = [];
+  const client = Client.public(ROOT, {
+    fetch: async (request) => {
+      calls.push(new URL(request.url).pathname);
+      return new Response(null, {
+        status: 503,
+        headers: { "Retry-After": "0" },
+      });
+    },
+  });
+  await assert.rejects(
+    client.connections.callback.get({ state: "callback-state-id" }),
+    InternalServerError,
+  );
+  await assert.rejects(
+    client.withRawResponse.sessions("s").stream(),
+    InternalServerError,
+  );
+  await assert.rejects(
+    client.withRawResponse.threads("t").stream(),
+    InternalServerError,
+  );
+  assert.deepEqual(calls, [
+    "/api/v1/connections/callback",
+    "/api/v1/sessions/s/stream",
+    "/api/v1/threads/t/stream",
+  ]);
+  client.close();
 });
