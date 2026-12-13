@@ -110,23 +110,39 @@ try {
       "@converge.ai/a13n/realtime/browser",
     );
   writeFileSync(join(isolated, "consumer.ts"), types);
-  execFileSync(
-    process.execPath,
-    [
-      join(root, "node_modules", "typescript", "lib", "tsc.js"),
-      "--noEmit",
-      "--strict",
-      "--exactOptionalPropertyTypes",
-      "--module",
-      "NodeNext",
-      "--moduleResolution",
-      "NodeNext",
-      "--target",
-      "ES2023",
-      "consumer.ts",
-    ],
-    { cwd: isolated, stdio: "inherit" },
+  for (const [module, resolution] of [
+    ["NodeNext", "NodeNext"],
+    ["ESNext", "Bundler"],
+  ]) {
+    execFileSync(
+      process.execPath,
+      [
+        join(root, "node_modules", "typescript", "lib", "tsc.js"),
+        "--noEmit",
+        "--strict",
+        "--exactOptionalPropertyTypes",
+        "--noUncheckedIndexedAccess",
+        "--module",
+        module,
+        "--moduleResolution",
+        resolution,
+        "--target",
+        "ES2023",
+        "--lib",
+        "ES2023,DOM,DOM.Iterable",
+        "consumer.ts",
+      ],
+      { cwd: isolated, stdio: "inherit" },
+    );
+  }
+  copyFileSync(
+    join(root, "scripts", "installed-worker.mjs"),
+    join(isolated, "worker.mjs"),
   );
+  execFileSync(process.execPath, ["worker.mjs"], {
+    cwd: isolated,
+    stdio: "inherit",
+  });
   copyFileSync(
     join(root, "scripts", "installed-smoke.mjs"),
     join(isolated, "consumer.mjs"),
@@ -142,7 +158,9 @@ try {
     ["consumer.mjs", ...(live ? ["--live"] : [])],
     { cwd: isolated, env, stdio: "inherit" },
   );
-  console.log("Installed ESM and strict TypeScript consumer checks passed.");
+  console.log(
+    "Installed Node ESM, strict TypeScript and browser-like Worker checks passed.",
+  );
 } finally {
   rmSync(isolated, { recursive: true, force: true });
 }

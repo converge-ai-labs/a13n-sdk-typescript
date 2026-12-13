@@ -20,6 +20,24 @@ const excludedIngress = [
 ];
 const key = (segments) => segments.join(".");
 
+function deviceCredentialHeader(document, operation) {
+  const security = operation.security ?? document.security ?? [];
+  if (!security.some((scheme) => Object.hasOwn(scheme, "deviceCredential")))
+    return undefined;
+  const scheme = document.components.securitySchemes.deviceCredential;
+  if (
+    security.length !== 1 ||
+    Object.keys(security[0]).length !== 1 ||
+    scheme?.type !== "apiKey" ||
+    scheme.in !== "header" ||
+    !scheme.name
+  )
+    throw new Error(
+      `Unsupported device credential scheme: ${operation.operationId}`,
+    );
+  return scheme.name;
+}
+
 export function overlayOperations(document, overlay) {
   const operations = [];
   const names = new Set();
@@ -119,6 +137,7 @@ export function overlayOperations(document, overlay) {
         retry,
         id,
         operation,
+        deviceCredentialHeader: deviceCredentialHeader(document, operation),
         parameters,
         statuses,
         node,
@@ -282,7 +301,9 @@ export function generateResources(operations, schemas) {
     }
     if (binary)
       options.push(`contentType: ${mediaTypes.map(quote).join(" | ")}`);
+    if (op.deviceCredentialHeader) options.push("deviceCredential: string");
     const requiredOptions =
+      !!op.deviceCredentialHeader ||
       binary ||
       query.some((p) => p.required) ||
       headers.some((p) =>
@@ -327,6 +348,9 @@ export function generateResources(operations, schemas) {
         method: op.httpMethod,
         statuses: op.statuses,
         workspace: op.workspace_scoped,
+        ...(op.deviceCredentialHeader && {
+          deviceCredentialHeader: op.deviceCredentialHeader,
+        }),
         retry: op.retry,
         ...(query.length && { query: query.map((param) => param.name) }),
         ...(headers.length && { headers: headers.map((param) => param.name) }),

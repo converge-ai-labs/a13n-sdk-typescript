@@ -603,13 +603,17 @@ export type PromQLQuery = components["schemas"]["PromQLQuery"];
 export type Provider = components["schemas"]["Provider"];
 export type ProviderAuthorizationRequest =
   components["schemas"]["ProviderAuthorizationRequest"];
+export type ProviderAvailability =
+  components["schemas"]["ProviderAvailability"];
 export type ProviderCreate = components["schemas"]["ProviderCreate"];
+export type ProviderKind = components["schemas"]["ProviderKind"];
 export type ProviderModel = components["schemas"]["ProviderModel"];
 export type ProviderPage = components["schemas"]["ProviderPage"];
 export type ProviderReference = components["schemas"]["ProviderReference"];
 export type ProviderTest = components["schemas"]["ProviderTest"];
 export type ProviderType = components["schemas"]["ProviderType"];
 export type ProviderTypePage = components["schemas"]["ProviderTypePage"];
+export type ProviderTypeRef = components["schemas"]["ProviderTypeRef"];
 export type ProviderUpdate = components["schemas"]["ProviderUpdate"];
 export type PublicDestinations = components["schemas"]["PublicDestinations"];
 export type Query = components["schemas"]["Query"];

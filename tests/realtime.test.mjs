@@ -95,7 +95,7 @@ test("Realtime presents ticket subprotocol, receives PCM, sends controls and rea
       queueMicrotask(() => {
         socket.open();
         socket.frame(accepted);
-        socket.frame(ready);
+        socket.frame({ ...ready, audio_hz: 24000 });
         socket.frame(new Uint8Array([0, 1, 2, 3]).buffer);
       });
       return socket;
@@ -104,7 +104,7 @@ test("Realtime presents ticket subprotocol, receives PCM, sends controls and rea
   assert.equal(conn.runId, "run");
   const frames = conn[Symbol.asyncIterator]();
   assert.equal((await frames.next()).value.type, "accepted");
-  assert.equal((await frames.next()).value.type, "ready");
+  assert.deepEqual((await frames.next()).value, { ...ready, audio_hz: 24000 });
   assert.deepEqual(
     new Uint8Array((await frames.next()).value.pcm),
     new Uint8Array([0, 1, 2, 3]),
@@ -122,6 +122,26 @@ test("Realtime presents ticket subprotocol, receives PCM, sends controls and rea
     { type: "stop" },
   ]);
   assert.equal(requests.length, 1);
+});
+
+test("Realtime rejects the wrong ready variant before opening the PCM connection", async () => {
+  const client = service();
+  const socket = new Socket();
+  await assert.rejects(
+    client.realtime.connect(ticket, {
+      webSocket: () => {
+        queueMicrotask(() => {
+          socket.open();
+          socket.frame(accepted);
+          socket.frame({ ...ready, transport: "webrtc" });
+        });
+        return socket;
+      },
+    }),
+    /Invalid Realtime ready frame/,
+  );
+  assert.equal(socket.readyState, 3);
+  client.close();
 });
 
 test("rejects hostile ticket path before sending or constructing a socket", async () => {
@@ -178,7 +198,7 @@ test("browser WebRTC waits for answer and media readiness; caller-owned audio an
         assert.deepEqual(socket.sent[0], { type: "offer", sdp: "offer-sdp" });
         socket.frame(accepted);
         socket.frame({ type: "answer", sdp: "wire-answer" });
-        socket.frame(ready);
+        socket.frame({ ...ready, transport: "webrtc" });
       });
       return socket;
     },

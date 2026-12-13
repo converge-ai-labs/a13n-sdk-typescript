@@ -148,7 +148,6 @@ export interface components {
         | "barge_in"
         | "interrupted";
     };
-    /** MessageInput */
     MessageInput:
       | {
           /**
@@ -165,7 +164,7 @@ export interface components {
            * Text
            * @default
            */
-          text?: string;
+          text: string;
           /**
            * Type
            * @constant
@@ -173,10 +172,26 @@ export interface components {
           type: "input";
         }
       | {
-          text: unknown;
-        }
-      | {
-          asset_ids: unknown;
+          /**
+           * Asset Ids
+           * @default []
+           */
+          asset_ids: string[];
+          /**
+           * Respond
+           * @default true
+           */
+          respond?: boolean;
+          /**
+           * Text
+           * @default
+           */
+          text?: string;
+          /**
+           * Type
+           * @constant
+           */
+          type: "input";
         };
     /** PCMReady */
     PCMReady: {

@@ -5,6 +5,7 @@ import { abortable } from "../transport.js";
 import {
   realtimeServerTypes,
   realtimeSubprotocol,
+  type components as RealtimeSchemas,
   type RealtimeServerFrame,
 } from "../realtime-stream-schema.js";
 
@@ -189,6 +190,19 @@ export async function connectTransport(
             throw new UnexpectedResponseError(
               "Realtime sent ready before completing the handshake.",
             );
+          if (
+            event.accepts_text !== true ||
+            typeof event.supports_interruption !== "boolean" ||
+            !Number.isSafeInteger(event.audio_input_hz) ||
+            !Number.isSafeInteger(event.audio_output_hz) ||
+            (webrtc
+              ? !("transport" in event && event.transport === "webrtc")
+              : "transport" in event ||
+                !("audio_hz" in event && Number.isSafeInteger(event.audio_hz)))
+          )
+            throw new UnexpectedResponseError(
+              "Invalid Realtime ready frame for this transport.",
+            );
           ready = event;
           opening.resolve(event);
         } else if (event.type === "sealed" && event.run_id === ticket.run_id)
@@ -249,9 +263,9 @@ export async function connectTransport(
       send({
         type: "input",
         text,
-        asset_ids: assetIds,
+        asset_ids: [...assetIds],
         respond: fields.respond ?? true,
-      });
+      } satisfies RealtimeSchemas["schemas"]["MessageInput"]);
     },
     interrupt(playedBytes = 0) {
       send({ type: "interrupt", played_bytes: playedBytes });

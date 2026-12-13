@@ -7038,6 +7038,16 @@ export interface components {
       presets?: components["schemas"]["Preset"][] | undefined;
       /** Session Ids */
       session_ids?: string[] | undefined;
+      /**
+       * Skill Accessed
+       * @description Exact recorded accessed Skill name for trace discovery; an observed read, not proof of execution.
+       */
+      skill_accessed?: (string | null) | undefined;
+      /**
+       * Skill Available
+       * @description Exact recorded available Skill name for trace discovery, combined with other root selectors using AND.
+       */
+      skill_available?: (string | null) | undefined;
       /** Started After */
       started_after?: (string | null) | undefined;
       /** Started Before */
@@ -7063,6 +7073,16 @@ export interface components {
       attribute?: string[] | undefined;
       /** Session Ids */
       session_ids?: string[] | undefined;
+      /**
+       * Skill Accessed
+       * @description Exact recorded accessed Skill name for trace discovery; an observed read, not proof of execution.
+       */
+      skill_accessed?: (string | null) | undefined;
+      /**
+       * Skill Available
+       * @description Exact recorded available Skill name for trace discovery, combined with other root selectors using AND.
+       */
+      skill_available?: (string | null) | undefined;
       /** Started After */
       started_after?: (string | null) | undefined;
       /** Started Before */
@@ -7211,6 +7231,8 @@ export interface components {
       frontend: components["schemas"]["FrontendView"] | null;
       /** Name */
       name: string;
+      /** Provider Types */
+      provider_types: components["schemas"]["ProviderTypeRef"][];
       /** Version */
       version: string;
     };
@@ -7722,6 +7744,13 @@ export interface components {
       name: string;
       /** Organization Id */
       organization_id: string;
+      /**
+       * Provider Availability
+       * @default available
+       * @enum {string}
+       */
+      provider_availability?:
+        ("available" | "app_disabled" | "unavailable") | undefined;
       /** Provider Id */
       provider_id: string | null;
       /**
@@ -7732,6 +7761,16 @@ export interface components {
       status: components["schemas"]["BrowserStatus"];
       /** Stop After Seconds */
       stop_after_seconds: number | null;
+      /**
+       * Supports Stop
+       * @default false
+       */
+      supports_stop?: boolean | undefined;
+      /**
+       * Supports Viewer
+       * @default false
+       */
+      supports_viewer?: boolean | undefined;
       /**
        * Updated At
        * Format: date-time
@@ -10462,6 +10501,13 @@ export interface components {
       preparation_deadline?: (string | null) | undefined;
       /** Preparation Failed At */
       preparation_failed_at?: (string | null) | undefined;
+      /**
+       * Provider Availability
+       * @default available
+       * @enum {string}
+       */
+      provider_availability?:
+        ("available" | "app_disabled" | "unavailable") | undefined;
       /** Provider Id */
       provider_id: string | null;
       reclamation?: (components["schemas"]["Reclamation"] | null) | undefined;
@@ -10469,6 +10515,16 @@ export interface components {
         (components["schemas"]["EnvironmentState"] | null) | undefined;
       /** Status */
       status: string;
+      /**
+       * Supports Destroy
+       * @default false
+       */
+      supports_destroy?: boolean | undefined;
+      /**
+       * Supports Stop
+       * @default false
+       */
+      supports_stop?: boolean | undefined;
       /** Template Id */
       template_id: string | null;
       /**
@@ -14749,6 +14805,8 @@ export interface components {
     };
     /** Provider */
     Provider: {
+      /** @default available */
+      availability?: components["schemas"]["ProviderAvailability"] | undefined;
       /** Config */
       config: {
         [key: string]: components["schemas"]["JsonValue"];
@@ -14777,6 +14835,8 @@ export interface components {
       name: string;
       /** Organization Id */
       organization_id: string;
+      /** Owner App Id */
+      owner_app_id?: (string | null) | undefined;
       /** Type */
       type: string;
       /**
@@ -14800,6 +14860,9 @@ export interface components {
        */
       new_registration?: boolean | undefined;
     };
+    /** @enum {string} */
+    ProviderAvailability:
+      "available" | "app_disabled" | "unavailable" | OpenString;
     /** ProviderCreate */
     ProviderCreate: {
       /** Config */
@@ -14830,6 +14893,15 @@ export interface components {
       /** Type */
       type: string;
     };
+    /** @enum {string} */
+    ProviderKind:
+      | "model"
+      | "environment"
+      | "connector"
+      | "web"
+      | "memory"
+      | "browser"
+      | OpenString;
     /**
      * ProviderModel
      * @description An upstream choice; wire names retain the original account-discovery contract.
@@ -14914,6 +14986,8 @@ export interface components {
       oauth_scheme?: (string | null) | undefined;
       /** Operations */
       operations?: (components["schemas"]["WebOperation"][] | null) | undefined;
+      /** Owner App Id */
+      owner_app_id?: (string | null) | undefined;
       /** Realtime Model Apis */
       realtime_model_apis?: (string[] | null) | undefined;
       /** Settings Schemas */
@@ -14950,6 +15024,15 @@ export interface components {
     ProviderTypePage: {
       /** Items */
       items: components["schemas"]["ProviderType"][];
+    };
+    /**
+     * ProviderTypeRef
+     * @description Public identity of a Provider definition, without its schemas or callbacks.
+     */
+    ProviderTypeRef: {
+      kind: components["schemas"]["ProviderKind"];
+      /** Type */
+      type: string;
     };
     /** ProviderUpdate */
     ProviderUpdate: {
@@ -26607,7 +26690,10 @@ export interface operations {
         /** @description Content version from the first read; required after offset 0. */
         version?: string | null;
       };
-      header?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
       path?: never;
       cookie?: never;
     };
@@ -27924,7 +28010,10 @@ export interface operations {
   list_provider_types: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
       path: {
         kind:
           "model" | "environment" | "connector" | "web" | "memory" | "browser";
@@ -31403,6 +31492,10 @@ export interface operations {
         run_id?: string | null;
         /** @description Match the owning Service Run's recorded Agent ID. Traces without Agent correlation are excluded; omit this filter to retain historical lookup behavior. */
         agent_id?: string | null;
+        /** @description Exact recorded available Skill name on the root span; not a managed Skill ID. Only retained names match. */
+        skill_available?: string | null;
+        /** @description Exact recorded accessed Skill name on the root span; an observed read, not proof of execution. Only retained names match. */
+        skill_accessed?: string | null;
         /** @description key:value, an exact root span attribute */
         attribute?: string[] | null;
         started_after?: string | null;
@@ -31448,6 +31541,10 @@ export interface operations {
         run_id?: string | null;
         /** @description Match the owning Service Run's recorded Agent ID. Traces without Agent correlation are excluded; omit this filter to retain historical lookup behavior. */
         agent_id?: string | null;
+        /** @description Exact recorded available Skill name on the root span; not a managed Skill ID. Only retained names match. */
+        skill_available?: string | null;
+        /** @description Exact recorded accessed Skill name on the root span; an observed read, not proof of execution. Only retained names match. */
+        skill_accessed?: string | null;
         attribute?: string[];
         started_after: string;
         started_before: string;

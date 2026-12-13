@@ -38,17 +38,16 @@ export const asset = (id: string): Schema["AssetPart"] => ({
 
 export function messagePayload(input: MessageInput): MessagePayload {
   if (typeof input === "string") return { content: [text(input)] };
-  if (Array.isArray(input))
-    return {
-      content: input.map((part) =>
-        typeof part === "string"
-          ? text(part)
-          : "content_type" in part && "digest" in part && "id" in part
-            ? asset(part.id)
-            : part,
-      ),
-    };
-  return input as MessagePayload;
+  if ("content" in input) return input;
+  return {
+    content: input.map((part) =>
+      typeof part === "string"
+        ? text(part)
+        : "content_type" in part && "digest" in part && "id" in part
+          ? asset(part.id)
+          : part,
+    ),
+  };
 }
 
 export type ResumeAnswer = Schema["ApprovalDecision"] | Schema["CallResult"];

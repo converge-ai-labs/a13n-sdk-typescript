@@ -4,6 +4,7 @@ import { connectTransport } from "./realtime/core.js";
 import { createResources } from "./resources/base.js";
 import type { ServiceResources } from "./resources/generated.js";
 import {
+  browserRuntime,
   serviceUrl,
   Transport,
   type Credentials,
@@ -30,9 +31,6 @@ function environment() {
   const process = (globalThis as typeof globalThis & { process?: NodeProcess })
     .process;
   return process?.versions?.node ? process.env : undefined;
-}
-function browserRuntime() {
-  return typeof window !== "undefined" || "WorkerGlobalScope" in globalThis;
 }
 
 const transports = new WeakMap<Client, Transport>();

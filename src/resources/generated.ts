@@ -297,8 +297,8 @@ type Options53 = { signal?: AbortSignal | undefined };
 type Options54 = { signal?: AbortSignal | undefined };
 type Options55 = { signal?: AbortSignal | undefined };
 type Options56 = { signal?: AbortSignal | undefined };
-type Options57 = { signal?: AbortSignal | undefined };
-type Options58 = { signal?: AbortSignal | undefined };
+type Options57 = { signal?: AbortSignal | undefined; deviceCredential: string };
+type Options58 = { signal?: AbortSignal | undefined; deviceCredential: string };
 type Options59 = { signal?: AbortSignal | undefined };
 type Options60 = {
   signal?: AbortSignal | undefined;
@@ -2372,6 +2372,12 @@ type Options391 = {
   agentId?: NonNullable<
     Operations["list_traces"]["parameters"]["query"]
   >["agent_id"];
+  skillAvailable?: NonNullable<
+    Operations["list_traces"]["parameters"]["query"]
+  >["skill_available"];
+  skillAccessed?: NonNullable<
+    Operations["list_traces"]["parameters"]["query"]
+  >["skill_accessed"];
   attribute?: NonNullable<
     Operations["list_traces"]["parameters"]["query"]
   >["attribute"];
@@ -2410,6 +2416,12 @@ type Options392 = {
   agentId?: NonNullable<
     Operations["search_traces"]["parameters"]["query"]
   >["agent_id"];
+  skillAvailable?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["skill_available"];
+  skillAccessed?: NonNullable<
+    Operations["search_traces"]["parameters"]["query"]
+  >["skill_accessed"];
   attribute?: NonNullable<
     Operations["search_traces"]["parameters"]["query"]
   >["attribute"];
@@ -4636,7 +4648,7 @@ type Resource84<A extends boolean = false> = {
       body: NonNullable<
         Operations["claim_client_pairing"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options57,
+      options: Options57,
     ): Decoded<
       A,
       Operations["claim_client_pairing"]["responses"][200]["content"]["application/json"]
@@ -4647,7 +4659,7 @@ type Resource84<A extends boolean = false> = {
       body: NonNullable<
         Operations["recognize_client_pairing"]["requestBody"]
       >["content"]["application/json"],
-      options?: Options58,
+      options: Options58,
     ): Decoded<
       A,
       Operations["recognize_client_pairing"]["responses"][200]["content"]["application/json"]
@@ -9103,6 +9115,7 @@ export const operations: readonly (readonly [
       method: "POST",
       statuses: [200],
       workspace: false,
+      deviceCredentialHeader: "X-A13n-Device-Credential",
       retry: "none",
       media: "application/json",
       accept: "application/json",
@@ -9117,6 +9130,7 @@ export const operations: readonly (readonly [
       method: "POST",
       statuses: [200],
       workspace: false,
+      deviceCredentialHeader: "X-A13n-Device-Credential",
       retry: "none",
       media: "application/json",
       accept: "application/json",
@@ -11833,7 +11847,7 @@ export const operations: readonly (readonly [
       path: "/api/v1/model-catalog",
       method: "GET",
       statuses: [200],
-      workspace: false,
+      workspace: true,
       retry: "safe_read",
       query: [
         "provider",
@@ -12522,7 +12536,7 @@ export const operations: readonly (readonly [
       path: "/api/v1/provider-types/{kind}",
       method: "GET",
       statuses: [200],
-      workspace: false,
+      workspace: true,
       retry: "safe_read",
       accept: "application/json",
     },
@@ -14108,6 +14122,8 @@ export const operations: readonly (readonly [
         "thread_id",
         "run_id",
         "agent_id",
+        "skill_available",
+        "skill_accessed",
         "attribute",
         "started_after",
         "started_before",
@@ -14137,6 +14153,8 @@ export const operations: readonly (readonly [
         "thread_id",
         "run_id",
         "agent_id",
+        "skill_available",
+        "skill_accessed",
         "attribute",
         "started_after",
         "started_before",
