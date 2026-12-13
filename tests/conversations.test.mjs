@@ -432,3 +432,35 @@ test("new-thread submissions forward native browser shorthand and ordered bindin
   assert.equal("browser_binding" in bodies[1], false);
   client.close();
 });
+
+test("RunEnvironment selections round-trip and historical pending keeps approvals and calls", async () => {
+  for (const selection of [
+    { mode: "fresh", template_id: "template" },
+    { mode: "existing", environment_id: "environment" },
+    { mode: "none" },
+  ]) {
+    const approvals = [{ id: "approval" }];
+    const calls = [{ id: "call" }];
+    const wire = {
+      ...run("run", "waiting", null),
+      options: { environment: selection },
+      pending: { approvals, calls, desktop_control_id: "legacy" },
+    };
+    const client = clientWith(async (request) => {
+      if (request.method === "POST") {
+        assert.deepEqual((await request.json()).options.environment, selection);
+        return json(receipt("t", "e", wire), { status: 201 });
+      }
+      return json(wire);
+    });
+    await client
+      .agents("a")
+      .submit("test environment", { options: { environment: selection } });
+    const result = await client.runs("run").get();
+    assert.deepEqual(result.options.environment, selection);
+    assert.deepEqual(result.pendingApprovals, approvals);
+    assert.deepEqual(result.pendingCalls, calls);
+    assert.deepEqual(JSON.parse(JSON.stringify(result)), wire);
+    client.close();
+  }
+});

@@ -54,21 +54,15 @@ async function* connection(
         throw new UnexpectedResponseError("Invalid Session frame JSON.");
       }
       const type = frame.event as keyof typeof sessionFrameFields;
-      if (
-        !isRecord(data) ||
-        sessionFrameFields[type].some(
-          (key) => !Object.hasOwn(data as object, key),
-        )
-      )
+      if (!isRecord(data))
+        throw new UnexpectedResponseError(`Invalid Session ${type} frame.`);
+      const record = data;
+      if (sessionFrameFields[type].some((key) => !Object.hasOwn(record, key)))
         throw new UnexpectedResponseError(`Invalid Session ${type} frame.`);
       if (type === "items") {
-        const items = data as unknown as Extract<
-          WireFrame,
-          { type: "items" }
-        >["data"];
-        if (!Array.isArray(items.items))
+        if (typeof data.run_id !== "string" || !Array.isArray(data.items))
           throw new UnexpectedResponseError("Invalid Session items frame.");
-        fragments.delete(items.run_id);
+        fragments.delete(data.run_id);
       }
       if (type === "gap" && typeof data.run_id === "string")
         fragments.delete(data.run_id);

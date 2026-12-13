@@ -16,12 +16,11 @@ concurrency:
 
 jobs:
   service-integration:
-    name: TypeScript SDK against Service 0.19.0
+    name: TypeScript SDK against the pinned Service source
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     env:
-      SERVICE_RUNNER_SHA: e3bd71149dd730df8ad160a5898206ec52b0dbe1
-      SERVICE_IMAGE: ghcr.io/converge-ai-labs/a13n-service@sha256:ae1d93638205ac7729760df035c43496d447228b487057296e8bd945d3d7c44a
+      SERVICE_SOURCE_SHA: 3de0b8f210682c36b029b4d2a5b3e45bf971b5bf
     defaults:
       run:
         shell: bash
@@ -41,18 +40,15 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: converge-ai-labs/agent-foundation
-          ref: ${{ env.SERVICE_RUNNER_SHA }}
+          ref: ${{ env.SERVICE_SOURCE_SHA }}
           path: _sdk_env
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /dev/sdk_env/
-            /dev/fixtures/
+          fetch-depth: 0
           persist-credentials: false
       - name: Verify the installed SDK against Service
         id: acceptance
         working-directory: _sdk_env
         run: |
-          python3 -m dev.sdk_env run --image "$SERVICE_IMAGE" --profile human --cwd "$GITHUB_WORKSPACE" -- npm run accept:service \
+          python3 -m dev.sdk_env run --source-ref "$SERVICE_SOURCE_SHA" --profile human --cwd "$GITHUB_WORKSPACE" -- npm run accept:service \
             2>&1 | tee "$RUNNER_TEMP/sdk-env-acceptance.log"
       - name: Verify disposable Docker resources were removed
         if: ${{ always() && steps.acceptance.outcome != '' && steps.acceptance.outcome != 'skipped' }}

@@ -268,10 +268,38 @@ export async function generate({
     const base = realtime.$defs[frame.$ref.split("/").at(-1)];
     return { ...base, properties: { ...base.properties, ...frame.properties } };
   });
-  const realtimeSchemas = {
-    ...realtime.$defs,
-    ServerFrame: { oneOf: serverFrames },
-  };
+  const realtimeSchemas = Object.fromEntries(
+    Object.entries({
+      ...realtime.$defs,
+      ServerFrame: { oneOf: serverFrames },
+    }).map(([name, schema]) => {
+      // Constraint-only alternatives refine the parent object; they are not
+      // standalone shapes. Keep the parent wire fields in every branch.
+      if (
+        !schema.properties ||
+        !schema.anyOf?.every(
+          (branch) =>
+            branch.required?.every((field) => field in schema.properties) &&
+            Object.keys(branch).every(
+              (key) => key === "required" || key === "properties",
+            ),
+        )
+      )
+        return [name, schema];
+      const { anyOf, ...base } = schema;
+      return [
+        name,
+        {
+          anyOf: anyOf.map((branch) => ({
+            ...base,
+            required: [
+              ...new Set([...(base.required ?? []), ...branch.required]),
+            ],
+          })),
+        },
+      ];
+    }),
+  );
   const realtimeAst = await openapiTS(
     {
       openapi: "3.1.0",

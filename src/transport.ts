@@ -103,6 +103,10 @@ export function serviceUrl(value: string): string {
     );
   return url.href.replace(/\/+$/, "");
 }
+export function browserRuntime(): boolean {
+  return typeof window !== "undefined" || "WorkerGlobalScope" in globalThis;
+}
+
 export class Transport {
   readonly baseUrl: string;
   readonly shutdown = new AbortController();
@@ -136,7 +140,31 @@ export class Transport {
   ): Promise<Response> {
     if (signal.aborted) throw abortError(signal);
     const headers = new Headers(request.headers);
-    const auth = this.auth;
+    // Pairing uses its own transport credential, even on an authenticated client.
+    const auth: Credentials = spec.deviceCredentialHeader
+      ? { type: "public" }
+      : this.auth;
+    if (spec.deviceCredentialHeader) {
+      if (browserRuntime())
+        throw new TypeError(
+          "Device credentials are supported only in native runtimes.",
+        );
+      const url = new URL(this.baseUrl);
+      if (
+        url.protocol !== "https:" &&
+        !["localhost", "[::1]"].includes(url.hostname) &&
+        !/^127\.(?:\d{1,3}\.){2}\d{1,3}$/.test(url.hostname)
+      )
+        throw new TypeError(
+          "Device credentials require HTTPS or a loopback Service URL.",
+        );
+      const token = request.deviceCredential;
+      if (typeof token !== "string" || !token || /\s/.test(token))
+        throw new TypeError(
+          "Pass a deviceCredential token for native pairing.",
+        );
+      headers.set(spec.deviceCredentialHeader, `Bearer ${token}`);
+    }
     const read = spec.method === "GET" || spec.method === "HEAD";
     const write = !read && spec.method !== "OPTIONS";
     if (auth.type === "key")

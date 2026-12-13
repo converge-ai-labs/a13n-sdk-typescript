@@ -8,6 +8,7 @@ export interface RawResponse<T> {
   readonly status: number;
   readonly headers: Headers;
   readonly requestId: string | null;
+  readonly etag: string | null;
   readonly response: Response;
 }
 export type Decoded<A extends boolean, T> = Promise<
@@ -17,6 +18,7 @@ export interface RequestOptions {
   headers: Headers;
   signal?: AbortSignal | undefined;
   body?: BodyInit | undefined;
+  deviceCredential?: unknown;
 }
 export interface OperationSpec {
   id: string;
@@ -24,6 +26,7 @@ export interface OperationSpec {
   method: string;
   statuses: readonly number[];
   workspace: boolean;
+  deviceCredentialHeader?: string;
   retry: "safe_read" | "safe_repeat_post" | "idempotent_keyed_post" | "none";
   query?: readonly string[];
   headers?: readonly string[];
@@ -250,6 +253,9 @@ export function createResources<A extends boolean>(
           const request: RequestOptions = {
             headers,
             signal: options.signal as AbortSignal | undefined,
+            ...(spec.deviceCredentialHeader && {
+              deviceCredential: options.deviceCredential,
+            }),
           };
           if (body !== undefined) {
             if (spec.media === "application/json") {
@@ -315,6 +321,9 @@ export function createResources<A extends boolean>(
                 status: response.status,
                 headers: response.headers,
                 requestId: response.headers.get("X-Request-ID"),
+                get etag() {
+                  return response.headers.get("ETag");
+                },
               };
             if (spec.submitted)
               return entry!(data, headers.get("Idempotency-Key"));

@@ -18,8 +18,22 @@ if (!process.argv.includes("--live")) {
           { status: "ok" },
           { headers: { "X-Request-ID": "installed-healthy" } },
         );
+      if (route.pathname === "/api/v1/organizations/org/app-plugins")
+        return Response.json({
+          items: [
+            {
+              app_id: "fixture",
+              provider_types: [{ kind: "model", type: "fixture-model" }],
+            },
+          ],
+        });
       assert.equal(route.pathname, "/api/v1/memories/m/files/notes%2Fa.md");
-      return Response.json({ id: "file", version: 9 });
+      return Response.json(
+        { id: "file", version: 9 },
+        {
+          headers: { ETag: '"http-etag"' },
+        },
+      );
     },
   });
   assert.equal((await client.health()).status, "ok");
@@ -27,10 +41,17 @@ if (!process.argv.includes("--live")) {
     (await client.withRawResponse.health()).requestId,
     "installed-healthy",
   );
-  assert.equal(
-    (await client.memories("m").files("notes/a.md").read()).etag,
-    '"file:9"',
-  );
+  const file = await client.withRawResponse
+    .memories("m")
+    .files("notes/a.md")
+    .read();
+  assert.equal(file.etag, '"http-etag"');
+  assert.equal(file.data.etag, '"file:9"');
+  assert.equal((await client.withRawResponse.health()).etag, null);
+  const apps = await client.organizations("org").appPlugins.list();
+  assert.deepEqual(apps.items[0].provider_types, [
+    { kind: "model", type: "fixture-model" },
+  ]);
   assert.equal(typeof connectBrowser, "function");
   assert.equal("api" in client, false);
   assert.equal("ref" in client.agents, false);
@@ -54,7 +75,11 @@ if (!process.argv.includes("--live")) {
     const agent = client.agents(agentId);
     const sealedAfter = new Date(Date.now() - 60_000).toISOString();
     stage = "patch_partial_update";
-    const initial = await agent.get();
+    const rawAgent = await client.withRawResponse.agents(agentId).get();
+    const initial = rawAgent.data;
+    assert.ok(rawAgent.etag);
+    assert.equal(rawAgent.etag, rawAgent.headers.get("ETag"));
+    assert.equal(rawAgent.etag, initial.etag);
     const description = "Installed SDK acceptance";
     const set = await agent.update({ description }, { ifMatch: initial.etag });
     assert.equal(set.description, description);
@@ -287,7 +312,63 @@ if (!process.argv.includes("--live")) {
     assert.equal((await entry.wait(wait)).status, "completed");
     stage = "failed";
     assert.equal((await agent.run("[fail]", wait)).status, "failed");
+    stage = "run_environment";
+    const noPrimary = await agent.run("no primary environment", {
+      ...wait,
+      options: { environment: { mode: "none" } },
+    });
+    assert.equal(noPrimary.status, "completed");
+    assert.deepEqual(noPrimary.options.environment, { mode: "none" });
+    assert.deepEqual(noPrimary.environment_mounts, []);
+    // The pinned runner has no provisioning provider. With well-formed absent
+    // IDs, both modes must reach Service's Run admission and fail durably.
+    for (const environment of [
+      { mode: "fresh", template_id: "envtpl_000000000000000000000000" },
+      { mode: "existing", environment_id: "env_000000000000000000000000" },
+    ]) {
+      const refused = await client.withRawResponse.threads.create(
+        {
+          agent_id: agentId,
+          input: {
+            content: [{ type: "text", text: "test environment selection" }],
+          },
+          options: { environment },
+        },
+        { idempotencyKey: crypto.randomUUID() },
+      );
+      assert.equal(refused.status, 201);
+      assert.equal(refused.data.run, null);
+      assert.equal(refused.data.entry.status, "failed");
+      assert.equal(refused.data.entry.failure.code, "not_found");
+    }
+    stage = "trace_skill_filters";
+    for (const filter of [
+      { skillAvailable: "sdk-fixture-absent-skill" },
+      { skillAccessed: "sdk-fixture-absent-skill" },
+      {
+        skillAvailable: "sdk-fixture-absent-skill",
+        skillAccessed: "sdk-fixture-absent-skill",
+      },
+    ]) {
+      const traces = await client.withRawResponse.traces.list(filter);
+      assert.equal(traces.status, 200);
+      assert.deepEqual(traces.data.items, []);
+    }
+    stage = "workspace_catalogs_api_key";
+    const catalogs = [
+      [
+        "/api/v1/provider-types/model",
+        (sdk) => sdk.withRawResponse.providers.types("model").list(),
+      ],
+      [
+        "/api/v1/model-catalog",
+        (sdk) => sdk.withRawResponse.models.catalog.list({ limit: 1 }),
+      ],
+    ];
+    for (const [, get] of catalogs)
+      assert.equal((await get(client)).status, 200);
     let login = "not_run";
+    let appProviderTypes = "not_run";
     if (process.env.A13N_LOGIN_CREDENTIALS_FILE) {
       stage = "login_session";
       const {
@@ -297,21 +378,67 @@ if (!process.argv.includes("--live")) {
       } = JSON.parse(
         readFileSync(process.env.A13N_LOGIN_CREDENTIALS_FILE, "utf8"),
       );
+      const requests = [];
+      let cookie;
       const session = await Client.loginSession({
         serviceUrl: process.env.A13N_SERVICE_URL,
         email,
         password,
+        fetch: async (request) => {
+          const path = new URL(request.url).pathname;
+          const response = await fetch(request);
+          if (path === "/api/v1/auth/login") {
+            cookie = response.headers
+              .getSetCookie()
+              .map((value) => value.split(";", 1)[0])
+              .find((value) => /^(?:__Host-)?a13n_session=/.test(value));
+          } else {
+            requests.push({
+              path,
+              workspace: request.headers.get("X-Workspace-ID"),
+              cookie: request.headers.has("Cookie"),
+            });
+          }
+          return response;
+        },
       });
       try {
-        assert.equal(
-          (
-            await session
-              .withOptions({ workspace })
-              .agents(process.env.A13N_AGENT)
-              .get()
-          ).id,
-          process.env.A13N_AGENT,
+        const scoped = session.withOptions({ workspace });
+        assert.ok(
+          cookie,
+          "Login must return a session cookie for the raw HTTP checks.",
         );
+        for (const [path, get] of catalogs) {
+          const raw = await fetch(new URL(path, client.serviceUrl), {
+            headers: { Cookie: cookie },
+            redirect: "error",
+          });
+          assert.equal(raw.status, 400);
+          await raw.body?.cancel();
+          await assert.rejects(get(session), /Select a workspace/);
+          assert.equal(requests.length, 0);
+          assert.equal((await get(scoped)).status, 200);
+          assert.deepEqual(requests.splice(0), [
+            { path, workspace, cookie: true },
+          ]);
+        }
+        assert.equal((await scoped.agents(agentId).get()).id, agentId);
+        stage = "app_provider_types";
+        const { organization_id: organization } = await scoped
+          .workspaces(workspace)
+          .get();
+        const apps = await scoped.organizations(organization).appPlugins.list();
+        assert.ok(Array.isArray(apps.items));
+        // The stock OSS runner installs no external Service Apps; the offline
+        // installed consumer above covers a non-empty manifest in all runs.
+        for (const app of apps.items) {
+          assert.ok(Array.isArray(app.provider_types));
+          for (const provider of app.provider_types) {
+            assert.equal(typeof provider.kind, "string");
+            assert.equal(typeof provider.type, "string");
+          }
+        }
+        appProviderTypes = apps.items.length ? "passed" : "no_installed_apps";
       } finally {
         session.close();
       }
@@ -339,6 +466,11 @@ if (!process.argv.includes("--live")) {
         connections_archive_view: "passed",
         model_pricing: "passed",
         login_session: login,
+        raw_etag: "passed",
+        workspace_catalogs_api_key: "passed",
+        app_provider_types: appProviderTypes,
+        run_environment: "passed",
+        trace_skill_filters: "passed",
       }),
     );
   } catch (error) {

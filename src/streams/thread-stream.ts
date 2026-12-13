@@ -43,7 +43,7 @@ export type ThreadEvent =
 const cursorPattern = /^\d{1,20}-\d{1,20}$/;
 const positionPattern = /^(0|[1-9]\d{0,19})-(0|[1-9]\d{0,19})$/;
 function natural(value: unknown): value is number {
-  return Number.isSafeInteger(value) && (value as number) >= 0;
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
 }
 function runSignal(
   value: Record<string, unknown>,
@@ -67,15 +67,25 @@ function parseFrame(frame: SseFrame): ThreadEvent {
       !natural(value.sequence)
     )
       throw new UnexpectedResponseError("Invalid Thread output frame.");
-    if (frame.event === "delta") {
-      const item = value.item;
-      if (!isRecord(value.event) || (item !== null && !isItemPatch(item)))
-        throw new UnexpectedResponseError("Invalid Thread delta.");
-    }
+    const { run_id, attempt, sequence } = value;
+    if (frame.event === "boundary")
+      return {
+        cursor: frame.id,
+        frame: {
+          type: "boundary",
+          data: { ...value, run_id, attempt, sequence },
+        },
+      };
+    const { event, item } = value;
+    if (!isRecord(event) || (item !== null && !isItemPatch(item)))
+      throw new UnexpectedResponseError("Invalid Thread delta.");
     return {
       cursor: frame.id,
-      frame: { type: frame.event, data: value },
-    } as ThreadEvent;
+      frame: {
+        type: "delta",
+        data: { ...value, run_id, attempt, sequence, event, item },
+      },
+    };
   }
   if (frame.id)
     throw new UnexpectedResponseError(
@@ -107,9 +117,7 @@ function parseFrame(frame: SseFrame): ThreadEvent {
         type: "gap",
         data: {
           run_id: value.run_id,
-          ...(value.position !== undefined
-            ? { position: value.position as string | null }
-            : {}),
+          ...(value.position !== undefined ? { position: value.position } : {}),
         },
       },
     };

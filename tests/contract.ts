@@ -214,3 +214,32 @@ export function boundedCatalogs(
   // @ts-expect-error none of these catalogs has a cursor
   void page.next_cursor;
 }
+
+export async function nativePairingAndWorkspaceCatalogs(client: Client) {
+  const raw = client.withRawResponse;
+  const pairing = raw.environments.clients.pairings("pairing");
+  const claim = {
+    device_id: "device",
+    name: "fixture",
+    default_working_directory: "/work",
+  };
+  const recognize = { device_id: "device", environment_id: "environment" };
+  await pairing.claim(claim, { deviceCredential: "token" });
+  await pairing.recognize(recognize, { deviceCredential: "token" });
+  // @ts-expect-error a pairing operation requires its explicit device credential
+  await pairing.claim(claim);
+  // @ts-expect-error the credential is a string, not an API key or header object
+  await pairing.recognize(recognize, { deviceCredential: null });
+  // @ts-expect-error ordinary operations do not accept a native device credential
+  await raw.models.catalog.list({ deviceCredential: "token" });
+  // @ts-expect-error workspace selection belongs to the login session derivative
+  await raw.providers.types("model").list({ xWorkspaceId: "workspace" });
+  const etag: string | null = (await raw.agents("agent").get()).etag;
+  await client.traces.search.list({
+    startedAfter: "2026-01-01T00:00:00Z",
+    startedBefore: "2026-01-02T00:00:00Z",
+    skillAvailable: "skill",
+    skillAccessed: "skill",
+  });
+  return etag;
+}

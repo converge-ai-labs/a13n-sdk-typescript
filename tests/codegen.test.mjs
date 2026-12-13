@@ -94,6 +94,9 @@ test("generates 458 callable operations for the complete 462-entry pinned overla
     const reply = await (operation.media
       ? handle[method](operation.media === "binary" ? new Blob([]) : {}, {
           contentType: "image/png",
+          ...(expected.deviceCredentialHeader && {
+            deviceCredential: "fixture-device",
+          }),
         })
       : handle[method]());
     assert.equal(request.method, expected.httpMethod, operation.id);
