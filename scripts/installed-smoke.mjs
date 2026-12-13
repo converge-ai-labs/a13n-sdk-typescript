@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
+  APIStatusError,
   applyItemPatch,
   BadRequestError,
   Client,
@@ -350,9 +351,17 @@ if (!process.argv.includes("--live")) {
         skillAccessed: "sdk-fixture-absent-skill",
       },
     ]) {
-      const traces = await client.withRawResponse.traces.list(filter);
-      assert.equal(traces.status, 200);
-      assert.deepEqual(traces.data.items, []);
+      // The pinned runner leaves the trace query backend unconfigured.
+      await assert.rejects(
+        client.withRawResponse.traces.list(filter),
+        (error) => {
+          assert.ok(error instanceof APIStatusError);
+          assert.equal(error.status, 503);
+          assert.equal(error.code, "unavailable");
+          assert.equal(error.details.dependency, "trace");
+          return true;
+        },
+      );
     }
     stage = "workspace_catalogs_api_key";
     const catalogs = [
