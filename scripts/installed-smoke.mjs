@@ -7,8 +7,121 @@ import {
   Client,
   InboxEntryError,
   isA13nError,
+  NotFoundError,
+  PreconditionFailedError,
 } from "@converge.ai/a13n";
 import { connect as connectBrowser } from "@converge.ai/a13n/realtime/browser";
+
+async function deleteBudgetIfPresent(budget) {
+  try {
+    const { etag } = await budget.get();
+    await budget.delete({ ifMatch: etag });
+  } catch (error) {
+    if (!(error instanceof NotFoundError)) throw error;
+  }
+}
+
+async function verifyBudget(client) {
+  let budget;
+  try {
+    const created = await client.withRawResponse.budgets.create({
+      scope: "workspace",
+      period: "day",
+      metric: "usd",
+      mode: "notify",
+      limit_amount: "25.50",
+      warning_percent: 80,
+    });
+    budget = client.budgets(created.data.id);
+    assert.equal(created.status, 201);
+    assert.ok(created.etag);
+    assert.equal(created.etag, created.data.etag);
+    assert.equal(typeof created.data.limit_amount, "string");
+    assert.equal(Number(created.data.limit_amount), 25.5);
+    assert.equal(created.data.warning_percent, 80);
+
+    const page = await client.budgets.list({ scope: "workspace" });
+    const listed = page.items.find(({ id }) => id === created.data.id);
+    assert.ok(listed);
+    assert.equal(listed.scope, "workspace");
+    assert.equal(listed.etag, created.etag);
+    const raw = client.withRawResponse.budgets(created.data.id);
+    const read = await raw.get();
+    assert.equal(read.etag, created.etag);
+    assert.equal(read.data.etag, created.etag);
+
+    const updated = await raw.update(
+      { limit_amount: 50, warning_percent: null },
+      { ifMatch: read.etag },
+    );
+    assert.ok(updated.etag);
+    assert.notEqual(updated.etag, read.etag);
+    assert.equal(updated.etag, updated.data.etag);
+    assert.equal(typeof updated.data.limit_amount, "string");
+    assert.equal(Number(updated.data.limit_amount), 50);
+    assert.equal(updated.data.warning_percent, null);
+    const reset = await raw.reset({ ifMatch: updated.etag });
+    assert.ok(reset.etag);
+    assert.notEqual(reset.etag, updated.etag);
+    assert.equal(reset.etag, reset.data.etag);
+    assert.ok(reset.data.last_reset_at);
+
+    await assert.rejects(budget.delete({ ifMatch: updated.etag }), (error) => {
+      assert.ok(error instanceof PreconditionFailedError);
+      assert.equal(error.status, 412);
+      assert.equal(error.code, "precondition_failed");
+      assert.equal(error.details.current_etag, reset.etag);
+      return true;
+    });
+    const deleted = await raw.delete({ ifMatch: reset.etag });
+    assert.equal(deleted.status, 204);
+    budget = undefined;
+    await assert.rejects(raw.get(), { name: "NotFoundError", status: 404 });
+  } finally {
+    if (budget) await deleteBudgetIfPresent(budget);
+  }
+}
+
+async function verifyToolsets(client) {
+  // The disposable runner allows this internal origin; catalog lookup does not open MCP.
+  const url = "http://model:8080/mcp";
+  const connection = await client.connections.create({
+    type: "mcp",
+    name: "SDK acceptance MCP",
+    config: { url },
+  });
+  const handle = client.connections(connection.id);
+  const lookup = async () => {
+    const catalog = await client.agents.toolsets.list({
+      connectionIds: [connection.id],
+    });
+    assert.ok(catalog.items.length);
+    const item = catalog.discovery_sources.find(
+      ({ id }) => id === connection.id,
+    );
+    assert.ok(item);
+    assert.equal(item.kind, "connections");
+    assert.match(item.fallback_group_name, /^conn-/);
+    return item;
+  };
+  try {
+    const prefixed = await lookup();
+    assert.equal(typeof prefixed.default_tool_prefix, "string");
+    assert.equal(prefixed.default_tool_prefix, connection.config.tool_prefix);
+    assert.equal(prefixed.group_name, prefixed.default_tool_prefix);
+    await handle.update(
+      { config: { url, tool_prefix: false } },
+      { ifMatch: connection.etag },
+    );
+    const unprefixed = await lookup();
+    assert.equal(unprefixed.default_tool_prefix, false);
+    assert.equal(unprefixed.fallback_group_name, prefixed.fallback_group_name);
+    assert.equal(unprefixed.group_name, unprefixed.fallback_group_name);
+  } finally {
+    const { etag } = await handle.get();
+    await handle.update({ archived: true }, { ifMatch: etag });
+  }
+}
 
 if (!process.argv.includes("--live")) {
   const client = Client.public("https://service.invalid", {
@@ -75,6 +188,18 @@ if (!process.argv.includes("--live")) {
     const agentId = process.env.A13N_AGENT;
     const agent = client.agents(agentId);
     const sealedAfter = new Date(Date.now() - 60_000).toISOString();
+    stage = "periodic_budgets";
+    await verifyBudget(client);
+    stage = "toolset_discovery";
+    await verifyToolsets(client);
+    stage = "model_catalog";
+    const catalog = await client.models.catalog.list({ limit: 2 });
+    assert.ok(["ready", "stale", "unavailable"].includes(catalog.status));
+    assert.ok(Array.isArray(catalog.items));
+    assert.ok(catalog.items.every(({ name }) => typeof name === "string"));
+    assert.ok(
+      catalog.next_cursor === null || typeof catalog.next_cursor === "string",
+    );
     stage = "patch_partial_update";
     const rawAgent = await client.withRawResponse.agents(agentId).get();
     const initial = rawAgent.data;
@@ -473,6 +598,9 @@ if (!process.argv.includes("--live")) {
         run_summary: "passed",
         thread_browser_bindings: "passed",
         connections_archive_view: "passed",
+        periodic_budgets: "passed",
+        toolset_discovery: "passed",
+        model_catalog: "passed",
         model_pricing: "passed",
         login_session: login,
         raw_etag: "passed",

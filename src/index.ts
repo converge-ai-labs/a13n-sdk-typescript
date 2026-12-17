@@ -69,6 +69,17 @@ export type {
   RealtimeConnection,
   RealtimeEvent,
 } from "./realtime/core.js";
+import type { components as RealtimeSchemas } from "./realtime-stream-schema.js";
+export type DesktopOverlayFrame =
+  RealtimeSchemas["schemas"]["DesktopOverlayFrame"];
+export type DesktopOverlaySnapshot =
+  RealtimeSchemas["schemas"]["DesktopOverlaySnapshot"];
+export type OverlayPoint = RealtimeSchemas["schemas"]["OverlayPoint"];
+export type OverlayLabel = RealtimeSchemas["schemas"]["OverlayLabel"];
+export type OverlayShape = RealtimeSchemas["schemas"]["OverlayShape"];
+export type OverlayArrow = RealtimeSchemas["schemas"]["OverlayArrow"];
+export type OverlayTarget = RealtimeSchemas["schemas"]["OverlayTarget"];
+export type OverlayCursor = RealtimeSchemas["schemas"]["OverlayCursor"];
 export {
   asset,
   text,

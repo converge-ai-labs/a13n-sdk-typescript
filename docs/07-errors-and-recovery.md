@@ -19,6 +19,8 @@ try {
 
 For a `BadRequestError` with code `invalid_argument`, use `fieldIssues` to associate each `{ field, reason }` with the relevant input. `details` retains the raw Service payload. HTTP 422 errors, including `invalid_skill_policy`, surface as `UnprocessableEntityError`.
 
+A budget-blocked submission returns a `ConflictError` (409) with `reason: "budget_exceeded"`. Inspect `details.resets_at` for the Service's next reset time.
+
 For a stale ETag (412), read the current resource and decide whether to apply your change again. For an unknown write outcome, inspect the durable resource; use the original idempotency key when replay is supported. Persist Thread and entry IDs from `submit()` to resume waiting after an interruption. Typed HTTP errors describe request failures; a Run may itself successfully return in a failed state.
 
 Automatic retries cover only safe reads and OpenAPI-declared repeat-safe POSTs, with a stable key when required. Conditional writes and request streams are not retried. If `Retry-After` asks for more than 60 seconds, the SDK returns the HTTP error with the original header and leaves scheduling to the caller. The `onEvent` hook receives static route templates, attempt numbers, and HTTP statuses.
@@ -33,4 +35,4 @@ const event = await webhooks.unwrap(bytes, request.headers, webhookSecret);
 await processOnce(event.delivery_id, event);
 ```
 
-Pass the raw request bytes before JSON parsing. `unwrap` verifies HMAC-SHA256 and a five-minute timestamp window, then returns the typed lifecycle payload. Use `delivery_id` to deduplicate retries and read the current Service resource when delivery ordering matters.
+Pass the raw request bytes before JSON parsing. `unwrap` verifies HMAC-SHA256 and a five-minute timestamp window, then returns the typed lifecycle payload. Use `delivery_id` to deduplicate retries and read the current Service resource when delivery ordering matters. For `budget.warning` and `budget.exceeded`, read the budget scope and reset schedule from `event.budget`, and the threshold, period and decimal amounts from `event.alert`.

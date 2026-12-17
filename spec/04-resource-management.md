@@ -1,6 +1,6 @@
 # Resource Management
 
-The pinned overlay maps 458 callable operations into 24 top-level domain resources plus `health()` and `ready()`. Use callable collections for resource selection by ID, key, path or revision. Workspace business requests keep implicit key scope or explicit login-session scope; organization and workspace selectors target administration paths. The four provider/browser protocol ingress operations remain outside the resource graph.
+The pinned overlay maps 464 callable operations into 25 top-level domain resources plus `health()` and `ready()`. Use callable collections for resource selection by ID, key, path or revision. Workspace business requests keep implicit key scope or explicit login-session scope; organization and workspace selectors target administration paths. The four provider/browser protocol ingress operations remain outside the resource graph.
 
 Normal JSON results are structural models. Directional schemas retain separate input and output types; evolving response vocabularies allow unknown string values. Known wire discriminators remain closed. Optional `undefined` values are omitted. An omitted PATCH field keeps its current value. Explicit `null` is sent unchanged and clears a field where the schema allows it.
 
@@ -10,17 +10,25 @@ Versioned resources derive a non-enumerable readonly `etag` from ID and version.
 
 Asset upload stages the original bytes using a MIME type and a stable upload subkey. Asset creation reuses Service's native upload identity rather than an unsupported request header. The returned model is a valid conversation input and can be downloaded through an owned binary body.
 
+## Periodic budgets
+
+The workspace-scoped `budgets` collection supports cursor lists filtered by scope, Agent and principal. Create (201), get, update and reset (200) return versioned budgets with an ETag; delete returns 204. Update, reset and delete require `ifMatch`. Only list and get qualify for automatic retry. Service owns accounting windows, thresholds, reset generations and admission.
+
+Create and update accept numbers and decimal strings as `limit_amount`; reads preserve decimal strings. PATCH omits `undefined`, preserves `false` and `0`, and accepts explicit `null` for `reset_day` and `warning_percent`. Admission failures preserve the `409 conflict` details, including `kind: "budget"`, `reason: "budget_exceeded"`, and `resets_at`.
+
 ## Model Providers and media policy
 
 Provider/connector metadata is deployment-selected dynamic discovery, not a closed SDK whitelist. Native Model API strings and Connection schemas pass through generated bindings. MCP discovery, transports and issuer policy remain Service-owned; the SDK introduces no provider-specific client or MCP runtime.
 
 The schema-derived Model Provider reference exposes `authorization.get()`, `authorize(body)`, `authorization.callback(body)`, `authorization.delete()` and `models.get()`. Status/disconnect retain nullable safe evidence, discovery returns the native model array, and all calls share workspace selection, session/CSRF, cancellation and non-replayed mutation behavior. Service owns grants (`read` for status, `write` for authorization changes, `run` for discovery) and restricts hosted/browser authorization to an unconfined user login. Manual workspace authorization does not imply that an API key can initiate a hosted flow. Clients follow the returned method and authorization contract; the SDK owns no OAuth browser, callback origin/client identity, credential store or token exchange.
 
-Generated Model characteristics preserve nullable `image_input`, `video_input` byte budget and `url_input.video` native subtype support. Omitted image policy uses native preparation defaults, null disables automatic preparation, and zero image limits preserve their declared semantics. Message input uses native text/URL/Asset/JSON parts; it does not become AG-UI output parts. Service/Harness owns image preparation, video download/transformation, host/TLS enforcement and aggregate byte budgets; the SDK does not perform media I/O or infer modality support.
+Generated Model characteristics preserve `audio_input.max_audio_bytes`, nullable `image_input`, `video_input` byte budget and `url_input.video` native subtype support. Omitted image policy uses native preparation defaults, null disables automatic preparation, and zero image limits preserve their declared semantics. Message input uses native text/URL/Asset/JSON parts; it does not become AG-UI output parts. Service/Harness owns image preparation, video download/transformation, host/TLS enforcement and aggregate byte budgets; the SDK does not perform media I/O or infer modality support.
 
 ## Tool discovery configuration
 
-Generated `tool_search` contains a strict proxy-only configuration. Omitted config/mode and an empty config use Service defaults; null config and native strategy fields are invalid. Run override omission/null inherits the revision; a non-null block replaces it and empty groups selects automatic grouping of eligible sources. Groups select admitted Connection, plugin, platform and capability sources; `exclude_connections` and `exclude_platform` control automatic selection. Service owns source admission and discovery execution.
+Generated `tool_search` contains a strict proxy-only configuration. Omitted config/mode and an empty config use Service defaults; null config and native strategy fields are invalid. Run override omission/null inherits the revision; a non-null block replaces it and empty groups selects automatic grouping of eligible sources. Groups select admitted Connection, plugin, platform and capability sources. A group uses either `platform: true` or `platform_groups` (the same 13 named selectors on HTTP and Session streams); `exclude_connections` and `exclude_platform` control automatic selection. Service owns source admission and discovery execution.
+
+MCP and connector configuration accepts string or boolean `tool_prefix` and defaults to `true`. Connection selections retain nullable `tool_prefix` and `tool_prefix_explicit` on HTTP and Session streams. Discovery exposes `default_tool_prefix` as string, false, or null and `fallback_group_name` as string or null; Service can omit either field.
 
 ## Desktop access and control
 

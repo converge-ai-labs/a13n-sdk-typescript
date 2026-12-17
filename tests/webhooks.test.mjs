@@ -45,6 +45,71 @@ test("unwrap verifies exact bytes, rotation signatures, case-insensitive names a
   );
 });
 
+function budgetWebhook(kind) {
+  const warning = kind === "warning";
+  return {
+    id: "delivery",
+    workspace_id: "workspace",
+    occurred_at: "2026-11-30T12:00:00Z",
+    type: `budget.${kind}`,
+    budget: {
+      id: "bgt_example",
+      scope: warning ? "workspace" : "agent",
+      agent_id: warning ? null : "agent_fixture",
+      principal_id: null,
+      metric: "usd",
+      mode: "block",
+      period: warning ? "month" : "day",
+      timezone: "UTC",
+      reset_day: warning ? 1 : null,
+      reset_hour: 0,
+    },
+    alert: {
+      id: "alert",
+      kind,
+      period_start: warning ? "2026-11-01T00:00:00Z" : "2026-11-30T00:00:00Z",
+      period_end: "2026-12-01T00:00:00Z",
+      threshold_percent: warning ? 80 : 100,
+      limit_amount: "25.50",
+      observed_amount: warning ? "20.50" : "25.75",
+      unpriced_requests: 2,
+    },
+  };
+}
+
+test("unwrap accepts signed periodic budget warnings and exceeded alerts", async () => {
+  for (const kind of ["warning", "exceeded"]) {
+    const event = budgetWebhook(kind);
+    const raw = JSON.stringify(event);
+    assert.deepEqual(await webhooks.unwrap(raw, headers(raw), secret), {
+      ...event,
+      delivery_id: "delivery",
+    });
+  }
+});
+
+test("unwrap rejects signed budget payloads with missing fields, wrong field types or mismatched tags", async () => {
+  const warning = budgetWebhook("warning");
+  const exceeded = budgetWebhook("exceeded");
+  for (const event of [
+    { ...warning, budget: {} },
+    { ...warning, alert: {} },
+    { ...warning, alert: null },
+    { ...warning, alert: { ...warning.alert, kind: "exceeded" } },
+    { ...exceeded, alert: { ...exceeded.alert, kind: "warning" } },
+    { ...warning, budget: { ...warning.budget, agent_id: undefined } },
+    { ...warning, budget: { ...warning.budget, principal_id: 1 } },
+    { ...warning, budget: { ...warning.budget, reset_day: "1" } },
+    { ...exceeded, alert: { ...exceeded.alert, observed_amount: 25.75 } },
+  ]) {
+    const raw = JSON.stringify(event);
+    await assert.rejects(webhooks.unwrap(raw, headers(raw), secret), {
+      name: "WebhookVerificationError",
+      reason: "invalid_payload",
+    });
+  }
+});
+
 test("unwrap rejects byte changes, malformed keys, expired/future timestamps and signed invalid JSON", async (t) => {
   const raw = JSON.stringify(payload);
   const now = Math.floor(Date.now() / 1000);

@@ -13,14 +13,17 @@ const key = (type, name) => `${type}[${quote(name)}]`;
 const tagValue = (schema) =>
   schema?.const ?? (schema?.enum?.length === 1 ? schema.enum[0] : undefined);
 
-const multiAnyOf = (schema) =>
-  schema.anyOf?.filter((part) => part.type !== "null").length > 1;
-function countAlternatives(schema) {
+const tagValues = (schema) =>
+  schema?.const !== undefined ? [schema.const] : (schema?.enum ?? []);
+const multiAnyOf = (schema, includeNullable) =>
+  schema.anyOf?.filter((part) => includeNullable || part.type !== "null")
+    .length > 1;
+function countAlternatives(schema, includeNullable = false) {
   if (!schema || typeof schema !== "object") return 0;
   return (
-    Number(schema.oneOf?.length > 1 || multiAnyOf(schema)) +
+    Number(schema.oneOf?.length > 1 || multiAnyOf(schema, includeNullable)) +
     Object.values(schema).reduce(
-      (count, child) => count + countAlternatives(child),
+      (count, child) => count + countAlternatives(child, includeNullable),
       0,
     )
   );
@@ -31,8 +34,9 @@ function countAlternatives(schema) {
 // generator's branch list or casts to the generated union.
 function branchType(schema, refType) {
   if (schema.$ref) return refType(schema.$ref.split("/").at(-1));
-  if (schema.anyOf)
-    return schema.anyOf
+  const alternatives = schema.anyOf ?? schema.oneOf;
+  if (alternatives)
+    return alternatives
       .map((branch) => branchType(branch, refType))
       .join(" | ");
   if (schema.const !== undefined) return quote(schema.const);
@@ -132,26 +136,38 @@ test("raw HTTP and stream alternatives are compatible and narrow without casts i
       }
     }`);
   }
+  let nullableTested = 0;
   function scanner(defs, refType) {
     const definition = (branch) =>
       branch.$ref ? defs[branch.$ref.split("/").at(-1)] : branch;
-    function walk(schema, actual, label) {
+    function walk(schema, actual, label, includeNullable = false) {
       if (!schema) return;
       if (schema.oneOf?.length > 1) {
         assert.ok(schema.discriminator, `${label}: classify untagged oneOf`);
         const field = schema.discriminator.propertyName;
-        const branches = schema.oneOf.map((branch) => {
-          const tag = tagValue(definition(branch).properties[field]);
-          assert.notEqual(
+        const branches = schema.oneOf.flatMap((branch) => {
+          const tags = tagValues(definition(branch).properties[field]);
+          assert.ok(tags.length, `${label}: missing literal for ${field}`);
+          return tags.map((tag) => ({
             tag,
-            undefined,
-            `${label}: missing literal for ${field}`,
-          );
-          return { tag, type: branchType(branch, refType) };
+            type: branchType(branch, refType),
+          }));
         });
+        assert.equal(
+          new Set(branches.map(({ tag }) => tag)).size,
+          branches.length,
+          label,
+        );
+        if (schema.discriminator.mapping)
+          assert.deepEqual(
+            Object.keys(schema.discriminator.mapping).sort(),
+            branches.map(({ tag }) => tag).sort(),
+            label,
+          );
         tagged(label, actual, field, branches);
       }
-      if (multiAnyOf(schema)) {
+      if (multiAnyOf(schema, includeNullable)) {
+        if (!multiAnyOf(schema, false)) nullableTested++;
         const constrained =
           schema.properties &&
           schema.anyOf.every(
@@ -174,75 +190,104 @@ test("raw HTTP and stream alternatives are compatible and narrow without casts i
             ? []
             : [{ shape: definition(branch), type: names[index] }],
         );
-        const field = Object.keys(variants[0]?.shape.properties ?? {}).find(
-          (name) => {
-            const tags = variants.map(({ shape }) =>
-              tagValue(shape.properties?.[name]),
-            );
-            return (
-              tags.every((tag) => tag !== undefined) &&
-              new Set(tags).size === tags.length
-            );
-          },
-        );
-        if (field) {
-          const omitted = variants.filter(
-            ({ shape }) => !shape.required?.includes(field),
+        if (variants.length > 1) {
+          const field = Object.keys(variants[0]?.shape.properties ?? {}).find(
+            (name) => {
+              const tags = variants.map(({ shape }) =>
+                tagValue(shape.properties?.[name]),
+              );
+              return (
+                tags.every((tag) => tag !== undefined) &&
+                new Set(tags).size === tags.length
+              );
+            },
           );
-          checks.push(`function narrowAny${n}(input: NonNullable<Actual${n}>) {
+          if (field) {
+            const omitted = variants.filter(
+              ({ shape }) => !shape.required?.includes(field),
+            );
+            checks.push(`function narrowAny${n}(input: NonNullable<Actual${n}>) {
             switch(input[${quote(field)}]) {
               ${variants.map(({ shape, type }) => `case ${quote(tagValue(shape.properties[field]))}: { const branch: ${type} = input; return branch; }`).join("\n")}
               ${omitted.length ? `case undefined: { const branch: ${omitted.map(({ type }) => type).join(" | ")} = input; return branch; }` : ""}
               default: { const exhaustive: never = input; return exhaustive; }
             }
           }`);
-        } else {
-          for (const [index, { shape, type }] of variants.entries()) {
-            const field = shape.required?.find((name) =>
-              variants.every(
-                (variant, i) =>
-                  i === index ||
-                  (variant.shape.properties &&
-                    !Object.hasOwn(variant.shape.properties, name)),
-              ),
-            );
-            if (field)
-              checks.push(`function byField${n}_${index}(input: NonNullable<Actual${n}>) {
+          } else {
+            for (const [index, { shape, type }] of variants.entries()) {
+              const field = shape.required?.find((name) =>
+                variants.every(
+                  (variant, i) =>
+                    i === index ||
+                    (variant.shape.properties &&
+                      !Object.hasOwn(variant.shape.properties, name)),
+                ),
+              );
+              if (field)
+                checks.push(`function byField${n}_${index}(input: NonNullable<Actual${n}>) {
               if (${quote(field)} in input) { const branch: ${type} = input; return branch; }
             }`);
+            }
           }
         }
       }
       for (const [name, child] of Object.entries(schema.properties ?? {}))
-        walk(child, key(`NonNullable<${actual}>`, name), `${label}.${name}`);
+        walk(
+          child,
+          key(`NonNullable<${actual}>`, name),
+          `${label}.${name}`,
+          includeNullable,
+        );
       if (schema.items)
-        walk(schema.items, `ElementOf<${actual}>`, `${label}[]`);
+        walk(
+          schema.items,
+          `ElementOf<${actual}>`,
+          `${label}[]`,
+          includeNullable,
+        );
       // A nullable union often wraps a tagged oneOf.
       if (schema.anyOf?.filter((part) => part.type !== "null").length === 1)
         walk(
           schema.anyOf.find((part) => part.type !== "null"),
           `NonNullable<${actual}>`,
           `${label} (non-null)`,
+          includeNullable,
         );
     }
     return walk;
   }
   const httpRef = (name) => key("Http", name);
   const walkHttp = scanner(http.components.schemas, httpRef);
+  // Include single non-null alternatives on the new 0.23 wire surfaces.
+  // Across the rest of the API this matrix focuses on structural alternatives;
+  // PATCH nullability is separately verified from raw request schemas.
+  const releaseModels = new Set([
+    "Budget",
+    "BudgetCreate",
+    "BudgetPage",
+    "BudgetUpdate",
+    "ConnectionSelection",
+    "ConnectorConfig",
+    "DiscoverySource",
+    "McpConfig",
+  ]);
   for (const [name, schema] of Object.entries(http.components.schemas))
-    walkHttp(schema, httpRef(name), name);
+    walkHttp(schema, httpRef(name), name, releaseModels.has(name));
   for (const id of Object.keys(overlay.operations)) {
     const route = overlay.operations[id];
     const operation = http.paths[route.path][route.method.toLowerCase()];
     assert.equal(operation.operationId, id);
     const op = key("operations", id);
     for (const parameter of operation.parameters ?? []) {
-      if (parameter.in !== "query") continue;
-      const params = `NonNullable<${op}["parameters"]["query"]>`;
+      const budget = route.node[0] === "budgets";
+      if (parameter.in !== "query" && !(budget && parameter.in === "header"))
+        continue;
+      const params = `NonNullable<${op}["parameters"][${quote(parameter.in)}]>`;
       walkHttp(
         parameter.schema,
         key(params, parameter.name),
-        `${id}.query.${parameter.name}`,
+        `${id}.${parameter.in}.${parameter.name}`,
+        budget,
       );
     }
     for (const [media, { schema }] of Object.entries(
@@ -261,16 +306,37 @@ test("raw HTTP and stream alternatives are compatible and narrow without casts i
           `${id}.response.${status}.${media}`,
         );
   }
-  assert.equal(tested, countAlternatives(http), "HTTP union inventory");
+  assert.equal(countAlternatives(http), 97, "HTTP structural union count");
+  assert.equal(
+    tested - nullableTested,
+    countAlternatives(http),
+    "HTTP union inventory",
+  );
+  const nullableStart = nullableTested;
   const sessionStart = tested;
   const sessionRef = (name) => key("SessionStreamSchemas", name);
   const walkSession = scanner(session.$defs, sessionRef);
   for (const [name, schema] of Object.entries(session.$defs))
-    walkSession(schema, sessionRef(name), `Session.${name}`);
+    walkSession(
+      schema,
+      sessionRef(name),
+      `Session.${name}`,
+      name === "ConnectionSelection",
+    );
   assert.equal(
-    tested - sessionStart,
+    tested - sessionStart - (nullableTested - nullableStart),
     countAlternatives(session),
     "Session union inventory",
+  );
+  assert.equal(
+    countAlternatives(session),
+    21,
+    "Session structural union count",
+  );
+  assert.equal(
+    nullableTested - nullableStart,
+    2,
+    "Session selection nullability inventory",
   );
   tagged(
     "Session SSE envelope",
@@ -327,7 +393,7 @@ test("raw HTTP and stream alternatives are compatible and narrow without casts i
   const realtimeRef = (name) => key('Realtime["schemas"]', name);
   const walkRealtime = scanner(realtime.$defs, realtimeRef);
   for (const [name, schema] of Object.entries(realtime.$defs))
-    walkRealtime(schema, realtimeRef(name), `Realtime.${name}`);
+    walkRealtime(schema, realtimeRef(name), `Realtime.${name}`, true);
   const ready = realtime.server_frames.ready.oneOf.map((branch) =>
     branchType(branch, realtimeRef),
   );
@@ -342,7 +408,7 @@ test("raw HTTP and stream alternatives are compatible and narrow without casts i
   }`);
   assert.equal(
     tested - realtimeStart,
-    countAlternatives(realtime),
+    countAlternatives(realtime, true),
     "Realtime union inventory",
   );
   tagged(
@@ -354,7 +420,7 @@ test("raw HTTP and stream alternatives are compatible and narrow without casts i
         ? frame.oneOf
             .map((branch) => branchType(branch, realtimeRef))
             .join(" | ")
-        : frame.properties?.type?.const === tag
+        : frame.$ref
           ? `Omit<${branchType(frame, realtimeRef)}, "type"> & { type: ${quote(tag)} }`
           : branchType(frame, realtimeRef);
       return { tag, type };

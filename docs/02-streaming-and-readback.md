@@ -65,3 +65,19 @@ for (const changed of applyItemPatch(items, delta.data.item)) {
 ```
 
 `applyItemPatch` returns only changed items and leaves its input map untouched. When an append targets a field backed by `content_refs`, keep the reference and its preview until a `set`, `unset`, or a new snapshot replaces it. A `tool_call` in `waiting` state is awaiting a response; its Run can already have reached the `waiting` outcome.
+
+## Observe desktop overlays
+
+Realtime connections emit `desktop_overlay` events when Service publishes an overlay snapshot. Render each snapshot as a replacement, including snapshots with an empty `items` list.
+
+```ts
+for await (const event of connection) {
+  if (event.type !== "desktop_overlay") continue;
+  const { items, target, virtual_cursor, ttl_ms } = event.snapshot;
+  renderOverlay({ items, target, virtual_cursor, ttl_ms });
+}
+```
+
+Switch on `item.kind` for point, label, box, ellipse, and arrow annotations. Box and ellipse both carry `OverlayShape` geometry. `target`, `virtual_cursor`, and `ttl_ms` may be `null`.
+
+Thread and Session SSE carry the same live observation in `delta.data.event` as AG-UI `CUSTOM` with `name: "a13n.desktop.overlay"`. The snapshot is in `value.event.payload`. Narrow the custom payload before using it in your renderer. An overlay is a live observation; it does not become a committed display Item.
