@@ -18,4 +18,6 @@ A Session connection never supplies a Thread replay cursor. Optional reconnect s
 
 `realtime.availability` reads admission capabilities; `createSession` produces a single-use connection ticket with preallocated identities. The SDK redeems the ticket using the Service's WebSocket path and `a13n.realtime.v1` plus the ticket as subprotocols. Core WebSocket mode exchanges mono PCM16LE bytes and typed JSON control. Browser WebRTC uses an audio-only SDP offer, ordered accepted/answer/ready control frames, and native media readiness. The browser module owns its peer, not caller-provided microphone tracks.
 
+`desktop_overlay` is a typed JSON server frame carrying a `DesktopOverlaySnapshot`; both `box` and `ellipse` select `OverlayShape`. Thread and Session streams preserve the corresponding AG-UI `CUSTOM` event named `a13n.desktop.overlay`. These transient observations do not produce a committed Item patch.
+
 `stop()` requests the remote stop; `close()` ends local transport. Run GET readback supplies the durable outcome when the socket drops without a `sealed` frame. Ticket redemption and retry eligibility remain Service-owned.

@@ -176,7 +176,7 @@ test("every callable route follows the raw contract and the overlay workspace, h
         );
       }
     }
-    assert.equal(scoped, 371);
+    assert.equal(scoped, 377);
     assert.deepEqual(deviceOps.sort(), [
       "claim_client_pairing",
       "recognize_client_pairing",

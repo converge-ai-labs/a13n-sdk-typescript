@@ -65,6 +65,32 @@ export interface components {
        */
       type: "interrupt" | "audio_commit";
     };
+    /** DesktopOverlayFrame */
+    DesktopOverlayFrame: {
+      snapshot: components["schemas"]["DesktopOverlaySnapshot"];
+      /**
+       * Type
+       * @default desktop_overlay
+       * @constant
+       */
+      type: "desktop_overlay";
+    };
+    /** DesktopOverlaySnapshot */
+    DesktopOverlaySnapshot: {
+      /** Items */
+      items: (
+        | components["schemas"]["OverlayPoint"]
+        | components["schemas"]["OverlayLabel"]
+        | components["schemas"]["OverlayShape"]
+        | components["schemas"]["OverlayArrow"]
+      )[];
+      /** Revision */
+      revision: number;
+      target: components["schemas"]["OverlayTarget"] | null;
+      /** Ttl Ms */
+      ttl_ms: number | null;
+      virtual_cursor: components["schemas"]["OverlayCursor"] | null;
+    };
     /** Draining */
     Draining: {
       /**
@@ -193,6 +219,99 @@ export interface components {
            */
           type: "input";
         };
+    /** OverlayArrow */
+    OverlayArrow: {
+      /** Id */
+      id: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "arrow";
+      label: components["schemas"]["_OverlayLabel"] | null;
+      /**
+       * Tone
+       * @enum {string}
+       */
+      tone: "accent" | "info" | "warning" | "success";
+      x1: components["schemas"]["_OverlayCoordinate"];
+      x2: components["schemas"]["_OverlayCoordinate"];
+      y1: components["schemas"]["_OverlayCoordinate"];
+      y2: components["schemas"]["_OverlayCoordinate"];
+    };
+    /** OverlayCursor */
+    OverlayCursor: {
+      /** Action */
+      action: string;
+      x: components["schemas"]["_OverlayCoordinate"];
+      y: components["schemas"]["_OverlayCoordinate"];
+    };
+    /** OverlayLabel */
+    OverlayLabel: {
+      /** Id */
+      id: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "label";
+      label: components["schemas"]["_OverlayLabel"] | null;
+      text: components["schemas"]["_OverlayLabel"];
+      /**
+       * Tone
+       * @enum {string}
+       */
+      tone: "accent" | "info" | "warning" | "success";
+      x: components["schemas"]["_OverlayCoordinate"];
+      y: components["schemas"]["_OverlayCoordinate"];
+    };
+    /** OverlayPoint */
+    OverlayPoint: {
+      /** Id */
+      id: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "point";
+      label: components["schemas"]["_OverlayLabel"] | null;
+      /**
+       * Tone
+       * @enum {string}
+       */
+      tone: "accent" | "info" | "warning" | "success";
+      x: components["schemas"]["_OverlayCoordinate"];
+      y: components["schemas"]["_OverlayCoordinate"];
+    };
+    /** OverlayShape */
+    OverlayShape: {
+      height: components["schemas"]["_OverlayCoordinate"];
+      /** Id */
+      id: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "box" | "ellipse";
+      label: components["schemas"]["_OverlayLabel"] | null;
+      /**
+       * Tone
+       * @enum {string}
+       */
+      tone: "accent" | "info" | "warning" | "success";
+      width: components["schemas"]["_OverlayCoordinate"];
+      x: components["schemas"]["_OverlayCoordinate"];
+      y: components["schemas"]["_OverlayCoordinate"];
+    };
+    /** OverlayTarget */
+    OverlayTarget: {
+      /** Mount */
+      mount: string | null;
+      /** Share Epoch */
+      share_epoch: number;
+      /** Target Id */
+      target_id: string | null;
+    };
     /** PCMReady */
     PCMReady: {
       /**
@@ -309,6 +428,8 @@ export interface components {
        */
       type: "ready";
     };
+    _OverlayCoordinate: number;
+    _OverlayLabel: string;
     ServerFrame:
       | components["schemas"]["Accepted"]
       | components["schemas"]["WebRTCAnswer"]
@@ -318,6 +439,7 @@ export interface components {
           /** @constant */
           type: "barge_in";
         }
+      | components["schemas"]["DesktopOverlayFrame"]
       | components["schemas"]["Draining"]
       | components["schemas"]["Ending"]
       | components["schemas"]["ErrorFrame"]
@@ -362,6 +484,7 @@ export const realtimeServerTypes = [
   "approval_expired",
   "approval_required",
   "barge_in",
+  "desktop_overlay",
   "draining",
   "ending",
   "error",

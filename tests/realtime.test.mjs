@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { Client, UnexpectedResponseError } from "../dist/index.js";
 import { connect as connectBrowser } from "../dist/realtime/browser.js";
+import { overlaySnapshots } from "./fixtures/desktop-overlay.mjs";
 
 const ready = {
   type: "ready",
@@ -122,6 +123,34 @@ test("Realtime presents ticket subprotocol, receives PCM, sends controls and rea
     { type: "stop" },
   ]);
   assert.equal(requests.length, 1);
+});
+
+test("Realtime delivers desktop overlays as typed server frames between other messages", async () => {
+  const client = service();
+  const socket = new Socket();
+  const connection = await client.realtime.connect(ticket, {
+    webSocket: () => {
+      queueMicrotask(() => {
+        socket.open();
+        socket.frame(accepted);
+        socket.frame({ ...ready, audio_hz: 24000 });
+      });
+      return socket;
+    },
+  });
+  try {
+    const events = connection[Symbol.asyncIterator]();
+    await events.next();
+    await events.next();
+    for (const snapshot of overlaySnapshots) {
+      const frame = { type: "desktop_overlay", snapshot };
+      socket.frame(frame);
+      assert.deepEqual((await events.next()).value, frame);
+    }
+  } finally {
+    connection.close();
+    client.close();
+  }
 });
 
 test("Realtime rejects the wrong ready variant before opening the PCM connection", async () => {

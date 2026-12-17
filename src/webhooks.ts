@@ -1,5 +1,5 @@
 import { A13nError, isRecord } from "./errors.js";
-import type { OccurrenceSummary, RunStatus } from "./public-models.js";
+import type { Budget, OccurrenceSummary, RunStatus } from "./public-models.js";
 
 type BaseEvent = {
   id: string;
@@ -29,6 +29,34 @@ interface RunEventFields {
     failure: unknown;
   } | null;
 }
+type BudgetAlertKind = "warning" | "exceeded";
+type BudgetWebhookEvent<K extends BudgetAlertKind> = {
+  type: `budget.${K}`;
+  budget: Pick<
+    Budget,
+    | "id"
+    | "scope"
+    | "agent_id"
+    | "principal_id"
+    | "metric"
+    | "mode"
+    | "period"
+    | "timezone"
+    | "reset_day"
+    | "reset_hour"
+  >;
+  alert: {
+    id: string;
+    kind: K;
+    period_start: string;
+    period_end: string;
+    threshold_percent: number;
+    limit_amount: string;
+    observed_amount: string;
+    unpriced_requests: number;
+  };
+};
+
 export type WebhookEvent = BaseEvent &
   (
     | ({ type: `run.${string}` | `run_attempt.${string}` } & RunEventFields)
@@ -45,6 +73,8 @@ export type WebhookEvent = BaseEvent &
         };
       }
     | { type: `occurrence.${string}`; occurrence: OccurrenceSummary }
+    | BudgetWebhookEvent<"warning">
+    | BudgetWebhookEvent<"exceeded">
   );
 export class WebhookVerificationError extends A13nError {
   constructor(reason: string, message: string) {
@@ -53,6 +83,35 @@ export class WebhookVerificationError extends A13nError {
 }
 function base64(value: string): Uint8Array<ArrayBuffer> {
   return Uint8Array.from(atob(value), (character) => character.charCodeAt(0));
+}
+
+function validBudgetAlert(
+  budget: unknown,
+  alert: unknown,
+  kind: BudgetAlertKind,
+): boolean {
+  return (
+    isRecord(budget) &&
+    typeof budget.id === "string" &&
+    typeof budget.scope === "string" &&
+    (budget.agent_id === null || typeof budget.agent_id === "string") &&
+    (budget.principal_id === null || typeof budget.principal_id === "string") &&
+    typeof budget.metric === "string" &&
+    typeof budget.mode === "string" &&
+    typeof budget.period === "string" &&
+    typeof budget.timezone === "string" &&
+    (budget.reset_day === null || Number.isSafeInteger(budget.reset_day)) &&
+    Number.isSafeInteger(budget.reset_hour) &&
+    isRecord(alert) &&
+    alert.kind === kind &&
+    typeof alert.id === "string" &&
+    typeof alert.period_start === "string" &&
+    typeof alert.period_end === "string" &&
+    Number.isSafeInteger(alert.threshold_percent) &&
+    typeof alert.limit_amount === "string" &&
+    typeof alert.observed_amount === "string" &&
+    Number.isSafeInteger(alert.unpriced_requests)
+  );
 }
 
 /** Verify the raw bytes before parsing JSON. Deduplicate verified deliveries by `delivery_id`. */
@@ -167,7 +226,16 @@ export async function unwrap(
       (payload.attempt === null || isRecord(payload.attempt))
     ) &&
     !(family === "schedule" && isRecord(payload.schedule)) &&
-    !(family === "occurrence" && isRecord(payload.occurrence))
+    !(family === "occurrence" && isRecord(payload.occurrence)) &&
+    !(
+      (payload.type === "budget.warning" ||
+        payload.type === "budget.exceeded") &&
+      validBudgetAlert(
+        payload.budget,
+        payload.alert,
+        payload.type === "budget.warning" ? "warning" : "exceeded",
+      )
+    )
   )
     throw new WebhookVerificationError(
       "invalid_payload",

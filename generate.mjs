@@ -65,6 +65,12 @@ export function projectOperations(document, overlay) {
   return projected;
 }
 
+function stringLiterals(values) {
+  return values.map((value) =>
+    ts.factory.createLiteralTypeNode(ts.factory.createStringLiteral(value)),
+  );
+}
+
 function schemaOptions(schemas) {
   const closed = closedUnionTransform(schemas);
   return {
@@ -126,19 +132,25 @@ function schemaOptions(schemas) {
       const name = options.path?.match(
         /^#\/components\/schemas\/([^/]+)$/,
       )?.[1];
+      // Close the request's enum references without narrowing shared response models.
+      if (name === "BudgetCreate" || name === "BudgetUpdate") {
+        const referenced = schemas[schema.$ref?.split("/").at(-1)];
+        if (referenced?.type === "string" && referenced.enum)
+          return ts.factory.createUnionTypeNode(
+            stringLiterals(referenced.enum),
+          );
+      }
       if (
         name &&
+        // This vocabulary is also a closed request selector in both contracts.
+        name !== "PlatformGroup" &&
         schemas[name]?.type === "string" &&
         schemas[name]?.enum &&
         schema.type === "string" &&
         schema.enum
       )
         return ts.factory.createUnionTypeNode([
-          ...schema.enum.map((value) =>
-            ts.factory.createLiteralTypeNode(
-              ts.factory.createStringLiteral(value),
-            ),
-          ),
+          ...stringLiterals(schema.enum),
           ts.factory.createTypeReferenceNode("OpenString"),
         ]);
     },
@@ -262,15 +274,34 @@ export async function generate({
       "utf8",
     ),
   );
-  const serverFrames = Object.values(realtime.server_frames).map((frame) => {
-    if (!frame.$ref || !frame.properties) return frame;
-    // JSON Schema permits sibling constraints alongside a reference.
-    const base = realtime.$defs[frame.$ref.split("/").at(-1)];
-    return { ...base, properties: { ...base.properties, ...frame.properties } };
-  });
+  const realtimeDefinitions = { ...realtime.$defs };
+  const serverFrames = Object.entries(realtime.server_frames).map(
+    ([tag, frame]) => {
+      if (!frame.$ref) return frame;
+      const name = frame.$ref.split("/").at(-1);
+      const base = realtimeDefinitions[name];
+      // JSON Schema permits sibling constraints alongside a reference.
+      if (frame.properties)
+        return {
+          ...base,
+          properties: { ...base.properties, ...frame.properties },
+        };
+      // The wire routes server frames by type even when a model default makes
+      // that tag optional in its JSON Schema (e.g. desktop_overlay).
+      if (
+        base.properties?.type?.const === tag &&
+        !base.required?.includes("type")
+      )
+        realtimeDefinitions[name] = {
+          ...base,
+          required: [...(base.required ?? []), "type"],
+        };
+      return frame;
+    },
+  );
   const realtimeSchemas = Object.fromEntries(
     Object.entries({
-      ...realtime.$defs,
+      ...realtimeDefinitions,
       ServerFrame: { oneOf: serverFrames },
     }).map(([name, schema]) => {
       // Constraint-only alternatives refine the parent object; they are not

@@ -1,6 +1,20 @@
-# Migrate to the TypeScript SDK for Service 0.20.0
+# Migrate to the TypeScript SDK for Service 0.23.0
 
 Update the SDK and Service together. The callable resource graph and the `agent.run`, `agent.stream`, and `agent.submit` helpers remain the entry points for Agent execution.
+
+## MCP and connector tool names
+
+Service 0.23.0 enables prefixing by default for MCP and connector configurations. Omit `tool_prefix` or set it to `true` to let Service derive a prefix. Set `tool_prefix: false` explicitly where an integration depends on the upstream tool names, or use a string to assign a stable prefix. Check prompts and rules that match tool names after upgrading.
+
+An Agent's `connection_tools` selection can inherit the connection default by omitting `tool_prefix` or passing `null`. Preserve `tool_prefix_explicit` when copying resolved selections from a revision: a string with `tool_prefix_explicit: false` records an inherited prefix. Call `client.agents.toolsets.list({ connectionIds })` to inspect the resolved `default_tool_prefix` and stable `fallback_group_name` of each connection.
+
+## New SDK surfaces
+
+- [Manage periodic budgets](06-generated-resources.md#manage-periodic-budgets) with cursor pages, decimal amounts, and conditional edits and resets.
+- [Configure discovery and audio input](06-generated-resources.md#configure-discovery-and-audio-input) with `platform_groups` and `audio_input.max_audio_bytes`.
+- [Consume desktop overlays](02-streaming-and-readback.md#observe-desktop-overlays) in Realtime and SSE. [Verify budget alerts](07-errors-and-recovery.md#verify-a-lifecycle-webhook) in signed webhook deliveries.
+
+## Earlier Service 0.20.0 changes
 
 | Area                   | Service 0.20.0 migration                                                                                                                                                                                                         |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -16,4 +30,4 @@ Cloudflare deployment listings now support cursor iteration and retain the respo
 
 Input and output types retain their wire distinctions. For example, `PriceComponentInput.price` accepts a number or decimal string, while `PriceComponentOutput.price` is a decimal string. Finding analysis creation uses the native focus filters; analysis readback exposes its scope and trigger.
 
-After the matching SDK release is published, install it with `npm install @converge.ai/a13n@0.20.0`.
+After the matching SDK release is published, install it with `npm install @converge.ai/a13n@0.23.0`.
