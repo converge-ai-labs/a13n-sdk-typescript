@@ -19070,8 +19070,6 @@ export interface components {
        * @enum {string}
        */
       kind: "unlimited";
-      period_usec?: never | undefined;
-      quota_usec?: never | undefined;
     };
     /** UnlimitedMemoryLimit */
     UnlimitedMemoryLimit: {
@@ -19080,7 +19078,6 @@ export interface components {
        * @enum {string}
        */
       kind: "unlimited";
-      bytes?: never | undefined;
     };
     /** UpdateNotices */
     UpdateNotices: {
@@ -25353,7 +25350,9 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
-          /** @description Strong entity tag for the resource version. */
+          /** @description No storage or reuse by HTTP caches. */
+          "Cache-Control"?: string;
+          /** @description Configuration version for If-Match; not a validator of the complete response. */
           ETag?: string;
           [name: string]: unknown;
         };
@@ -25407,7 +25406,9 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
-          /** @description Strong entity tag for the resource version. */
+          /** @description No storage or reuse by HTTP caches. */
+          "Cache-Control"?: string;
+          /** @description Configuration version for If-Match; not a validator of the complete response. */
           ETag?: string;
           [name: string]: unknown;
         };
@@ -25469,7 +25470,9 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
-          /** @description Strong entity tag for the resource version. */
+          /** @description No storage or reuse by HTTP caches. */
+          "Cache-Control"?: string;
+          /** @description Configuration version for If-Match; not a validator of the complete response. */
           ETag?: string;
           [name: string]: unknown;
         };
@@ -25692,7 +25695,9 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
-          /** @description Strong entity tag for the resource version. */
+          /** @description No storage or reuse by HTTP caches. */
+          "Cache-Control"?: string;
+          /** @description Configuration version for If-Match; not a validator of the complete response. */
           ETag?: string;
           [name: string]: unknown;
         };
@@ -25727,7 +25732,9 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
-          /** @description Strong entity tag for the resource version. */
+          /** @description No storage or reuse by HTTP caches. */
+          "Cache-Control"?: string;
+          /** @description Configuration version for If-Match; not a validator of the complete response. */
           ETag?: string;
           [name: string]: unknown;
         };
@@ -26496,7 +26503,9 @@ export interface operations {
       /** @description Successful Response */
       201: {
         headers: {
-          /** @description Strong entity tag for the resource version. */
+          /** @description No storage or reuse by HTTP caches. */
+          "Cache-Control"?: string;
+          /** @description Configuration version for If-Match; not a validator of the complete response. */
           ETag?: string;
           [name: string]: unknown;
         };
@@ -26525,7 +26534,9 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
-          /** @description Strong entity tag for the resource version. */
+          /** @description No storage or reuse by HTTP caches. */
+          "Cache-Control"?: string;
+          /** @description Configuration version for If-Match; not a validator of the complete response. */
           ETag?: string;
           [name: string]: unknown;
         };
@@ -26587,7 +26598,9 @@ export interface operations {
       /** @description Successful Response */
       200: {
         headers: {
-          /** @description Strong entity tag for the resource version. */
+          /** @description No storage or reuse by HTTP caches. */
+          "Cache-Control"?: string;
+          /** @description Configuration version for If-Match; not a validator of the complete response. */
           ETag?: string;
           [name: string]: unknown;
         };

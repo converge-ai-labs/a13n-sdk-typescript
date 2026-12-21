@@ -1,3 +1,4 @@
+import type { OpenString } from "./schema.js";
 export type paths = Record<string, never>;
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1372,7 +1373,8 @@ export interface components {
       | "completed"
       | "skipped"
       | "failed"
-      | "cancelled";
+      | "cancelled"
+      | OpenString;
     /** OccurrenceSummary */
     OccurrenceSummary: {
       /**

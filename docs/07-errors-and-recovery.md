@@ -35,4 +35,4 @@ const event = await webhooks.unwrap(bytes, request.headers, webhookSecret);
 await processOnce(event.delivery_id, event);
 ```
 
-Pass the raw request bytes before JSON parsing. `unwrap` verifies HMAC-SHA256 and a five-minute timestamp window, then returns the typed lifecycle payload. Use `delivery_id` to deduplicate retries and read the current Service resource when delivery ordering matters. For `budget.warning` and `budget.exceeded`, read the budget scope and reset schedule from `event.budget`, and the threshold, period and decimal amounts from `event.alert`.
+Pass the raw request bytes before JSON parsing. `unwrap` verifies HMAC-SHA256 and a five-minute timestamp window, then returns the typed lifecycle payload. The signed payload's `id` must match `Webhook-Id`. Use `delivery_id` to deduplicate retries and read the current Service resource when delivery ordering matters. For `schedule_occurrence.*` events, read the status and completion fields from `event.occurrence`. For `budget.warning` and `budget.exceeded`, read the budget scope and reset schedule from `event.budget`, and the threshold, period and decimal amounts from `event.alert`.

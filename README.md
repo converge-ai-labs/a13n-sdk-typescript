@@ -1,9 +1,9 @@
 # a13n Service SDK for TypeScript
 
-Call a13n Service Agents and manage their resources from Node.js, a Fetch-compatible Edge runtime, or a browser session. The package is ESM, includes TypeScript declarations, and has no runtime dependencies. This SDK targets Service 0.23.0 using a [pinned Service contract snapshot](contract/source.json).
+Call a13n Service Agents and manage their resources from Node.js, a Fetch-compatible Edge runtime, or a browser session. The package is ESM, includes TypeScript declarations, and has no runtime dependencies. Version `1.0.0` targets Service `1.0.0` using a [pinned Service contract snapshot](contract/source.json).
 
 ```bash
-npm install @converge.ai/a13n
+npm install @converge.ai/a13n@1.0.0
 ```
 
 ## Quickstart
@@ -39,4 +39,4 @@ client.close();
 | Verify a lifecycle webhook  | `webhooks.unwrap(rawBody, headers, secret)`                                 |
 | Stream a voice call         | `client.realtime.connect(ticket)` or `@converge.ai/a13n/realtime/browser`   |
 
-Start with the [TypeScript guides](docs/README.md). When upgrading to Service 0.23.0, review the [new MCP and connector tool-prefix default](docs/execution-and-migration.md#mcp-and-connector-tool-names). The [SDK contract](spec/README.md) and [published OpenAPI](openapi.json) describe the resource and wire surfaces. See [Contributing](CONTRIBUTING.md) for generation, checks, and installed-package acceptance.
+Start with the [TypeScript guides](docs/README.md). When upgrading to Service `1.0.0`, follow the [migration guide](docs/execution-and-migration.md) for webhook, Session stream, and tool-name compatibility. The [SDK contract](spec/README.md) and [published OpenAPI](openapi.json) describe the resource and wire surfaces. See [Contributing](CONTRIBUTING.md) for generation, checks, and installed-package acceptance.
