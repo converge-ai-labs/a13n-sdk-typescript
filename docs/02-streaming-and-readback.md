@@ -48,6 +48,8 @@ for await (const frame of client.sessions(sessionId).stream({
 
 A Session connection begins with a snapshot. `snapshot_reset` signals an optional reconnect and the next connection replaces prior unfinished display state. The eight Service frame names are `thread`, `items`, `delta`, `gap`, `interactions`, `app_ready`, `schedule`, and `occurrence`. The SDK preserves every display patch while assembling AG-UI fragments it receives in full. Use `asTextMessage(item)` to read `citations` from a committed text Item.
 
+For an `occurrence` frame, read `frame.data.occurrence.status`. Preserve unrecognized nonempty status strings when building displays or storing observations. The SDK continues reading after those frames and raises `UnexpectedResponseError` for a missing, empty, or non-string status.
+
 For Thread-level observation, use `client.threads(threadId).stream()`. Its cursor is a Redis stream entry ID; optional `run` and `position` describe the caller's covered output. This cursor belongs to the Thread protocol only.
 
 ## Apply display changes

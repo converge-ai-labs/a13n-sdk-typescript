@@ -69,7 +69,7 @@ test("versions preserve canonical stable and RC identities", () => {
   assert(compareVersions("1.0.0", "1.0.0-rc.99") > 0);
 });
 
-for (const version of ["1.2.3", "1.2.3-rc.4"])
+for (const version of ["1.0.0", "1.0.0-rc.1"])
   test(`ephemeral ${version} changes only npm root versions`, (t) => {
     const directory = temporary(t);
     const originals = new Map();
@@ -77,10 +77,16 @@ for (const version of ["1.2.3", "1.2.3-rc.4"])
       copyFileSync(join(root, name), join(directory, name));
       originals.set(name, readFileSync(join(directory, name), "utf8"));
     }
-    assert.deepEqual(prepareVersion(directory, version), [
-      "package.json",
-      "package-lock.json",
-    ]);
+    const result = spawnSync(
+      process.execPath,
+      [
+        join(root, "scripts/prepare-release-version.mjs"),
+        "a13n-typescript",
+        version,
+      ],
+      { cwd: directory, encoding: "utf8" },
+    );
+    assert.equal(result.status, 0, result.stderr);
     for (const name of originals.keys())
       assert.equal(
         JSON.parse(readFileSync(join(directory, name))).version,
@@ -186,14 +192,14 @@ test("notes retain labels, exclusions, escaping, manual notes and PR references"
   assert.equal(queries, 1);
 });
 
-test("first-parent root scope excludes branch details and unreachable comparison tags", (t) => {
+test("1.0.0 release dry-run uses the prior stable tag and only first-parent changes", (t) => {
   const directory = repository(t);
-  git(directory, "tag", releaseTag("1.0.0"));
+  git(directory, "tag", releaseTag("0.23.0"));
   git(directory, "checkout", "-qb", "unmerged");
   writeFileSync(join(directory, "other.txt"), "other\n");
   git(directory, "add", ".");
   git(directory, "commit", "-qm", "Unmerged");
-  git(directory, "tag", releaseTag("1.9.0"));
+  git(directory, "tag", releaseTag("0.99.0"));
   git(directory, "checkout", "-q", "main");
   git(directory, "checkout", "-qb", "feature");
   writeFileSync(join(directory, "README.md"), "Feature\n");
@@ -208,25 +214,26 @@ test("first-parent root scope excludes branch details and unreachable comparison
     "feat: reviewed root change",
     "feature",
   );
-  git(directory, "tag", releaseTag("2.0.0"));
+  const current = releaseTag("1.0.0");
+  const previous = releaseTag("0.23.0");
+  git(directory, "tag", releaseTag("1.0.0-rc.1"));
+  git(directory, "tag", current);
   assert.deepEqual(
-    collectChanges(directory, releaseTag("1.0.0"), releaseTag("2.0.0")).map(
+    collectChanges(directory, previous, current).map(
       (change) => change.subject,
     ),
     ["feat: reviewed root change"],
   );
-  const tags = git(directory, "tag", "--merged", releaseTag("2.0.0")).split(
-    "\n",
-  );
-  assert(!tags.includes(releaseTag("1.9.0")));
-  assert.equal(previousTag("2.0.0", tags), releaseTag("1.0.0"));
+  const tags = git(directory, "tag", "--merged", current).split("\n");
+  assert(!tags.includes(releaseTag("0.99.0")));
+  assert.equal(previousTag("1.0.0", tags), previous);
   const preview = spawnSync(
     process.execPath,
     [
       join(root, "scripts/create-github-release.mjs"),
       "a13n-typescript",
-      "2.0.0",
-      "Release",
+      "1.0.0",
+      "a13n SDK for TypeScript 1.0.0",
       "--dry-run",
     ],
     {
@@ -236,7 +243,12 @@ test("first-parent root scope excludes branch details and unreachable comparison
     },
   );
   assert.equal(preview.status, 0, preview.stderr);
-  assert(preview.stdout.includes("reviewed root change"));
+  assert.match(preview.stdout, /reviewed root change/);
+  assert.ok(
+    preview.stdout.includes(
+      `/compare/${encodeURIComponent(previous)}...${encodeURIComponent(current)}`,
+    ),
+  );
 });
 
 test("npm guard rejects regression and uncertainty but allows missing latest and definite first publish", () => {
@@ -245,22 +257,22 @@ test("npm guard rejects regression and uncertainty but allows missing latest and
     stdout: JSON.stringify(value),
     stderr: "",
   });
-  checkLatest("1.1.0", success({ latest: "1.0.0" }));
+  checkLatest("1.0.0", success({ latest: "0.23.0" }));
   checkLatest("1.0.0", success({ rc: "1.0.0-rc.1" }));
   checkLatest("1.0.0", () => ({
     status: 1,
     stdout: JSON.stringify({ error: { code: "E404" } }),
   }));
-  for (const latest of ["1.1.0", "2.0.0", "broken", 123])
-    assert.throws(() => checkLatest("1.1.0", success({ latest })));
+  for (const latest of ["1.0.0", "1.1.0", "broken", 123])
+    assert.throws(() => checkLatest("1.0.0", success({ latest })));
   for (const code of ["E401", "E503", "EAI_AGAIN"])
     assert.throws(() =>
-      checkLatest("1.1.0", () => ({
+      checkLatest("1.0.0", () => ({
         status: 1,
         stdout: JSON.stringify({ error: { code } }),
       })),
     );
-  assert.throws(() => checkLatest("1.1.0", success([])));
+  assert.throws(() => checkLatest("1.0.0", success([])));
   checkLatest("1.0.0-rc.1", () => {
     throw new Error("RC must not inspect latest");
   });

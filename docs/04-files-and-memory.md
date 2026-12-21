@@ -30,3 +30,5 @@ await file.replace({ content: "Updated notes" }, { ifMatch: existing.etag });
 ```
 
 A Memory file's ETag uses its stable file ID and version. Use the Thread's ETag for mutations of Memory mounts on that Thread. Managed Memory Spaces are available under `client.memories.spaces`; Session configuration selects bindings to those Spaces.
+
+Memory, Memory Space, and standalone organization policy views send `Cache-Control: no-store`. Use their `etag` for `If-Match` on configuration writes. Read the current view again to refresh independently changing fields.

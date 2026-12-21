@@ -14,6 +14,8 @@ A `RunStream` presents typed Thread events for the exact consumed-entry Run. `te
 
 A Session connection never supplies a Thread replay cursor. Optional reconnect surfaces `snapshot_reset` before opening the next fresh snapshot, with capped jitter or Service `Retry-After`. Invalid frames and terminal client refusals stop reconnection. The parser checks envelope shape, assembles `a13n.stream.fragment` using bounded per-Run state, preserves typed AG-UI and citations, and wraps unrecognized AG-UI events without losing their raw data. Read Items for a Run that sealed during a gap. Thread and Session deltas carry an `ItemPatch` or `null` independently of their raw event. `applyItemPatch` applies ordered creation and update changes to caller-owned Items, returns only changed Items, and keeps referenced previews until a set, unset, or snapshot replaces them. Missing Item or text bases are protocol errors; recover from an Items snapshot.
 
+An `occurrence` frame preserves every nonempty string in `data.occurrence.status`, including values outside the current vocabulary. A missing, empty, or non-string status raises `UnexpectedResponseError` and stops the Session reader without reconnecting.
+
 ## Realtime
 
 `realtime.availability` reads admission capabilities; `createSession` produces a single-use connection ticket with preallocated identities. The SDK redeems the ticket using the Service's WebSocket path and `a13n.realtime.v1` plus the ticket as subprotocols. Core WebSocket mode exchanges mono PCM16LE bytes and typed JSON control. Browser WebRTC uses an audio-only SDP offer, ordered accepted/answer/ready control frames, and native media readiness. The browser module owns its peer, not caller-provided microphone tracks.

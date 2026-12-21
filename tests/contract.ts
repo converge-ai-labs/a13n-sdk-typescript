@@ -29,7 +29,9 @@ import {
   type OutputSchema,
   type AGUIEvent,
   type InboxEntryHandle,
+  type OccurrenceStatus,
   type SessionStreamEvent,
+  type WebhookEvent,
   isTextCitationsEvent,
   isA13nError,
   webhooks,
@@ -93,6 +95,12 @@ export async function contract(
   const session = client.sessions("s").stream({ reconnect: true });
   for await (const frame of session) {
     const typed: SessionStreamEvent = frame;
+    if (typed.type === "occurrence") {
+      const futureStreamStatus: typeof typed.data.occurrence.status =
+        "deferred";
+      const futureHttpStatus: OccurrenceStatus = futureStreamStatus;
+      void futureHttpStatus;
+    }
     if (typed.type === "delta") {
       const changed: DisplayItem[] = applyItemPatch(display, typed.data.item);
       for (const item of changed) display.set(item.id, item);
@@ -150,6 +158,17 @@ export async function contract(
   void native.next_cursor;
   const webhook = await webhooks.unwrap(bytes, {}, "whsec_x");
   webhook.delivery_id.toUpperCase();
+  if (webhook.type === "schedule_occurrence.submitted") {
+    const submitted: Extract<
+      WebhookEvent,
+      { type: `schedule_occurrence.${string}` }
+    > = webhook;
+    submitted.occurrence.id.toUpperCase();
+    // @ts-expect-error The webhook carries the wire summary without an HTTP ETag.
+    void submitted.occurrence.etag;
+  }
+  if (webhook.type === "run_attempt.leased") webhook.attempt.id.toUpperCase();
+  if (webhook.type === "run.completed") webhook.attempt?.id.toUpperCase();
   if (isTextCitationsEvent(event)) {
     const citations: TextCitationsEvent = event;
     citations.value.event.message_id.toUpperCase();

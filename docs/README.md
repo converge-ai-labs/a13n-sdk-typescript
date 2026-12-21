@@ -1,6 +1,6 @@
 # TypeScript SDK guide
 
-The [quickstart](../README.md#quickstart) starts a conversation with an existing Agent. Follow the guide for your next task.
+The [quickstart](../README.md#quickstart) starts a conversation with an existing Agent using SDK `1.0.0` and Service `1.0.0`. Follow the guide for your next task.
 
 | Task                                                           | Guide                                                     |
 | -------------------------------------------------------------- | --------------------------------------------------------- |

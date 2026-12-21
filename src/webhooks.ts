@@ -1,5 +1,10 @@
 import { A13nError, isRecord } from "./errors.js";
-import type { Budget, OccurrenceSummary, RunStatus } from "./public-models.js";
+import type {
+  Budget,
+  OccurrenceSummary,
+  RunStatus,
+  ScheduleOrigin,
+} from "./public-models.js";
 
 type BaseEvent = {
   id: string;
@@ -18,16 +23,16 @@ interface RunEventFields {
     trigger: string;
     wait_reason: string | null;
     failure: unknown;
-    schedule_origin?: { schedule_id: string; occurrence_id: string } | null;
+    schedule_origin: ScheduleOrigin | null;
   };
-  attempt: {
-    id: string;
-    number: number;
-    status: string;
-    start_reason: string;
-    yield_reason: string | null;
-    failure: unknown;
-  } | null;
+}
+interface Attempt {
+  id: string;
+  number: number;
+  status: string;
+  start_reason: string;
+  yield_reason: string | null;
+  failure: unknown;
 }
 type BudgetAlertKind = "warning" | "exceeded";
 type BudgetWebhookEvent<K extends BudgetAlertKind> = {
@@ -59,7 +64,8 @@ type BudgetWebhookEvent<K extends BudgetAlertKind> = {
 
 export type WebhookEvent = BaseEvent &
   (
-    | ({ type: `run.${string}` | `run_attempt.${string}` } & RunEventFields)
+    | (RunEventFields & { type: `run.${string}`; attempt: Attempt | null })
+    | (RunEventFields & { type: `run_attempt.${string}`; attempt: Attempt })
     | {
         type: `schedule.${string}`;
         schedule: {
@@ -72,7 +78,10 @@ export type WebhookEvent = BaseEvent &
           version: number;
         };
       }
-    | { type: `occurrence.${string}`; occurrence: OccurrenceSummary }
+    | {
+        type: `schedule_occurrence.${string}`;
+        occurrence: Omit<OccurrenceSummary, "etag">;
+      }
     | BudgetWebhookEvent<"warning">
     | BudgetWebhookEvent<"exceeded">
   );
@@ -83,6 +92,15 @@ export class WebhookVerificationError extends A13nError {
 }
 function base64(value: string): Uint8Array<ArrayBuffer> {
   return Uint8Array.from(atob(value), (character) => character.charCodeAt(0));
+}
+
+function validScheduleOrigin(origin: unknown): boolean {
+  return (
+    origin === null ||
+    (isRecord(origin) &&
+      typeof origin.schedule_id === "string" &&
+      typeof origin.occurrence_id === "string")
+  );
 }
 
 function validBudgetAlert(
@@ -218,25 +236,33 @@ export async function unwrap(
       "invalid_payload",
       "Verified webhook payload is missing its lifecycle identity.",
     );
-  const family = payload.type.split(".")[0];
-  if (
-    !(
-      (family === "run" || family === "run_attempt") &&
+  if (payload.id !== id)
+    throw new WebhookVerificationError(
+      "invalid_payload",
+      "Verified webhook payload id must match the Webhook-Id header.",
+    );
+  const [family, action] = payload.type.split(".");
+  const validEvent =
+    action &&
+    (((family === "run" || family === "run_attempt") &&
       isRecord(payload.run) &&
-      (payload.attempt === null || isRecord(payload.attempt))
-    ) &&
-    !(family === "schedule" && isRecord(payload.schedule)) &&
-    !(family === "occurrence" && isRecord(payload.occurrence)) &&
-    !(
-      (payload.type === "budget.warning" ||
+      validScheduleOrigin(payload.run.schedule_origin) &&
+      (isRecord(payload.attempt) ||
+        (family === "run" && payload.attempt === null))) ||
+      (family === "schedule" && isRecord(payload.schedule)) ||
+      (family === "schedule_occurrence" &&
+        isRecord(payload.occurrence) &&
+        typeof payload.occurrence.id === "string" &&
+        typeof payload.occurrence.status === "string" &&
+        payload.occurrence.status.length > 0) ||
+      ((payload.type === "budget.warning" ||
         payload.type === "budget.exceeded") &&
-      validBudgetAlert(
-        payload.budget,
-        payload.alert,
-        payload.type === "budget.warning" ? "warning" : "exceeded",
-      )
-    )
-  )
+        validBudgetAlert(
+          payload.budget,
+          payload.alert,
+          payload.type === "budget.warning" ? "warning" : "exceeded",
+        )));
+  if (!validEvent)
     throw new WebhookVerificationError(
       "invalid_payload",
       "Verified webhook contains an unsupported lifecycle payload.",

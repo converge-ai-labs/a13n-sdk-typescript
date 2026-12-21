@@ -10,7 +10,11 @@ Retries default to two. Only declared safe reads and replay-safe POSTs are eligi
 
 ## Webhooks
 
-`webhooks.unwrap` checks Standard Webhooks headers, the allowed timestamp window, and HMAC-SHA256 over the exact signed bytes using Web Crypto. It accepts multiple supported signatures and returns a typed lifecycle event with the verified delivery ID. `budget.warning` and `budget.exceeded` deliveries carry a `budget` descriptor and an `alert` with thresholds, period bounds and decimal usage amounts. Delivery deduplication belongs to the caller.
+`webhooks.unwrap` checks Standard Webhooks headers, the allowed timestamp window, and HMAC-SHA256 over the exact signed bytes using Web Crypto. It accepts multiple supported signatures and requires the signed payload's `id` to match `Webhook-Id`. The returned `delivery_id` is the verified delivery identity. Delivery deduplication belongs to the caller.
+
+`run_attempt.*` events carry an `attempt`; `run.*` events can carry `attempt: null`. Both require a `run.schedule_origin` of `null` or an object with string `schedule_id` and `occurrence_id` fields.
+
+`schedule_occurrence.*` events carry the wire `occurrence` summary with a string ID and a nonempty string status. The HTTP client's synthesized `etag` is available on HTTP resource responses only. `budget.warning` and `budget.exceeded` events carry a `budget` descriptor and an `alert` with thresholds, period bounds and decimal usage amounts.
 
 ## Verification boundaries
 

@@ -71,6 +71,13 @@ function stringLiterals(values) {
   );
 }
 
+function openStringEnum(values) {
+  return ts.factory.createUnionTypeNode([
+    ...stringLiterals(values),
+    ts.factory.createTypeReferenceNode("OpenString"),
+  ]);
+}
+
 function schemaOptions(schemas) {
   const closed = closedUnionTransform(schemas);
   return {
@@ -149,10 +156,7 @@ function schemaOptions(schemas) {
         schema.type === "string" &&
         schema.enum
       )
-        return ts.factory.createUnionTypeNode([
-          ...stringLiterals(schema.enum),
-          ts.factory.createTypeReferenceNode("OpenString"),
-        ]);
+        return openStringEnum(schema.enum);
     },
   };
 }
@@ -255,6 +259,15 @@ export async function generate({
     {
       defaultNonNullable: false,
       postTransform: closedUnionTransform(definitions),
+      transform(schema, { path }) {
+        // The producer schema lists current values; v1 clients accept future statuses.
+        if (
+          path === "#/components/schemas/OccurrenceStatus" &&
+          schema.type === "string" &&
+          schema.enum
+        )
+          return openStringEnum(schema.enum);
+      },
     },
   );
   const sessionUnion = Object.entries(session.frames)
@@ -264,7 +277,8 @@ export async function generate({
     })
     .join(" | ");
   const sessionContent = await prettier.format(
-    astToString(sessionAst) +
+    'import type { OpenString } from "./schema.js";\n' +
+      astToString(sessionAst) +
       `\nexport type SessionStreamSchemas = components["schemas"];\nexport type SessionStreamFrame = ${sessionUnion};\nexport const sessionFrameFields = ${JSON.stringify(Object.fromEntries(Object.entries(session.frames).map(([name, schema]) => [name, session.$defs[schema.$ref.split("/").at(-1)].required ?? []])))} as const;\n`,
     { parser: "typescript" },
   );

@@ -66,6 +66,13 @@ async function* connection(
       }
       if (type === "gap" && typeof data.run_id === "string")
         fragments.delete(data.run_id);
+      if (
+        type === "occurrence" &&
+        (!isRecord(data.occurrence) ||
+          typeof data.occurrence.status !== "string" ||
+          data.occurrence.status.length === 0)
+      )
+        throw new UnexpectedResponseError("Invalid Session occurrence frame.");
       if (type === "delta") {
         if (
           !isRecord(data.event) ||

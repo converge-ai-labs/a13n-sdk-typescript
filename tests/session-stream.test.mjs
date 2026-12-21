@@ -90,7 +90,7 @@ test("all eight Session frame envelopes preserve service data, assemble citation
       {
         session_id: "session",
         schedule_id: "schedule",
-        occurrence: { id: "occurrence" },
+        occurrence: { id: "occurrence", status: "submitted" },
       },
     ],
   ];
@@ -139,6 +139,42 @@ test("all eight Session frame envelopes preserve service data, assemble citation
     false,
   );
 });
+
+const occurrenceFrame = (occurrence) => ({
+  session_id: "session",
+  schedule_id: "schedule",
+  occurrence,
+});
+
+test("Session stream preserves a future occurrence status and continues on the same connection", async () => {
+  const occurrence = occurrenceFrame({ id: "occurrence", status: "deferred" });
+  const client = clientWith(async () =>
+    response(sse("occurrence", occurrence) + sse("gap", ids)),
+  );
+  assert.deepEqual(await Array.fromAsync(client.sessions("session").stream()), [
+    { type: "occurrence", data: occurrence },
+    { type: "gap", data: ids },
+  ]);
+});
+
+for (const [label, occurrence] of [
+  ["missing status", { id: "occurrence" }],
+  ["empty status", { id: "occurrence", status: "" }],
+  ["non-string status", { id: "occurrence", status: 123 }],
+  ["non-object occurrence", null],
+])
+  test(`Session stream rejects occurrence with ${label} even with reconnect enabled`, async () => {
+    const client = clientWith(async () =>
+      response(sse("occurrence", occurrenceFrame(occurrence))),
+    );
+    await assert.rejects(
+      client.sessions("session").stream({ reconnect: true }).next(),
+      {
+        name: "UnexpectedResponseError",
+        message: "Invalid Session occurrence frame.",
+      },
+    );
+  });
 
 test("a Session snapshot needs no continuation and preserves a patch even without its earlier AG-UI fragment", async () => {
   let connections = 0;
