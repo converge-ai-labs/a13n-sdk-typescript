@@ -1,4 +1,4 @@
-name: Service 1.0.0 integration
+name: Service 1.0.2 integration
 
 on:
   pull_request:
@@ -16,12 +16,12 @@ concurrency:
 
 jobs:
   service-integration:
-    name: TypeScript SDK against Service 1.0.0
+    name: TypeScript SDK against Service 1.0.2
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      SERVICE_RUNNER_SHA: aa3859f1296089f3032ebc656d03b767581cbf69
-      SERVICE_IMAGE: ghcr.io/converge-ai-labs/a13n-service@sha256:63b8d09fca7b3d5f1db37b137b62c499582b5544327700ab6bc1f266147b680e
+      SERVICE_RUNNER_SHA: 3a9e630d20a762c904c85deebeb5fb32c9797141
+      SERVICE_IMAGE: ghcr.io/converge-ai-labs/a13n-service@sha256:00a2bfb9dedec417ce57dad0d40a926c523f7147e43ab4ac84fa6be28a13b671
     defaults:
       run:
         shell: bash
@@ -37,7 +37,7 @@ jobs:
         run: |
           npm ci
           npm run build
-      - name: Check out the Service 1.0.0 runner
+      - name: Check out the Service 1.0.2 runner
         uses: actions/checkout@v6
         with:
           repository: converge-ai-labs/agent-foundation
@@ -48,7 +48,7 @@ jobs:
             /dev/sdk_env/
             /dev/fixtures/
           persist-credentials: false
-      - name: Verify the installed SDK against Service 1.0.0
+      - name: Verify the installed SDK against Service 1.0.2
         id: acceptance
         working-directory: _sdk_env
         run: |

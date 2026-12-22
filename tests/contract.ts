@@ -8,6 +8,8 @@ import {
   type DeploymentList,
   type ErrorCode,
   type EventTypePage,
+  type MediaProfileOverrideInput,
+  type MediaProfileOverrideOutput,
   type MemoryMountPage,
   type MountPage,
   type PriceComponentInput,
@@ -32,6 +34,7 @@ import {
   type OccurrenceStatus,
   type SessionStreamEvent,
   type WebhookEvent,
+  type UploadCreate,
   isTextCitationsEvent,
   isA13nError,
   webhooks,
@@ -219,6 +222,35 @@ export const skillPolicyError: ErrorCode = "invalid_skill_policy";
 export const numericInputPrice: PriceComponentInput["price"] = 3;
 // @ts-expect-error output prices are decimal strings on the wire
 export const numericOutputPrice: PriceComponentOutput["price"] = 3;
+
+export function multipartUpload(client: Client, upload: UploadCreate) {
+  const file: Blob = upload.file;
+  const options = { idempotencyKey: "upload" };
+  void client.assets.uploads.create({ file }, options);
+  // @ts-expect-error multipart requires a Blob, not a raw binary stream
+  void client.assets.uploads.create({ file: file.stream() }, options);
+}
+
+type MediaTypeFields =
+  | "supported_audio_media_types"
+  | "supported_document_media_types"
+  | "supported_image_media_types"
+  | "supported_video_media_types";
+type ExpectedMediaTypes = Partial<
+  Record<MediaTypeFields, string[] | null | undefined>
+>;
+
+export function mediaProfileOverrides(
+  input: Pick<MediaProfileOverrideInput, MediaTypeFields>,
+  output: Pick<MediaProfileOverrideOutput, MediaTypeFields>,
+  expected: ExpectedMediaTypes,
+) {
+  const asInput: typeof input = expected;
+  const asOutput: typeof output = expected;
+  const fromInput: ExpectedMediaTypes = input;
+  const fromOutput: ExpectedMediaTypes = output;
+  return { asInput, asOutput, fromInput, fromOutput };
+}
 
 export function boundedCatalogs(
   page:
