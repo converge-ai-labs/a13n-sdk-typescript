@@ -131,10 +131,11 @@ function schemaOptions(schemas) {
       return ts.factory.updateTypeLiteralNode(transformed, members);
     },
     transform(schema, options) {
-      if (schema.format === "binary")
-        return ts.factory.createTypeReferenceNode("Binary");
+      // Multipart file parts need a Blob even when the schema also marks them binary.
       if (schema.contentMediaType === "application/octet-stream")
         return ts.factory.createTypeReferenceNode("Blob");
+      if (schema.format === "binary")
+        return ts.factory.createTypeReferenceNode("Binary");
       // Keep discriminators and inline request constraints closed. Widen named string vocabularies.
       const name = options.path?.match(
         /^#\/components\/schemas\/([^/]+)$/,

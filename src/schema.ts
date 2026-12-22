@@ -8166,9 +8166,7 @@ export interface components {
       enabled?: boolean | undefined;
       /** Limit Amount */
       limit_amount?: (number | string) | undefined;
-      /** Mode */
       mode?: ("notify" | "block") | undefined;
-      /** Period */
       period?: ("day" | "month") | undefined;
       /** Reset Day */
       reset_day?: (number | null) | undefined;
@@ -8977,13 +8975,10 @@ export interface components {
     ConnectionUpdate: {
       /** Archived */
       archived?: boolean | undefined;
-      /** Auth */
       auth?: components["schemas"]["ConnectionAuth"] | undefined;
       /** Client Secret */
       client_secret?: (string | null) | undefined;
-      /** Config */
       config?: components["schemas"]["ConnectionConfig"] | undefined;
-      /** Credential */
       credential?:
         (components["schemas"]["EnteredCredential"] | null) | undefined;
       /** Enabled */
@@ -9418,9 +9413,7 @@ export interface components {
     };
     /** CredentialUpdate */
     CredentialUpdate: {
-      /** Description */
       description?: (components["schemas"]["Description"] | null) | undefined;
-      /** Name */
       name?: components["schemas"]["Name"] | undefined;
     };
     /** Format: password */
@@ -9537,7 +9530,6 @@ export interface components {
     };
     /** DashboardUpdate */
     DashboardUpdate: {
-      /** Config */
       config?: components["schemas"]["DashboardConfig"] | undefined;
       /** Name */
       name?: string | undefined;
@@ -9610,16 +9602,13 @@ export interface components {
     };
     /** DataSourceUpdate */
     DataSourceUpdate: {
-      /** Config */
       config?: components["schemas"]["Configuration"] | undefined;
       /** Enabled */
       enabled?: boolean | undefined;
-      /** Export Credentials */
       export_credentials?:
         (components["schemas"]["Credentials"] | null) | undefined;
       /** Name */
       name?: string | undefined;
-      /** Query Credentials */
       query_credentials?:
         (components["schemas"]["Credentials"] | null) | undefined;
     };
@@ -10297,11 +10286,8 @@ export interface components {
     EntryUpdate: {
       /** Agent Revision Id */
       agent_revision_id?: (string | null) | undefined;
-      /** Delivery */
       delivery?: components["schemas"]["Delivery"] | undefined;
-      /** Input */
       input?: components["schemas"]["MessagePayload"] | undefined;
-      /** Options */
       options?: components["schemas"]["RunOptions-Input"] | undefined;
     };
     /** EntryView */
@@ -10677,7 +10663,6 @@ export interface components {
     EnvironmentUpdate: {
       /** Endpoint */
       endpoint?: string | undefined;
-      /** Idle Policy */
       idle_policy?: (components["schemas"]["IdlePolicy"] | null) | undefined;
       /** Name */
       name?: string | undefined;
@@ -11515,7 +11500,6 @@ export interface components {
     };
     /** FindingUpdate */
     FindingUpdate: {
-      /** Assessment */
       assessment?: components["schemas"]["Assessment"] | undefined;
       /** Assessment Note */
       assessment_note?: (string | null) | undefined;
@@ -12741,13 +12725,13 @@ export interface components {
      */
     "MediaProfileOverride-Output": {
       /** Supported Audio Media Types */
-      supported_audio_media_types?: string[] | undefined;
+      supported_audio_media_types?: (null | string[]) | undefined;
       /** Supported Document Media Types */
-      supported_document_media_types?: string[] | undefined;
+      supported_document_media_types?: (null | string[]) | undefined;
       /** Supported Image Media Types */
-      supported_image_media_types?: string[] | undefined;
+      supported_image_media_types?: (null | string[]) | undefined;
       /** Supported Video Media Types */
-      supported_video_media_types?: string[] | undefined;
+      supported_video_media_types?: (null | string[]) | undefined;
       /** Supports Audio File Input */
       supports_audio_file_input?: (boolean | null) | undefined;
       /** Supports Document Input */
@@ -13077,7 +13061,6 @@ export interface components {
      * @description Fields left out stay unchanged.
      */
     MemoryMountUpdate: {
-      /** Access */
       access?: components["schemas"]["MemoryAccess"] | undefined;
       /** Recall */
       recall?: boolean | undefined;
@@ -13345,7 +13328,6 @@ export interface components {
       description?: (string | null) | undefined;
       /** Enabled */
       enabled?: boolean | undefined;
-      /** Guidance */
       guidance?: components["schemas"]["FileMemoryGuidance"] | undefined;
       /** Labels */
       labels?:
@@ -13355,7 +13337,6 @@ export interface components {
         | undefined;
       /** Name */
       name?: string | undefined;
-      /** Organization */
       organization?: components["schemas"]["OrganizationPolicy"] | undefined;
     };
     /**
@@ -13367,7 +13348,6 @@ export interface components {
       always_load?: string[] | undefined;
       /** Description */
       description?: (string | null) | undefined;
-      /** Guidance */
       guidance?: components["schemas"]["FileMemoryGuidance"] | undefined;
       /** Guide */
       guide?: (string | null) | undefined;
@@ -13651,7 +13631,6 @@ export interface components {
       name: string;
       pricing?:
         (components["schemas"]["ModelPricingEntry-Input"] | null) | undefined;
-      /** Pricing Mode */
       pricing_mode?: components["schemas"]["PricingMode"] | undefined;
       /** Provider Id */
       provider_id: string;
@@ -13815,9 +13794,7 @@ export interface components {
     };
     /** ModelUpdate */
     ModelUpdate: {
-      /** Catalog Ref */
       catalog_ref?: (components["schemas"]["CatalogRef"] | null) | undefined;
-      /** Config */
       config?: components["schemas"]["ModelConfig-Input"] | undefined;
       /** Description */
       description?: (string | null) | undefined;
@@ -13825,10 +13802,8 @@ export interface components {
       enabled?: boolean | undefined;
       /** Name */
       name?: string | undefined;
-      /** Pricing */
       pricing?:
         (components["schemas"]["ModelPricingEntry-Input"] | null) | undefined;
-      /** Pricing Mode */
       pricing_mode?: components["schemas"]["PricingMode"] | undefined;
       /** Provider Id */
       provider_id?: string | undefined;
@@ -16772,7 +16747,6 @@ export interface components {
     ScheduleUpdate: {
       /** Description */
       description?: (string | null) | undefined;
-      /** Invocation */
       invocation?:
         components["schemas"]["ScheduleInvocation-Input"] | undefined;
       /** Labels */
@@ -16785,9 +16759,7 @@ export interface components {
       max_lateness_seconds?: number | undefined;
       /** Name */
       name?: string | undefined;
-      /** Schedule */
       schedule?: components["schemas"]["ScheduleRule"] | undefined;
-      /** Target */
       target?: components["schemas"]["ScheduleTarget"] | undefined;
     };
     /** SecretReference */
@@ -17145,9 +17117,7 @@ export interface components {
             [key: string]: string;
           }
         | undefined;
-      /** Memory */
       memory?: components["schemas"]["SessionMemorySettings"] | undefined;
-      /** Origin */
       origin?: (components["schemas"]["SessionOrigin"] | null) | undefined;
       /** Title */
       title?: (string | null) | undefined;
@@ -18026,7 +17996,6 @@ export interface components {
     SubscriptionUpdate: {
       /** Enabled */
       enabled?: boolean | undefined;
-      /** Filter */
       filter?: components["schemas"]["SubscriptionFilter"] | undefined;
       /** Kinds */
       kinds?: components["schemas"]["LifecycleKind"][] | undefined;
@@ -18202,7 +18171,6 @@ export interface components {
      *     refuses new environments, including reserved ones never created; created ones keep working.
      */
     TemplateUpdate: {
-      /** Config */
       config?: components["schemas"]["TemplateConfig"] | undefined;
       /** Description */
       description?: (string | null) | undefined;
@@ -18538,7 +18506,6 @@ export interface components {
     };
     /** ThreadUpdate */
     ThreadUpdate: {
-      /** Execution */
       execution?:
         (components["schemas"]["ExecutionOverride"] | null) | undefined;
       /** Labels */
@@ -18547,7 +18514,6 @@ export interface components {
             [key: string]: string;
           }
         | undefined;
-      /** Mcp Headers */
       mcp_headers?: components["schemas"]["McpHeaders"] | undefined;
     };
     /** ThreadView */
@@ -18989,7 +18955,6 @@ export interface components {
     TriggerUpdate: {
       /** Name */
       name?: string | undefined;
-      /** Target */
       target?: components["schemas"]["Target"] | undefined;
     };
     /** TypedQuery */
@@ -19105,7 +19070,10 @@ export interface components {
      * @description The multipart form: one file part named `file`.
      */
     UploadCreate: {
-      /** File */
+      /**
+       * File
+       * Format: binary
+       */
       file: Blob;
     };
     /**
