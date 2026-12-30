@@ -1,14 +1,14 @@
-# Migrate to the TypeScript SDK for Service 1.0.0
-
-Update Service to `1.0.0` and install the matching SDK:
-
-```bash
-npm install @converge.ai/a13n@1.0.0
-```
+# Upgrade the TypeScript SDK
 
 The callable resource graph and the `agent.run`, `agent.stream`, and `agent.submit` helpers remain the entry points for Agent execution.
 
-## Schedule occurrence webhooks and Session events
+## Service 1.7.0: Run options and egress credentials
+
+`RunOptions` and `RunOptionsInput` remain invocation input types. Set `options.configuration.private_network_access` to `"deny"` or `"allow_local"` to select a policy. Omit it or pass `null` to inherit the host-selected policy. Inbox Entries echo the submitted value; Runs report the resolved policy when the configuration is present. This distinction also applies to Session stream snapshots. Existing `RunOptionsOutput`, `RunConfiguration`, and `RunConfigurationOutput` annotations can represent either readback. Use `RunView["options"]` to type the resolved Run options specifically.
+
+Inline credential creation and rotation still accept `value`. For a credential backed by a Secret Store, pass `secret_ref` instead. The request types now form a union that requires exactly one source. Narrow to the inline branch before reading `value` as a string. If you build credential response fixtures, include `source` (`"inline"` or `"external"`) and `secret_store_id` (a Store ID or `null`). See [Manage Secret Stores and egress credentials](06-generated-resources.md#manage-secret-stores-and-egress-credentials).
+
+## Service 1.0.0: Schedule occurrence webhooks and Session events
 
 Update webhook handlers that tested for `occurrence.*` to use Service's `schedule_occurrence.*` event types, such as `schedule_occurrence.submitted` and `schedule_occurrence.completed`. The summary remains in `event.occurrence`. `webhooks.unwrap()` checks that the signed payload's `id` matches `Webhook-Id`; use the returned `delivery_id` for deduplication. A `run_attempt.*` event carries a non-null `attempt`.
 

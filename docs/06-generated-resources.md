@@ -1,6 +1,6 @@
 # Manage resources with ETags and pages
 
-SDK methods use the 25 domain collections on `client`. Call a collection with an ID to select a resource; methods such as `list` stay on the collection. Request bodies follow the pinned OpenAPI wire spelling; SDK method names, request headers, and query options use camel case.
+SDK methods are grouped into domain collections on `client`. Call a collection with an ID to select a resource; methods such as `list` stay on the collection. Request bodies follow the pinned OpenAPI wire spelling; SDK method names, request headers, and query options use camel case.
 
 ```ts
 const agent = await client.agents(agentId).get();
@@ -59,6 +59,22 @@ const updated = await handle.update(
 Set `limit_amount` as a JSON number or decimal string. Reads return amounts as decimal strings. Token limits must be whole numbers. In a PATCH, omit fields to keep their values and use `warning_percent: null` to disable early warnings. Daily budgets have no `reset_day`; to clear a monthly reset day, switch to `period: "day"` in the same PATCH. Use the current ETag for each `update`, `reset`, and `delete`. After `reset({ ifMatch: updated.etag })`, use the returned ETag for the next change. A manual reset starts a fresh usage counter within the current period.
 
 `client.budgets.list({ scope, agentId, principalId, limit, cursor })` supports cursor iteration. Provide only the filters you need.
+
+## Manage Secret Stores and egress credentials
+
+Call `client.secretStores.listTypes()` to discover the available Store types, configuration schemas, and operator profiles. Register a Store with `client.secretStores.create()`, and check its authentication with `client.secretStores(storeId).test()`. Keep the current Store ETag for `update` and `delete`.
+
+```ts
+const credential = await client.environments.egressCredentials.create({
+  name: "Upstream token",
+  allowed_hosts: ["api.example.com"],
+  secret_ref: { store_id: storeId, key: "my-token" },
+});
+const handle = client.environments.egressCredentials(credential.id);
+const refreshed = await handle.refresh();
+```
+
+For inline credentials, pass `value` in place of `secret_ref`. To replace either source, call `handle.value.replace(body, { ifMatch: refreshed.etag })` with the ETag returned by the refresh. Refresh applies only to active external credentials. Service returns `202` with the credential view; existing Sessions apply updates asynchronously.
 
 ## Configure discovery and audio input
 

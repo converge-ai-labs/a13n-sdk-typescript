@@ -320,6 +320,7 @@ export type ExternalExecutionKind =
   components["schemas"]["ExternalExecutionKind"];
 export type ExternalExecutionView =
   components["schemas"]["ExternalExecutionView"];
+export type ExternalSecretRef = components["schemas"]["ExternalSecretRef"];
 export type ExternalTargetCreate =
   components["schemas"]["ExternalTargetCreate"];
 export type Failed = components["schemas"]["Failed"];
@@ -605,6 +606,8 @@ export type PricingConstraintKind =
 export type PricingMode = components["schemas"]["PricingMode"];
 export type PricingStatus = components["schemas"]["PricingStatus"];
 export type PrincipalSummary = components["schemas"]["PrincipalSummary"];
+export type PrivateNetworkAccess =
+  components["schemas"]["PrivateNetworkAccess"];
 export type ProcessStatusProjection =
   components["schemas"]["ProcessStatusProjection"];
 export type Profile = components["schemas"]["Profile"];
@@ -659,11 +662,16 @@ export type RevokedConnection = components["schemas"]["RevokedConnection"];
 export type RunAgent = components["schemas"]["RunAgent"];
 export type RunAgentSummary = components["schemas"]["RunAgentSummary"];
 export type RunCompact = components["schemas"]["RunCompact"];
-export type RunConfiguration = components["schemas"]["RunConfiguration-Output"];
+export type RunConfiguration =
+  components["schemas"]["RunConfigurationInput-Output"];
 export type RunConfigurationInput =
-  components["schemas"]["RunConfiguration-Input"];
+  components["schemas"]["RunConfigurationInput-Input"];
+export type RunConfigurationInputInput =
+  components["schemas"]["RunConfigurationInput-Input"];
+export type RunConfigurationInputOutput =
+  components["schemas"]["RunConfigurationInput-Output"];
 export type RunConfigurationOutput =
-  components["schemas"]["RunConfiguration-Output"];
+  components["schemas"]["RunConfigurationInput-Output"];
 export type RunContent = components["schemas"]["RunContent"];
 export type RunEnvironment = components["schemas"]["RunEnvironment-Output"];
 export type RunEnvironmentInput = components["schemas"]["RunEnvironment-Input"];
@@ -675,9 +683,13 @@ export type RunLabels = components["schemas"]["RunLabels"];
 export type RunListItem = components["schemas"]["RunListItem"];
 export type RunMemoryMount = components["schemas"]["RunMemoryMount"];
 export type RunMetrics = components["schemas"]["RunMetrics"];
-export type RunOptions = components["schemas"]["RunOptions-Input"];
-export type RunOptionsInput = components["schemas"]["RunOptions-Input"];
-export type RunOptionsOutput = components["schemas"]["RunOptions-Output"];
+export type RunOptions = components["schemas"]["RunOptionsInput-Input"];
+export type RunOptionsInput = components["schemas"]["RunOptionsInput-Input"];
+export type RunOptionsInputInput =
+  components["schemas"]["RunOptionsInput-Input"];
+export type RunOptionsInputOutput =
+  components["schemas"]["RunOptionsInput-Output"];
+export type RunOptionsOutput = components["schemas"]["RunOptionsInput-Output"];
 export type RunPage = components["schemas"]["RunPage"];
 export type RunSample = components["schemas"]["RunSample"];
 export type RunStatus = components["schemas"]["RunStatus"];
@@ -714,6 +726,11 @@ export type ScheduleTime = components["schemas"]["ScheduleTime"];
 export type ScheduleTrigger = components["schemas"]["ScheduleTrigger"];
 export type ScheduleUpdate = components["schemas"]["ScheduleUpdate"];
 export type SecretReference = components["schemas"]["SecretReference"];
+export type SecretStore = components["schemas"]["SecretStore"];
+export type SecretStoreCreate = components["schemas"]["SecretStoreCreate"];
+export type SecretStorePage = components["schemas"]["SecretStorePage"];
+export type SecretStoreType = components["schemas"]["SecretStoreType"];
+export type SecretStoreUpdate = components["schemas"]["SecretStoreUpdate"];
 export type SecurityAdvisory = components["schemas"]["SecurityAdvisory"];
 export type Selection = components["schemas"]["Selection"];
 export type Series = components["schemas"]["Series"];

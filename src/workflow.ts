@@ -1,11 +1,10 @@
+import type { RunOptions } from "./public-models.js";
 import type { components } from "./schema.js";
 
 type Schema = components["schemas"];
 /** Public structural values backed by the pinned Service contract. */
 export type ExecutionOverride = Schema["ExecutionOverride"];
 export type ToolExecutionOverride = Schema["ToolExecutionOverride"];
-export type RunOptions = Schema["RunOptions-Input"];
-export type RunConfiguration = Schema["RunConfiguration-Input"];
 export type AgentOverride = Schema["AgentOverride-Input"];
 export type MemoryMount = Schema["MemoryMount"];
 export type EnvironmentMounts = Schema["InitialMounts"];

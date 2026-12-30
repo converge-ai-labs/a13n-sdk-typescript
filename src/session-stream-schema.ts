@@ -26,8 +26,9 @@ export interface components {
     };
     /**
      * AgentOverride
-     * @description What one run changes of its revision's configuration; an omitted or null field keeps the revision's.
+     * @description Configuration overrides for one run. Omitted fields inherit the revision's values.
      *
+     *     An explicit null clears `compaction_model` and preserves the revision's value for other fields.
      *     `toolsets` replaces whole toolsets; `retries` replaces supplied members.
      *     Every other field, including `subagents`, replaces the whole value.
      */
@@ -42,6 +43,8 @@ export interface components {
        * @default null
        */
       client_tools?: components["schemas"]["ClientToolDefinition"][] | null;
+      /** Compaction Model */
+      compaction_model?: string | null;
       /**
        * Connection Tools
        * @default null
@@ -82,6 +85,11 @@ export interface components {
        * @default null
        */
       plugins?: components["schemas"]["PluginSelection"][] | null;
+      /**
+       * Reference Duplicate Images
+       * @default null
+       */
+      reference_duplicate_images?: boolean | null;
       /** @default null */
       retries?: components["schemas"]["RetryOverride"] | null;
       /** @default null */
@@ -618,7 +626,7 @@ export interface components {
         [key: string]: components["schemas"]["JsonValue"];
       };
       kind: components["schemas"]["EntryKind"];
-      options: components["schemas"]["RunOptions"];
+      options: components["schemas"]["RunOptionsInput"];
       /** Origin Run Id */
       origin_run_id: string | null;
       /** Position */
@@ -938,6 +946,11 @@ export interface components {
      * @description Match a logical path or a glob anchored by a literal component.
      */
     FilePathTrigger: {
+      /**
+       * Alias
+       * @default null
+       */
+      alias?: string | null;
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
@@ -1602,6 +1615,8 @@ export interface components {
       /** Plugin Key */
       plugin_key: string;
     };
+    /** @enum {string} */
+    PrivateNetworkAccess: "deny" | "allow_local";
     /** Progress */
     Progress: {
       /** Last Occurrence Id */
@@ -1707,6 +1722,26 @@ export interface components {
       extensions?: {
         [key: string]: components["schemas"]["JsonValue"];
       };
+      /** @default deny */
+      private_network_access?: components["schemas"]["PrivateNetworkAccess"];
+    };
+    /**
+     * RunConfigurationInput
+     * @description Submitted Run options; null or omitted private network access inherits a host-selected default.
+     */
+    RunConfigurationInput: {
+      /**
+       * Allowed Hosts
+       * @description Allowed normalized hostnames/IP literals or regex:<Python pattern> rules matched against the entire normalized hostname. Null is unrestricted; an empty array denies all.
+       */
+      allowed_hosts?: string[] | null;
+      /** Extensions */
+      extensions?: {
+        [key: string]: components["schemas"]["JsonValue"];
+      };
+      /** @default null */
+      private_network_access?:
+        components["schemas"]["PrivateNetworkAccess"] | null;
     };
     RunEnvironment:
       | components["schemas"]["FreshRunEnvironment"]
@@ -1740,11 +1775,33 @@ export interface components {
     };
     /**
      * RunOptions
-     * @description What a message may choose for the run it starts. A steer joins a run with the defaults or equal options.
+     * @description Options frozen at acceptance; older Runs may omit the configuration.
      */
     RunOptions: {
       /** @default null */
       configuration?: components["schemas"]["RunConfiguration"] | null;
+      /** @default null */
+      context?: components["schemas"]["RequestContext"] | null;
+      /** @default null */
+      environment?: components["schemas"]["RunEnvironment"] | null;
+      /** @default null */
+      execution?: components["schemas"]["ExecutionOverride"] | null;
+      /** Labels */
+      labels?: {
+        [key: string]: string;
+      };
+      /** @default null */
+      max_usage?: components["schemas"]["UsageLimit"] | null;
+      /** @default null */
+      overrides?: components["schemas"]["AgentOverride"] | null;
+    };
+    /**
+     * RunOptionsInput
+     * @description What a message may choose for the run it starts. A steer joins a run with the defaults or equal options.
+     */
+    RunOptionsInput: {
+      /** @default null */
+      configuration?: components["schemas"]["RunConfigurationInput"] | null;
       /** @default null */
       context?: components["schemas"]["RequestContext"] | null;
       /** @default null */
@@ -2009,6 +2066,7 @@ export interface components {
        * @default []
        */
       subcommands?: string[];
+      alias?: never;
       path?: never;
       tool_id?: never;
       group?: never;
@@ -2281,6 +2339,7 @@ export interface components {
       kind: "tool_group";
       executable?: never;
       subcommands?: never;
+      alias?: never;
       path?: never;
       tool_id?: never;
     };
@@ -2424,6 +2483,7 @@ export interface components {
       tool_id: string;
       executable?: never;
       subcommands?: never;
+      alias?: never;
       path?: never;
       group?: never;
     };
@@ -2601,7 +2661,16 @@ export interface components {
 export type $defs = Record<string, never>;
 export type operations = Record<string, never>;
 
-export type SessionStreamSchemas = components["schemas"];
+// The legacy names accept both the Entry echo and the resolved Run options.
+// Frame data keeps the producer's distinct wire schemas.
+type SessionSchemas = components["schemas"];
+export type SessionStreamSchemas = Omit<
+  SessionSchemas,
+  "RunOptions" | "RunConfiguration"
+> & {
+  RunOptions: SessionSchemas["RunOptionsInput"];
+  RunConfiguration: SessionSchemas["RunConfigurationInput"];
+};
 export type SessionStreamFrame =
   | { type: "app_ready"; data: components["schemas"]["AppReady"] }
   | { type: "delta"; data: components["schemas"]["Delta"] }
