@@ -142,8 +142,31 @@ test("raw HTTP and stream alternatives are compatible and narrow without casts i
       branch.$ref ? defs[branch.$ref.split("/").at(-1)] : branch;
     function walk(schema, actual, label, includeNullable = false) {
       if (!schema) return;
-      if (schema.oneOf?.length > 1) {
-        assert.ok(schema.discriminator, `${label}: classify untagged oneOf`);
+      if (schema.oneOf?.length > 1 && !schema.discriminator) {
+        assert.ok(schema.properties, `${label}: classify untagged oneOf`);
+        const choices = schema.oneOf.map((branch) => {
+          assert.deepEqual(Object.keys(branch), ["required"], label);
+          assert.equal(branch.required.length, 1, label);
+          const [field] = branch.required;
+          assert.ok(Object.hasOwn(schema.properties, field), label);
+          return field;
+        });
+        const alternatives = choices.map(
+          (choice) =>
+            `{${Object.entries(schema.properties)
+              .map(([name, shape]) => {
+                const required =
+                  name === choice || schema.required?.includes(name);
+                const type =
+                  choices.includes(name) && name !== choice
+                    ? "undefined"
+                    : branchType(shape, refType);
+                return `${quote(name)}${required ? "" : "?"}: ${type}${required || type === "undefined" ? "" : " | undefined"}`;
+              })
+              .join("; ")}}`,
+        );
+        compatible(label, actual, alternatives.join(" | "));
+      } else if (schema.oneOf?.length > 1) {
         const field = schema.discriminator.propertyName;
         const branches = schema.oneOf.flatMap((branch) => {
           const tags = tagValues(definition(branch).properties[field]);
@@ -306,7 +329,7 @@ test("raw HTTP and stream alternatives are compatible and narrow without casts i
           `${id}.response.${status}.${media}`,
         );
   }
-  assert.equal(countAlternatives(http), 97, "HTTP structural union count");
+  assert.equal(countAlternatives(http), 100, "HTTP structural union count");
   assert.equal(
     tested - nullableTested,
     countAlternatives(http),

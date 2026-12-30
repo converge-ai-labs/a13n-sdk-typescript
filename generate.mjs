@@ -78,7 +78,28 @@ function openStringEnum(values) {
   ]);
 }
 
-function schemaOptions(schemas) {
+// openapi-typescript treats required-only oneOf branches as unknown. Render
+// their exclusive choice from the existing property types instead.
+function exclusiveRequiredFields(schema) {
+  const { oneOf, properties, required = [] } = schema;
+  if (
+    schema.type !== "object" ||
+    !properties ||
+    !oneOf?.every(
+      (branch) =>
+        Object.keys(branch).length === 1 &&
+        branch.required?.length === 1 &&
+        Object.hasOwn(properties, branch.required[0]) &&
+        !required.includes(branch.required[0]),
+    )
+  )
+    return;
+  const fields = oneOf.map(({ required: [field] }) => field);
+  if (fields.length > 1 && new Set(fields).size === fields.length)
+    return fields;
+}
+
+function schemaOptions(schemas, exclusiveFields) {
   const closed = closedUnionTransform(schemas);
   return {
     defaultNonNullable: false,
@@ -128,7 +149,36 @@ function schemaOptions(schemas) {
           ),
         );
       }
-      return ts.factory.updateTypeLiteralNode(transformed, members);
+      const base = ts.factory.updateTypeLiteralNode(transformed, members);
+      const fields = exclusiveFields.get(name);
+      if (!fields) return base;
+      const properties = fields.map((field) =>
+        transformed.members.find(
+          (member) =>
+            ts.isPropertySignature(member) && member.name.text === field,
+        ),
+      );
+      const choices = fields.map((_, selected) =>
+        ts.factory.createTypeLiteralNode(
+          properties.map((member, index) =>
+            ts.factory.updatePropertySignature(
+              member,
+              member.modifiers,
+              member.name,
+              index === selected ? undefined : member.questionToken,
+              index === selected
+                ? member.type
+                : ts.factory.createKeywordTypeNode(
+                    ts.SyntaxKind.UndefinedKeyword,
+                  ),
+            ),
+          ),
+        ),
+      );
+      return ts.factory.createIntersectionTypeNode([
+        base,
+        ts.factory.createUnionTypeNode(choices),
+      ]);
     },
     transform(schema, options) {
       // Multipart file parts need a Blob even when the schema also marks them binary.
@@ -150,8 +200,9 @@ function schemaOptions(schemas) {
       }
       if (
         name &&
-        // This vocabulary is also a closed request selector in both contracts.
+        // These vocabularies also serve as closed request selectors.
         name !== "PlatformGroup" &&
+        name !== "PrivateNetworkAccess" &&
         schemas[name]?.type === "string" &&
         schemas[name]?.enum &&
         schema.type === "string" &&
@@ -183,7 +234,18 @@ export async function generate({
     ...op,
     operation: document.paths[op.path][op.httpMethod.toLowerCase()],
   }));
-  const ast = await openapiTS(document, schemaOptions(schemas));
+  const exclusiveFields = new Map();
+  for (const [name, schema] of Object.entries(schemas)) {
+    const fields = exclusiveRequiredFields(schema);
+    if (!fields) continue;
+    exclusiveFields.set(name, fields);
+    // Only change the TypeScript projection; publish the original OpenAPI bytes.
+    delete schema.oneOf;
+  }
+  const ast = await openapiTS(
+    document,
+    schemaOptions(schemas, exclusiveFields),
+  );
   const content = await prettier.format(
     'import type { OutputSchema } from "./models.js";\n' +
       astToString(ast) +
@@ -211,18 +273,29 @@ export async function generate({
     if (aliases.has(name)) throw new Error(`Duplicate public model: ${name}`);
     aliases.set(name, schema);
   }
+  // EntryView echoes submitted options, while RunView uses the resolved
+  // schemas. Keep the old output aliases assignable from both views.
+  const compatibilityAliases = {
+    RunOptions: "RunOptionsInput-Input",
+    RunOptionsOutput: "RunOptionsInput-Output",
+    RunConfiguration: "RunConfigurationInput-Output",
+    RunConfigurationOutput: "RunConfigurationInput-Output",
+  };
+  for (const [name, schema] of Object.entries(compatibilityAliases)) {
+    if (!schemas[schema])
+      throw new Error(`Missing public model schema: ${schema}`);
+    alias(name, schema);
+  }
   for (const name of Object.keys(schemas).sort()) {
     const direction = name.match(/^(.*)-(Input|Output)$/);
     if (!direction) {
-      alias(name, name);
+      if (!Object.hasOwn(compatibilityAliases, name)) alias(name, name);
       continue;
     }
     const [, base, suffix] = direction;
     alias(base + suffix, name);
     // Keep the established unsuffixed name without merging either wire schema.
-    // RunOptions is the public input to the authored conversation helpers.
-    const preferred =
-      base === "RunOptions" || base.endsWith("Input") ? "Input" : "Output";
+    const preferred = base.endsWith("Input") ? "Input" : "Output";
     if (!schemas[base] && suffix === preferred) alias(base, name);
   }
   const publicModels = await prettier.format(
@@ -280,7 +353,17 @@ export async function generate({
   const sessionContent = await prettier.format(
     'import type { OpenString } from "./schema.js";\n' +
       astToString(sessionAst) +
-      `\nexport type SessionStreamSchemas = components["schemas"];\nexport type SessionStreamFrame = ${sessionUnion};\nexport const sessionFrameFields = ${JSON.stringify(Object.fromEntries(Object.entries(session.frames).map(([name, schema]) => [name, session.$defs[schema.$ref.split("/").at(-1)].required ?? []])))} as const;\n`,
+      `
+// The legacy names accept both the Entry echo and the resolved Run options.
+// Frame data keeps the producer's distinct wire schemas.
+type SessionSchemas = components["schemas"];
+export type SessionStreamSchemas = Omit<SessionSchemas, "RunOptions" | "RunConfiguration"> & {
+  RunOptions: SessionSchemas["RunOptionsInput"];
+  RunConfiguration: SessionSchemas["RunConfigurationInput"];
+};
+export type SessionStreamFrame = ${sessionUnion};
+export const sessionFrameFields = ${JSON.stringify(Object.fromEntries(Object.entries(session.frames).map(([name, schema]) => [name, session.$defs[schema.$ref.split("/").at(-1)].required ?? []])))} as const;
+`,
     { parser: "typescript" },
   );
   const realtime = JSON.parse(

@@ -13,10 +13,10 @@ const read = (name) =>
   );
 const document = read("openapi");
 const overlay = read("sdk-overlay");
-test("generates 464 callable operations for the complete 468-entry pinned overlay", async () => {
+test("generates 472 callable operations from the pinned overlay", async () => {
   const verified = overlayOperations(document, overlay);
-  assert.equal(verified.length, 464);
-  assert.equal(verified.filter((op) => op.pagination === "cursor").length, 82);
+  assert.equal(verified.length, 472);
+  assert.equal(verified.filter((op) => op.pagination === "cursor").length, 83);
   assert.deepEqual(overlay.schema_merges, {});
   assert.equal(operations.length, verified.length);
   const one = structuredClone(overlay);
@@ -114,7 +114,7 @@ test("generates 464 callable operations for the complete 468-entry pinned overla
   client.close();
 });
 
-test("all 37 PATCH request bodies preserve schema optionality and nullability", () => {
+test("all PATCH request bodies preserve schema optionality and nullability", () => {
   const schemaFile = fileURLToPath(
     new URL("../dist/schema.d.ts", import.meta.url),
   );
@@ -194,9 +194,9 @@ test("all 37 PATCH request bodies preserve schema optionality and nullability", 
     }
   }
   assert.deepEqual(counts, {
-    schemas: 37,
-    nullable: 32,
-    optionalNonNullable: 105,
+    schemas: 38,
+    nullable: 33,
+    optionalNonNullable: 110,
     requiredNonNullable: 5,
   });
 });

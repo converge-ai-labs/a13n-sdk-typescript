@@ -1803,7 +1803,10 @@ export interface paths {
     /** List Egress Credentials */
     get: operations["list_egress_credentials"];
     put?: never;
-    /** Create Egress Credential */
+    /**
+     * Create Egress Credential
+     * @description Create a credential from an inline value or an external secret reference.
+     */
     post: operations["create_egress_credential"];
     delete?: never;
     options?: never;
@@ -1827,6 +1830,26 @@ export interface paths {
     head?: never;
     /** Update Egress Credential */
     patch: operations["update_egress_credential"];
+    trace?: never;
+  };
+  "/api/v1/egress-credentials/{credential_id}/refresh": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Refresh Egress Credential
+     * @description Re-read an active external credential and notify existing Sessions. Advance its version when the value changes, disappears, or returns.
+     */
+    post: operations["refresh_egress_credential"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
     trace?: never;
   };
   "/api/v1/egress-credentials/{credential_id}/revoke": {
@@ -1888,7 +1911,10 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Rotate Egress Credential */
+    /**
+     * Rotate Egress Credential
+     * @description Replace the inline value or external secret reference and advance the credential version.
+     */
     put: operations["rotate_egress_credential"];
     post?: never;
     delete?: never;
@@ -4579,6 +4605,98 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/secret-store-types": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Secret Store Types
+     * @description List registered secret store types and operator profiles available to the workspace.
+     */
+    get: operations["list_secret_store_types"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/secret-stores": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Secret Stores
+     * @description List secret stores in the selected workspace.
+     */
+    get: operations["list_secret_stores"];
+    put?: never;
+    /**
+     * Create Secret Store
+     * @description Register a workspace secret store using supplied credentials or an operator profile.
+     */
+    post: operations["create_secret_store"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/secret-stores/{store_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Secret Store
+     * @description Get secret store metadata without its authentication material.
+     */
+    get: operations["get_secret_store"];
+    put?: never;
+    post?: never;
+    /**
+     * Delete Secret Store
+     * @description Delete a secret store that no egress credential references.
+     */
+    delete: operations["delete_secret_store"];
+    options?: never;
+    head?: never;
+    /**
+     * Update Secret Store
+     * @description Update a secret store. Replacing the configuration requires a complete replacement credential.
+     */
+    patch: operations["update_secret_store"];
+    trace?: never;
+  };
+  "/api/v1/secret-stores/{store_id}/test": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Test Secret Store
+     * @description Probe the secret store's authentication without accessing a selected secret.
+     */
+    post: operations["test_secret_store"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/sessions": {
     parameters: {
       query?: never;
@@ -6490,6 +6608,8 @@ export interface components {
        */
       client_tools?:
         components["schemas"]["ClientToolDefinition"][] | undefined;
+      /** Compaction Model */
+      compaction_model?: (string | null) | undefined;
       /**
        * Connection Tools
        * @default []
@@ -6541,6 +6661,13 @@ export interface components {
        * @default []
        */
       plugins?: components["schemas"]["PluginSelection"][] | undefined;
+      private_network_access?:
+        (components["schemas"]["PrivateNetworkAccess"] | null) | undefined;
+      /**
+       * Reference Duplicate Images
+       * @default false
+       */
+      reference_duplicate_images?: boolean | undefined;
       /**
        * Respect Mcp Annotations
        * @default false
@@ -6607,6 +6734,8 @@ export interface components {
        */
       client_tools?:
         components["schemas"]["ClientToolDefinition"][] | undefined;
+      /** Compaction Model */
+      compaction_model?: (string | null) | undefined;
       /**
        * Connection Tools
        * @default []
@@ -6658,6 +6787,13 @@ export interface components {
        * @default []
        */
       plugins?: components["schemas"]["PluginSelection"][] | undefined;
+      private_network_access?:
+        (components["schemas"]["PrivateNetworkAccess"] | null) | undefined;
+      /**
+       * Reference Duplicate Images
+       * @default false
+       */
+      reference_duplicate_images?: boolean | undefined;
       /**
        * Respect Mcp Annotations
        * @default false
@@ -6762,8 +6898,9 @@ export interface components {
     };
     /**
      * AgentOverride
-     * @description What one run changes of its revision's configuration; an omitted or null field keeps the revision's.
+     * @description Configuration overrides for one run. Omitted fields inherit the revision's values.
      *
+     *     An explicit null clears `compaction_model` and preserves the revision's value for other fields.
      *     `toolsets` replaces whole toolsets; `retries` replaces supplied members.
      *     Every other field, including `subagents`, replaces the whole value.
      */
@@ -6774,6 +6911,8 @@ export interface components {
       /** Client Tools */
       client_tools?:
         (components["schemas"]["ClientToolDefinition"][] | null) | undefined;
+      /** Compaction Model */
+      compaction_model?: (string | null) | undefined;
       /** Connection Tools */
       connection_tools?:
         (components["schemas"]["ConnectionSelection"][] | null) | undefined;
@@ -6798,6 +6937,8 @@ export interface components {
       output_spec?: (components["schemas"]["OutputSpec"] | null) | undefined;
       /** Plugins */
       plugins?: (components["schemas"]["PluginSelection"][] | null) | undefined;
+      /** Reference Duplicate Images */
+      reference_duplicate_images?: (boolean | null) | undefined;
       retries?: (components["schemas"]["RetryOverride"] | null) | undefined;
       reviewer?: (components["schemas"]["AgentReviewer"] | null) | undefined;
       skill_policy?: (components["schemas"]["SkillPolicy"] | null) | undefined;
@@ -6831,8 +6972,9 @@ export interface components {
     };
     /**
      * AgentOverride
-     * @description What one run changes of its revision's configuration; an omitted or null field keeps the revision's.
+     * @description Configuration overrides for one run. Omitted fields inherit the revision's values.
      *
+     *     An explicit null clears `compaction_model` and preserves the revision's value for other fields.
      *     `toolsets` replaces whole toolsets; `retries` replaces supplied members.
      *     Every other field, including `subagents`, replaces the whole value.
      */
@@ -6843,6 +6985,8 @@ export interface components {
       /** Client Tools */
       client_tools?:
         (components["schemas"]["ClientToolDefinition"][] | null) | undefined;
+      /** Compaction Model */
+      compaction_model?: (string | null) | undefined;
       /** Connection Tools */
       connection_tools?:
         (components["schemas"]["ConnectionSelection"][] | null) | undefined;
@@ -6867,6 +7011,8 @@ export interface components {
       output_spec?: (components["schemas"]["OutputSpec"] | null) | undefined;
       /** Plugins */
       plugins?: (components["schemas"]["PluginSelection"][] | null) | undefined;
+      /** Reference Duplicate Images */
+      reference_duplicate_images?: (boolean | null) | undefined;
       retries?: (components["schemas"]["RetryOverride"] | null) | undefined;
       reviewer?: (components["schemas"]["AgentReviewer"] | null) | undefined;
       skill_policy?: (components["schemas"]["SkillPolicy"] | null) | undefined;
@@ -8670,6 +8816,7 @@ export interface components {
       | "model_settings"
       | "model_characteristics"
       | "summarize"
+      | "reference_duplicate_images"
       | "instructions"
       | "toolsets"
       | "skills"
@@ -9369,6 +9516,13 @@ export interface components {
       organization_id: string;
       /** Revoked At */
       revoked_at: string | null;
+      /** Secret Store Id */
+      secret_store_id: string | null;
+      /**
+       * Source
+       * @enum {string}
+       */
+      source: "inline" | "external";
       /**
        * State
        * @enum {string}
@@ -9393,8 +9547,18 @@ export interface components {
       /** @default  */
       description?: components["schemas"]["Description"] | undefined;
       name: components["schemas"]["Name"];
-      value: components["schemas"]["CredentialValue"];
-    };
+      secret_ref?: components["schemas"]["ExternalSecretRef"] | undefined;
+      value?: components["schemas"]["CredentialValue"] | undefined;
+    } & (
+      | {
+          value: components["schemas"]["CredentialValue"];
+          secret_ref?: undefined;
+        }
+      | {
+          value?: undefined;
+          secret_ref: components["schemas"]["ExternalSecretRef"];
+        }
+    );
     /**
      * CredentialMode
      * @enum {string}
@@ -9409,8 +9573,18 @@ export interface components {
     };
     /** CredentialRotation */
     CredentialRotation: {
-      value: components["schemas"]["CredentialValue"];
-    };
+      secret_ref?: components["schemas"]["ExternalSecretRef"] | undefined;
+      value?: components["schemas"]["CredentialValue"] | undefined;
+    } & (
+      | {
+          value: components["schemas"]["CredentialValue"];
+          secret_ref?: undefined;
+        }
+      | {
+          value?: undefined;
+          secret_ref: components["schemas"]["ExternalSecretRef"];
+        }
+    );
     /** CredentialUpdate */
     CredentialUpdate: {
       description?: (components["schemas"]["Description"] | null) | undefined;
@@ -10288,7 +10462,7 @@ export interface components {
       agent_revision_id?: (string | null) | undefined;
       delivery?: components["schemas"]["Delivery"] | undefined;
       input?: components["schemas"]["MessagePayload"] | undefined;
-      options?: components["schemas"]["RunOptions-Input"] | undefined;
+      options?: components["schemas"]["RunOptionsInput-Input"] | undefined;
     };
     /** EntryView */
     EntryView: {
@@ -10322,7 +10496,7 @@ export interface components {
         [key: string]: components["schemas"]["JsonValue"];
       };
       kind: components["schemas"]["EntryKind"];
-      options: components["schemas"]["RunOptions-Output"];
+      options: components["schemas"]["RunOptionsInput-Output"];
       /** Origin Run Id */
       origin_run_id: string | null;
       /** Position */
@@ -11206,6 +11380,17 @@ export interface components {
       awaiting_response: boolean;
       kind: components["schemas"]["ExternalExecutionKind"];
     };
+    /** ExternalSecretRef */
+    ExternalSecretRef: {
+      /** Field */
+      field?: (string | null) | undefined;
+      /** Key */
+      key: string;
+      /** Store Id */
+      store_id: string;
+      /** Version */
+      version?: (number | string | null) | undefined;
+    };
     /**
      * ExternalTargetCreate
      * @description An envd daemon someone runs, registered by its endpoint and the token it accepts.
@@ -11307,6 +11492,8 @@ export interface components {
      * @description Match a logical path or a glob anchored by a literal component.
      */
     FilePathTrigger: {
+      /** Alias */
+      alias?: (string | null) | undefined;
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
@@ -11533,7 +11720,7 @@ export interface components {
        * @default []
        */
       memories?: components["schemas"]["MemoryMount"][] | undefined;
-      options?: components["schemas"]["RunOptions-Input"] | undefined;
+      options?: components["schemas"]["RunOptionsInput-Input"] | undefined;
     };
     /**
      * FreshRunEnvironment
@@ -13375,7 +13562,7 @@ export interface components {
        * @constant
        */
       kind?: "message" | undefined;
-      options?: components["schemas"]["RunOptions-Input"] | undefined;
+      options?: components["schemas"]["RunOptionsInput-Input"] | undefined;
     };
     /** MessageAuthor */
     MessageAuthor: {
@@ -14053,7 +14240,7 @@ export interface components {
        */
       memories?: components["schemas"]["MemoryMount"][] | undefined;
       message_history?: components["schemas"]["MessageHistory"] | undefined;
-      options?: components["schemas"]["RunOptions-Input"] | undefined;
+      options?: components["schemas"]["RunOptionsInput-Input"] | undefined;
       session?: (components["schemas"]["SessionCreate"] | null) | undefined;
       /** Session Id */
       session_id?: (string | null) | undefined;
@@ -14227,6 +14414,8 @@ export interface components {
     };
     /** OccurrenceSnapshot */
     OccurrenceSnapshot: {
+      /** Environment Paths */
+      environment_paths?: ("alias" | null) | undefined;
       invocation: components["schemas"]["ScheduleInvocation-Output"];
       /** Max Lateness Seconds */
       max_lateness_seconds: number;
@@ -14967,6 +15156,8 @@ export interface components {
       /** Status */
       status: string;
     };
+    /** @enum {string} */
+    PrivateNetworkAccess: "deny" | "allow_local";
     /** ProcessStatusProjection */
     ProcessStatusProjection: {
       /** Cleanup */
@@ -15473,7 +15664,7 @@ export interface components {
       memories?: components["schemas"]["MemoryMount"][] | undefined;
       memory?:
         (components["schemas"]["SessionMemorySettings"] | null) | undefined;
-      options?: components["schemas"]["RunOptions-Input"] | undefined;
+      options?: components["schemas"]["RunOptionsInput-Input"] | undefined;
       /** Thread Id */
       thread_id?: (string | null) | undefined;
       /** @default websocket */
@@ -16028,7 +16219,7 @@ export interface components {
      *     Consumers explicitly opt into namespaced extensions and own their validation.
      *     Extension lookups return detached values, not mutable shared state.
      */
-    "RunConfiguration-Input": {
+    RunConfiguration: {
       /**
        * Allowed Hosts
        * @description Allowed normalized hostnames/IP literals or regex:<Python pattern> rules matched against the entire normalized hostname. Null is unrestricted; an empty array denies all.
@@ -16040,15 +16231,15 @@ export interface components {
             [key: string]: components["schemas"]["JsonValue"];
           }
         | undefined;
+      /** @default deny */
+      private_network_access?:
+        components["schemas"]["PrivateNetworkAccess"] | undefined;
     };
     /**
-     * RunConfiguration
-     * @description An accepted snapshot, independent of Agent definitions and Capability configuration.
-     *
-     *     Consumers explicitly opt into namespaced extensions and own their validation.
-     *     Extension lookups return detached values, not mutable shared state.
+     * RunConfigurationInput
+     * @description Submitted Run options; null or omitted private network access inherits a host-selected default.
      */
-    "RunConfiguration-Output": {
+    "RunConfigurationInput-Input": {
       /**
        * Allowed Hosts
        * @description Allowed normalized hostnames/IP literals or regex:<Python pattern> rules matched against the entire normalized hostname. Null is unrestricted; an empty array denies all.
@@ -16060,6 +16251,27 @@ export interface components {
             [key: string]: components["schemas"]["JsonValue"];
           }
         | undefined;
+      private_network_access?:
+        (components["schemas"]["PrivateNetworkAccess"] | null) | undefined;
+    };
+    /**
+     * RunConfigurationInput
+     * @description Submitted Run options; null or omitted private network access inherits a host-selected default.
+     */
+    "RunConfigurationInput-Output": {
+      /**
+       * Allowed Hosts
+       * @description Allowed normalized hostnames/IP literals or regex:<Python pattern> rules matched against the entire normalized hostname. Null is unrestricted; an empty array denies all.
+       */
+      allowed_hosts?: (string[] | null) | undefined;
+      /** Extensions */
+      extensions?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      private_network_access?:
+        (components["schemas"]["PrivateNetworkAccess"] | null) | undefined;
     };
     /**
      * RunContent
@@ -16202,11 +16414,34 @@ export interface components {
     };
     /**
      * RunOptions
+     * @description Options frozen at acceptance; older Runs may omit the configuration.
+     */
+    RunOptions: {
+      configuration?:
+        (components["schemas"]["RunConfiguration"] | null) | undefined;
+      context?: (components["schemas"]["RequestContext"] | null) | undefined;
+      environment?:
+        (components["schemas"]["RunEnvironment-Output"] | null) | undefined;
+      execution?:
+        (components["schemas"]["ExecutionOverride"] | null) | undefined;
+      /** Labels */
+      labels?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
+      max_usage?: (components["schemas"]["UsageLimit"] | null) | undefined;
+      overrides?:
+        (components["schemas"]["AgentOverride-Output"] | null) | undefined;
+    };
+    /**
+     * RunOptionsInput
      * @description What a message may choose for the run it starts. A steer joins a run with the defaults or equal options.
      */
-    "RunOptions-Input": {
+    "RunOptionsInput-Input": {
       configuration?:
-        (components["schemas"]["RunConfiguration-Input"] | null) | undefined;
+        | (components["schemas"]["RunConfigurationInput-Input"] | null)
+        | undefined;
       context?: (components["schemas"]["RequestContext"] | null) | undefined;
       environment?:
         (components["schemas"]["RunEnvironment-Input"] | null) | undefined;
@@ -16223,12 +16458,13 @@ export interface components {
         (components["schemas"]["AgentOverride-Input"] | null) | undefined;
     };
     /**
-     * RunOptions
+     * RunOptionsInput
      * @description What a message may choose for the run it starts. A steer joins a run with the defaults or equal options.
      */
-    "RunOptions-Output": {
+    "RunOptionsInput-Output": {
       configuration?:
-        (components["schemas"]["RunConfiguration-Output"] | null) | undefined;
+        | (components["schemas"]["RunConfigurationInput-Output"] | null)
+        | undefined;
       context?: (components["schemas"]["RequestContext"] | null) | undefined;
       environment?:
         (components["schemas"]["RunEnvironment-Output"] | null) | undefined;
@@ -16407,7 +16643,7 @@ export interface components {
         | components["schemas"]["MemoryMount"]
         | components["schemas"]["RunMemoryMount"]
       )[];
-      options: components["schemas"]["RunOptions-Output"];
+      options: components["schemas"]["RunOptions"];
       output: components["schemas"]["JsonValue"] | null;
       /** Parent Run Id */
       parent_run_id: string | null;
@@ -16626,7 +16862,7 @@ export interface components {
        * @default []
        */
       memories?: components["schemas"]["MemoryMount"][] | undefined;
-      options?: components["schemas"]["RunOptions-Input"] | undefined;
+      options?: components["schemas"]["RunOptionsInput-Input"] | undefined;
       payload: components["schemas"]["MessagePayload"];
     };
     /** ScheduleInvocation */
@@ -16647,7 +16883,7 @@ export interface components {
        * @default []
        */
       memories?: components["schemas"]["MemoryMount"][] | undefined;
-      options?: components["schemas"]["RunOptions-Output"] | undefined;
+      options?: components["schemas"]["RunOptionsInput-Output"] | undefined;
       payload: components["schemas"]["MessagePayload"];
     };
     /** ScheduleOrigin */
@@ -16769,6 +17005,122 @@ export interface components {
       /** Env */
       env: string;
       inject_hosts: components["schemas"]["Hosts"];
+    };
+    /** SecretStore */
+    SecretStore: {
+      /** Config */
+      config: {
+        [key: string]: components["schemas"]["JsonValue"];
+      };
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Created By Id */
+      created_by_id: string;
+      /** Description */
+      description: string;
+      /** Enabled */
+      enabled: boolean;
+      /** Id */
+      id: string;
+      /** Name */
+      name: string;
+      /** Organization Id */
+      organization_id: string;
+      /** Profile */
+      profile: string | null;
+      /** Type */
+      type: string;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      /** Updated By Id */
+      updated_by_id: string;
+      /** Version */
+      version: number;
+      /** Workspace Id */
+      workspace_id: string;
+      readonly etag: string;
+    };
+    /** SecretStoreCreate */
+    SecretStoreCreate: {
+      /** Config */
+      config?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      /** Credential */
+      credential?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      /**
+       * Description
+       * @default
+       */
+      description?: string | undefined;
+      /**
+       * Enabled
+       * @default true
+       */
+      enabled?: boolean | undefined;
+      /** Name */
+      name: string;
+      /** Profile */
+      profile?: (string | null) | undefined;
+      /** Type */
+      type: string;
+    };
+    /** SecretStorePage */
+    SecretStorePage: {
+      /** Items */
+      items: components["schemas"]["SecretStore"][];
+      /** Next Cursor */
+      next_cursor: string | null;
+    };
+    /** SecretStoreType */
+    SecretStoreType: {
+      /** Configuration Schema */
+      configuration_schema: {
+        [key: string]: unknown;
+      };
+      /** Credential Schema */
+      credential_schema: {
+        [key: string]: unknown;
+      };
+      /** Profiles */
+      profiles: string[];
+      /** Requires Field */
+      requires_field: boolean;
+      /** Type */
+      type: string;
+    };
+    /** SecretStoreUpdate */
+    SecretStoreUpdate: {
+      /** Config */
+      config?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      /** Credential */
+      credential?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
+      /** Description */
+      description?: string | undefined;
+      /** Enabled */
+      enabled?: boolean | undefined;
+      /** Name */
+      name?: string | undefined;
     };
     /** SecurityAdvisory */
     SecurityAdvisory: {
@@ -16945,6 +17297,8 @@ export interface components {
       memory?:
         (components["schemas"]["SessionMemorySettings"] | null) | undefined;
       origin?: (components["schemas"]["SessionOrigin"] | null) | undefined;
+      private_network_access?:
+        (components["schemas"]["PrivateNetworkAccess"] | null) | undefined;
       /** Title */
       title?: (string | null) | undefined;
     };
@@ -17119,6 +17473,8 @@ export interface components {
         | undefined;
       memory?: components["schemas"]["SessionMemorySettings"] | undefined;
       origin?: (components["schemas"]["SessionOrigin"] | null) | undefined;
+      private_network_access?:
+        (components["schemas"]["PrivateNetworkAccess"] | null) | undefined;
       /** Title */
       title?: (string | null) | undefined;
     };
@@ -17164,6 +17520,8 @@ export interface components {
       memory?: components["schemas"]["SessionMemorySettings"] | undefined;
       origin?: (components["schemas"]["SessionOrigin"] | null) | undefined;
       preview?: (components["schemas"]["SessionPreview"] | null) | undefined;
+      private_network_access?:
+        (components["schemas"]["PrivateNetworkAccess"] | null) | undefined;
       /**
        * Purpose
        * @default conversation
@@ -17229,6 +17587,7 @@ export interface components {
        * @default []
        */
       subcommands?: string[] | undefined;
+      alias?: never | undefined;
       path?: never | undefined;
       tool_id?: never | undefined;
       group?: never | undefined;
@@ -17581,10 +17940,18 @@ export interface components {
       attributes: {
         [key: string]: components["schemas"]["JsonValue"];
       };
+      /** Cost Details */
+      cost_details?:
+        | {
+            [key: string]: string;
+          }
+        | undefined;
       /** Cost Usd */
       cost_usd: string | null;
       /** Ended At */
       ended_at: string | null;
+      /** Environment */
+      environment?: (string | null) | undefined;
       /** Events */
       events: components["schemas"]["SpanEvent"][];
       /** Id */
@@ -17598,16 +17965,28 @@ export interface components {
       links: components["schemas"]["SpanLink"][];
       /** Model */
       model: string | null;
+      /** Model Parameters */
+      model_parameters?:
+        | {
+            [key: string]: components["schemas"]["JsonValue"];
+          }
+        | undefined;
       /** Name */
       name: string;
       output: components["schemas"]["JsonValue"];
       /** Parent Id */
       parent_id: string | null;
+      /** Release */
+      release?: (string | null) | undefined;
       /** Resource Attributes */
       resource_attributes: {
         [key: string]: components["schemas"]["JsonValue"];
       };
       scope: components["schemas"]["InstrumentationScope"] | null;
+      /** Session Id */
+      session_id?: (string | null) | undefined;
+      /** Session Url */
+      session_url?: (string | null) | undefined;
       /** Source Url */
       source_url: string | null;
       /**
@@ -17622,12 +18001,22 @@ export interface components {
       status: "ok" | "error";
       /** Status Message */
       status_message: string | null;
+      /** Tags */
+      tags?: string[] | undefined;
+      /** Time To First Token Seconds */
+      time_to_first_token_seconds?: (number | null) | undefined;
       /** Trace Id */
       trace_id: string;
+      /** Trace Name */
+      trace_name?: (string | null) | undefined;
       /** Usage */
       usage: {
         [key: string]: number;
       };
+      /** User Id */
+      user_id?: (string | null) | undefined;
+      /** Version */
+      version?: (string | null) | undefined;
     };
     /**
      * SpanEvent
@@ -17691,6 +18080,8 @@ export interface components {
        * @enum {string}
        */
       status: "ok" | "error";
+      /** Time To First Token Seconds */
+      time_to_first_token_seconds?: (number | null) | undefined;
       /** Trace Id */
       trace_id: string;
       /**
@@ -17740,6 +18131,8 @@ export interface components {
        *       "output",
        *       "attributes",
        *       "resource_attributes",
+       *       "model_parameters",
+       *       "cost_details",
        *       "events",
        *       "links",
        *       "usage"
@@ -17758,6 +18151,8 @@ export interface components {
        * @enum {string}
        */
       status: "ok" | "error";
+      /** Time To First Token Seconds */
+      time_to_first_token_seconds?: (number | null) | undefined;
       /** Trace Id */
       trace_id: string;
       usage: components["schemas"]["Preview"];
@@ -18631,6 +19026,7 @@ export interface components {
       kind: "tool_group";
       executable?: never | undefined;
       subcommands?: never | undefined;
+      alias?: never | undefined;
       path?: never | undefined;
       tool_id?: never | undefined;
     };
@@ -18823,6 +19219,7 @@ export interface components {
       tool_id: string;
       executable?: never | undefined;
       subcommands?: never | undefined;
+      alias?: never | undefined;
       path?: never | undefined;
       group?: never | undefined;
     };
@@ -19979,6 +20376,7 @@ export interface operations {
           | "model_settings"
           | "model_characteristics"
           | "summarize"
+          | "reference_duplicate_images"
           | "instructions"
           | "toolsets"
           | "skills"
@@ -23428,6 +23826,35 @@ export interface operations {
     responses: {
       /** @description Successful Response */
       200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Credential"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  refresh_egress_credential: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        credential_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      202: {
         headers: {
           /** @description Strong entity tag for the resource version. */
           ETag?: string;
@@ -28720,6 +29147,7 @@ export interface operations {
           | "model_settings"
           | "model_characteristics"
           | "summarize"
+          | "reference_duplicate_images"
           | "instructions"
           | "toolsets"
           | "skills"
@@ -29766,6 +30194,206 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["ScheduleStatus"];
         };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  list_secret_store_types: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SecretStoreType"][];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  list_secret_stores: {
+    parameters: {
+      query?: {
+        limit?: number;
+        cursor?: string | null;
+      };
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SecretStorePage"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  create_secret_store: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SecretStoreCreate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SecretStore"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  get_secret_store: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        store_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SecretStore"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  delete_secret_store: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        store_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  update_secret_store: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The resource's ETag: `"{id}:{version}"` of its current view, `"{key}:{version}"` for a model */
+        "If-Match"?: string | null;
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        store_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SecretStoreUpdate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          /** @description Strong entity tag for the resource version. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SecretStore"];
+        };
+      };
+      400: components["responses"]["Error"];
+      default: components["responses"]["Error"];
+    };
+  };
+  test_secret_store: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The workspace ID a login session acts in; required with a login session. An API key acts in its own workspace and needs none; naming another is forbidden. */
+        "X-Workspace-ID"?: string | null;
+      };
+      path: {
+        store_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       400: components["responses"]["Error"];
       default: components["responses"]["Error"];

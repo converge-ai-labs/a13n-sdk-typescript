@@ -5,7 +5,11 @@ import {
   returned,
   type Agent,
   type ConnectorActionPage,
+  type CredentialCreate,
+  type CredentialRotation,
   type DeploymentList,
+  type EntryView,
+  type ExternalSecretRef,
   type ErrorCode,
   type EventTypePage,
   type MediaProfileOverrideInput,
@@ -23,8 +27,16 @@ import {
   type Asset,
   type Model,
   type PagePromise,
+  type PrivateNetworkAccess,
   type Run,
+  type RunConfiguration,
+  type RunConfigurationInput,
+  type RunConfigurationOutput,
   type RunOptions,
+  type RunOptionsInput,
+  type RunOptionsOutput,
+  type SessionStreamFrame,
+  type SessionStreamSchemas,
   type StandardSchema,
   type TextCitationsEvent,
   type TextMessage,
@@ -293,4 +305,127 @@ export async function nativePairingAndWorkspaceCatalogs(client: Client) {
     skillAccessed: "skill",
   });
   return etag;
+}
+
+export async function service170CredentialInputs(client: Client) {
+  const credentials = client.environments.egressCredentials;
+  const base = {
+    name: "sample",
+    allowed_hosts: ["example.test"],
+    description: "sample",
+  };
+  const secretRef: ExternalSecretRef = {
+    store_id: `sstore_${"1".repeat(32)}`,
+    key: "token",
+  };
+  const inline: CredentialCreate = { ...base, value: "inline" };
+  const external: CredentialCreate = { ...base, secret_ref: secretRef };
+  const created = await credentials.create(inline);
+  await credentials.create(external);
+  const handle = credentials(created.id);
+  const replaceInline: CredentialRotation = { value: "rotation" };
+  const replaceExternal: CredentialRotation = { secret_ref: secretRef };
+  const rotated = await handle.value.replace(replaceInline, {
+    ifMatch: created.etag,
+  });
+  await handle.value.replace(replaceExternal, { ifMatch: rotated.etag });
+  const refreshed = await handle.refresh();
+  const storeId: string | null = refreshed.secret_store_id;
+  const store = await client.secretStores.create({
+    name: "example",
+    type: "vault_kv2",
+  });
+  for (const type of await client.secretStores.listTypes())
+    void type.credential_schema;
+  for await (const listed of client.secretStores.list()) void listed.etag;
+  const selected = client.secretStores(store.id);
+  const updated = await selected.update(
+    { enabled: false },
+    { ifMatch: store.etag },
+  );
+  await selected.test();
+  await selected.delete({ ifMatch: updated.etag });
+  // @ts-expect-error Create always requires both ordinary fields as well as a source.
+  await credentials.create({ secret_ref: secretRef });
+  // @ts-expect-error Create requires a source.
+  await credentials.create(base);
+  const both = { value: "both", secret_ref: secretRef };
+  // @ts-expect-error Create cannot combine sources, including when passed as a variable.
+  await credentials.create({ ...base, ...both });
+  // @ts-expect-error Rotation requires a source.
+  await handle.value.replace({}, { ifMatch: created.etag });
+  // @ts-expect-error Rotation cannot combine sources, including when passed as a variable.
+  await handle.value.replace(both, { ifMatch: created.etag });
+  return storeId;
+}
+
+export async function service170RunOptions(
+  client: Client,
+  entry: EntryView,
+  run: Run,
+  frame: Extract<SessionStreamFrame, { type: "thread" }>,
+) {
+  const policy: PrivateNetworkAccess = "allow_local";
+  const configuration: RunConfigurationInput = {
+    private_network_access: null,
+    allowed_hosts: undefined,
+  };
+  const legacyOptions: RunOptions = { configuration };
+  const input: RunOptionsInput = legacyOptions;
+  await client.agents("agent").submit("legacy", { options: legacyOptions });
+  await client
+    .agents("agent")
+    .chat({ thread: "thread" })
+    .submit("explicit", {
+      options: { ...input, configuration: { private_network_access: policy } },
+    });
+  const invalid: RunOptions = {
+    // @ts-expect-error Private network access is a closed request selector.
+    configuration: { private_network_access: "allow_everywhere" },
+  };
+  const entryOptions: RunOptionsOutput = entry.options;
+  const runOptions: RunOptionsOutput = run.options;
+  const entryConfig: RunConfiguration | null | undefined =
+    entryOptions.configuration;
+  const runConfig: RunConfigurationOutput | null | undefined =
+    runOptions.configuration;
+  const acceptedPolicy: PrivateNetworkAccess | undefined =
+    run.options.configuration?.private_network_access;
+  // @ts-expect-error An Entry can echo null to inherit, while a resolved Run policy is non-null.
+  const echoedPolicy: PrivateNetworkAccess | undefined =
+    entry.options.configuration?.private_network_access;
+  const streamEntry: RunOptionsOutput | undefined =
+    frame.data.entries[0]?.options;
+  const streamPolicy: PrivateNetworkAccess | undefined =
+    frame.data.current_run?.options.configuration?.private_network_access;
+  const streamRun = frame.data.current_run!;
+  const legacyStreamEntryOptions: SessionStreamSchemas["RunOptions"] =
+    frame.data.entries[0]!.options;
+  const legacyStreamRunOptions: SessionStreamSchemas["RunOptions"] =
+    streamRun.options;
+  type LegacyStreamConfiguration =
+    SessionStreamSchemas["RunConfiguration"] | null | undefined;
+  const legacyStreamEntryConfig: LegacyStreamConfiguration =
+    frame.data.entries[0]!.options.configuration;
+  const legacyStreamRunConfig: LegacyStreamConfiguration =
+    streamRun.options.configuration;
+  type ResolvedStreamPolicy = NonNullable<
+    typeof streamRun.options.configuration
+  >["private_network_access"];
+  // @ts-expect-error A Session frame's resolved Run policy cannot be null.
+  const invalidStreamPolicy: ResolvedStreamPolicy = null;
+  return {
+    invalid,
+    entryConfig,
+    runConfig,
+    acceptedPolicy,
+    echoedPolicy,
+    streamEntry,
+    streamPolicy,
+    legacyStreamEntryOptions,
+    legacyStreamRunOptions,
+    legacyStreamEntryConfig,
+    legacyStreamRunConfig,
+    invalidStreamPolicy,
+  };
 }
