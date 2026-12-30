@@ -1,7 +1,17 @@
 {
   "name": "@converge.ai/a13n",
   "version": "0.0.0",
-  "description": "TypeScript SDK for a13n Service",
+  "description": "TypeScript SDK for Agent Foundation (a13n) Service",
+  "keywords": [
+    "a13n",
+    "agent-foundation",
+    "ai-agents",
+    "sdk",
+    "self-hosted",
+    "managed-agents",
+    "typescript"
+  ],
+  "homepage": "https://a13n.dev/docs/a13n-service/sdks/",
   "license": "Apache-2.0",
   "type": "module",
   "sideEffects": false,
@@ -35,6 +45,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/converge-ai-labs/a13n-sdk-typescript.git"
+  },
+  "bugs": {
+    "url": "https://github.com/converge-ai-labs/a13n-sdk-typescript/issues"
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
