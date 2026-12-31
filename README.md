@@ -2,7 +2,7 @@
 
 Use the TypeScript SDK for [Agent Foundation (a13n)](https://a13n.dev/) Service to run agents and manage their resources from Node.js, a Fetch-compatible edge runtime, or a browser session. See the [Service SDK guide](https://a13n.dev/docs/a13n-service/sdks/) for setup and integration examples.
 
-The package is ESM, includes TypeScript declarations, and has no runtime dependencies. This checkout targets Service `1.7.0` using a [pinned Service contract snapshot](contract/source.json).
+The package is ESM, includes TypeScript declarations, and has no runtime dependencies. This checkout targets Service `1.9.0` using a [pinned Service contract snapshot](contract/source.json).
 
 ```bash
 npm install @converge.ai/a13n
